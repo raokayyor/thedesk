@@ -1,3 +1,9 @@
+# Latest — competency membership footer
+
+Directly below competency white improvement box now says Members get competency fixes. Replaces longer explanation, per user. Interview member note increased13px600 in d792899. That deployment started but superseded by this footer change; latest must be READY/exact-assets verified before live claim.
+
+---
+
 # Latest — competency weak-evidence wording
 
 User replaces confusing Hidden in your CV group with Low — evidence, but weak. Count line now n weak / n missing. Framework classifications unchanged; hidden evidence still withheld. No fabricated interview grades added; requested3to8 remains unresolved (must be labelled illustration or actual scorer values). Larger member font not implemented yet. Prior6970fcb deployment dpl_8hribeLQWHijRSbXRLbNpRPVBciM started but READY/asset verification still needed.
