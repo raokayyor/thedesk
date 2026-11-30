@@ -1,3 +1,5 @@
+FINAL APPROVED CV COACHING: user clarified genericquote, notspecificdiagnosis: 'This is a finance application. Screeners look for numbers to compare candidates. Where possible, quantify your experience—how many you sold, how much you handled or how long you worked.' Consulting avoidsfinanceclause. AppliedwithKayyorphoto. Cacheversionlive3. Latestcommitmustbedeployedafterpending2db5cf8deploymentdpl_2LsXJfrtM8MMfdcMzSPeJRvfcGVu; noactualflowliveclaimuntilfinalSHAchecked.
+
 LATEST CV CARD: userrequestedrealKayyorphoto+approvedquantificationtipontheYOURCVcard. Addededitorialquotewithnoreviewclaim, consultingcopydoesnotcallitfinance. Cachebumpedlive2assets. Deployment49961/dpl_BWzPxgxobYjzCFrRAeijCPzUfhgmstartedbutthislatercommitmustbedeployedforfinalphoto. GitattributesallowintentionalrawPDFfixturetrailingwhitespace;tests preserveexactwrappedinput. Fivejourneychecksrepassed,previousfull39+frameworksuiteallpass.
 
 # ACTUAL PHONE RESULT FLOW — implementation ready to deploy (not just preview)
