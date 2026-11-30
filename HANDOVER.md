@@ -1,3 +1,9 @@
+# Latest — competency evidence colours and matching type
+
+Missingcompetencyname+No clear evidence redb42318, Evidence,butweak ambera36617(noLow). Both evidence-status labels11px500lineheight1.3 same margins. Actualclassificationunchanged. Prior0b631dfcompactApplication/roundedInterviewbuildsuperseded; latestmustdeployandverify.
+
+---
+
 # Phone check — compact application and rounded grade row
 
 CUA390x844Applications704/704nohorizontaloverflow, allfourrows andadditionalfirmlockvisible. Interviewrounded16pxfullboxvisible, grade row318/318nooverflow; trimmedReplaypadding4px toclear2pxverticalexcess. Backendwhyversion9removesslicetruncationandshortensYourlinktoemployer, cachedoldstubUIworstcasefitverified. Nochanges toactualassessment score. Runproviderrewriteunit+bundlebeforepublish.
