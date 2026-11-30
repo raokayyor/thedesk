@@ -1,3 +1,9 @@
+# Latest — competency weak-evidence wording
+
+User replaces confusing Hidden in your CV group with Low — evidence, but weak. Count line now n weak / n missing. Framework classifications unchanged; hidden evidence still withheld. No fabricated interview grades added; requested3to8 remains unresolved (must be labelled illustration or actual scorer values). Larger member font not implemented yet. Prior6970fcb deployment dpl_8hribeLQWHijRSbXRLbNpRPVBciM started but READY/asset verification still needed.
+
+---
+
 # Latest — remove Applications answer editor
 
 User removes Write your own and we’ll fix it. Removed details/textarea/fix/build controls, retained automatic source-checked example generation and status. Removed obsolete editor dereference so automatic generation still succeeds. No fourth box added yet: previous suggestion not explicitly approved. Previous3875272 deployment pending verification; do not claim latest editor removal live before deployment.
