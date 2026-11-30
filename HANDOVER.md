@@ -1,3 +1,13 @@
+# QA FINDING — five new PDF CV runs, 30 November
+
+User requested five NEW CVs run through the live check. Created fictional Noah Bennett (IB,no firm,tests1/1), Maya Desai (markets,Barclays+UBS,2/3), Oliver Hughes (AM,BlackRock,4/4), Grace Williams (audit,Deloitte+EY+PwC,3/4), Daniel Okafor (IB,Barclays+JPM+UBS,5/5). All five one-page PDFs rendered with Poppler and visually checked; uploaded to live extract/analyse/result APIs with independent owner sessions. Actual scores29/60/84/68/88; ATSLow/Medium/Strong/Strong/Strong. Simulated answer marks are explicit, not claims about real candidates. No email/payment sent.
+
+CRITICAL NEXT FIX: PDF soft line wraps are treated as independent CV lines. Daniel's live teaser is "against annual reports." with a no-result fault. Source framework5 flags becomes9 after PDF extraction; Oliver4 becomes8. Noah/Maya/Grace counts unchanged. Do NOT present these flag counts/strong-CV criticisms as reliable until line reconstruction is fixed. User explicitly informed; outputs left unchanged for honest inspection. No application code was modified or deployed in this QA-only batch.
+
+Artifacts: output/pdf/new-five-cvs-30nov/*.pdf and five-new-test-cvs.zip; outputs/new-five-cvs-30nov/index.html is a five-tab phone-sized snapshot viewer, opened in-app and marked deliverable. These are actual pre-email payloads rendered locally; not fabricated unlocked reports. PDF fixtures + compact result evidence in docs/verification/new-five-cvs-30nov. Raw responses and extracted text in ignored outputs directory. Current live application remains72b48ea; previous handover7409ec2. Next task should fix PDF wrapped-line reconstruction with regressions for these original PDFs, then rerun the same five without replacing source facts or faking scores.
+
+---
+
 # LIVE VERIFIED — final cards and tests pitch, 30 November
 
 Application72b48ea703c3e8ae32a6e93a394ab4c39db8e472 READY deployment dpl_BXE7zGT4Pusy44oBjmikw6pfBW4D serves https://thedesk.vercel.app . Exact Git SHA + production alias verified; immutable https://thedesk-clpm539wh-raokayyor.vercel.app .13 published static assets match tested source. Live fictional check: three firms retained,20 real practice questions summed,3 preview lines without private lines/draft, owned tests/fix_all view events accepted, forged paid event400, protected fix403. Focused free sample endpoint returns five Percentage change questions with answers absent. Evidence docs/verification/final-cards-30nov/live-check.json.

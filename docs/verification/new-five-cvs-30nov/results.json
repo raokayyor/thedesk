@@ -1,0 +1,120 @@
+[
+  {
+    "name": "Noah Bennett - weak banking CV",
+    "key": "noah-bennett",
+    "id": "d3a3312abd2a752558605af76c3fc242dbc625f7eb67806a",
+    "route": "Investment Banking / IBD",
+    "firms": [],
+    "simulatedTests": {
+      "numerical": 1,
+      "commercial": 1
+    },
+    "score": 29,
+    "ats": "Low",
+    "flags": {
+      "flaggedCount": 8,
+      "hurtingCount": 8,
+      "sharpenCount": 0,
+      "firm": ""
+    },
+    "reason": "On these results, you'd struggle to pass the numbers test banks use in the first round.",
+    "teaser": "Responsible for basic office tasks."
+  },
+  {
+    "name": "Maya Desai - developing markets CV",
+    "key": "maya-desai",
+    "id": "df4e5fd05112960e11b4256fb7bdc26c4938d5436b4e8c3f",
+    "route": "Sales & Trading / Markets",
+    "firms": [
+      "Barclays",
+      "UBS"
+    ],
+    "simulatedTests": {
+      "numerical": 2,
+      "commercial": 3
+    },
+    "score": 60,
+    "ats": "Medium",
+    "flags": {
+      "flaggedCount": 6,
+      "hurtingCount": 6,
+      "sharpenCount": 0,
+      "firm": "Barclays"
+    },
+    "reason": "Your internship reads like a list of chores. Nothing shows you achieved anything.",
+    "teaser": "Helped the finance manager prepare the monthly reporting pack."
+  },
+  {
+    "name": "Oliver Hughes - strong asset management CV",
+    "key": "oliver-hughes",
+    "id": "1278ab26dced4ec1a663a5d1dc172c9fed8717cdb7b2dee8",
+    "route": "Asset Management / Investing",
+    "firms": [
+      "BlackRock"
+    ],
+    "simulatedTests": {
+      "numerical": 4,
+      "commercial": 4
+    },
+    "score": 84,
+    "ats": "Strong",
+    "flags": {
+      "flaggedCount": 8,
+      "hurtingCount": 8,
+      "sharpenCount": 0,
+      "firm": "BlackRock"
+    },
+    "reason": "Your best work stops halfway: your University Investment Society company research says what you did, never what it meant.",
+    "teaser": "conversion."
+  },
+  {
+    "name": "Grace Williams - audit CV with mixed evidence",
+    "key": "grace-williams",
+    "id": "81f57aab3d29aed1f65c2d74d0dfa685b1eac4a6f5f47d94",
+    "route": "Accounting / Audit",
+    "firms": [
+      "Deloitte",
+      "EY",
+      "PwC"
+    ],
+    "simulatedTests": {
+      "numerical": 3,
+      "commercial": 4
+    },
+    "score": 68,
+    "ats": "Strong",
+    "flags": {
+      "flaggedCount": 6,
+      "hurtingCount": 6,
+      "sharpenCount": 0,
+      "firm": "Deloitte"
+    },
+    "reason": "Your internship reads like a list of chores. Nothing shows you achieved anything.",
+    "teaser": "Helped prepare audit files and attended a planning meeting."
+  },
+  {
+    "name": "Daniel Okafor - strong banking CV",
+    "key": "daniel-okafor",
+    "id": "e5ff917a379967e13f891bb1259a138189a8f893485f23d1",
+    "route": "Investment Banking / IBD",
+    "firms": [
+      "Barclays",
+      "J.P. Morgan",
+      "UBS"
+    ],
+    "simulatedTests": {
+      "numerical": 5,
+      "commercial": 5
+    },
+    "score": 88,
+    "ats": "Strong",
+    "flags": {
+      "flaggedCount": 9,
+      "hurtingCount": 9,
+      "sharpenCount": 0,
+      "firm": "Barclays"
+    },
+    "reason": "Your best work stops halfway: your Stonebridge Advisory Partners work says what you did, never what it meant.",
+    "teaser": "against annual reports."
+  }
+]
