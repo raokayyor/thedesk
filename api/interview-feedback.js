@@ -44,6 +44,7 @@ export default async function handler(req, res) {
   try {
     const ownerHash = await principal(req, res);
     mark('principal');const signedIn=!!await currentAccount(req),paid = req.body?.publicTrial===true&&!signedIn ? false : await isPaidOwner(ownerHash);
+    if(!paid&&req.body?.publicTrial!==true)return res.status(402).json({error:'Your full review and personal interview practice are included in £89 for the year. Try the sample interview without signing up.',upgrade:true});
     const limit = paid ? PAID_PER_DAY : FREE_PER_DAY;
     const key = paid ? 'fb:' + ownerHash : 'fb:' + ownerHash + ':' + hash(clientKey(req)).slice(0, 16);
     const weekLeft=paid?null:Math.max(0,FREE_PER_WEEK-await countItems(ownerHash,'interview',7));
@@ -51,7 +52,7 @@ export default async function handler(req, res) {
     if (req.method !== 'POST') return res.status(405).end();
     if (!sameOrigin(req, res)) return;
     const daily=req.body?.dailyId?await resolveDaily(req,req.body.dailyId):null;
-    const publicContext=req.body?.publicTrial===true&&!signedIn?await resolveInterviewTaster(req,res,{id:req.body?.assessmentId,sample:req.body?.sample}):null;
+    const publicContext=req.body?.publicTrial===true&&!paid?await resolveInterviewTaster(req,res,{sample:true}):null;
     const taster=!daily&&!paid&&(req.body?.publicTrial!==true||signedIn)&&(req.body?.taster===true||signedIn)?await startTaster(req,res,'interview'):null;const v = validInput(req.body);
     if (v.error) return res.status(400).json({ error: v.error });
     if(!paid&&v.input.followUpOf)return res.status(402).json({error:'Answering the interviewer’s follow-up is part of membership.',upgrade:true});

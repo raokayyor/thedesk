@@ -1,3 +1,17 @@
+# RELEASE CANDIDATE — two-tier check, result email and paid deep assessment, 30 November 2026
+
+User asked to check and publish for their testing. This batch follows f76cb4e on codex/sidebar-consistency. Publication is not confirmed until a READY deployment and production asset comparison are recorded below in a later handover update.
+
+Implemented: free CV check without signup; one shared “Email me my fixes” bar/sheet and contextual links; actual validated first fix plus all flagged lines, reason 3, plan, interview answer and section changes in one result email; no sign-in from an unverified typed email; saved-check return for nonpayers; public Amelia sample trials, personal tools paid. Paid return gives instant fixes/full ATS and section guidance before five deep chunks. Phone one-prompt flow, autosave/chips/browser voice support, story facts, resume/partial report, 48-hour reminder job. Legacy completed deep question mapping retained.
+
+Data: contact minimisation before CV storage/AI; profile whitelist; confirmed self-delete page/API and every-email footer; nightly anonymous 30-day / inactive unpaid 12-month retention, successful 14-day warning required, paid expiry+3-month grace. Rechecks login/payment conditions at deletion. No live records were deleted in testing. New nightly policy may delete eligible old anonymous checks after deployment. Authenticated production-only cron; reminders cannot send without provider configuration.
+
+Checks: 131 main/framework/result/autosave checks pass; auth 8, student tester 5, sample tools 8, application API 2, tier 6 and autosave 2 pass separately. All API and changed module imports bundle. Showcase matches current scorer. Disposable local PostgreSQL verifies actual deletion SQL, foreign-key order, cross-user preservation, login guard, email removal and nonpersonal audit. Phone 390x844 email bar/sheet checked; preview screenshot proof docs/verification/30nov. No live email, payment or deep AI generation performed. EmailReady was false at last live check; RESEND_API_KEY and verified EMAIL_FROM remain external setup. Do not claim mail works until live tested.
+
+Read docs/handover/WORKING-30NOV.md for implementation context. Next: deploy exact pushed SHA, verify READY+production alias+assets+public endpoints, then user tests actual CV upload and results. Existing old full-repo harness failures outside the checked set are not claimed resolved.
+
+---
+
 # LIVE VERIFIED — final phone report polish,27November2026
 
 Application b832c682b5bba96ea43bc7c1ba93a9159611d01e is READY as dpl_6H2BCX8haC9eo8LZjaFAmmwCegrx;exactSHA andproductionalias https://thedesk.vercel.app verified. Immutable https://thedesk-en697ikay-raokayyor.vercel.app .Sevenliveassets byte-matchtestedsource (normalisedlineendings). assessment-start returns307 toassessment.html andpreservesroute/firmquery. Browser390x844 landsdirectlyonWhatareyouaimingfor;Nextenabledonceownerdraftloaded. No bluefallbacklink.

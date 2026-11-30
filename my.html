@@ -84,21 +84,22 @@ async function syncTracker(){
 }
 async function load(){
   await import('/lib/tool-links.mjs');
-  if(qp.get('preview')!=='empty'&&qp.get('explore')!=='1')await syncTracker();
-  const d=await fetch('/api/desk-home',{credentials:'same-origin'}).then(r=>r.ok?r.json():null).catch(()=>null),me=d?.signedIn?await fetch('/api/value-account?view=me',{credentials:'same-origin'}).then(r=>r.ok?r.json():null).catch(()=>null):null;
+
+  const d=await fetch('/api/desk-home'+(qp.get('explore')==='1'?'?explore=1':''),{credentials:'same-origin'}).then(r=>r.ok?r.json():null).catch(()=>null),me=d?.signedIn?await fetch('/api/value-account?view=me',{credentials:'same-origin'}).then(r=>r.ok?r.json():null).catch(()=>null):null;
   if(!d){app.innerHTML='<div class="card">We couldn’t load your desk. Refresh to try again.</div>';return}
+  if(d.redirect&&qp.get('explore')!=='1'){location.replace(d.redirect);return;}
   D=d;ME=me||{items:[]};
   if(qp.get('preview')==='empty'){
    D={...d,member:false,needsAssessment:false,until:null,profile:{},report:null,readiness:null,tests:{last:null,count:0},interview:{left:1,recent:[],count:0,per:'this week'},interviewUrl:'/interview-start.html',applications:[],news:[],game:null,challenge:null,actions:[{tag:'Start here',title:'Take the free assessment',detail:'Add your CV and complete two short tests to get your free assessment score.',href:'/assessment.html'},{tag:'Try it',title:'Try the 30-second interview check',detail:'Record one answer and see a short feedback preview.',href:'/interview.html?ready=1&taster=interview&trial=1'},{tag:'Explore',title:'See a sample Deep Assessment',detail:'A fictional example of the paid report and preparation plan.',href:'/report-sample.html'}],practitioners:d.practitioners?{...d.practitioners,question:null,canAsk:false}:null};
    ME={...ME,items:[],assessments:[],call:null};
   }
-  document.title=D.member?'Member Dashboard | The Desk':D.signedIn?'Free Account | The Desk':'My Desk Preview | The Desk';
+  document.title=D.member?'Member Dashboard | The Desk':D.signedIn?'Your saved check | The Desk':'My Desk Preview | The Desk';
   try{if(d.interviewUrl)localStorage.setItem('desk-interview-url',d.interviewUrl);if(d.report?.url){localStorage.setItem('desk-report-url',d.report.url);document.querySelectorAll('.desk-nav a').forEach(a=>{if(a.textContent==='Report')a.href='/report.html'})}}catch(e){}
   render();
 }
 function headerBits(){
   const parts=[];
-  if(!D.member)parts.push('<span class="pill">'+(D.signedIn?'Free account':'My Desk Preview')+'</span>');
+  if(!D.member)parts.push('<span class="pill">'+(D.signedIn?'Your saved check':'My Desk Preview')+'</span>');
   if(D.member)parts.push(`<span class="pill">Member${D.until?' until '+esc(dayY(D.until)):''}</span>`);
   else if(D.report)parts.push(`<button class="btn hot" id="join" style="min-height:40px;padding:9px 16px">Become a member · £89 for the year</button>`);
   if(D.signedIn)parts.push(`<span>${esc(D.email)}</span><button class="btn ghost" id="out" style="min-height:36px;padding:6px 12px">Sign out</button>`);
@@ -225,7 +226,7 @@ function extrasRow(){
   const history=(ME.assessments||[]).length?`<details class="card"><summary>Your assessment history (${ME.assessments.length})</summary><ul class="list">${ME.assessments.map(a=>`<li><span><b>${esc(a.firm||'Assessment')}</b>${a.route?' · '+esc(a.route):''}<br><span class="mute">${esc(day(a.createdAt))}${a.rootId?' · recheck':''}</span></span><span>${a.overall!==null?`<b>${Math.round(a.overall)}</b> `:''}${a.paidAt&&!a.refundedAt?`<a class="btn" href="/fullcycle.html?id=${encodeURIComponent(a.id)}">Deep assessment</a> `:''}<a class="btn ghost" href="/result-final-design.html?id=${encodeURIComponent(a.id)}">Result</a></span></li>`).join('')}</ul></details>`:'';
   return call+(D.member?'<section class="card"><h2>Application Help</h2><p class="mute">Choose a firm, paste an application question and build a stronger answer from your CV, with firm preparation guidance and practical tips.</p><a class="btn or" href="'+(D.member?'/application-help.html':'/members-only.html?feature=applicationHelp')+'">Build my application answer →</a></section>':'')+history+(D.member?'<section class="card"><h2>Your answer library</h2><p class="mute">Keep your best CV drafts and interview answers together.</p><a class="btn ghost" href="/saved-answers.html">Open saved answers →</a></section>':'')+saved+outcome;
 }
-// Free accounts: the assessment, a look at what members get, and a 30-second interview check. Everything else is shown locked.
+// Saved checks: the assessment, a look at what members get, and a 30-second interview check. Everything else is shown locked.
 function freeRow(){if(D.signedIn)return '<section class="card" id="freeTasters"><h2>Your free tries</h2><p>Loading your saved tasters…</p></section>';
   const R=D.report;
   const result=R?`<div class="card tool"><div style="display:flex;justify-content:space-between;align-items:baseline"><h3>Your free assessment</h3><span class="mute">Initial score</span></div><p style="margin:0;font-size:14px;color:#3b4652">Your free assessment score and your top 3 priorities.</p><p class="lock" style="margin:0">Members: the full breakdown, CV rewrites, 7 model answers and a 30-day plan.</p><a class="btn" href="${esc(R.url)}">View free assessment</a></div>`
@@ -315,12 +316,12 @@ function memberDesk(){
  return `<div class="member-home-grid"><div class="member-home-left">${scoreCard}${D.explore?ameliaShowcase():'<div id="memberDailySlot"></div>'}</div><div class="member-home-right">${upcomingCard()}${interviewHelpCard()}${libraryCard}${exploreTeamCard()}</div></div><div class="dashboard-workspace">${D.explore?phoneExploreTools():dashboardQuickTools()}${D.explore?'':D.needsAssessment?memberOnboardingCard():D.deep?.status==='complete'?'':deepStatusCard()}<div class="dashboard-updates-grid">${newsCard()}${liveEventCard()}</div>${'<div id="practitionerPanel">'+panelBand()+'</div>'}<section class="card"><div class="kicker">Community</div><h3>Prepare together.</h3><a href="/community.html">Open the forum →</a></section>${upgradeCard}</div>`;
 }
 function render(){
-  headerBits();dashboardSidebar();document.body.classList.toggle('free-dashboard',D.signedIn&&!D.member);document.body.classList.toggle('dashboard-explore',!!D.explore);if(D.explore)document.getElementById('dailyQuestion')?.remove();
+  headerBits();dashboardSidebar();document.body.classList.toggle('dashboard-explore',!!D.explore);if(D.explore)document.getElementById('dailyQuestion')?.remove();
   const name=D.explore?'':D.profile.firstName;
   const greeting=D.explore?'Explore The Desk':greet()+(name?', '+name:'')+'.';
   const target=[D.profile.targetFirm,D.profile.targetDivision||D.profile.targetSector,D.profile.programme].filter(Boolean).join(' · ');
   app.innerHTML=`${D.testFixture?'<div class="notice">Synthetic test account · no payment or email was sent. Use sign-up for a real student account.</div>':''}${qp.get('signed_in')?'<div class="notice">You’re signed in. Your desk is now saved to your account.</div>':''}${qp.get('link')==='expired'?'<div class="notice">That sign-in link has expired or was already used. Ask for a new one below.</div>':''}
-    <div class="entry-intro" style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px"><div>${D.explore?'':'<div class="kicker">'+(D.member?'Member dashboard':'Free account')+'</div>'}<h1>${esc(greeting)}</h1>${D.explore?'<p class="explore-phone-tagline">Your personal finance careers coach.</p>':''}${D.explore?'<p class="explore-personalisation">Your free assessment unlocks personalised fixes.</p>':''}${D.member?'<p class="member-progress-greeting">You’re '+(D.prep?.completed||0)+' of '+(D.prep?.total||0)+' fixes in.</p>':''}</div></div>
+    <div class="entry-intro" style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px"><div>${D.explore?'':'<div class="kicker">'+(D.member?'Member dashboard':'Your CV check')+'</div>'}<h1>${esc(greeting)}</h1>${D.explore?'<p class="explore-phone-tagline">Your personal finance careers coach.</p>':''}${D.explore?'<p class="explore-personalisation">Your free assessment unlocks personalised fixes.</p>':''}${D.member?'<p class="member-progress-greeting">You’re '+(D.prep?.completed||0)+' of '+(D.prep?.total||0)+' fixes in.</p>':''}</div></div>
     ${!D.member&&!D.explore&&(!D.signedIn||D.report)?`<div class="entry-account-actions" style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:12px 0 20px">${!D.signedIn?'<a class="btn hot" href="/assessment-start.html">Get my free assessment</a><a class="btn ghost" href="/signin.html">Log in</a>':''}<a class="btn ghost" href="/signup.html?plan=member">Explore membership →</a></div>`:''}
     <div class="dashboard-desktop-detail tier-dashboard-main">${!D.member&&qp.has('assessment')?'<div class="notice" role="status">Your free assessment is ready. Your score and result are saved below.</div>':''}${memberDesk()}</div>`;
 

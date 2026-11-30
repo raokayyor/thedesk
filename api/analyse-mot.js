@@ -1,3 +1,4 @@
+import {minimiseCv} from '../lib/cv-data-minimisation.mjs';
 import {verifiedCvUpload} from '../lib/cv-upload-proof.mjs';
 import {evidenceContract,evidenceAssessment,EVIDENCE_RUBRIC,transientAssessmentError} from '../lib/assessment-evidence-contract.mjs';
 import {stableScoreCache} from '../lib/stable-assessment-score.mjs';
@@ -19,11 +20,13 @@ import {getEvidenceCatalog} from '../lib/full-cycle-contract.mjs';
 import {owner,newId,sql,initStore,ownedRecord,sameOrigin,apiFailure} from '../lib/report-store.mjs';
 export const maxDuration=300;
 export default async function handler(req,res){
+ if(req.body?.warmup===true)return res.status(400).json({error:'Submit the completed check to save and assess your CV.'});
  if(req.method!=='POST')return res.status(405).end();if(!sameOrigin(req,res))return;
  let profile,cvText,quiz,ats,parent,parentMembership=false,fingerprint;
  try{
   if(req.body?.consent!==true)throw new Error('Confirm that your CV can be processed to generate your assessment.');
   cvText=req.body?.cv?.text;if(typeof cvText!=='string'||cvText.trim().length<100||cvText.length>40000)throw new Error('Provide a readable CV between 100 and 40,000 characters.');
+  cvText=minimiseCv(cvText);if(cvText.length<100)throw Error('Add your CV experience without contact details.');
   profile={};for(const k of ['name','university','course','year','grade','targetSector','targetDivision','programme','targetFirm','financeKnowledge']){const v=req.body.profile?.[k];if(v!=null&&(typeof v!=='string'||v.length>200))throw new Error('Invalid profile field.');profile[k]=String(v||'').trim();}
   const firms=req.body.profile?.targetFirms;if(firms!=null&&(!Array.isArray(firms)||firms.length>3||firms.some(f=>typeof f!=='string'||f.length>100)))throw new Error('Invalid target firms.');profile.targetFirms=[...new Set((firms||[profile.targetFirm]).map(f=>String(f).trim()).filter(Boolean))];profile.targetFirm=profile.targetFirms[0]||'';
   if(!['','not_stated','limited_or_none'].includes(profile.financeKnowledge))throw Error('Invalid finance knowledge preference.');

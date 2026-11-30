@@ -29,16 +29,10 @@ function assessmentInput(cvOnly=false){
  const answers=skipped?{skipped:true,commercial:null,numerical:null}:{commercial:Array.from({length:5},(_,i)=>Number(document.querySelector('input[name="c'+i+'"]:checked')?.value??-1)),numerical:Array.from({length:5},(_,i)=>Number(document.querySelector('input[name="n'+i+'"]:checked')?.value??-1))};
  if(!cvOnly&&!skipped&&answers.commercial.concat(answers.numerical).some(a=>a<0||a>3))throw Error('Answer all ten test questions before continuing.');
  if(!value('cvText'))throw Error('Add your CV before continuing.');
- return {profile,source:window.DeskLiveSource,answers:cvOnly?{skipped:true}:answers,questionBankId:selectedBankId,consent:true,cv:{text:value('cvText'),...(window.deskCvExtractionReceipt?{receipt:window.deskCvExtractionReceipt}:{})},recheckOf:new URLSearchParams(location.search).get('recheck')||undefined};
+ return {profile,source:window.DeskLiveSource,answers:cvOnly?{skipped:true}:answers,questionBankId:selectedBankId,consent:true,cv:{text:window.DeskMinimiseCv?.(value('cvText'))||value('cvText'),...(window.deskCvExtractionReceipt?{receipt:window.deskCvExtractionReceipt}:{})},recheckOf:new URLSearchParams(location.search).get('recheck')||undefined};
 }
 // Start the evidence review while the student completes the ten questions.
-function prepareCvAssessment(){
- let input;try{input=assessmentInput(true)}catch{return null}
- if(input.recheckOf)return null;
- const key=JSON.stringify(input);if(cvPreparation?.key===key&&cvPreparation.state!=='failed')return cvPreparation;
- cvPreparation?.controller.abort();const controller=new AbortController(),task={key,controller,state:'pending',promise:null};cvPreparation=task;
- task.promise=(async()=>{const timeout=setTimeout(()=>controller.abort(),120000);try{await window.deskAssessmentJourney?.ready;if(controller.signal.aborted)throw new DOMException('Cancelled','AbortError');const response=await fetch('/api/analyse-mot',{method:'POST',signal:controller.signal,headers:{'Content-Type':'application/json'},body:JSON.stringify({...input,warmup:true})}),data=await response.json();if(!response.ok||!data.success)throw Error('Background review unavailable');task.state='ready';return {ready:true};}catch{task.state='failed';return {ready:false};}finally{clearTimeout(timeout)}})();return task;
-}
+function prepareCvAssessment(){return null;}
 function cancelAssessmentPreparation(){assessmentPreparation?.controller.abort();assessmentPreparation=null;}
 function prepareAssessment(){
  let input;try{input=assessmentInput()}catch{return null}

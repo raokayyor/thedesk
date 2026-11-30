@@ -1,0 +1,9 @@
+# 30 November implementation batch — release in progress
+
+Replaced the free-account journey with public free CV check, a single result email step, and paid full review/tools. Shared phone email sheet and pinned bar; failure never unlocks; actual validated first fix, all flagged lines/why, third reason, plan, interview beats and section changes are emailed together. Nonpayers sign back into their saved check. Sample trials use Amelia regardless of login; personal tools require payment. Existing paid access preserved.
+
+Paid checkout returns to instant fixes and full ATS/section advice, before the five saved deep-assessment chunks. One prompt per phone screen, chips, browser voice support, autosave, story bank facts, resumable questions, partial review and 48-hour reminder job. Legacy completed deep questions retain their saved mapping. Full report remains existing factual-validator pipeline. No payment made in testing.
+
+PII minimisation before CV persistence/AI, whitelisted profile, privacy/deletion pages, every-email deletion footer, authenticated nightly retention. Deletion tested against disposable local PostgreSQL with foreign keys: inactive guard, cross-user preservation, child rows and email removal, no-personal-data audit. No live data deleted. Old anonymous checks may be removed by the next authorised nightly policy; unpaid accounts are never deleted without a successfully sent 14-day notice. Paid grace is checked again in the deletion statement.
+
+Checks: main 129 passed; separate hook suites auth8/student-test5/sample-tools8/applicationAPI2/tier6, autosave2. API/changed-module imports bundle; showcase matches current scorer; diff whitespace check clean. Phone 390x844 bar/sheet screenshot evidence in docs/verification/30nov. Email provider remains unconfigured at last check: no live email or magic-link send has been tested. Deployment/push still pending; see root HANDOVER for final verified status.

@@ -71,6 +71,14 @@
     {
       "path": "/api/programmes-cron",
       "schedule": "0 5,6 * * 1"
+    },
+    {
+      "path": "/api/data-retention",
+      "schedule": "0 3 * * *"
+    },
+    {
+      "path": "/api/deep-reminder-cron",
+      "schedule": "15 * * * *"
     }
   ],
   "rewrites": [
@@ -194,7 +202,11 @@
     }
   ],
   "redirects": [
-    {"source": "/assessment-start.html", "destination": "/assessment.html", "permanent": false},
+    {
+      "source": "/assessment-start.html",
+      "destination": "/assessment.html",
+      "permanent": false
+    },
     {
       "source": "/mentor.html",
       "destination": "/one-to-one.html",

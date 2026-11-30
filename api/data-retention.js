@@ -1,0 +1,3 @@
+import {timingSafeEqual} from 'node:crypto';import {runRetention} from '../lib/data-retention.mjs';import {apiFailure} from '../lib/report-store.mjs';
+export const maxDuration=300;
+export default async function handler(req,res){const wanted=process.env.CRON_SECRET||'',actual=String(req.headers.authorization||'').replace(/^Bearer /,'');if(!wanted||Buffer.byteLength(wanted)!==Buffer.byteLength(actual)||!timingSafeEqual(Buffer.from(wanted),Buffer.from(actual)))return res.status(401).end();if(req.method!=='GET')return res.status(405).end();if(process.env.VERCEL_ENV!=='production')return res.json({disabled:true});try{return res.json(await runRetention());}catch(error){return apiFailure(res,error)}}

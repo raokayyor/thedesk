@@ -8,7 +8,7 @@ import {dailyIdentity,initDaily,londonDay,weekOf,dailyQuestion,dailyStats,dailyP
 export default async function handler(req,res){res.setHeader('Cache-Control','private, no-store');res.setHeader('Vary','Cookie');try{
  if(req.method==='GET'){const a=await currentAccount(req),member=!!a&&(await entitlement(a.id)).active;if(!member){const ctx=await tasterContext(req,res);return res.json({success:true,paid:false,trial:true,day:londonDay(),firm:ctx.profile.targetFirm||'General',question:TRIAL_QUESTION,streak:0,best:null,left:1,dailyId:null,sample:ctx.sample});}}
  if(!['GET','POST'].includes(req.method))return res.status(405).end();if(req.method==='POST'&&!sameOrigin(req,res))return;
- const account=await dailyIdentity(req),p=await principal(req,res),paid=await isPaidOwner(p);await initDaily();const day=londonDay(),week=weekOf(day);
+ const account=await dailyIdentity(req),p=await principal(req,res),paid=await isPaidOwner(p);if(!paid)return res.status(402).json({error:'Daily personal interview practice is included in £89 for the year.',upgrade:true});await initDaily();const day=londonDay(),week=weekOf(day);
  const rows=await sql().query('SELECT id::text,day::text,week::text,data,best FROM desk_interview_daily WHERE account_id=$1 ORDER BY day DESC LIMIT 400',[account.id]);let today=rows.find(x=>x.day===day);
  if(req.method==='POST'&&!today){if(!await useQuota('daily-start:'+p,15))return res.status(429).json({error:'Please try again later.'});const profile=await dailyProfile(account),data={...profile,question:dailyQuestion(day,profile.firm,profile.role),kind:'competency'};
  // Unique weekly slots make the three free starts atomic, including concurrent requests.

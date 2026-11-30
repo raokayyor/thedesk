@@ -1,3 +1,4 @@
+import {savedCheckLanding} from '../lib/check-destination.mjs';
 import {WEIGHTS,currentAssessmentScore} from '../lib/assessment-scoring.mjs';
 import {nextExploreDeadlines} from '../lib/explore-deadline.mjs';
 import {loadTargets,withTargets} from '../lib/assessment-target-store.mjs';
@@ -141,6 +142,7 @@ async function items(p, kinds, limit = 200) {
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
   try {
+    if(req.method==='GET'&&req.query?.explore==='1')return res.json(await exploreDesk());
     if(req.method==='GET'&&!req.query?.view&&!await currentAccount(req)){
      const browser=owner(req,res);if(!browser)return res.json(await exploreDesk());
      await initStore();const own=(await sql().query('SELECT 1 FROM desk_assessments d WHERE d.owner_hash=$1 AND NOT EXISTS(SELECT 1 FROM desk_account_assessments a WHERE a.assessment_id=d.id) LIMIT 1',[browser]))[0];
@@ -149,6 +151,7 @@ export default async function handler(req, res) {
     await initStore();
     const p = await A.principal(req, res);
     const paid = await A.isPaidOwner(p);
+    if(!paid&&req.query?.view!=='programmes'){const landing=await savedCheckLanding(req,res);if(req.method==='GET'&&!req.query?.view)return res.json(landing?.redirect?landing:await exploreDesk());return res.status(402).json({error:'Your full review and personal tools are included in £89 for the year.',upgrade:true,next:landing?.redirect||'/assessment-start.html'});}
     await A.quotaLeft('desk-home-init', 1); // creates the saved-items tables on first use
 
     // Programmes students can add from the tracker: everything not yet closed, grouped by sector.
@@ -172,7 +175,7 @@ export default async function handler(req, res) {
       const recent = await items(p, ['test'], 20);
       if (!paid) return res.status(402).json({ error: 'Fresh tests are part of membership: unlimited 10-question tests from a bank of over 2,000, and your best of the last 3 counts towards your readiness.', member: false });
       if (false)
-        return res.status(429).json({ error: 'Free accounts get one fresh test a month. Members get unlimited tests.', nextAt: new Date(new Date(recent[0].createdAt).getTime() + TEST_FREE_DAYS * 86400000).toISOString(), member: false });
+        return res.status(429).json({ error: 'Saved checks get one fresh test a month. Members get unlimited tests.', nextAt: new Date(new Date(recent[0].createdAt).getTime() + TEST_FREE_DAYS * 86400000).toISOString(), member: false });
       if (paid && !await A.useQuota('test:' + p, TEST_PAID_PER_DAY)) return res.status(429).json({ error: 'That’s ten tests today. Come back tomorrow.' });
       const section = ['numerical', 'commercial'].includes(req.query.section) ? req.query.section : 'both';
       const seen = new Set(recent.flatMap(r => [...(r.data.ids?.commercial || []), ...(r.data.ids?.numerical || [])]));
@@ -286,7 +289,7 @@ export default async function handler(req, res) {
       } } catch (e) { game = null; }   // tables appear once the first game starts
       if (!paid && practitioners.myth) practitioners.myth = { locked: true, by: practitioners.myth.by, init: practitioners.myth.init };
       if (!paid) {
-        // Free accounts: the assessment, a look at what members get, and the 30-second interview check.
+        // Saved checks: the assessment, a look at what members get, and the 30-second interview check.
         actions.length = 0;
         if (!latest) actions.push({ tag: 'Start here', title: 'Take the free assessment', detail: 'Your CV read against your target route: a readiness score and your top 3 fixes. About 10 minutes.', href: '/assessment.html' });
         else actions.push({ tag: 'Your result', title: latest.priorities?.[0] ? clean(latest.priorities[0].title, 90) : 'See your result', detail: latest.priorities?.[0] ? clean(latest.priorities[0].description, 160) : 'Your score and top 3 priorities', href: reportUrl });
@@ -297,7 +300,7 @@ export default async function handler(req, res) {
       for (const a of actions.slice(0, 3)) {
         const key = /Interview/.test(a.tag) ? 'interview' : /Test/.test(a.tag) ? 'test' : /Deadline|Applications/.test(a.tag) ? 'application' : 'report';
         const n = practitioners.notes[key];
-        if (n && !usedNotes.has(n.text)) { a.note = paid ? n : { locked: true, by: n.by, init: n.init }; usedNotes.add(n.text); }   // one note per action, never twice; free accounts see who has a note, not the note
+        if (n && !usedNotes.has(n.text)) { a.note = paid ? n : { locked: true, by: n.by, init: n.init }; usedNotes.add(n.text); }   // one note per action, never twice; Saved checks see who has a note, not the note
       }
       return res.json({
         sessionKey:account?hash('desk-ui:'+account.id).slice(0,24):null,testFixture:signupSaved?.testFixture===true,signedIn: !!account, email: signupSaved?.pilotAccess?'':account?.email || '', emailReady: !!(process.env.RESEND_API_KEY && process.env.EMAIL_FROM),
@@ -361,7 +364,7 @@ export default async function handler(req, res) {
     }
 
     if (b.action === 'tracker-sync') {
-      const list = cleanShortlist(b.list), cur = await getShortlist(p);const manual=await items(p,['application'],100);if(!firmLimit(list,paid,manual.map(a=>a.data.firm)))return res.status(402).json({error:'Free accounts can track up to 3 firms. Membership opens the full tracker.',upgrade:true});
+      const list = cleanShortlist(b.list), cur = await getShortlist(p);const manual=await items(p,['application'],100);if(!firmLimit(list,paid,manual.map(a=>a.data.firm)))return res.status(402).json({error:'Saved checks can track up to 3 firms. Membership opens the full tracker.',upgrade:true});
       if (cur.id) await sql().query(`UPDATE desk_value_items SET data=$3::jsonb, created_at=now() WHERE id=$1 AND principal=$2`, [cur.id, p, JSON.stringify({ list })]);
       else await A.saveItem(p, 'shortlist', { list });
       return res.json({ success: true, count: Object.keys(list).length });
@@ -372,7 +375,7 @@ export default async function handler(req, res) {
       const cur = await getShortlist(p), list = { ...cur.list };
       let added = 0;
       for (const k of keys) if (!list[k] && Object.keys(list).length < 200) { list[k] = { stage: 'Shortlisted' }; added++; }
-      if(!firmLimit(list,paid,(await items(p,['application'],100)).map(a=>a.data.firm)))return res.status(402).json({error:'Free accounts can track up to 3 firms.',upgrade:true});if (cur.id) await sql().query(`UPDATE desk_value_items SET data=$3::jsonb WHERE id=$1 AND principal=$2`, [cur.id, p, JSON.stringify({ list })]);
+      if(!firmLimit(list,paid,(await items(p,['application'],100)).map(a=>a.data.firm)))return res.status(402).json({error:'Saved checks can track up to 3 firms.',upgrade:true});if (cur.id) await sql().query(`UPDATE desk_value_items SET data=$3::jsonb WHERE id=$1 AND principal=$2`, [cur.id, p, JSON.stringify({ list })]);
       else await A.saveItem(p, 'shortlist', { list });
       return res.json({ success: true, added, list });
     }
@@ -386,7 +389,7 @@ export default async function handler(req, res) {
     }
     if (b.action === 'app-save') {
       const firm = clean(b.firm, 80);
-      if (!firm) return res.status(400).json({ error: 'Enter the firm.' });const cur=await getShortlist(p),manual=await items(p,['application'],100);if(!firmLimit(cur.list,paid,[...manual.filter(a=>a.id!==String(b.id||'')).map(a=>a.data.firm),firm]))return res.status(402).json({error:'Free accounts can track up to 3 firms.',upgrade:true});
+      if (!firm) return res.status(400).json({ error: 'Enter the firm.' });const cur=await getShortlist(p),manual=await items(p,['application'],100);if(!firmLimit(cur.list,paid,[...manual.filter(a=>a.id!==String(b.id||'')).map(a=>a.data.firm),firm]))return res.status(402).json({error:'Saved checks can track up to 3 firms.',upgrade:true});
       const data = { firm, programme: clean(b.programme, 80), stage: STAGES.includes(b.stage) ? b.stage : 'Shortlisted', deadline: /^\d{4}-\d{2}-\d{2}$/.test(b.deadline || '') ? b.deadline : '', url: /^https:\/\/[^\s]{3,300}$/.test(b.url || '') ? b.url : '', notes: clean(b.notes, 500) };
       if (b.id) {
         if (!/^\d{1,18}$/.test(String(b.id))) return res.status(400).json({ error: 'Unknown application.' });

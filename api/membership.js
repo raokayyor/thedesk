@@ -8,7 +8,7 @@ import {MEMBERSHIP_AMOUNT,MEMBERSHIP_VERSION,MEMBERSHIP_CHECKOUT_DESCRIPTION} fr
 export default async function handler(req,res){
  res.setHeader('Cache-Control','private, no-store');
  try{
- const account=await currentAccount(req);if(!account)return res.status(401).json({error:'Sign in to your free account first.'});
+ const account=await currentAccount(req);if(!account)return res.status(401).json({error:'Sign in to continue to payment.'});
  if(req.method==='GET'){const access=await entitlement(account.id),assessment=await latestAssessment(account.id);return res.json({member:access.active,until:access.until||null,hasAssessment:!!assessment,assessmentId:assessment?.id||null,email:account.email,demoAccount:account.email.endsWith('@access.thedesk.invalid'),testerCodes:process.env.VERCEL_ENV==='preview'});}
  if(req.method!=='POST')return res.status(405).end();if(!sameOrigin(req,res))return;
  const b=req.body||{},access=await entitlement(account.id);
