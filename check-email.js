@@ -4,6 +4,7 @@ export function bindCheckEmail(root,{id,emailReady=true,onSuccess,initialEmail='
  function status(text){for(const node of statuses)node.textContent=text;}
  function busy(value){for(const form of forms){const button=form.querySelector('button[type="submit"],button.ink');if(button)button.disabled=value||emailReady===false;}for(const input of inputs)input.disabled=emailReady===false;}
  for(const input of inputs)input.oninput=()=>sync(input.value);sync(email);busy(false);
+ if(emailReady===false)for(const input of inputs)input.placeholder='Email unavailable';
  if(emailReady===false)status('Email delivery is currently unavailable. Your check is still here.');
  root.addEventListener?.('click',event=>{const open=event.target.closest?.('[data-email-trigger]'),close=event.target.closest?.('[data-email-close]');if(close){dialog?.close?.();return;}if(!open)return;event.preventDefault();trigger=open.dataset.emailTrigger||'bar';sync(email);dialog?.showModal?.();get('checkEmailSheetAddress')?.focus?.();});
  dialog?.addEventListener?.('click',event=>{if(event.target===dialog)dialog.close();});

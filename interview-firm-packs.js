@@ -175,6 +175,7 @@
     return el;
   }
   bank.createFirmBrief = brief;
+  if(typeof document==='undefined')return; // Server consumers use the same practice-set data.
   const style = document.createElement('style');
   style.textContent = `.dc-brief{background:#fff;border:1px solid #e3ddd3;border-left:4px solid #ff6a2b;border-radius:10px;padding:16px 18px;margin:12px 0}
   .dc-brief-k{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#d2541b;font-weight:700;margin-bottom:8px}

@@ -1,3 +1,17 @@
+# START HERE — compact check + Fix all of this, 30 November
+
+This batch on codex/sidebar-consistency follows 89b9a19658e067cb938e6ea6ed2ce5851790741b. Implementation commit is the commit containing this section; deployment is pending until a later verification entry records READY + exact SHA + alias.
+
+Latest user decision overrides the earlier no-pre-email-membership-card rule: exactly one personalised "FIX ALL OF THIS · £89 FOR THE YEAR" card. Before email it is secondary/white at the end after plan and Cydney; after email it is dark and immediately after first fix. At most five conditional red-problem/green-fix rows. Pinned bar retains only its small pricing link. Checkout metadata records upgradeSource=fix_all and server-derived before_email/after_email. Verified paid receipts preserve that cohort and deduplicate by Stripe session. Testing analytics shows 30-day views, clicks, checkouts and purchases by cohort; no fabricated conversion numbers.
+
+Also completed prior accepted steering: attached framework _2 min-three source-backed display lines with hurting/sharpen tiers and stable teaser-first order, preserving production fairness/scoring adapters; amber refinements on strong CVs; one combined application/interview card using real bank count (Barclays currently seven) and approved WHY_FIRM/source-backed draft after email; shared unchanged Cydney testimonial styling; compact wrong-test example; five contextual email triggers (one per section), shared sheet, 71px pinned bar; sector first plus all selected firms. No scorer change: frozen sample40→73 remains valid. Neutral editorial fallback avoids making up a missing-evidence fault. For genuinely sparse CVs, never invent quotes to force three lines.
+
+Phone preview 390×844 checked before/after email, one card each, no horizontal overflow. James pre-email breakdown 2666px (~3.2 screens) after the latest larger testimonial + offer; exceeds the earlier 2.5-screen target, do not claim otherwise. Screenshots docs/verification/compact-30nov, explicitly local layout previews. Updated Tom fixture now includes Costa; it is NOT the old live Tom21 CV. Layout-only scores for changed Tom/Priya are placeholders and must not be reported as real scored output. Original five actual live outputs remain outputs/five-cv-30nov.
+
+Checks: 139 focused checks passed before last small empty-fix fallback; compact suite adds verified receipt/cohort test, checkout five and auth eight/tier six run separately. All API/changed imports bundle, showcase current, diff whitespace clean. No actual payment or email was sent. EMAIL STILL BLOCKED on production: configure RESEND_API_KEY + verified EMAIL_FROM then redeploy and test delivery/magic link. Mocked emailed screenshots are not evidence delivery works. Pricing one payment /12 months/no auto-renewal unchanged.
+
+---
+
 # LIVE VERIFIED — 30 November two-tier check and paid deep flow
 
 Live application commit **873c031b85e4c576779fd2a9ab3c47f010370e8c** (main implementation 019ef9c6ab57631d3806b4e142947dddda6d574e). Deployment **dpl_7b4vAXjRhzpQsNQAWU2kTRu2ugEp** is READY with exact Git SHA and production alias https://thedesk.vercel.app . Immutable https://thedesk-lqhd3j2xx-raokayyor.vercel.app . Eleven public static assets byte-match local tested source after normalising line endings. First deployment was cancelled before release after paid redirect-loop review; corrected build is the verified release.
