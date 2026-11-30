@@ -1,3 +1,15 @@
+# Phone check — compact application and rounded grade row
+
+CUA390x844Applications704/704nohorizontaloverflow, allfourrows andadditionalfirmlockvisible. Interviewrounded16pxfullboxvisible, grade row318/318nooverflow; trimmedReplaypadding4px toclear2pxverticalexcess. Backendwhyversion9removesslicetruncationandshortensYourlinktoemployer, cachedoldstubUIworstcasefitverified. Nochanges toactualassessment score. Runproviderrewriteunit+bundlebeforepublish.
+
+---
+
+# Latest — compact complete Applications / rounded grade row
+
+User wants onephoneApplicationsincludingotherfirmlocks: removedFreeexample1ofN, point4nowfourthsamegridrowsoftgreen notseparatebox, tightenedtopspace, inlineotherfirmlocklabels. Fixedgrid39%+61%+gapoverflow with minmaxfractioncolumns. Backendbreakdownno11wordtruncation;Yourlinknowemployeronlyavoidsrepeatingfullevidence, concretebringcomplete;versionwhy-cv-v9invalidatesoldcachedtruncation. Whiteinterviewbox16pxradius, guidedrowgridtextwrap+scoreauto topreventclipping. Needphonefit+tests/build+deploy.
+
+---
+
 # LIVE — interview illustration, fourth application point, competency statuses
 
 Implementationc3d58fd29d8600566163a3fe0cd1364cdde02aa2 READY dpl_XeeUh79pJb5u5kFnxUnDWipVWHcs onmainhttps://thedesk.vercel.app.11publicassets exactrevisionverified; manifestdocs/verification/application-four-30nov/release.json. Includes fourthMakeityoursprompt, redinterviewpennote, fullyrounded14pxnonshrinkingwhitebox, staticillustratedpractice3/10→8/10(userclarifiedNOTstudentassessment), largerMemberQ&Aline, competencyMissing·noevidence, perweakrowLow·evidencebutweak, separatedlockedmemberfooter. Current33tests pass; CUA390Interview704/704andApplications704/704 proofimages. No rawlockedanswers. Grades are illustration, actualassessmentunchanged. Prior0d4569blive superseded.
