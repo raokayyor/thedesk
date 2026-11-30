@@ -1,3 +1,15 @@
+# LATEST — compact loading screen + drafting guard, ready to deploy
+
+User asks one current check instead of whole list; keep £50k degree message and Cydney on ALL routes, rotate the other comments. Implemented CSS visibility of one active check (completion shows last), same real progress/15s minimum/error retry logic; practitioner photo already high; compact permanent degree card + shared approved Cydney quote; insight deck excludes those duplicates and rotates remaining tips/stats. Actual 390x844 browser screenshot visually shows all the requested content together without scrolling (design-preview Close button adds only its own height). Existing local loading preview tab156 open for annotation.
+
+Manual review of live generated Barclays answer caught an inferred learning statement (“showed me…”) and comparative firm claim. Hardened deterministic validator to reject both, prompt disallows them, version why-cv-v2 invalidates earlier cached drafts. Independent fact check still required. Tests include both new invalid examples. Need live regenerate Barclays and BlackRock on this final version before calling drafting fully verified.
+
+PRECEDING SIX-CARD RELEASE IS LIVE: application 7feff29231c44c883568e2e0d9f866b1d43b0289, READY dpl_7tBEVjo2vz2vcvaF1J1q7Cdu7pdS, https://thedesk.vercel.app alias and eight assets byte-verified. Actual PDF uploads/API/scoring/read/repeat checks passed James32 weak8, Sophie78 strong3, Hannah41 weak5. Seven saved competency marks returned for each; James mean22/100; real wrong topics present; exact firms and source privacy pass (explicitly visible competency quotes allowed). James0/2/3 firm arrays distinct IDs; repeat same IDs. Owned why-rewrite endpoint/cache ran end-to-end; v1 generated wording issue described above requires final guarded regeneration. Evidence docs/verification/six-phone-cards-30nov/release.json and ignored outputs/journey-live-flow. This loader/guard commit follows; do not claim latest loader live until READY+assets verified.
+
+54 previous focused checks passed; new loader test + updated drafting guard checks pass (22 relevant tests), all API and changed modules bundle, source diff clean. Prior supplied framework standalone suite passed. No scoring/rubric changes. Pending: deploy final commit, byte verify loader/insights/source, regenerate two actual firm answers, capture final six-card phone layout from live payload, verify checkout routing without paying. Email missing Resend and Stripe TEST sandbox remain unchanged. No mail/payment submitted.
+
+---
+
 # CURRENT PASS — six phone proof cards, 30 Nov
 
 Latest user resumed changes: keep Interview with fictional candidate camera preview; add separate Competencies tile; answer built from CV, live responses transcribed and graded against The Desk screener framework. Small Sample feedback bubble uses REAL saved Amelia after.score / 10 (7.3), not fabricated 6/10 or the person’s own score. Static silent preview, no audio/camera request. New generated person asset webp 25KB, source image retained locally.

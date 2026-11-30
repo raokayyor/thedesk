@@ -7,7 +7,7 @@ window.DeskLoadingInsights={mount(container,options={}){
  function render(){if(stopped)return;const item=deck[index%deck.length];label.textContent=item.title;text.textContent=item.kind==='quote'?'“'+item.text+'”':item.text;source.textContent=item.source||'';source.hidden=!item.source;source.removeAttribute('href');if(safeUrl(item.sourceUrl)){source.href=item.sourceUrl;source.target='_blank';source.rel='noopener noreferrer'}link.hidden=!safeUrl(item.url);if(!link.hidden){link.href=item.url;link.textContent=item.linkLabel||'Explore →';link.target='_blank';link.rel='noopener noreferrer'}}
  function show(i){if(paused||stopped||document.hidden)return;index=i;render()}
  pause.onclick=()=>{paused=!paused;pause.textContent=paused?'Resume tips':'Pause tips';pause.setAttribute('aria-pressed',String(paused))};next.onclick=()=>{index++;render()};render();
- const build=member=>import('/lib/loading-content.mjs').then(m=>{if(stopped)return;deck=m.loadingDeck(member);index=0;render()}).catch(()=>{});
+ const build=member=>import('/lib/loading-content.mjs').then(m=>{if(stopped)return;deck=m.loadingDeck(member).filter(item=>!options.excludeIds?.includes(item.id)&&!options.excludeKinds?.includes(item.kind));if(!deck.length)deck=[{title:'While you wait',text:'Make clear what you personally did and what changed.'}];index=0;render()}).catch(()=>{});
  build(options.member??null);if(options.member===undefined)fetch('/api/membership',{credentials:'same-origin',cache:'no-store',signal:AbortSignal.timeout(5000)}).then(async r=>build(r.ok?(await r.json()).member===true:false)).catch(()=>{});
  const timer=options.autoplay===false?null:setInterval(()=>show(index+1),10000);return {show,stop(){stopped=true;clearInterval(timer)}};
 }};
