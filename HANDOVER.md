@@ -1,3 +1,11 @@
+# Firm drafting: final live diagnostic and safe fallback
+
+Actual v4 QA exposed the remaining cause via safe check reason: model connection failed the artificially narrow exact opening/32-word rule. Accept equivalent future-interest openings and let the real total90-word cap constrain length. Added a source-grounded editorial connection fallback for all eleven supported firms if two model attempts remain unsuitable: one exact selected CV action, one exact sourced firm hook, a proposed future-interest connection. No invented past learning or achievements; same independent factual check runs even on fallback before saving. v5 cache. Unit covers each supported firm and genuine Excel boundary. This is a deterministic safe fallback, never a fake model response or claim of live human review. Need actual v5 API QA to finish.
+
+4694187 READY dpl_CP217PUMuYLn9yVDQCcbUXvA6r1B; visible phone changes still live. User currently reviewing six cards. Last observed actual browser interview tile includes photo, sample7.3 feedback and more personalised questions line; screenshot saved docs/verification/final-phone-30nov/interview.jpg. Last outstanding work is drafting verification, final release evidence/handover. Do not add another design pass unless user asks.
+
+---
+
 # Drafting live QA regression fix
 
 Actual provider QA still returned422 for v3. Found an over-escaped dynamic word-boundary regex in the connection tool guard: genuine Excel references could never match their CV evidence. Corrected to actual word boundaries, added positive real-CV Excel regression (earlier tests only covered rejecting unsupported tools). Connection tool check now uses all confirmed CV sources; factual CV sentence still comes only from its selected exact quote. Tool schema explicitly requires one source and one firm hook, not arbitrary-length arrays. v4 invalidates earlier cache. 422 includes only a safe fixed validation check reason (no draft, CV, email or provider details), so future failures can be diagnosed without guessing. Need final live Barclays/BlackRock run and record scripts/source/checkout sandbox status before completion.
