@@ -1362,3 +1362,6 @@ Production verification: e981ed49241603e2f0fe3163e7c60ce055844afb READY, deploym
 - Keep work easy to continue from the other PC through the mandatory fetch/read/check/handover/commit/push routine above.
 
 Validation investigation underway: owner-scoped opt-in progress diagnostics added to identify the generated report rejection; three ownership/diagnostic tests and preparation tests pass. Not a validation fix yet. Next deploy and run five fictional CV fixtures; no successful five-CV result claimed.
+
+## Application QA — first independent review incorporated
+Maya initial independent score4/10, not acceptable: routine source selected over dashboard, generic firm link, double-also prose. Updated v11 evidence ranking rewards deliverables/results, firm-and-route rationale, evidence-category bridge, simple distinct source closing. Reviewer now receives ALL candidate sources and selected IDs to judge evidence selection.100 structural cases pass,8 tests pass; independent regrading outstanding. Not approved for production. User focus-mode UI request takes immediate priority.
