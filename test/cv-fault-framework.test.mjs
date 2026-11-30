@@ -86,7 +86,7 @@ for (const [k, cv] of Object.entries(CVS)) {
   r1.flaggedLines.forEach(l => console.log(`  ⚑ [${l.section}] "${l.text}" — ${l.why} (${l.faults.join(',')})`));
   console.log('  +' + r1.moreFlagged + ' more · course:', r1.course.type, '·', r1.course.grade);
 }
-const so=runFramework(CVS.sophie,{firm:'Barclays'}); assert.ok(!so.flaggedLines.some(l=>/ranked first of 8|adjusted before sign-off/.test(l.text)), 'strong lines must not be flagged');
+const so=runFramework(CVS.sophie,{firm:'Barclays'}); assert.ok(!so.flaggedLines.some(l=>l.tier==='hurting' && /ranked first of 8|adjusted before sign-off/.test(l.text)), 'strong lines are never flagged as hurting');
 const am=runFramework(CVS.amelia,{firm:'Barclays',route:'Investment banking'}); assert.equal(am.teaserLine.section,'internship','Amelia teaser comes from her internship, not a membership'); console.log('\nAmelia teaser:', am.teaserLine.text, '|', am.courseTeaser);
 const b4=runFramework(CVS.james,{route:'Big Four'}); assert.equal(b4.screener,'Big Four firms'); console.log('Big Four wording:', b4.courseTeaser);
 console.log('\n', verdictFor(34).headline, '|', verdictFor(58).headline);
@@ -107,4 +107,5 @@ for (const [k,cv] of Object.entries(CVS)) assert.ok(headlineIds.has(runFramework
 const interestsOnly = `Sam Ray\nEDUCATION\nUniversity of Leeds, BSc Economics, 2023-2026. Predicted 2:1.\nEXPERIENCE\nAnalyst Intern, Northern Capital, Summer 2025\n- Built a DCF for 2 retail companies and recommended 1, which the team took to the client meeting\n- Led a team of 3 to update 40 comps\nPOSITIONS\nPresident, Leeds Investment Society, 2024-2025\n- Grew membership 30% and ran a stock pitch competition for 60 students\nSKILLS\nExcel (DCF, comps), Python\nInterests: reading, travelling`;
 const ir = runFramework(interestsOnly,{firm:'Barclays'}); assert.ok(ir.reasons[0].id!=='interests_generic', 'interests never lead'); console.log('Strong CV with generic interests -> reason 1:', ir.reasons[0].text);
 assert.ok(!/Audit Intern/.test(runFramework(CVS.sophie).teaserLine.role||''), 'society line not labelled as a job');
+for (const [k,cv] of Object.entries(CVS)) { const fl=runFramework(cv).flaggedLines; assert.ok(fl.length>=3, k+' has at least 3 lines (got '+fl.length+')'); console.log(k, fl.map(l=>'['+l.tier+'] '+l.text.slice(0,50)+' -> '+l.why)); }
 console.log('sections + test gap tests pass');
