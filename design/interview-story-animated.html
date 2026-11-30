@@ -1,0 +1,89 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@600&family=Figtree:wght@400;600&family=Caveat:wght@500&display=swap" rel="stylesheet">
+<title>Interview story · animated mock</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#d9d3c7;font-family:Figtree,sans-serif;display:flex;justify-content:center;padding:20px 0}
+.ph{width:390px;height:844px;background:#f6f2ea;color:#1d1b18;position:relative;overflow:hidden;border-radius:28px;box-shadow:0 8px 30px rgba(0,0,0,.18)}
+.bars{display:flex;gap:4px;padding:14px 16px 4px}
+.bars i{flex:1;height:3px;border-radius:2px;background:#d8d0c1}
+.bars i.on{background:#1d1b18}
+.labels{display:flex;justify-content:space-between;padding:0 16px;font-size:10px;color:#8a8273;letter-spacing:.02em}
+.labels b{color:#1d1b18;font-weight:600}
+.x{position:absolute;top:30px;right:16px;font-size:18px;color:#8a8273}
+.pad{padding:22px 22px 0}
+.kick{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:#8a8273}
+.q{font-family:'EB Garamond',serif;font-weight:600;font-size:25px;line-height:1.18;margin:8px 0 16px}
+.player{background:#16140f;border-radius:14px;padding:14px 16px 16px;color:#f6f2ea}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.dot{width:9px;height:9px;border-radius:50%;background:#e8775f;animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.25}}
+.lab{font-size:12.5px;color:#d9d2c4;flex:1}
+.time{font-size:12.5px;color:#a79f90;font-variant-numeric:tabular-nums}
+.sound{font-size:12px;color:#a79f90;border:1px solid #3a352c;border-radius:20px;padding:3px 9px}
+.wave{display:flex;align-items:center;gap:3px;height:34px;margin-bottom:12px}
+.wave span{flex:1;background:#e8775f;border-radius:2px;height:20%;transition:height .12s}
+.wave.stop span{height:12%!important;background:#5a5347}
+.tlab{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#a79f90;margin-bottom:6px}
+.tx{font-size:16px;line-height:1.5;min-height:120px;color:#f6f2ea}
+.tx .mark{text-decoration:underline;text-decoration-color:transparent;text-decoration-thickness:2px;text-underline-offset:4px;transition:text-decoration-color .4s}
+.tx .mark.on{text-decoration-color:#e8775f}
+.caret{display:inline-block;width:2px;height:17px;background:#f6f2ea;vertical-align:-3px;animation:blink .8s infinite}
+.pen{font-family:Caveat,cursive;color:#c2412d;font-size:23px;line-height:1.15;margin:14px 2px 0;opacity:0;transform:translateY(6px);transition:all .5s}
+.pen.on{opacity:1;transform:none}
+.note{font-size:14px;color:#5d574d;margin:14px 2px 0;line-height:1.45;opacity:0;transition:opacity .5s}
+.note.on{opacity:1}
+.note b{color:#1d1b18}
+.replay{font-size:13.5px;color:#5d574d;text-decoration:underline;margin:10px 2px 0;display:inline-block;cursor:pointer;opacity:0;transition:opacity .4s}
+.replay.on{opacity:1}
+.next{position:absolute;left:22px;right:22px;bottom:30px;background:#16140f;color:#f6f2ea;text-align:center;font-weight:600;font-size:17px;border-radius:10px;padding:16px}
+</style></head><body>
+<div class="ph">
+  <div class="bars"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div>
+  <div class="labels"><span>Lines</span><span>Barclays</span><b>Interview</b><span>Competencies</span><span>Tests</span><span>ATS</span></div>
+  <div class="x">✕</div>
+  <div class="pad">
+    <div class="kick">Interview · the question your CV will trigger</div>
+    <div class="q">"What were you responsible for at Patel &amp; Co Accountants, and what did your work achieve?"</div>
+    <div class="player">
+      <div class="top"><span class="dot" id="dot"></span><span class="lab" id="lab">Answering</span><span class="time" id="time">00:00</span><span class="sound">🔊 Tap for sound</span></div>
+      <div class="wave" id="wave"></div>
+      <div class="tlab">Transcribing</div>
+      <div class="tx" id="tx"></div>
+    </div>
+    <div class="pen" id="pen">Says what you did, not what it achieved.</div>
+    <div class="note" id="note">This is the answer most students give.<br><b>Yours, built properly from your CV, is in your full review 🔒</b></div>
+    <span class="replay" id="replay" onclick="run()">↻ Replay</span>
+  </div>
+  <div class="next">Next →</div>
+</div>
+<script>
+const words="At Patel & Co I was |responsible for| bookkeeping and data entry for small business clients, and I shadowed the partner in client meetings.".split(' ');
+const wave=document.getElementById('wave');for(let i=0;i<34;i++)wave.appendChild(document.createElement('span'));
+let timers=[];
+function run(){
+  timers.forEach(clearTimeout);clearInterval(window.wv);clearInterval(window.tk);timers=[];
+  const tx=document.getElementById('tx');tx.innerHTML='<span class="caret"></span>';
+  ['pen','note','replay'].forEach(id=>document.getElementById(id).classList.remove('on'));
+  wave.classList.remove('stop');document.getElementById('dot').style.display='';document.getElementById('lab').textContent='Answering';
+  let t=0;document.getElementById('time').textContent='00:00';
+  window.tk=setInterval(()=>{t++;document.getElementById('time').textContent='00:0'+t},1000);
+  window.wv=setInterval(()=>wave.querySelectorAll('span').forEach(s=>s.style.height=(15+Math.random()*85)+'%'),120);
+  let html='',inMark=false;
+  words.forEach((w,i)=>timers.push(setTimeout(()=>{
+    let word=w;
+    if(word.startsWith('|')){inMark=true;word=word.slice(1);html+='<span class="mark">';}
+    let close=false;if(word.endsWith('|')){word=word.slice(0,-1);close=true;}
+    html+=word+' ';if(close){html+='</span>';inMark=false;}
+    tx.innerHTML=html+(inMark?'</span>':'')+'<span class="caret"></span>';
+  },300+i*290)));
+  const end=300+words.length*290+300;
+  timers.push(setTimeout(()=>{clearInterval(window.wv);clearInterval(window.tk);wave.classList.add('stop');document.getElementById('dot').style.display='none';document.getElementById('lab').textContent='Answer marked';
+    tx.innerHTML=html;},end));
+  timers.push(setTimeout(()=>{const m=tx.querySelector('.mark');if(m)m.classList.add('on');},end+300));
+  timers.push(setTimeout(()=>document.getElementById('pen').classList.add('on'),end+800));
+  timers.push(setTimeout(()=>document.getElementById('note').classList.add('on'),end+1500));
+  timers.push(setTimeout(()=>document.getElementById('replay').classList.add('on'),end+1900));
+}
+run();
+</script></body></html>
