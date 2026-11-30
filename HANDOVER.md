@@ -1,3 +1,15 @@
+# START HERE — final firm cards + tests pitch, 30 November
+
+Batch follows 1e86567c13a427e58bbcdc856cc2aa2ca06389f2. Latest user steering overrides the worked wrong-answer tests block and earlier one-pre-email-£89-card restriction: tests now have their own targeted membership CTA, with the small five-question free link secondary. Score0–4/5–7/8–10 stakes use framework screener noun; actual missed topics max3+remainder; strong8–10 CTA outlined. No question/answer/locked-why text in this block. Tests checkout source=tests distinct from fix_all, preserved through server-derived email stage, Stripe metadata/receipt, grouped analytics. Free five-question sample uses requested missed topic and route, same deterministic questions in display and server grading, no personal CV access required.
+
+Applications & interviews title fixed for0–3 firms, chips all selected, first firm's application example, matched teaser-experience question, sum real per-firm practice set sizes.0firms5questions;Barclays7;Barclays+J.P.Morgan+UBS20 (first+19more). £89 first row short reason1 instead of line-level why; application row covers all chosen firms. Screenshots390×844 docs/verification/final-cards-30nov are local isolated product-card previews.
+
+Email cannot be switched on without RESEND_API_KEY: Vercel metadata checked this batch, EMAIL_FROM exists for production/preview, no RESEND_API_KEY in project or local env files. Asked user to add key securely in Vercel and supply a test recipient. No key/recipient received yet. Do NOT claim live delivery or unlocked magic-link state was tested. UI stays honestly disabled. Other changes may publish independently; deployment verified in a later entry.
+
+Checks:33 focused result/card/topic tests passed; final import bundle and checkout regression checks follow. Existing framework/scorer unchanged; no model regeneration or paid purchase. Update handover with exact READY deployment + production asset proof before calling new changes live.
+
+---
+
 # LIVE VERIFIED — Fix all of this, 30 November
 
 Application fb7b9e947bd4c630ac17b17adf1a15c5f26ea197 is deployed READY as dpl_3WVuEpG7nmc5jJRKFkBRDjtZmc4r, exact Git SHA and production alias https://thedesk.vercel.app verified. Immutable https://thedesk-9je8q3hk2-raokayyor.vercel.app . Eleven published assets match tested local source. Live fictional James check score37, three labelled preview lines without private original/issue text, protected draft absent, Barclays real practice count7, all three chosen firms retained. Offer-view event accepts real owned result; client checkout_paid forgery rejected400; first-fix endpoint remains403 before email. No live checkout or email sent. emailReady:false still requires provider setup. Evidence docs/verification/compact-30nov/live-check.json.

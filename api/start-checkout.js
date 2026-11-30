@@ -11,7 +11,7 @@ export default async function handler(req,res){
  if(!['GET','POST'].includes(req.method))return res.status(405).end();if(req.method==='POST'&&!sameOrigin(req,res))return;res.setHeader('Cache-Control','private, no-store');
  try{const row=await ownedRecord(req,res,req.body?.assessmentId||req.query?.id);if(!row)return res.status(404).json({error:'Assessment not found.'});
  const count=conversionFacts(row.result,row.input?.quiz,row.input?.cvText,row.report).cvLineCount,next=`/result-final-design.html?id=${row.id}&paid=1`;
- const source=req.body?.source==='fix_all'?'fix_all':'result',emailStage=await resultUnlocked(row)?'after_email':'before_email';
+ const source=['fix_all','tests'].includes(req.body?.source)?req.body.source:'result',emailStage=await resultUnlocked(row)?'after_email':'before_email';
  const returnTo=req.body?.return?localReturn(req.body.return):null;
  const stripeReady=!!process.env.STRIPE_SECRET_KEY;
  if(req.method==='GET')return res.json({payIn3:false,checkoutAvailable:stripeReady});
@@ -19,7 +19,7 @@ export default async function handler(req,res){
  if(!stripeReady)return res.status(503).json({error:'Checkout is temporarily unavailable. Your result is saved.'});
  const account=await currentAccount(req);if(account)await linkAssessment(account.id,row.id);
  if(!await allow('result-checkout:'+row.owner_hash,8))return res.status(429).json({error:'Please try checkout again later.'});
- if(source==='fix_all')await resultEvent(row.id,'unlock_clicked',{source,emailStage});
+ if(['fix_all','tests'].includes(source))await resultEvent(row.id,'unlock_clicked',{source,emailStage});
  const stripe=new Stripe(process.env.STRIPE_SECRET_KEY),origin=new URL(process.env.VERCEL_ENV==='preview'?`https://${req.headers.host}`:process.env.APP_ORIGIN||`https://${req.headers.host}`).origin;
  const reply=session=>({url:session.url,payIn3:process.env.RESULT_PAY_IN_3==='true'&&session.payment_method_types?.includes('klarna')===true});
  if(row.stripe_session){const prior=await stripe.checkout.sessions.retrieve(row.stripe_session);if(prior.status==='complete'&&paidSessionMatches(prior,row.id)&&await grantPayment(prior))return res.json({url:returnTo?upgradedReturn(returnTo):next});if(prior.status==='open'&&prior.amount_total===MEMBERSHIP_AMOUNT&&prior.metadata?.productVersion===MEMBERSHIP_VERSION&&prior.metadata?.journey==='result-c-v1'&&prior.metadata?.pricingCopyVersion==='one-payment-20261127'&&(prior.metadata?.returnTo||null)===returnTo&&prior.metadata?.upgradeSource===source&&prior.metadata?.emailStage===emailStage){await resultEvent(row.id,'checkout_started',{source,emailStage},'checkout:'+prior.id);return res.json(reply(prior));}if(prior.status==='open')await stripe.checkout.sessions.expire(prior.id);}

@@ -21,7 +21,7 @@ export default async function handler(req,res){
  try{
   const tool=req.method==='GET'?req.query.tool:req.body?.tool;
   if(!Object.hasOwn(FREE_TOOLS,tool))return res.status(400).json({error:'Choose a free tool.'});
-  const ctx=await startTaster(req,res,tool,{reserve:req.method!=='GET',daily:String(req.query?.daily||req.body?.daily||'')==='1'}),view={...trialContext(ctx,tool,{daily:String(req.query?.daily||req.body?.daily||'')==='1',section:req.query?.section||req.body?.section}),member:!ctx.isGuest&&await isPaidOwner('account:'+ctx.account.id)},state=ctx.saved.state||{};
+  const ctx=await startTaster(req,res,tool,{reserve:req.method!=='GET',daily:String(req.query?.daily||req.body?.daily||'')==='1'}),view={...trialContext(ctx,tool,{daily:String(req.query?.daily||req.body?.daily||'')==='1',section:req.query?.section||req.body?.section,topic:req.query?.topic||req.body?.topic,route:req.query?.route||req.body?.route}),member:!ctx.isGuest&&await isPaidOwner('account:'+ctx.account.id)},state=ctx.saved.state||{};
   // Results are private to the authenticated account and are read before any quota check.
   let saved=state.win?.result;
   if(!saved&&tool==='cv'&&ctx.row.input?.freeLineFix)saved={title:'Your CV line, fixed',tag:'Saved CV fix',before:view.cvLine,after:ctx.row.input.freeLineFix.line,note:'Your saved free CV fix.'};
@@ -39,7 +39,7 @@ export default async function handler(req,res){
   if(req.method==='GET'){const items=['answers','story'].includes(tool)?await sql().query("SELECT tool,state FROM desk_free_tasters WHERE account_id=$1 AND completed_at IS NOT NULL ORDER BY completed_at DESC LIMIT 20",[ctx.account.id]):[];return res.json({...view,saved:saved||null,best:best||null,gaps:Object.fromEntries(Object.entries(state.gaps||{}).filter(([,f])=>f.sourceAssessment===ctx.row.id)),remaining,runs,items:items.map(x=>({tool:x.tool,result:x.state?.win?.result})).filter(x=>x.result)});}
   if(!remaining&&saved)return res.json({saved:true,win:saved,member:view.member,remaining:0,exhausted:true,sample:ctx.sample});
   const b=req.body||{},text=String(b.text||'').trim();
-  ctx.runKey=hash(JSON.stringify({tool,text,attemptId:typeof b.attemptId==='string'?b.attemptId.slice(0,80):undefined,firm:b.firm,detail:b.detail,answers:b.answers,choice:b.choice,section:b.section,daily:b.daily,gaps:Object.fromEntries(Object.entries(state.gaps||{}).filter(([,f])=>f.sourceAssessment===ctx.row.id))}));
+  ctx.runKey=hash(JSON.stringify({tool,text,attemptId:typeof b.attemptId==='string'?b.attemptId.slice(0,80):undefined,firm:b.firm,detail:b.detail,answers:b.answers,choice:b.choice,section:b.section,topic:b.topic,route:b.route,daily:b.daily,gaps:Object.fromEntries(Object.entries(state.gaps||{}).filter(([,f])=>f.sourceAssessment===ctx.row.id))}));
   const win=await tasterRun(ctx,'win',TRIAL_RUNS,async()=>{
    if(!await useQuota('trial-run-ip:'+clientKey(req),80))throw Object.assign(Error('Please come back later. Your previous results are still here.'),{status:429});
    if(['sjt','verbal','tests'].includes(tool))return trialWin(ctx,tool,b);
