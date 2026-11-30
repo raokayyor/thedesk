@@ -77,3 +77,11 @@ body.check-journey .ask-swipe .journey-testimonial{margin:28px 0 0;padding:34px 
 .demo-title-row{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.stories-open .animated-interview .demo-title-row h3{font:600 25px/1.1 "EB Garamond",serif;margin:0;color:#1f2a2e}.demo-title-row>span{font:700 10px/1.3 Figtree,sans-serif;color:#817a6e;white-space:nowrap;margin-top:5px}.animated-interview .demo-source{display:block;overflow:visible;margin:9px 0 7px}.demo-source>small{display:block;font:400 10px/1.3 Figtree,sans-serif;color:#817a6e;margin-bottom:3px}.demo-source>p{font:500 15px/1.25 "EB Garamond",serif;margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.demo-source mark{color:#1f2a2e;background:linear-gradient(transparent 48%,#f6d4cb 48%)}
 
 .answer-marked .player-hud,.player-hud[hidden]{display:none}.answer-marked .hirevue-label{top:11px}
+
+.strong-answer-preview{padding:13px 14px;min-height:145px}.guided-answer{font:600 11px/1.35 Figtree,sans-serif;color:#31744f;margin:12px 0 0}.competency-example-label{font-size:10px}.strong-answer-head b{font-size:11px}
+
+.test-score-meter{display:flex;gap:6px;margin:9px 0 5px}.test-score-meter>span{display:block;flex:1;height:11px;border-radius:3px;background:#e7e0d5}.test-score-meter.low>span{background:#f0dfda}.test-score-meter.low .filled{background:#b8422d}.test-score-meter.near .filled{background:#b18224}.test-score-meter.complete .filled{background:#31744f}.test-missed{display:block;font:600 11px/1.25 Figtree,sans-serif;color:#a43e2c}.test-score-meter.complete+.test-missed{color:#31744f}.stories-open .tests-card .test-part{padding:11px 0}.stories-open .tests-card .test-part p{font-size:13px;line-height:1.35;margin-top:6px}
+
+.stories-open .tests-card .card-top{margin-bottom:7px}.stories-open .tests-card .card-status{margin-top:8px;margin-bottom:6px}.stories-open .tests-card .test-part{padding:8px 0}.tests-card .test-score-meter{margin:7px 0 4px}.stories-open .tests-card .test-topics p{font-size:14px;line-height:1.3;margin-top:7px}.stories-open .tests-card .test-practitioner{padding-top:10px}
+
+.stories-open .cv-practitioner p{font-weight:700;color:#1f2a2e}.cv-practitioner q{quotes:"“" "”" "‘" "’"}

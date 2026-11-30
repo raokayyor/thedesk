@@ -1,3 +1,15 @@
+# Latest batch — one competency example, visual tests, bold CV quote
+
+User retracted ignore instruction and explicitly said make competencychange. ShowONEgenuineprovenexamplelabelledAnexamplefromyourCV,preferLeadershipifproven,otherwisefirstproven;restgreenblurredplaceholders. Zero-provenCVgetsnoinventedleadership. Serverallowlistreturnsactualevidence/whereforselectedoneONLY;otherswithheld. SophieUIshows1Leadershipopen+5blurred,704height=content. No competencyquestionssection.
+
+Tests now5equalboldsegmentsonepercorrect,0–2red/3–4amber/5green,palemissingsegmentsandactualNanswersmissed. Separate6score-bandcopyfornumeracyvscommercial,explicitnumeracy/businessconceptlabelsandactualwrongtopiclist. LowJames1/1 withrealwrongtopicsfits390x844704=704afterspacingtrim. No fabricatedbankpassmark/1%claim. CVpractitionercommentin qspeechmarks,bold700,includesbenchmarkskills/performancewording. Fullcareerlogosremain.
+
+Userdeclinedgradechoicewithignorefornow: NO3/10or8/10staticexamplegrades. Enlargedstronganswerbox+GuidedandgradedbyTheDesklineonly. FinishedHUDlabel/timerhidden(carry421e431);Answering/timerduringtypingunchanged. UserasksTellmewhenpushed,authorisedpublication;deployTHISlatestbatchaftertests. Prior421e431deploymentdpl_7Up94bT6RuszATFFAnFmf5iFS4qYsuperseded. Latestfullyverifiedprod378af29recordedbelow;newREADY/exactasset+onevisiblecompetencyliveAPIcheckrequired.
+
+Phoneproof docs/verification/visual-results-30nov/leadership-example.jpg/tests.jpg/cv-quote.jpg. Updated30relevanttestspass;broaderbuild/testsnext. Deferredgradesresolved,nopermissionquestionpending. Preserveuntrackedoldfiles. Noauth/mail/paymentchanges.
+
+---
+
 # Latest — remove finished-answer label/timer
 
 User asks remove Answer marked /00.01. Finishedstate now hides recordingHUDentirely andclearslabel/timertext; Answering+timer+reddotremainonlyduringtypingperpreviousrecordingbrief. HireVue-styleillustrationlabelmovesuptotopwhenfinished. Skip/replay/subtitles/faultunderlineunchanged. Cachebumpno-marked-v11includingnestedinterviewmodulequery. NeednewREADY exactassetsverification; previousLIVE378af29animationunchangeduntildeploy. No data/scoring/API changes.
