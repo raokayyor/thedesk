@@ -1,3 +1,15 @@
+# Latest — clarified demonstration grades
+
+User explicitly clarifies3/10belongs deliberatelyweak illustrated interview answer, NOTCV/studentassessment. Added3/10bycommonanswertext and3→8/10insidewhiteblurredstronganswerpreview. Existing HireVue-stylepractice·illustration label stays; progression accessible label illustratespractice. No student score/backend scorer values changed; values are static demonstration benchmarks, not provider output. Also pendingApplicationpoint4actualbox and rounded14px nonshrinkinginterviewbox. Need updatedtests and390fit beforedeploy.
+
+---
+
+# Latest — add fourth application personalisation point
+
+User asks where option4 is; earlier assistant had only suggested it. Now added actual white box after What makes it work: ④ Make it yours / Why does this firm appeal to you personally? / Members get deeper prompts to strengthen this answer with their own experience and motivation. Static prompt, not nonfunctional input. No manualanswereditor restored. Need phonefit and deployment verification.
+
+---
+
 # LIVE — latest member copy and compact competency tally
 
 Implementation0d4569bafef6cceb227c25f102b46d3853e7702e READY production dpl_5LVy5i2ibK4dPvsDc7oYDJTwcaad on https://thedesk.vercel.app.11publicassets exact Gitrevision verified; manifest docs/verification/member-wording-30nov/release.json. Includes all pendingCVsentence/lock/additionalfirmmembershiplabels, removedmanualapplicationeditor, personalisedQ&A13pxmembernote, uniformcompetencies, actualproven/6tally(nohidden/missingcounts), weakgroupLow—evidencebutweak, footerMembersgetcompetencyfixes, plainTestspreparationcopy, ATSmembercaptionlineheight1.2block. 33focusedtests pass; no invented3/8grades. Fourthapplicationpersonalisationbox remains suggestion only. Older deployments superseded. Handover docs commit follows this implementation.
