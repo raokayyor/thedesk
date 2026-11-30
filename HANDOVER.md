@@ -1,3 +1,9 @@
+# Latest — stronger final tool offer and larger interview video
+
+FinalpageDeepreview+realweaklinecountonebox;Interviewssecond;firmguides+bespokeapplications;interviewcribsheet;ATS+competenciescombined;actualtestmarks+2Kpractice;Assessmentcentre. Pinned89stays,249notrestored. Videonowresponsive145..210pxusing100svh−545(740pxheight195px,844px210px),previous100pxcompacttootinyperuser. Needphonefitat740/844beforepublish. LongeranswerQA isolatedonbranchcodex/application-answer-qa-30nov,previewdpl_F889k8r2yPMzcLERir67Yiro82b7;donotpromoteQA.
+
+---
+
 # Release separation — spacing live before answer QA
 
 Userstillseesold20yearsacrossandcutquote. Shippingreviewedlayout/nofirmexamples/genericinterview/pinned£89/competencyATSfixesseparately. Indexsnapshotlib/why-firm-rewrite.mjskeepsOLDv9builderplusonlyexample-firmpermissionhelper. Workingfilev10structurednewbuilder,apiqualitygateandnewQAmodulesMUSTNOTbeincludedinthisproductionlayoutcommit. Await100CVindependentreviewsbeforepublishingnewanswerstructure. CVcredentialsnowexplicitnowrapname+20yearsworkedat,logo rowbelow,cardtop/count/reasonmarginstightenedandquote12.5/1.3. Stagedsnapshotmustbetestedinanisolatedcheckout.
@@ -1352,3 +1358,6 @@ Production verification: e981ed49241603e2f0fe3163e7c60ce055844afb READY, deploym
 - Keep work easy to continue from the other PC through the mandatory fetch/read/check/handover/commit/push routine above.
 
 Validation investigation underway: owner-scoped opt-in progress diagnostics added to identify the generated report rejection; three ownership/diagnostic tests and preparation tests pass. Not a validation fix yet. Next deploy and run five fictional CV fixtures; no successful five-CV result claimed.
+
+## 30 Nov — latest phone evidence layout
+Amber weak-evidence rows now have a full amber background. Placeholder blur sits beside Add supporting evidence, not on its own evidence line. Consistent row columns, tighter green-row gaps, readable 13px strengthened example; no extra scroll. Checked Sophie and James at 390x844; Sophie example and membership note fit. Enlarged interview video 210px at844,195px at740; end-state content fits both. Includes pending final-offer regrouping described above. New answer generator remains isolated on QA branch; not included. Focused35 tests pass. Await exact production revision verification.

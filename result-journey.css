@@ -155,3 +155,23 @@ body.check-journey .ask-swipe .journey-testimonial{margin:28px 0 0;padding:34px 
 .cv-credential-heading{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 7px}.cv-credential-heading .cv-experience{margin:0;font-size:10px}.cv-practitioner .cv-firm-logos{gap:6px;margin:4px 0 5px}.test-practitioner.cv-practitioner .cv-firm-logos img{height:11px;max-width:58px}.test-practitioner.cv-practitioner .cv-firm-logos img[alt="Commerzbank"]{max-width:64px}.stories-open .cv-practitioner{margin-top:12px;padding-top:10px}
 .cv-credential-heading{flex-wrap:nowrap;white-space:nowrap}.stories-open .rail .swipe-card[aria-label="Your CV"]{padding-top:10px;padding-bottom:10px}.stories-open .swipe-card[aria-label="Your CV"] .headline-reason{margin:10px 0 8px;font-size:21px;line-height:1.15}.stories-open .swipe-card[aria-label="Your CV"] .status{margin:6px 0 10px}.stories-open .swipe-card[aria-label="Your CV"] .cv-remaining{margin:10px 0 8px}.stories-open .cv-practitioner p,.stories-open .cv-practitioner q{font-size:12.5px;line-height:1.3}
 @media(max-height:780px){.stories-open .rail .animated-interview{padding-top:8px;padding-bottom:8px}.stories-open .animated-interview .demo-title-row h3{font-size:22px}.animated-interview .demo-source{margin:5px 0}.animated-interview .demo-source>p{-webkit-line-clamp:1;font-size:14px;line-height:1.2}.stories-open .animated-interview .demo-question{font-size:21px;line-height:1.08;margin:4px 0 7px}.animated-interview .answer-player{height:clamp(92px,calc(100svh - 640px),135px)}.animated-interview .demo-pen{font-size:18px;line-height:1.05;margin-top:6px}.animated-interview .demo-common{margin:5px 0}.animated-interview .strong-answer-preview{padding:9px 11px}.animated-interview .strong-answer-head b{font-size:10px}.animated-interview .strong-answer-chips{margin:5px 0}.animated-interview .strong-answer-chips>span{font-size:10px;padding:2px 5px}.animated-interview .locked-answer-lines{font-size:11px;line-height:1.2}.animated-interview .guided-answer{margin-top:5px;min-height:27px}.animated-interview .member-interview-note{font-size:12px;line-height:1.25;margin-top:5px}.animated-interview .demo-grade-progression{font-size:23px}}
+.animated-interview .answer-player{height:clamp(145px,calc(100svh - 545px),210px)}
+/* Compact evidence rows without shrinking the open example. */
+.stories-open .competency-card .competency-row{grid-template-columns:minmax(0,.95fr) minmax(0,1.25fr);gap:9px;padding:6px 8px;border-radius:7px;margin:3px 0;border-top:0}
+.stories-open .competency-card .competency-row.hidden{background:#fff0d7;color:#8c5919}
+.stories-open .competency-card .competency-row.hidden dt{color:#8c5919}
+.competency-card .competency-support{display:flex;align-items:center;gap:7px;min-width:0}
+.competency-card .competency-support .competency-row-action{display:inline;margin:0;font-size:11px;line-height:1.25}
+.competency-card .competency-support>.blur{display:inline-block;width:52px;max-width:52px;flex:0 0 52px;margin:0;font-size:10px;line-height:1.2}
+.stories-open .competency-card .competency-group{margin:6px 0 3px}
+.competency-card .competency-sharpen{margin:6px 0;font-size:12px}
+.competency-card .competency-improvement{padding:8px 10px}
+.competency-card .competency-improvement p{margin:4px 0 0;font-size:13px;line-height:1.3}
+.stories-open .competency-card .card-change{margin:9px 0 0;padding-top:8px}
+.stories-open .competency-card .competency-row.proven{padding-top:4px;padding-bottom:4px;margin:1px 0}
+.competency-card .competency-row.proven .competency-row-action{margin-top:1px}
+.competency-card .competency-row.proven .competency-evident{margin-top:1px}
+.stories-open .competency-card .competency-row.proven q>.blur{margin:1px 0;line-height:1.15}
+.stories-open .competency-card .competency-row.hidden{grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr)}
+.competency-card .competency-support>.blur{width:32px;max-width:32px;flex-basis:32px}
+@media(max-height:780px){.animated-interview .demo-common{margin:4px 0}.animated-interview .strong-answer-preview{padding-bottom:8px}}
