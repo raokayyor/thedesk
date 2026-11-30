@@ -1,3 +1,11 @@
+# Drafting live QA regression fix
+
+Actual provider QA still returned422 for v3. Found an over-escaped dynamic word-boundary regex in the connection tool guard: genuine Excel references could never match their CV evidence. Corrected to actual word boundaries, added positive real-CV Excel regression (earlier tests only covered rejecting unsupported tools). Connection tool check now uses all confirmed CV sources; factual CV sentence still comes only from its selected exact quote. Tool schema explicitly requires one source and one firm hook, not arbitrary-length arrays. v4 invalidates earlier cache. 422 includes only a safe fixed validation check reason (no draft, CV, email or provider details), so future failures can be diagnosed without guessing. Need final live Barclays/BlackRock run and record scripts/source/checkout sandbox status before completion.
+
+Application4bd89c3 READY dpl_34c3XAe5NFHbB62xnAwHHfQBRkAE, main alias and ten assets verified; all requested latest phone copy/photo/ATS/loader is LIVE. User was told that accurately. Full journey not declared fully verified because drafting QA described above. No further user design changes outstanding.
+
+---
+
 # FINAL FOLLOW-UP — Interview explicitly sells more personalised questions
 
 User says make clear this is ONE question and put “Get more personalised questions” under the camera preview. Added “Get more personalised questions in your full review.” above existing practitioner/grading line; no duplicate in-card checkout. Assets six-cards3.
