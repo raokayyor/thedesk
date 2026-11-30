@@ -1,3 +1,9 @@
+# Latest — Tests membership message and ATS phone fit
+
+User replaces lost-marks blocks with Members get access to 2,000+ questions. Removed topic chips from visible tests tiles (actual backend topic data retained), kept real scores/meters/bands. Added complete Kayyor practice quote in dark box. ATS spacing tightened above gauge/checks/keywords/advice so complete comment is visible. CUA390x844 tests and ATS clientHeight=scrollHeight704; comment bottom738/616 within card755, Back/Next visible. Interview fully revealed also704 no inner scroll. Only ONE competency example improved; others remain hidden. 33 tests pass. Prior ac23371 deployment dpl_FBifUwKoWtWC6pSuxYoUyNFNEmP8 superseded by this batch; publish exact new SHA and verify assets before live claim.
+
+---
+
 # Latest — applications membership wording
 
 Replaced What they’re really asking and its explanation with Members get personalised answers for all firms. User-requested copy only; answer and breakdown unchanged. Interview changes already pushed in a67dff0, not yet deployment-confirmed.

@@ -95,3 +95,7 @@ body.check-journey .ask-swipe .journey-testimonial{margin:28px 0 0;padding:34px 
 .stories-open .rail .animated-interview{padding-top:10px}.animated-interview .demo-source{margin-top:6px}.member-interview-note{font:400 12px/1.3 Figtree,sans-serif;color:#675f52;margin:7px 0 0}
 
 .cv-member-review{display:block;margin-top:5px;font-size:12px;line-height:1.35;font-weight:400;color:#817a6e}
+
+.tests-story .test-result-tile{flex:none}.tests-story .test-library{flex:none;margin-top:auto;padding:12px}.tests-story .test-library .test-coach-comment{margin-top:9px;font-size:12px;line-height:1.35}.tests-story .test-library small{display:block;margin-top:5px;color:#b9b1a3;font-size:10px}
+
+.stories-open .rail .ats-example{padding-top:12px;padding-bottom:12px}.stories-open .ats-example .card-top{margin-bottom:7px}.stories-open .ats-example .ats-dial{height:70px;margin:4px auto 6px}.stories-open .ats-example .ats-missing-label{margin-top:9px;margin-bottom:7px}.stories-open .ats-example .ats-readiness-label{margin-top:3px;margin-bottom:7px}.stories-open .ats-example .ats-checks{margin-top:0;margin-bottom:5px}.stories-open .ats-example .ats-passed{margin:6px 0}.stories-open .ats-example .ats-keyword-preview{margin-top:8px;padding-top:8px}.stories-open .ats-example .ats-practitioner{margin-top:10px;padding-top:5px;flex:none}.stories-open .ats-example .ats-practitioner p{font-size:12px;line-height:1.35}.stories-open .ats-example .ats-how{margin-top:8px}
