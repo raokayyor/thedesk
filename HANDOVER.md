@@ -1,3 +1,9 @@
+# Latest — uniform competencies and plain Tests message
+
+Competency rows now use uniform7px padding/1.35lineheight, aligned labels, consistent10px section spacing and10x12example box padding. Membership footer follows example at10px instead of auto gap. CUA390x844 Sophie six proven plus one improved example fits704px content704, finaltextbottom697/card755. One actual example only unchanged. Tests user asks preparation warning as plain copy after weak-topics line: Don’t let a lack of preparation hold you back. Removed practitioner quotation and Kayyor20years attribution from Tests box; photo unchanged. Latest copy commits46601a8 etc pushed but not deployed; current live02ec1b0.
+
+---
+
 # Latest — interview personalised Q&A copy
 
 Interview member note now says Members get personalised questions and answers from their CVs. Replaces bespoke interview-types line at user request. First example, playback, photo and locked stronger answer unchanged. Prior fc140d2 additional-firm locks and c5335b5 CV review sentence pushed but not deployed; latest verified live02ec1b0.
