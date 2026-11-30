@@ -1,3 +1,9 @@
+# Loader quote removed
+
+Latest user request: remove Cydney from assessment loading ONLY. Removed fixed quote markup/import/styles, keep quote kinds excluded from rotating deck, preserve15second checklist, degree50k and practitioner. Final offer shared Cydney quote unchanged. Cache-busted loader. Added regression absence check. This follows Stories/Back/name changes and supersedes prior4ff deployment.
+
+---
+
 # Stories explicit Back controls
 
 Latest steering: visible Back beside Next on every story; first-card Back closes to reveal; final-screen Back goes to ATS. Tap/swipe/keys unchanged. Name orange placement and header extraction included. Final deploy follows this commit; preceding5231788 deployment superseded.
