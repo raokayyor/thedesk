@@ -1,0 +1,35 @@
+{
+  "commit": "87f8bb1e0abe3bc0b257fd1ccbccb98c9815ad5f",
+  "deployment": "dpl_EdVPq3wTmscQuoNdhHFk2AXQu4we",
+  "production": "https://thedesk.vercel.app",
+  "assets": [
+    {
+      "path": "result-final-design.html",
+      "sha256": "0ad63455d22173ac1f540afed53bb4380293e18e0fd33e999397f681527eb254"
+    },
+    {
+      "path": "result-free.js",
+      "sha256": "3d896819f61ce33de478bf93af2bee8af5c219abfc33d0094d2cfd501d985412"
+    },
+    {
+      "path": "result-journey.js",
+      "sha256": "41845bab02a19ebd2bbef6474823f595600ead77b4731a33c529c12bdc228910"
+    },
+    {
+      "path": "result-journey.css",
+      "sha256": "2ba32def635c496f2c1b073b0d9c2e3d99bdcbff95550fe03a9cf6f19fc4ae31"
+    },
+    {
+      "path": "assessment.html",
+      "sha256": "72ed8ef7b72cde8f50e2a409cd120bb1c6d32122b38969d7d98029ab3b3d7ea0"
+    },
+    {
+      "path": "assessment-loading.js",
+      "sha256": "9ce8cb2700464884d2ea37304ff367a6be59ed4b664df0bdafa30cc69d157611"
+    },
+    {
+      "path": "lib/loading-content.mjs",
+      "sha256": "5f1ad860ba80af404167fcf5488e5b9bb3831cbbb0417dd205c8c94647c644e8"
+    }
+  ]
+}

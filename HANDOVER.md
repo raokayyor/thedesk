@@ -1,3 +1,25 @@
+# CURRENT PASS — six phone proof cards, 30 Nov
+
+Latest user resumed changes: keep Interview with fictional candidate camera preview; add separate Competencies tile; answer built from CV, live responses transcribed and graded against The Desk screener framework. Small Sample feedback bubble uses REAL saved Amelia after.score / 10 (7.3), not fabricated 6/10 or the person’s own score. Static silent preview, no audio/camera request. New generated person asset webp 25KB, source image retained locally.
+
+Six cards: CV / Applications / Interview / Competencies / Tests / ATS. Heading exactly “What’s holding you back”; navigation uses actual cards.length and 1–6 labels. CV reason 1 restored above real count and marked line; removed practitioner tip and repeated pitch. Remaining reasons stay placeholder-only. Competencies use all SEVEN existing saved competency scores and source-validated quotes, no new rubric; average /100 labelled CV evidence score, partial vs supported vs missing, no invented mark on old incomplete results. New intentionally visible competency evidence is allowlisted; blurred items remain placeholder text.
+
+Applications: new owned same-origin quota-limited /api/why-firm-rewrite. <=90 words, exact source IDs + sourced firm facts, guards for numbers/tools/claims/clichés and independent factual verification before returning or storing. Cache in report.whyRewrites keyed CV/route/firm/answer/version; preload during actual assessment loading, optional own-answer editor/before-after on card. No raw weak bullets marketed as a finished answer. Eleven supported firm packs only; unsupported firms explicitly require further supported drafting. No email change.
+
+Tests compact: real numerical/commercial marks, first three actual wrong-topic names, blunt but not guaranteed hiring claim. ATS skills-only dial (no invented numeric ATS score), actual skills quote, strongest action with named tool; absent proof gets an amber request, never promotes data entry to a built project. Full breakdown line only. Screen 3 restores personal fix tally and direct existing checkout, Cydney quote unchanged, broader tools/practitioner pitch under What else is included disclosure.
+
+Fresh assessment: completed-result marker clears local target/CV draft; server draft reset with revision before saving; explicit tool firm preselection still respected. Start again existing reset preserved. Do not reload old production QA tabs while user is filling a new form (their renderer overwrites pending-result localStorage).
+
+54 focused tests passed plus supplied standalone CV framework suite; API/changed-module bundling passed; diff whitespace clean. Tests cover owned drafting/quotas/independent verification/cache, invalid fabricated draft facts, seven-mark competency preview/source validation, PDF regression, original frozen numeric marks and sample hash. New six-card phone browser/live provider checks are NEXT before claiming these changes live.
+
+Last verified production application remains 87f8bb1e0abe3bc0b257fd1ccbccb98c9815ad5f, READY dpl_EdVPq3wTmscQuoNdhHFk2AXQu4we, https://thedesk.vercel.app. Actual three PDF API checks on that revision all passed: James32 weak8, Sophie78 STRONG3 (legacy heading/PDF bug fixed), Hannah41 weak5, repeats same IDs, exact 0/2/3 firm arrays. Evidence docs/verification/actual-phone-journey-30nov/release.json. This later commit is not deployed until READY verified. Desktop remains deferred.
+
+Known blockers unchanged: Resend missing; email UI remains hidden. Stripe currently an unclaimed TEST sandbox, so direct checkout can be inspected but real payments cannot be claimed. No payment or email submitted.
+
+Untracked lib/first-fix-gap.mjs and tests/first-fix-open.test.mjs are OLD abandoned experiment leftovers, do not stage/deploy. Intermediate PNG remains local, only optimized webp referenced. Current batch implementation SHA follows in Git history.
+
+---
+
 # LATEST APPROVED FINISHES — do not redesign Interview / Tests / ATS
 
 User says those3cardslookpoorandwantstoannotatethem. STOPdesign/copychangesonthosecardsuntilannotations. CurrentpendingbatchonlyappliespreviouslyapprovedSHORTgenericCVtipandPDFingestionbugfix. Remainingcountalreadyabovepractitionerfroma630f51. Shorttip: 'Screeners look for numbers to compare candidates. Where possible, show how many, how much or how long.' Assetlive5.
