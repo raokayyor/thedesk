@@ -1,3 +1,9 @@
+# LIVE — phone stories verified 30 Nov
+
+Implementation02ec1b068833d51bd8191db25958da265a2b146b is READY production dpl_EeBaQ6FGzxuo7fDqULjkpEtugtFE, main alias https://thedesk.vercel.app. All11 public assets match exact Git revision; manifest docs/verification/interview-fit-30nov/release.json. Real fictionalSophie PDF API confirms one Leadership example only, all other evidence hidden, source-based interview, correct name/university and actual4missingkeywords. 88 tests pass, API/module imports bundle. CUA390x844 Interview full endstate, Tests and ATS no inner scroll and complete advice visible; screenshots in same proof folder. Includes all earlier interview title/membernote/competency rewrite/application copy/CV lighterquote changes. No fake grades; no payment/mail changes. Supersedes prior ac23371deployment.
+
+---
+
 # Latest — Tests membership message and ATS phone fit
 
 User replaces lost-marks blocks with Members get access to 2,000+ questions. Removed topic chips from visible tests tiles (actual backend topic data retained), kept real scores/meters/bands. Added complete Kayyor practice quote in dark box. ATS spacing tightened above gauge/checks/keywords/advice so complete comment is visible. CUA390x844 tests and ATS clientHeight=scrollHeight704; comment bottom738/616 within card755, Back/Next visible. Interview fully revealed also704 no inner scroll. Only ONE competency example improved; others remain hidden. 33 tests pass. Prior ac23371 deployment dpl_FBifUwKoWtWC6pSuxYoUyNFNEmP8 superseded by this batch; publish exact new SHA and verify assets before live claim.
