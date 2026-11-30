@@ -1,3 +1,13 @@
+# VERIFIED LIVE — final Stories, Back/Next, orange identity, no loader quote
+
+Production a7956588360aa3b2c55fefdf7ca119e73bef23b8 READY as dpl_9RVQkpSxUrBwibnsVdNmEccuAtU5, main alias https://thedesk.vercel.app and10exact assets verified. docs/verification/stories-phone-30nov/release.json. Includes all preceding Stories/Back/name changes and removes Cydney ONLY from loader. Browser local390 proof: explicit Back application→CV, finalBack→ATS, Close→reveal, orange identity above score, swipe+keys+labels+editedanswerNext work; desktop430frame verified. Latest screenshots reveal-name.jpg/back-next.jpg. No further UI changes requested outstanding.
+
+Actual LIVE PDF/API check using Sophie fixture returned firstName Sophie, fullName Sophie Grant, university University of Warwick (fixes specific reported university-only issue). Actual independent providerV8 end-to-end Barclays+BlackRock:60/52words, concrete CV-backed contribution, independent factual checks pass, saved/cached script stable, exact selected firms/6competency rows, checkout hostverified sandbox (no payment). Scripts outputs/journey-mock/verify-firm-v8.mjs and verify-sophie-name.mjs; isolated owners/cookies never persisted. Existing emailOFF/StripeTEST unchanged.
+
+64 focused tests passed before final trivial loader/back edits; affected31passed after loader removal; fullAPI/module bundles and diffcheck pass. New ATS_TERMS remain OFF pending userapproval, existing approved skillscheck only; disclaimer removed as requested. Do NOT invent missing-keyword list/count. Last changes explicitly user-authored: orangefullidentity underroute+firms, BackbesideNext, loaderCydneyremoved. Keep quote in finalask. Handover doccommit may follow apprelease; no need redeploy docs-only.
+
+---
+
 # Loader quote removed
 
 Latest user request: remove Cydney from assessment loading ONLY. Removed fixed quote markup/import/styles, keep quote kinds excluded from rotating deck, preserve15second checklist, degree50k and practitioner. Final offer shared Cydney quote unchanged. Cache-busted loader. Added regression absence check. This follows Stories/Back/name changes and supersedes prior4ff deployment.
