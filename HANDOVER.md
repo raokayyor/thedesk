@@ -1,3 +1,9 @@
+# Latest — locked additional firm answers
+
+User requests Why Schroders / Why Vanguard lock and Unlock with membership. Additional chosen-firm answers (and fallback route answer) now explicitly say 🔒 Unlock with membership. First free example remains open, locked content remains placeholders only. Previous c5335b5 approved CV sentence pushed but not deployed. Copy-only tests below; deployment still required before live claim.
+
+---
+
 # Latest — approved CV membership sentence
 
 User approved exact copy: Members get a deeper, line-by-line review—with weak lines rewritten using your facts. Replaces short deeper-review sentence beneath remaining-lines count. Copy-only change; prior implementation02ec1b0 verified live. This sentence not live until deployment verified.
