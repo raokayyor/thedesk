@@ -1,4 +1,4 @@
-import {renderAssessmentEntry} from './result-entry.js?v=20261130-final-cards';
+import {renderAssessmentEntry} from './result-entry.js?v=20261130-cache-cv-first';
 import {reallyAskingCard} from './why-firm-sheet.js';
 import {reallyAskingFor} from './data/question-coaching.mjs';
 import {tasterQuestion} from '/lib/taster-question.mjs';

@@ -1,3 +1,13 @@
+# START HERE — firm cache identity + CV-first reason, 30 November
+
+User's10:37fixes: result assessmentFingerprint now includes all ordered targetFirms (canonical names, max3, explicit[]overrides stale legacy targetFirm), route already included.0/1/3selections produce separate saved result IDs; identical repeats reuse only their matching result. Numeric evidence-only cache intentionally remains separate from identity: same CV can reuse validated numeric marks without reusing another result's profile/ID. This avoids needless rescoring and preserves frozen numeric scores.
+
+Reason1 always CV headline; low testGap remains eligible2/3, never1. Fix-all card defensively chooses first non-tests reason and retains one numeric tests row only. User's "if scores low add this as well" interpreted as retain secondary test reason + dedicated tests block, not duplicate price rows. Framework versionv9, numeric rubric unchanged. Shared Cydney blockquote removes surrounding opening/closing marks; orange quote-circle remains, words unchanged. Added binary Git attributes for PDF/ZIP test artifacts so Windows checkout cannot alter their line endings.
+
+Checks25targeted identity/API/framework/price/quote checks initially passed; final headline regression/import checks next. Phone0/1/3actual live state proof and READY production SHA must be recorded after deployment. Previous live application72b48ea. Earlier five-PDF QA finding remains outstanding: wrapped PDF bullets can inflate flags; no parser fix in this scoped batch. No email key yet, delivery remains blocked.
+
+---
+
 # QA FINDING — five new PDF CV runs, 30 November
 
 User requested five NEW CVs run through the live check. Created fictional Noah Bennett (IB,no firm,tests1/1), Maya Desai (markets,Barclays+UBS,2/3), Oliver Hughes (AM,BlackRock,4/4), Grace Williams (audit,Deloitte+EY+PwC,3/4), Daniel Okafor (IB,Barclays+JPM+UBS,5/5). All five one-page PDFs rendered with Poppler and visually checked; uploaded to live extract/analyse/result APIs with independent owner sessions. Actual scores29/60/84/68/88; ATSLow/Medium/Strong/Strong/Strong. Simulated answer marks are explicit, not claims about real candidates. No email/payment sent.

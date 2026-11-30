@@ -1,2 +1,2 @@
-import {testimonialsForSlot} from '/data/testimonials.mjs';import {testimonialCardMarkup} from '/lib/testimonial-card.mjs';
+import {testimonialsForSlot} from '/data/testimonials.mjs';import {testimonialCardMarkup} from '/lib/testimonial-card.mjs?v=20261130-noquotes';
 for(const slot of document.querySelectorAll('[data-testimonial-slot]')){const seen=new Set(),cards=[];for(const item of testimonialsForSlot(slot.dataset.testimonialSlot)){if(item.slot!==slot.dataset.testimonialSlot||!item.quote||!item.name)continue;const key=item.name+'|'+item.quote;if(seen.has(key))continue;seen.add(key);cards.push(testimonialCardMarkup(item));}slot.innerHTML=cards.join('');slot.hidden=!cards.length;}
