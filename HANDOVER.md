@@ -1,3 +1,9 @@
+# Latest — applications membership wording
+
+Replaced What they’re really asking and its explanation with Members get personalised answers for all firms. User-requested copy only; answer and breakdown unchanged. Interview changes already pushed in a67dff0, not yet deployment-confirmed.
+
+---
+
 # Latest — phone copy and competency example
 
 CV remaining count now followed by Members get a full, deeper review. Practitioner quote softened from bold700 to regular400. Competency footer: Members are shown how to demonstrate these competencies in applications and interviews. Selected visible competency now has a validated source-bound stronger example with amber missing-fact gaps; others remain withheld. Interview title Interviews from your CV, duplicate source label removed, moved up, member practice note below strong-answer box. No fake grades. Focused33 tests pass. Prior pushed9d4f7f4 tests tiles/photo not yet deployed; latest confirmed live remains f4bec87. This batch must be deployed and verified before calling live. Preserve unrelated untracked files.
