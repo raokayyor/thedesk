@@ -1,3 +1,13 @@
+# LIVE — reviewed animated Interview published with approval
+
+User explicitly approved "ok push it live".378af29750652822715520f2cfa43384b99792dd READY dpl_Htr2NE1cy8BksDfHEDRhvzFtpjUA; mainaliashttps://thedesk.vercel.app verified and11assets exactmatchincludinginterview-story.js.Manifestdocs/verification/interview-animation-30nov/release.json. Supersedes earlierLOCALMOCKdonotdeployholdbelow.
+
+83focusedchecks passed (playback/source/Shadowed/reducedmotion/privacy plusATS/PDF/entry/scoring/showcase). ActualLIVE fictionalSophiePDF/upload/analyse/read verifiesCVsource-onlydemoanswer,matchingemployerquestion,firstname/universitycorrect,real4missingkeywordcount/max4preview,andcompetencyrowsNOevidence/where/questionfields. No mail/payment/camera/audio. ActualUI390mockchecked716client=716content,skip/replay/end/midimagesunderverificationfolder. Reviewedwomanphoto/nameheading/pinkquote/HireVue-stylereddot/timer/subtitles/underline/frameworkpen/placeholderstronganswerallpublished. Competencies latest✓Evident+greenblurredplaceholders/noquestions;ATSKeywords/fourchips/redtick/noHardSkillslabel/commentup;CVbenchmarkwordingalsoincluded. Still6stories, no autoadvance.
+
+Docs-onlyhandovercommitfollowsapprelease,noredeployneeded. Earlierdraftnotespreservedhistorically; latestLIVEstatushereauthoritative. No outstandingrequestedwork. Usermayannotatefurther. ExistingpaymentStripeTEST/emailOFFunchanged. Preserveuntrackedabandonedfiles.
+
+---
+
 # LOCAL MOCK FOR REVIEW — animated Interview, not deployed
 
 Latest user explicitly says showmock/review BEFOREpublish; do NOT deploythisbatchuntilreview. LastLIVE0f061041 READYcareerlogosreleaseunchanged. LocalvisibleCUAtab163 at http://127.0.0.1:8131/outputs/interview-story-preview.html,390x844,markedDeliverable;keepopenforannotation. Existingwomanphoto, userNameyourinterview,pinklargerCVquote,HireVue-stylelabel+blinkingreddot/Answeringtimer/wave,words170ms,redweakphraseunderlinewhenmarked,frameworkpenwhy,staggeredfeedback,3blurredPLACEHOLDERstronganswerlines,skip/replay,reducedmotion,playsoncepermountandstopswhenleaving.Noaudio/camera,illustrationlabel,noscore. Still6storiesbecauseuserkeptcompetenciesseparate,explicitlytold3of6ratherthancopyingbrief3of5. Actualquestionlogicunchanged.Sourcefirstpersonfromonevisibleworklineonly,notmodel;Shadowedframeworkexactnote.
