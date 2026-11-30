@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { assessAtsReadiness } from '../lib/ats-readiness.mjs';
+import { assessAtsReadiness, checkRouteKeywords } from '../lib/ats-readiness.mjs';
 const base = `Sam Smith sam@example.com\nEducation\nEnglish BA 2024 University\nExperience\nResearch project 2025: analysed literature and presented findings to a seminar group. Developed a structured written report with references and conclusions.\nSkills\nResearch, communication and teamwork. Further academic work and volunteering with a student society.`;
 assert.equal(assessAtsReadiness({ cvText: '' }).score, null);
 const partial = assessAtsReadiness({ cvText: base });
@@ -20,3 +20,4 @@ const noSubstring = assessAtsReadiness({ cvText: base + ' taxidermy', targetKeyw
 assert.deepEqual(noSubstring.matchedKeywords, []);
 assert(!JSON.stringify(before).includes('sam@example.com'));
 console.log('ATS checks passed: incomplete inputs, role terms, aliases, no repetition bonus, privacy and weighting.');
+const keywordCheck=checkRouteKeywords(base+' Financial models, M&A and valuation.',{targetSector:'Investment Banking / IBD'});assert.equal(keywordCheck.checked,true);assert.equal(keywordCheck.total,5);assert.deepEqual(keywordCheck.matched,['valuation','financial modelling','mergers and acquisitions']);assert.deepEqual(keywordCheck.missing,['financial analysis','due diligence']);assert(!('score'in keywordCheck));assert.deepEqual(checkRouteKeywords(base,{targetSector:'Unknown'}).missing,[]);assert.equal(checkRouteKeywords('',{targetSector:'Investment Banking'}).checked,false);assert(checkRouteKeywords(base+' evaluation',{targetSector:'Investment Banking'}).missing.includes('valuation'));console.log('route keyword presence checks pass without changing score');

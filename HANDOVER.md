@@ -1,3 +1,11 @@
+# Actual keyword checker authorised — replaces preview-only state
+
+User explicitly asks use a checker now to identify missing words. Added checkRouteKeywords in existing lib/ats-readiness.mjs: reuses original five-term routeTerms dictionary and aliases/word boundaries, not unapproved new10termATS_TERMS, returns presence only, no score. WholeCVpresence perrequest. Unsupported/shortCV unassessed, nofake5. Public entry exposes exact missingcount, max5 preview lengths only; no real missingwords inAPI/DOM. Blurred words are placeholders derived from realmissingcount. Alltermsfound=>greenall5found/no blur. Overallscore and existingdiallevel untouched; needsWork/tally usesreal missingcount. Existing v2 six-checkscoring stillOFF. Added alias/partialword/unsupported and changedCV/allmatched/scorefrozen/privacy regressions.
+
+Latest prior54ab435cardpolishdeployment inprogress dpl_41SveM1LGDWZsDQwPcH9C7y4WJMV superseded by thischeckerbatch. Keep allpluralinterview/highlightedworksource/stablequestion/HireVue-style, larger31redPracticeNeededbelow5, ATSKayyorcomment. Local390x844actualcheckerATS shows5forJames andheight704=content704, noinner scroll. Latest screenshot ats-checked.jpg. Finalproductionverification needed for thisexactcommit; all relevanttests/build to run beforecommit. No model/vendorpassclaims or mandatorykeywords invented.
+
+---
+
 # Latest — Interviews source evidence, stronger test status, ATS practitioner/preview
 
 User request: heading Firstname, your interviews (plural); highlight actual work-experience line and ask a stable bespoke-sounding work question, HireVue on preview. New workExperienceInterview picks teaser if real internship/experience with role, else first real work line in source order; question always At{actualemployer}, what did you personally do, and what changed as a result? No model variability. No-work fallback generic responsibility question, no invented role. Explicitly visible quote allowlisted at public boundary; other findings remain hidden. Label HireVue-style practice (no affiliation/actualproduct claim). No score.
