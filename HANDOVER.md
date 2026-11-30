@@ -1,3 +1,9 @@
+# Latest — Kayyor career logos on CV note
+
+User asks aftername20yearsandlogoswhereworked. CVpractitionernote now KayyorRao /20+yearsacross/5logos from existing data/home-practitioners.mjs Kayyorprofile ONLY: UBS,Commerzbank,AurelBGC,Knight,Stifel. Not20yearsateachfirm, no logosofotherpractitioners. Importedexistingprofile+logoassets, no newexternalassets/claims. Actual390UIall5load, cardclientHeight=scrollHeight704, screenshotcv-career-logos.jpg. Relevant24tests pass, finalbundle/whitespacechecknext. PreviousLIVE016bb617 READY dpl_DdDv5p3cBVPKUror58wTb1ySYjME; this batchnewdeploymentmustverifyexactrevision+newimportand5logoassets. Restoflatestflowunchanged. Newhandover/commit/push required.
+
+---
+
 # VERIFIED LIVE — complete latest phone annotations
 
 Application016bb6172850114c9196c754c1eb7253b21340a1 READY dpl_DdDv5p3cBVPKUror58wTb1ySYjME, https://thedesk.vercel.app alias verified and10publicassets exactmatch. Manifest docs/verification/card-polish-30nov/release.json. Includes all preceding0761/b24/54ab changes: worklinehighlight/stableemployerquestion/HireVue-style/pluralInterviews; strongerPracticeNeeded/Numeracy/realEVmissedtopics; actualmissingroutekeywordchecker+photo+subtitle; ✓Evidenthighlightproof; teamphoto/caption; expandedfeaturesnearinstantline; membershipCTAtoSignup+1:1choices (no directStripe/separate249resultpitch); Cydneylargequotation; samplelabelSeeasamplefix&tools; CVphoto/quantifyqualifybelowtruecount. No keywordplaceholder-only claim now: countisreal,max5blurredlength-onlypreview; established5termdictionary, notunapprovednew10terms ornewATSscore.

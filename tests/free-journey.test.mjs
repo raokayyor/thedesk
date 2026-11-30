@@ -35,3 +35,5 @@ test('numeracy is explicit and EV EBITDA is shown only when it is an actual miss
 test('final heading includes more and has the team portrait beside it',()=>{const html=journeyMarkup(freeJourneyEntry(row()),'id');assert.match(html,/fixed for you—and more/);assert.match(html,/ask-heading/);assert.match(html,/ask-team/);assert.match(html,/<figcaption>The team<\/figcaption>/);});
 
 test('CV practitioner note follows the true remaining-line count',()=>{const html=journeyMarkup(freeJourneyEntry(row()),'id');assert.match(html,/Quantify and qualify what you did/);assert(html.indexOf('cv-remaining')<html.indexOf('cv-practitioner'));});
+
+test('CV practitioner career strip uses only Kayyor’s existing profile employers',()=>{const html=journeyMarkup(freeJourneyEntry(row()),'id'),strip=html.slice(html.indexOf('cv-firm-logos'),html.indexOf('Don’t let your CV'));assert.match(html,/20\+ years across/);for(const firm of ['UBS','Commerzbank','Aurel BGC','Knight','Stifel'])assert(strip.includes('alt="'+firm+'"'));assert.equal((strip.match(/<img /g)||[]).length,5);assert.doesNotMatch(strip,/alt="Barclays"|alt="J.P. Morgan"/);});
