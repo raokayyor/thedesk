@@ -67,3 +67,62 @@ Remove the orphan line "Further evidence and preparation notes" and keep "+2 mor
   - Next works after using the answer box
 - Sophie, Big Four, PwC: competencies "5 of 6", only Drive missing.
 - Tom (no finance experience): competencies "0 of 6", Commercial awareness ✗.
+
+---
+# Update (12:58): card layouts Rao signed off
+
+## A. Applications card: one full example, clearly labelled, second firm locked
+```
+APPLICATIONS · 2 OF N
+Why Barclays?                         Free example · 1 of 2
+
+[the full answer, ≤ 90 words, quality rules in §1 above]
+
+What makes it work
+① Barclays' angle   UK bank, corporate + investment banking under one roof
+② Your link         small UK businesses at Patel & Co
+③ What you'd bring  working with companies like that as they grow
+
+Why J.P. Morgan?                      🔒 in your full review
+[2 blurred placeholder lines]
+
+Write your own Why Barclays? and we'll fix it →   (secondary link; opens the textarea → before/after)
+```
+- "What makes it work": 3 short lines. ① comes from the hook used; ② and ③ are the CV fact and the forward line, returned by the endpoint as `{answer, parts:{angle, link, bring}}`.
+- If only one firm was picked, the locked line is "Your answer to 'Why investment banking?' 🔒 in your full review".
+- The full answer is shown, not blurred. The blur is only on the second firm.
+
+## B. Competencies card: proven / hidden / missing (from `competencyFixes(cvText)`)
+Rao's framing: "things I'm missing, or I have but don't know where they are in my CV".
+```
+COMPETENCIES · 3 OF N
+You have more than your CV shows.
+0 proven · 5 hidden · 1 missing
+
+✗ Leadership            Not on your CV yet
+                         🔒 Your fix · built from Leeds Finance Society
+◐ Drive                 It's in your CV, but a screener won't see it
+                         🔒 [blurred: where it is]  ·  🔒 Your fix
+◐ Teamwork              It's in your CV, but a screener won't see it
+                         🔒 [blurred]  ·  🔒 Your fix
+… (one row each, missing first, then hidden, then proven)
+✓ (proven rows)          "<their line>" shown in full, green, nothing locked
+
+The question this will trigger:
+"Tell me about a time you led something."
+
+6 fixes in your full review →   (scrolls to screen 3)
+```
+- `competencyFixes()` returns `rows[]` with `display: 'proven'|'hidden'|'missing'`, `evidence`, `howTo`, `uses`, and `counts`, `intro`, `question`, `fixes`.
+- **Proven:** show `evidence` in full. That's credit, so they trust the rest.
+- **Hidden:** show the label + "It's in your CV, but a screener won't see it". The evidence line is **blurred placeholder text of the same length** (the curiosity: "what is it?"). Then "🔒 Your fix".
+- **Missing:** "Not on your CV yet" + "🔒 Your fix · built from {uses}" (`uses` is e.g. "Leeds Finance Society" or "your deep-assessment answers").
+- **Don't show `howTo` on the free page.** It goes in the email and the paid review. Never put the real `evidence` (hidden rows) or `howTo` text into the free page HTML.
+- If all 6 are proven (Sophie): `intro` ("All 6 are proven on your CV. Now make sure you can talk about each one."), all green, and the card's red count drops out of N.
+- Merge the interview card into this one (the question lives here now), so the swipe is 5 cards: Lines, Applications, Competencies, Tests, ATS.
+- Screen 3 tally row: "{hidden + missing} competencies your CV doesn't prove → each one evidenced, from your own experience".
+
+Checks:
+- James: "0 proven · 5 hidden · 1 missing", Leadership first, no real hidden lines in the page source.
+- Hannah (consulting): "0 proven · 3 hidden · 3 missing".
+- Sophie: all 6 proven, with her half-marathon as Drive and her newsletter as Communication.

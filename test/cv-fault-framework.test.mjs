@@ -134,3 +134,8 @@ console.log('strong-CV, route and PDF tests pass');
   assert.ok(!j.rows.some(r=>r.evidence && /^[•\-]/.test(r.evidence)),'clean evidence, no bullets');
   const s=competencyCheck(CVS.sophie); assert.ok(s.shown>=4,'Sophie shows most');
   console.log('competency tests pass'); }
+{ const { competencyFixes } = await import('../lib/cv-fault-framework.mjs');
+  const j=competencyFixes(pdfJ); assert.equal(j.fixes,6); assert.ok(j.rows.every(r=>r.howTo && r.uses),'every gap has a fix and a source');
+  assert.ok(!j.rows.some(r=>/showcase|leverage|passionate/i.test(r.howTo)),'no AI-speak');
+  const s=competencyFixes(CVS.sophie); const lines=s.rows.filter(r=>r.status==='shown').map(r=>r.evidence); assert.ok(new Set(lines).size>=4,'shown evidence uses different lines where possible'); assert.equal(s.shown,6,'Sophie: half-marathon = drive, newsletter = communication');
+  console.log('competency fix tests pass'); }
