@@ -1,3 +1,9 @@
+# Stories explicit Back controls
+
+Latest steering: visible Back beside Next on every story; first-card Back closes to reveal; final-screen Back goes to ATS. Tap/swipe/keys unchanged. Name orange placement and header extraction included. Final deploy follows this commit; preceding5231788 deployment superseded.
+
+---
+
 # Final name placement / PDF header repair
 
 User says her name missing (only Warwick shows), then explicitly requests full name beneath Investment banking/Barclays line IN ORANGE, above score. Moved identity there, orange#e79a72. Repaired checkProfile name header extraction: CV heading before name, name beside contact columns/email, or joined directly to university. Never take University of Warwick/education headers as name. Uses actual CV, no invented name. Integration covers four merged-header variants and university-only negative.64 focused tests pass. Latest STORIES ef64a14 deployment dpl_5bZoMkCqYmC8BVrNGP5CfRzdAXds initiated, this name batch supersedes it; final SHA/deployment verification next. Desktop still no redesign beyond requested centred430 story frame.

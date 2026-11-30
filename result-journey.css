@@ -39,3 +39,5 @@ body.check-journey .rail{clip-path:none}.interview-card .interview-source{max-he
 .stories-open .rail{display:block;position:relative;overflow:hidden;touch-action:pan-y}.stories-open .rail .swipe-card{display:none;width:100%}.stories-open .rail .swipe-card.story-card-active{display:flex}
 
 #reveal .result-identity{color:#e79a72;font:600 15px/1.4 Figtree,sans-serif;margin:9px 0 0}
+
+.stories-open .proof-foot{display:grid;grid-template-columns:1fr 2fr;gap:10px}.stories-open .proof-foot .story-back{background:transparent;color:#1f2a2e;border:1px solid #c9c1b5;font-size:14px}.final-story-controls{display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:#16140f;padding:0 0 10px;z-index:3}.final-story-back{border:0;background:none;color:#f6f2ea;padding:6px 0;font:500 14px Figtree,sans-serif;cursor:pointer}.final-story-controls .final-close{position:static}
