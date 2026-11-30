@@ -1,3 +1,57 @@
+# Release separation — spacing live before answer QA
+
+Userstillseesold20yearsacrossandcutquote. Shippingreviewedlayout/nofirmexamples/genericinterview/pinned£89/competencyATSfixesseparately. Indexsnapshotlib/why-firm-rewrite.mjskeepsOLDv9builderplusonlyexample-firmpermissionhelper. Workingfilev10structurednewbuilder,apiqualitygateandnewQAmodulesMUSTNOTbeincludedinthisproductionlayoutcommit. Await100CVindependentreviewsbeforepublishingnewanswerstructure. CVcredentialsnowexplicitnowrapname+20yearsworkedat,logo rowbelow,cardtop/count/reasonmarginstightenedandquote12.5/1.3. Stagedsnapshotmustbetestedinanisolatedcheckout.
+
+---
+
+# Latest — remove redundant Clearly shown heading
+
+UserremovesClearlyshowngroupheadingonly;actualN/6clearlyevidencedtallyandgreenticksstay. Savesverticalspaceoncompetencystory.
+
+---
+
+# Latest — compact CV practitioner credentials
+
+KayyorRao and20+years·workedatnowsharecompactheadingrow,existingverifiedcareerlogosimmediatelybelowat11pxheightwith4/5pxmargins(insteadofstandalonename/year/largegaps). Quoteunchangedlighterweight. MovesCVcommentupwithoutinventingaffiliations. Currentbatchincludesno-firmexamples/pinned£89/genericinterview/competencyATSfixes; needfullchecks+publish.
+
+---
+
+# Latest — guarantee interview full end-state fit
+
+UseragainreportsInterviewoverflow. Videonowheightclamp125px,(100svh−680px),174px;390x844164pxvsold194. Tightenedquestion/note/whitebox/replaymarginswithoutclippingcontent. Need390x844JamesandSophiefullyrevealedfit; smallerheightcheckuseful. KeepBackNextoutsidecard. Includespendingsector/pinned/competency/ATSfixes.
+
+---
+
+# Latest — actionable competencies and failure-only ATS
+
+Competencytallystrictgreenonly; ambercountlineexplainscanimprovewithownaction/result.GreenrowscompactMakeitworkharder,amberAddsupportingevidence(neverinvent). Keeponeactualexample/strongerbox,otherprivateexamplesblurred. ATSonlyfail/partialrows,✗/◐,nopassticksunderMissingevidence;headingonlyifnonkeywordfailure. Need390strong/weakfit. Samepage,noseparatestep. Pendingsector-pinnedgenericinterviewbatchsamepublish.
+
+---
+
+# Latest — pinned final £89 action
+
+User explicitly pinsGetitallfixed£89bottomofFINALscreenonly,249notrestored. Fixedfooterbutton+onepaymentyearline,430pxmaxcentred, safe-area padding, finalscrollbottomreservepreventscoveringcontent. Samplefix/toolslinkremainsinscrollcontentnotfixed. Pendingsector-example/generic-interviewbatchsame release; need phonevisual and exactdeploymentverification.
+
+---
+
+# Latest — fixed generic interview practice answer
+
+Userclarifies3gradesgenericweakanswerNOTstudentstrongsource. PreviewnowhypotheticalfixedshapeAtactualemployerIhelpedteamwithCVtaskandlearnedalot;tasktaxonomyonlymatchedCVwork,nonumber/result,notcopiedstronganswer. VisibleGenericpracticeanswerlabel,underThegenericanswer3/10;whiteboxWhatwehelpyoubuild3→8+/10 benchmark(notpromisedoutcome). No unsupportedMoststudentsstart3populationclaim. OriginalstrongCVquote/questionstillvisiblebutnotgraded. Frameworkdutyfaultnoteappliestogenerichelpedshape. Longerapplicationqualityremainsqueued. Sector examples inprogresssamebatch.
+
+---
+
+# In progress — no-target sector examples
+
+No-firm free Applications uses3explicitdisplayexamples,oneCV-basedfirstsupportedanswer,other2locked. IBBarclays/JPM/GS;MarketsGS/JPM/Citi;AMBlackRock/Vanguard/Schroders;BigFourEY/Deloitte/KPMG;ConsultingEY/Deloitte/PwC;unsureBarclays/BlackRock/EY. Firstfirmchosenfromexistingsourcedpacks(noinventedfacts). examplesseparateentry.exampleFirms;actualentry.firms/profile/score/headerunchanged. Endpointallowsonlyrouteexamplesifnoactualtargets,neverarbitraryfirm. Removedhas-rewritehidingofexplanation/otherfirms(autodraftbugfoundinreview). Longerbetteranswerqualityexplicitlyqueuedbyuserbelow,notimplementedinthisbatch.
+
+---
+
+# Update queue — deeper, consistent application answers
+
+User explicitly adds this to list of things to update: longer answer with real depth and room to personalise, not repeated CV evidence or AI filler. Use stable strongest route-relevant source selection; fixed structure (firm distinction → one concrete CV example → meaningful link → distinct contribution/personal motivation). Same CV/route/firm gives consistent result. Sophie BlackRock must use relevant pitch/research before unrelated event budget, avoid managing/organised grammar error, no duplicated figures/actions. Never invent motivation, firm facts, results or personal ownership. Source-backed explanation complete, not truncated. Need sensible phone presentation for longer answer (do not simply shrink text or clip it). This quality/length task is queued, not implemented yet. In progress now: sector example firms for no-firm selections, separate from actual targets.
+
+---
+
 # LIVE — compact application, evidence colours, missed concepts, final offer
 
 Implementation15941fc61dc02e342a870891ac3ba717fabc7fe1 READYproductiondpl_EcQbvomyafQ4FChvjSJcXddXYLzvmainhttps://thedesk.vercel.app.11assets exactrevisionverified manifestdocs/verification/compact-application-30nov/release.json. Alllatestuserrequests: removedFreeexamplecount; fourapplicationexplanationrowsincludinggreen4; otherchosenfirmlocksvisible; fixedgridwidthoverflowand11wordbackendtruncation(why-cv-v9); fullyrounded16pxinterviewwhitebox+gradegrid; redmissing/amberweakcompetencylabels11pxconsistent(noLow); actualMissedtopicsundertestbands; finalofferDeepreviewfirst+allchosenWhyFirmquestions,removedinstantparagraph.41tests pass,allAPI/modulebundlepass;390applications704/704andinterviewbox/gradehorizontalfitproof. Priorbuildssuperseded. Nopayment/mailchanges. Interviewstaticillustrated3to8benchmarksnotstudentscoreunchanged.
