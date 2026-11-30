@@ -166,3 +166,16 @@ ATS readiness   WEAK  →  fixed            ← "WEAK" in the red pill, "fixed" 
 - Rows on screen 3, in order: lines → ATS → applications → competencies → tests.
 - On the ATS card itself (card 5), under the checks, one small link: "How we fix this →", which scrolls to screen 3 and opens on the ATS row. It isn't a new £89 ask.
 - If ATS is STRONG: no ATS row on screen 3.
+
+## E. 1:1, one secondary line on screen 3 (no new ask anywhere else)
+The free result currently sells nothing 1:1. Add it to screen 3 only, **under** the £89 button and sample link, above Cydney's quote. It must look secondary (outlined, smaller), so £89 stays the main action:
+```
+Want a practitioner to go through it with you?
+Membership + 2 sessions with a practitioner · £249 paid once
+Session 1: your CV and which firms to apply to. Session 2: a mock interview for your firm.
+[ Add 2 sessions · £249 ]   → /one-to-one.html?from=result&firm={firm1}&score={score}&plan=plus
+```
+- **Strong mode** (`mode === 'strong'`, e.g. Sophie): reword the heading to "You're close. A mock interview for {firm1} with someone who's done the job is the next step." Same £249 button. Strong students need practice more than fixes.
+- Never show the £99 single session or the £3,000 coaching on the free result. £99 sits too close to £89 and splits the decision; £3,000 is a conversation, linked from /one-to-one.html only.
+- Track taps on this button separately from the £89 button.
+- After payment (member area), the deep assessment results page gets the 1:1 offer again, as "Book your first session". That's where most 1:1 sales should come from. Not part of this build; noted for the next brief.
