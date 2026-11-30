@@ -126,3 +126,11 @@ assert.ok(!ph.flaggedLines.some(l=>/References|IT:/.test(l.text)),'no junk lines
 const ps=runFramework(fs.readFileSync(new URL('./fixtures/pdf-sophie.txt',import.meta.url),'utf8'),{route:'Big Four',firms:['PwC']});
 assert.equal(ps.mode,'strong'); assert.ok(!ps.flaggedLines.some(l=>l.text.includes('netball') && /Treasurer/.test(l.label)),'standalone line not under previous role');
 console.log('strong-CV, route and PDF tests pass');
+// Competencies: never generous. A job title, module list or "team member" is never 'shown'.
+{ const { competencyCheck } = await import('../lib/cv-fault-framework.mjs');
+  for (const [k,cv] of Object.entries({...CVS, pdfJames: pdfJ})) { const c=competencyCheck(cv); console.log(k, c.headline, c.rows.map(r=>r.label+':'+r.status[0]).join(' '), '| Q:', c.question); }
+  const j=competencyCheck(pdfJ); assert.equal(j.shown,0,'James shows no competency clearly'); assert.equal(j.gap,'leadership');
+  assert.ok(!j.rows.some(r=>r.evidence && /Shadowed/.test(r.evidence)),'shadowing never counts');
+  assert.ok(!j.rows.some(r=>r.evidence && /^[•\-]/.test(r.evidence)),'clean evidence, no bullets');
+  const s=competencyCheck(CVS.sophie); assert.ok(s.shown>=4,'Sophie shows most');
+  console.log('competency tests pass'); }

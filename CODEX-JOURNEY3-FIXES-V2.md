@@ -1,0 +1,69 @@
+# Codex: journey 3, fixes after run 2 (30 Nov, 12:50)
+
+Build `result-free.js?v=20261130-six-cards3`. Tested on phone: James PDF text, IB, Barclays + J.P. Morgan.
+
+**Fixed, keep:**
+- a fresh form has no firms pre-ticked
+- reason 1 is on card 1
+- screen 3 is the tally + "Get it all fixed · £89"
+- in-card membership links are gone
+- the tests card names the topics
+- the ATS card gives an instruction instead of a fake rewrite
+
+## 1. "Why Barclays?" answer: it's still not good enough to sell £89
+Current output (both the default and the rewrite of my typed answer):
+> "Barclays appeals to me because it is uK-headquartered, with UK corporate banking… At Patel & Co Accountants, I helped with bookkeeping for small business clients across a range of different sectors… using Barclays' uniquely integrated domestic and investment banking platform."
+
+Problems:
+- **"uK-headquartered".** A capitalisation bug when the hook fact is spliced into the template. Don't lower-case the first letter of hook facts.
+- **"uniquely integrated … platform" is an invented claim.** It isn't in `hooks`. The validator must reject words that add claims about the firm: uniquely, leading, best, unrivalled, world-class, premier, integrated platform. Firm facts must be reworded only from `hooks[].fact`.
+- **It pastes his weakest line verbatim** ("I helped with bookkeeping…"), the line card 1 says is costing him. Use the CV *fact* (small business clients across retail and hospitality, at Patel & Co), never the weak wording. Ban "helped with", "responsible for" and "did" in the answer.
+- **It ignores the firm's angle.** Barclays' `tip` is "why a UK bank with international reach, not a US bank". The answer must address `angle` in its first sentence.
+- **It reads as a template** ("X appeals to me because it is…"). Ban that opener.
+- **Their typed answer isn't struck through.** Show it under "Yours" in red with a line through it, then "Rewritten" in green (as in `design/why-firm-card.html`).
+- The default (before they type) should be the "No idea? Build it from my CV" version, labelled "Built from your CV", with the textarea offered under it as "Write your own and we'll fix it".
+
+Target quality (James, Barclays). The bracketed text marks where each fact comes from; it is not part of the output:
+> "I want to work with UK businesses as they grow, and Barclays is one of the few banks headquartered here that does corporate banking, private banking and investment banking under one roof [hook 1]. At Patel & Co I worked on the books of small businesses in retail and hospitality [CV], so I've seen what those companies need from a bank early on. I'd like to work with companies like that as they grow."
+
+Under 90 words. Only hook facts and CV facts. Answers the angle.
+
+## 2. Competencies card: use the framework, not your own mapping
+Current card: "6 of 7 have CV evidence" next to "22/100". That contradicts itself, and the evidence is wrong:
+- Teamwork ← "Helped customers and worked on the till" (that's not teamwork)
+- Communication ← "Shadowed the partner in client meetings" (shadowing is never evidence)
+- Resilience ← "Next plc – Sales Assistant (part-time)Sep 2023 – Present" (a raw role line with the glued date)
+- raw "•" bullets showing
+- 7 rows is too many for a phone card
+
+Use `competencyCheck(cvText)` from `lib/cv-fault-framework.mjs` (pushed to `claude/assessment-test`, with tests):
+- returns `{ rows:[{label, status:'shown'|'weak'|'missing', evidence, where}], shown, total, headline, question, gap }`
+- 6 competencies: Leadership, Teamwork, Communication, Commercial awareness, Analytical ability, Drive
+- it is never generous: job titles, module lists, "team member" and shadowing are at most `weak`
+
+Card layout:
+- Headline: `headline` (James: "0 of 6 clearly shown on your CV")
+- Each row: ● shown (green) / ◐ weak (amber, the evidence in grey + "weak evidence") / ✗ missing (red, "Nothing on your CV yet")
+- Evidence is the cleaned line from the framework, max 60 chars, ending in "…" if cut
+- Under the rows: "The question this will trigger:" + `question` in the serif font (James: "Tell me about a time you led something. What did you do, and what changed?")
+- Drop the "/100 CV evidence score". The count is clearer and can't contradict itself.
+- The summary line and the screen 3 tally use "Competencies {shown}/6".
+
+## 3. Interview card: no fake grade
+"Sample feedback 7.3/10 · Answer graded" looks like *his* grade. Remove the number. If you keep the video preview, label it "What practice looks like", with no score.
+
+Also, the competency card now owns the gap question. Make the interview card's question the line-based one ("What were you responsible for at Patel & Co…"), or merge the interview card into competencies so it's 5 cards. **Rao's call; default to merging.**
+
+## 4. "Next" stops working after using the answer box
+After typing in "Try your own answer" and pressing "Fix my answer", the main Next → button no longer moved to card 3. I had to swipe. Next must always advance one card, whatever has focus.
+
+## 5. Card 1 leftovers
+Remove the orphan line "Further evidence and preparation notes" and keep "+2 more reasons in your full review". Card 1 = reason 1, "8 weak lines", the marked line, the pen note, "7 more lines need work →".
+
+## Checks (screenshots at 390px)
+- James:
+  - the Why Barclays answer contains no "helped with", no "uniquely", no "uK", and addresses UK-vs-US in sentence 1
+  - competencies "0 of 6 clearly shown", Leadership ✗, question about leading
+  - Next works after using the answer box
+- Sophie, Big Four, PwC: competencies "5 of 6", only Drive missing.
+- Tom (no finance experience): competencies "0 of 6", Commercial awareness ✗.
