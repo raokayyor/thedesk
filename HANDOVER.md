@@ -1,3 +1,15 @@
+# Latest phone personalisation and card cleanup — 30 Nov
+
+Actual CV full name and university appear under reveal verdict; uppercase names displayed in title case, dates stripped from institution; each card heading is Firstname, your CV/applications/interview/competencies/test results/ATS screening. No stale profile-name carryover. User first paused card work then supplied explicit new edits, now implemented.
+
+Competencies: remove all Your fix locks and deep-assessment-built-from text. Group hidden rows under one heading, missing/proven separate. Questions plural, blurred PLACEHOLDER ONLY, actual question absent from HTML. Tests: six score-specific advice lines0–5 under each numerical/commercial mark; every below5 prompts practice,5maintain. Actual Kayyor image plus user-requested practice/understanding comment. Local390x844 confirms both cards scrollHeight=clientHeight538, screenshots docs/verification/personal-phone-30nov (local fixture proof).
+
+ATS: removed disabled-check explanation from UI per explicit user request. Existing approved skills-evidence check remains; new keyword/6-check rubric still OFF. No missing-keyword claim/count until terms approved (user previously explicitly chose keep existing). Do not fake missing keywords. Their later paste explicitly says until approved just remove line.
+
+Firm answer v7: concrete final contribution compiled from same cited CV source, same thing in What you bring. No starting point/understand how/as their needs change. Supporting bookkeeping role preserved, no invented outcomes. Independent provider verification still required; API cache invalidated by v7.62 focused tests pass including concrete ending and per-score advice; module/API bundles pass. No change to overall scores or payments/email config. New production deployment follows implementation SHA in Git history; previous production65dd015 READY. Need exact READY+alias/assets verification before live claim.
+
+---
+
 # LIVE verification — V2 phone
 
 65dd0159a871c961a9b876cf43b2ef63f6c65196 is pushed and READY as dpl_HAGJF1Myn4VWxdUMUDsujpXsD8vJ; main alias https://thedesk.vercel.app verified and all ten public assets match exact commit bytes. Evidence docs/verification/journey-v2-30nov/release.json. All59 focused tests passed after the final existing-ATS choice. New provider V6 production answer quality still needs an isolated end-to-end run; do not confuse unit/local mock verification with it. User can now test the phone flow. No keyword scoring enabled.
