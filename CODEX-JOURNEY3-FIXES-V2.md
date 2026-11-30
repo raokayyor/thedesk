@@ -150,3 +150,19 @@ Software may rank you below applicants with weaker experience.
 - Rao still has to approve `ATS_TERMS` (10 per route) before launch. They're marked [RAO] in the file.
 
 Checks: James WEAK (35), Tom WEAK, Hannah (consulting) WEAK, Amelia OK, Sophie (Big Four) OK.
+
+## D. Make the ATS fix a named item on screen 3 ("Everything we found, fixed for you")
+Rao wants the ATS fix pushed hard on the screen that sells. On screen 3, the ATS row becomes the second row (straight after the lines) and is built from `atsCheck()`, not generic text:
+```
+ATS readiness   WEAK  →  fixed            ← "WEAK" in the red pill, "fixed" in green
+→ your {termsTotal − matched} missing key terms placed where your experience supports them
+→ numbers added to {expLines − numbered} experience lines        (only if the numbers check failed)
+→ skills rewritten as hard skills, adjectives cut                (only if the hard_skills check failed)
+→ headings, dates and contact laid out so software reads them   (only if any of those failed)
+```
+- Only list sub-lines for checks that actually failed or were partial. James gets the first three.
+- Never promise "STRONG" or "pass". The promise is that each listed issue gets fixed. Don't add "guaranteed".
+- Keep "where your experience supports them": we don't stuff keywords the student can't back up.
+- Rows on screen 3, in order: lines → ATS → applications → competencies → tests.
+- On the ATS card itself (card 5), under the checks, one small link: "How we fix this →", which scrolls to screen 3 and opens on the ATS row. It isn't a new £89 ask.
+- If ATS is STRONG: no ATS row on screen 3.
