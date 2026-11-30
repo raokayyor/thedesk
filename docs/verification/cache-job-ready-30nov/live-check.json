@@ -1,0 +1,58 @@
+{
+  "implementation": "33ad096076d50013eeda1aa31156c11d78c9e95c",
+  "assets": 9,
+  "selections": [
+    {
+      "firms": [],
+      "id": "f243a3badf178bacd8bdef8a00c301040a36ef89bacd1fd3",
+      "repeatedId": "f243a3badf178bacd8bdef8a00c301040a36ef89bacd1fd3",
+      "score": 29,
+      "firstReason": {
+        "id": "no_relevant_experience",
+        "headline": true,
+        "points": 12,
+        "text": "Nothing on your CV shows you could do this job. A screener would move on.",
+        "shown": true
+      },
+      "questionCount": 5
+    },
+    {
+      "firms": [
+        "Barclays"
+      ],
+      "id": "16f5d98bfa472903db6d3940b41fef8de01f92530dfd7ff0",
+      "repeatedId": "16f5d98bfa472903db6d3940b41fef8de01f92530dfd7ff0",
+      "score": 29,
+      "firstReason": {
+        "id": "no_relevant_experience",
+        "headline": true,
+        "points": 12,
+        "text": "Nothing on your CV shows you could do this job. A screener would move on.",
+        "shown": true
+      },
+      "questionCount": 7
+    },
+    {
+      "firms": [
+        "Barclays",
+        "J.P. Morgan",
+        "Goldman Sachs"
+      ],
+      "id": "9df14db966133de937699c9ff9ac8af421bcc0075f3dbc29",
+      "repeatedId": "9df14db966133de937699c9ff9ac8af421bcc0075f3dbc29",
+      "score": 29,
+      "firstReason": {
+        "id": "no_relevant_experience",
+        "headline": true,
+        "points": 12,
+        "text": "Nothing on your CV shows you could do this job. A screener would move on.",
+        "shown": true
+      },
+      "questionCount": 21
+    }
+  ],
+  "allDistinct": true,
+  "repeatsReuseTheirOwnId": true,
+  "emailReady": false,
+  "noEmailOrPaymentSent": true
+}

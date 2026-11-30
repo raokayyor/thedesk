@@ -1,3 +1,11 @@
+# LIVE VERIFIED — cache identity and job-ready offer, 30 November
+
+Application33ad096076d50013eeda1aa31156c11d78c9e95c READY deployment dpl_JBXwr6vGVn635GQcZ4MTWPjsKa8d with exact Git SHA and https://thedesk.vercel.app alias verified. Immutable https://thedesk-bd6i6r4e1-raokayyor.vercel.app .Nine published assets match local source. Same-owner real live repro with one fictional CV/1+1 tests:0firms IDf243a3badf178bacd8bdef8a00c301040a36ef89bacd1fd3,1firm ID16f5d98bfa472903db6d3940b41fef8de01f92530dfd7ff0,3firms(Barclays,JPM,Goldman) ID9df14db966133de937699c9ff9ac8af421bcc0075f3dbc29. Each repeat returns its own same ID. All score29 frozen, all lead with CV no_relevant_experience, counts5/7/21practice questions. Actual payloads rendered as local390x844 screenshots0/1/3 in docs/verification/cache-job-ready-30nov (not email-unlocked proof).
+
+Pricebutton "Get me job ready · £89 for the year" plus public Explore sample/tools link underneath. Quote words unchanged with no outer marks.30identity/framework/cache checks then26latest CTA/identity/API checks passed; API imports bundle, sample40→73 unchanged. No payment/email. EMAIL still false/missing Resend key. PDF wrapped-line parsing bug from five new CVs still outstanding; avoid calling all report diagnostics correct. Final docs commit follows deployed application; report final pushed SHA separately. Five fictional PDFs+ZIP committed in output/pdf/new-five-cvs-30nov; viewer local outputs/new-five-cvs-30nov/index.html remains open for user.
+
+---
+
 # LATEST STEERING — job-ready CTA and explore link
 
 User renamed the fix-all button to "Get me job ready · £89 for the year" and requested "See a sample full report and tools →" directly underneath. Public /my.html?explore=1 is the destination (not a resurrected free-account tier). Same secondary/primary offer states and source attribution retained. This commit follows4939691 (not deployed yet); publish both in the same next production deployment.
