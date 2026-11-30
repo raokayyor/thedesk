@@ -1,3 +1,9 @@
+# Latest — remove finished-answer label/timer
+
+User asks remove Answer marked /00.01. Finishedstate now hides recordingHUDentirely andclearslabel/timertext; Answering+timer+reddotremainonlyduringtypingperpreviousrecordingbrief. HireVue-styleillustrationlabelmovesuptotopwhenfinished. Skip/replay/subtitles/faultunderlineunchanged. Cachebumpno-marked-v11includingnestedinterviewmodulequery. NeednewREADY exactassetsverification; previousLIVE378af29animationunchangeduntildeploy. No data/scoring/API changes.
+
+---
+
 # LIVE — reviewed animated Interview published with approval
 
 User explicitly approved "ok push it live".378af29750652822715520f2cfa43384b99792dd READY dpl_Htr2NE1cy8BksDfHEDRhvzFtpjUA; mainaliashttps://thedesk.vercel.app verified and11assets exactmatchincludinginterview-story.js.Manifestdocs/verification/interview-animation-30nov/release.json. Supersedes earlierLOCALMOCKdonotdeployholdbelow.
