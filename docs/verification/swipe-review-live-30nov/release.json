@@ -1,0 +1,29 @@
+{
+  "deployment": "dpl_AirVNYenUg7wpA9aos6DEPZMAWBg",
+  "commit": "6b7af9cea86be374fe67ba5b4730e25581745558",
+  "scope": "public review only; assessment flow not replaced",
+  "base": "https://thedesk.vercel.app",
+  "assets": [
+    {
+      "path": "free-check-preview.html",
+      "status": 200,
+      "sha256": "1884c82dd18c47e5299dd233e77e6aaecd50df4ccda5cc31abca40db135fc434"
+    },
+    {
+      "path": "design/journey-3-screens-preview/james-swipe.html",
+      "status": 200,
+      "sha256": "1884c82dd18c47e5299dd233e77e6aaecd50df4ccda5cc31abca40db135fc434"
+    },
+    {
+      "path": "design/journey-3-screens-preview/sophie-swipe.html",
+      "status": 200,
+      "sha256": "9c0734fa5fcfdc835e8416ddf9bcdca17996b6ec8449313ecfb0bb05cf9d9e18"
+    },
+    {
+      "path": "design/journey-3-screens-preview/hannah-swipe.html",
+      "status": 200,
+      "sha256": "bdc8b188422aa3c38c3deb8dc07c6b1d85b85c972adbc2f68afc6f1b870f84e9"
+    }
+  ],
+  "photo": 200
+}
