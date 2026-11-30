@@ -1,12 +1,12 @@
-# Codex: free result as 5 Stories (replaces CODEX-JOURNEY3-STORIES.md)
+# Codex: free result as 6 Stories (replaces CODEX-JOURNEY3-STORIES.md)
 
 Keep: the reveal screen, the framework wiring, the final "Everything we found, fixed for you" screen, the £89 and £249 buttons, Cydney's quote, analytics.
 Mocks on branch `claude/assessment-test`: `design/interview-story-animated.html` (interview card).
 
 ## 1. Stories format
 - Tapping "Show me why" on the reveal opens the stories FULL SCREEN (100svh × 100vw), starting on story 1. No peek.
-- **5 stories:** `Lines · {Firm1} · Interview · Competencies · Screening` (if no firm was picked, the second label is "Applications").
-- **Progress bars at the top:** 5 thin segments, filled for seen ones and the current one, with those labels under them. Tapping a label jumps to that story.
+- **6 stories:** `Lines · {Firm1} · Interview · Competencies · Tests · ATS` (if no firm was picked, the second label is "Applications").
+- **Progress bars at the top:** 6 thin segments, filled for seen ones and the current one, with those labels under them. Tapping a label jumps to that story.
 - **Navigation:**
   - tap the right third = next, left third = back
   - horizontal swipe works too
@@ -14,7 +14,7 @@ Mocks on branch `claude/assessment-test`: `design/interview-story-animated.html`
   - the keyboard ←/→ keys work on desktop
 - **No auto-advance.**
 - **Every story fits 390×844 with NO inner scroll.** Cut whatever doesn't fit.
-- After story 5, Next goes to the black "Everything we found, fixed for you" screen (the final story; it may scroll).
+- After story 6, Next goes to the black "Everything we found, fixed for you" screen (the final story; it may scroll).
 - Remove the old summary line under the swiper.
 - A small ✕ top-right returns to the reveal.
 - Desktop: the same stories in a centred 430px phone frame.
@@ -53,27 +53,36 @@ Reason 1 in serif, then "8 weak lines", the marked line, the pen note, and "7 mo
 - Each missing row: "Not on your CV yet" + "🔒 Your fix · built from {uses}".
 - End with "The question this will trigger:" + the gap question.
 
-## 6. Story 5: Screening (Tests + ATS on one story)
-```
-SCREENING · 5 OF 5
-Two filters before a human sees you
+## 6. Story 5: Tests (numerical + commercial). Mock: `design/tests-story-mock.html`
+- Kicker "TESTS · 5 OF 6".
+- Heading:
+  - if both tests ≥4 and total ≥9: "You'd likely get through the online tests"
+  - otherwise: "Online tests: the first filter"
+- Subline: "Most firms set these before anyone reads your CV." [RAO to confirm]
+- **Two full-width tiles** (Numerical "Figures, percentages, data", Commercial "Business sense, valuation"). Each has:
+  - the score at 44px in the band colour, "/5" in grey
+  - a 5-segment meter (12px), the band label
+  - "WHERE YOU LOST MARKS" + topic chips (max 2 + "+N more", or a green "None missed")
+- **Bands:**
+  - 0–1 red "Not there yet"
+  - 2 red "Below the line"
+  - 3 amber "Borderline"
+  - 4 amber "Close"
+  - 5 green "Strong"
+- **One message** under the tiles, chosen by the lower score [RAO to approve]:
+  - 0–1 "At this level the online test would likely end your application. It's very fixable with practice."
+  - 2 "You'd likely fall short of the pass mark. A few weeks of regular practice moves this a long way."
+  - 3 "Right on the edge. Real tests are timed, and one slip drops you below the line. Practice is what tips it."
+  - 4 "Nearly there. Under time pressure, scores drop. Practise until this is safe, not lucky."
+  - 5 "Strong. Real tests are longer and timed, so keep practising to hold this under pressure."
+- **Dark upsell box** (not a link): "2,000+ questions, every concept explained" / "Timed tests on your weak topics, with worked answers. In your full review."
+- Remove "Practice needed", "Build speed and accuracy…", "Not good enough yet." and any membership link.
 
-ATS readiness            Online tests
-   LOW                      2/10
- (gauge)               Numerical 1/5 · Commercial 1/5
-✗ 3 of 10 key terms     Where you lost marks:
-✗ No numbers            EV vs equity value · EV/EBITDA · CAGR · +5 more
-◐ Skills are adjectives
-
-Either one can end your application before interview.
-```
-- Two halves side by side (stacked if narrower than 360px). Each has one big verdict on top.
-- ATS: from `atsCheck()`; list failed or partial checks only (max 3).
-  - **Delete the "keyword and file-layout scoring are not enabled" line.**
-  - Until Rao approves `ATS_TERMS`, show only the checks you run, with no disclaimer.
-- Tests: the scores + the missed topics only.
-- **If one passes:** that half goes green ("ATS readiness: OK ✓" / "Tests 8/10 ✓") and the heading becomes "One filter could stop you".
-- **If both pass:** "You'd get through both filters", all green.
+## 6b. Story 6: ATS (on its own)
+- Keep the gauge + big LOW/OK/STRONG.
+- **Delete "Skills-evidence check only; keyword and file-layout scoring are not enabled."**
+- Under the gauge: failed or partial checks only (max 3), from `atsCheck()`; if all pass, "✓ All checks passed".
+- Keep "How we fix this →".
 
 ## 7. Final screen additions
 - Under the £249 block, before Cydney's quote, one small link: **"Not ready yet? Try the tools free →"** → `/explore.html?from=result&id={id}`.
@@ -86,10 +95,11 @@ Dismissable. On phone, it sits above the bottom nav and never covers the content
 
 ## Checks (screenshots at 390×844 for each story)
 - James, IB, Barclays + J.P. Morgan:
-  - 5 stories, none scrolls inside
+  - 6 stories, none scrolls inside
   - the interview video types and marks in ~4s, tap skips
   - no grade anywhere
-  - Screening shows LOW + 2/10 side by side with no "not enabled" text
+  - Tests: both tiles red "Not there yet", chips, the 0–1 message, the upsell box
+  - ATS is story 6 with no "not enabled" text
   - the Barclays answer ends on the concrete line
-- Sophie, Big Four, PwC: competencies all green; Screening shows her real ATS level + tests.
+- Sophie, Big Four, PwC: competencies all green; Tests and ATS show her real results.
 - A free tool page opened after a result shows the return bar.
