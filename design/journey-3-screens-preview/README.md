@@ -31,3 +31,5 @@ Interview example generated with assessmentInterview from teaser experience, wit
 Last screen merges assessment-centre practice and crib sheet to make space for a real Kayyor Rao photo and practitioner-help block: live seminars/Q&A plus a question to a practitioner. No claim a human personally checked this sample. No invented seminar date, extra headshots or included 1:1 session.
 
 free-check-preview.html is the short public review path, identical to james-swipe.html. Clearly labelled preview. It is a fixture design review, NOT a replacement for result-final-design.html and NOT a connected assessment/checkout/email path. Numeric score remains a dash; test marks are labelled earlier live QA inputs. User can inspect the design on phone; production integration and required live PDF regression runs remain outstanding. Known email/Stripe sandbox limitations unchanged.
+
+ATS copy now explains job-description skills/keyword search without claiming a universal ATS pass mark or a performed keyword check. Current Low/OK remains skills_as_claims only.
