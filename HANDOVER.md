@@ -1,3 +1,9 @@
+# Latest — publish member wording and formatting
+
+ATS locked keyword caption now says Members get the missing terms and guidance on where their experience supports them. User explicitly requests all current changes LIVE: CV detailed review sentence, extra firms Unlock with membership, personalised interviewQ&A, uniform competency spacing and plain Tests preparation message. Cachebumpmembers-copy-v16. Verify exact new deployment before live claim.
+
+---
+
 # Latest — uniform competencies and plain Tests message
 
 Competency rows now use uniform7px padding/1.35lineheight, aligned labels, consistent10px section spacing and10x12example box padding. Membership footer follows example at10px instead of auto gap. CUA390x844 Sophie six proven plus one improved example fits704px content704, finaltextbottom697/card755. One actual example only unchanged. Tests user asks preparation warning as plain copy after weak-topics line: Don’t let a lack of preparation hold you back. Removed practitioner quotation and Kayyor20years attribution from Tests box; photo unchanged. Latest copy commits46601a8 etc pushed but not deployed; current live02ec1b0.
