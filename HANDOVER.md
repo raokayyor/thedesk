@@ -1,3 +1,11 @@
+# FINAL PHONE ANNOTATIONS — publish this exact batch
+
+User explicitly says push now. Add real Kayyor photo beside Interview transcription/grading line (no claimed personal review). ATS wording is “Missing evidence” on before-example, dial and summary/final issue. Six-card asset version six-cards2. Loading one-current-check + fixed £50k + fixed shared Cydney + rotating other tips included from preceding50dccd6. Further guard rejects inferred “gave me / sharpened my / ground-level view” and unsupported domestic-depth comparisons in firm drafts. Next: deploy this batch and verify production files + live owned result; do not confuse localhost interview tile annotation with actual live result.
+
+50dccd6 deployment dpl_GChRyE9he3eihPFvhuJpR3eA6oDD was started, but this later annotation batch supersedes it. Prior7feff29 six-card release fully live/API verified. Tests55 aggregate (54 preceding + one loader) with relevant modified suites passed; bundles passed. Need final literal copy/photo checks and live guarded firm regeneration. No actual mail/payment, known Resend/Stripe sandbox unchanged. User wants to assess conversion/number of swipes themselves, do not add further unsolicited redesign.
+
+---
+
 # LATEST — compact loading screen + drafting guard, ready to deploy
 
 User asks one current check instead of whole list; keep £50k degree message and Cydney on ALL routes, rotate the other comments. Implemented CSS visibility of one active check (completion shows last), same real progress/15s minimum/error retry logic; practitioner photo already high; compact permanent degree card + shared approved Cydney quote; insight deck excludes those duplicates and rotates remaining tips/stats. Actual 390x844 browser screenshot visually shows all the requested content together without scrolling (design-preview Close button adds only its own height). Existing local loading preview tab156 open for annotation.
