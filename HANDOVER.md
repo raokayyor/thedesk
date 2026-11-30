@@ -1,3 +1,13 @@
+# PDF FIX — first priority, simple breakdown follows
+
+User explicitly asked to fix PDF reading, then implement simple red-pen breakdown and immediate useful first fix. Shared logicalCvLines reconstructs soft-wrapped bullets, preserving exact legacy source substrings including whitespace. New PDF uploads unwrap only reconstructed paragraphs before receipt/scoring. Separate bullets, role headers (including undated Member), headings and independent action lines remain separate. Full evidence catalogue uses same logical lines. INTERESTS heading no longer masquerades as the quoted interest. Existing saved reports recompute their framework from source with repaired logical lines; no invented text or silent raw-source mutation.
+
+Daniel's original PDF regression now selects a complete bullet rather than "against annual reports." All five original PDFs match unwrapped source selections/order and have repeatable output. Solid own-action/scale evidence with only missing-outcome/number wording receives truthful "Could be sharper" refinement, not red harming claim; task-only claims remain hurting. Frameworkv10, numeric scoring unchanged.46focused PDF/framework/evidence/cache tests pass. Exactquotes verified for every flagged line. Main false-flag regression and preserved role boundary (Sophie netball) covered.
+
+This is phase1 of current authorized work; simple breakdown, visible useful first fix/one fact question, clear instant paid layer and strong/weak pitch are still pending. No Stripe live key/Resend key available; do not change financial credentials or claim delivery works. Next publish PDF fix and live reupload Daniel, then finish simple layout. Previous app33ad096, last docs d3b88f8.
+
+---
+
 # CONVERSION REVIEW — live checkout is still a Stripe sandbox
 
 User asked for candid conversion review, no new design changes authorized yet. Ran fictional Noah PDF through actual390×844UI: aims→upload→10questions(simulated1/5+1/5)→ready screen→loading→29result→reveal→disabled email sheet→job-ready checkout→cancel→Explore→sampleCV. ResultID6fcaee34866fd84a1464236acfb609ecfaf2e21ecbe5defe. Breakdown2856px (~3.4screens excluding reveal),5contextualemailbuttons,71pxpinnedbar. No payment or email submitted.

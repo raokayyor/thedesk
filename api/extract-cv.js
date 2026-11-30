@@ -1,3 +1,4 @@
+import {repairPdfText} from '../lib/cv-logical-lines.mjs';
 import {minimiseCv} from '../lib/cv-data-minimisation.mjs';
 import {recordCvUpload} from '../lib/cv-upload-proof.mjs';
 import formidable from 'formidable';
@@ -14,6 +15,6 @@ export default async function handler(req,res){
  if(fields.consent?.[0]!=='true')throw new Error('Confirm processing consent before uploading.');
  const ext=file.originalFilename?.toLowerCase().split('.').pop();const buffer=await readFile(path);let text;
  if(ext==='txt')text=buffer.toString('utf8');else if(ext==='docx')text=(await mammoth.extractRawText({buffer})).value;else if(ext==='pdf')text=(await extractText(new Uint8Array(buffer),{mergePages:true})).text;else throw new Error('Use PDF, .docx or .txt.');
- text=minimiseCv(text);if(text.length<100)throw new Error('This file has too little readable text. For scanned PDFs, paste your CV text instead.');if(text.length>40000)throw new Error('Your CV is too long. Use a CV under 40,000 characters.');let receipt;try{receipt=await recordCvUpload(req,res,text,ext);}catch{console.error('CV extraction proof unavailable');}return res.json({success:true,text,...(receipt?{receipt}:{})});
+ if(ext==='pdf')text=repairPdfText(text);text=minimiseCv(text);if(text.length<100)throw new Error('This file has too little readable text. For scanned PDFs, paste your CV text instead.');if(text.length>40000)throw new Error('Your CV is too long. Use a CV under 40,000 characters.');let receipt;try{receipt=await recordCvUpload(req,res,text,ext);}catch{console.error('CV extraction proof unavailable');}return res.json({success:true,text,...(receipt?{receipt}:{})});
  }catch(e){console.error('CV extraction failed',{type:e?.name,code:e?.code||null,pdfEngineMissing:/Cannot find module|worker/i.test(String(e?.message||''))});return res.status(400).json({error:/Choose|Confirm|Use PDF|too little|too long/.test(e.message)?e.message:'We could not read this file. Paste your CV text instead.'});}finally{if(path)await unlink(path).catch(()=>{});}
 }
