@@ -1,0 +1,71 @@
+{
+  "sha": "0f0610411d58dddb0bc32c2e5d51e3b0297d2f65",
+  "deployment": "dpl_6K3mJPMm46e4xt1PbtHw8Rekhprg",
+  "url": "https://thedesk.vercel.app",
+  "assets": [
+    {
+      "path": "result-final-design.html",
+      "sha256": "d6092852e0c22e00887c4e232dbaa435cf66592b749f7cd10e2ac0f1fc16e594"
+    },
+    {
+      "path": "result-free.js",
+      "sha256": "8cf52a76be0c2e36f3bb79e3691c540a9c2098ea128a80168a896baf7e5f4df0"
+    },
+    {
+      "path": "result-journey.js",
+      "sha256": "cf79e57e81c71cc59ba7d44eddbeab85c736a5513c2faa1f5e2154592d8c6eef"
+    },
+    {
+      "path": "result-journey.css",
+      "sha256": "6744bbbee0fa1e1fd9894bd9197b9d7ec7399b4840431935b6bca46208f62e67"
+    },
+    {
+      "path": "assessment.html",
+      "sha256": "cc8784308539a53c2bcad05ddc5426dc36eadb622f8c2f9c48cc2ab2aefe9e4c"
+    },
+    {
+      "path": "assessment-targets.js",
+      "sha256": "2ea5826e0f734b2f7ba5fa897a569fd739d7f4b3fc28fa6398dc1fee41453520"
+    },
+    {
+      "path": "assessment-submit.js",
+      "sha256": "69ebdfff1caeb97b1cdbfadc2cb65a4f2b557280ba9c46d423f53c7d8e5195c2"
+    },
+    {
+      "path": "assessment-loading.js",
+      "sha256": "1332fca698dbacca66b9c3026cdedc054fb6613c054dbf39aec315fef3e21f72"
+    },
+    {
+      "path": "loading-insights.js",
+      "sha256": "be4ebb1f123c874d84fddef26c6575a09bba2af92e7abaf5ae286fbe27728e6e"
+    },
+    {
+      "path": "assets/interview-practice-person.webp",
+      "sha256": "1da0f47522aeaab44a977f1ba372ab527cd041f4fea2dc1eb5af1cc385794928"
+    },
+    {
+      "path": "data/home-practitioners.mjs",
+      "sha256": "44a8c9a09552f80c87877d33c1abc8dfc6b1c109efbd5b0d4656b63476d58bde"
+    },
+    {
+      "path": "assets/practitioner-firms/ubs.svg",
+      "sha256": "d9ed3b477eef54126d1a39867b1528eb6a4c2e9bbdf6bb98d83ba9bda49fb0ec"
+    },
+    {
+      "path": "assets/practitioner-firms/commerzbank.svg",
+      "sha256": "af35a5604f2acec059daa754d6e55ab9dde91a4a46cfb001ce147d083d3906e3"
+    },
+    {
+      "path": "assets/practitioner-firms/bgc-mark.svg",
+      "sha256": "5a8381c7497121adc8f6d35f4387b50cd671306b946563f0afa820b9d7ad28c9"
+    },
+    {
+      "path": "assets/practitioner-firms/knight.svg",
+      "sha256": "d7abebc5015d85794ce8396bf61517a13edc7896fe60682818f38bd6e651d5cb"
+    },
+    {
+      "path": "assets/practitioner-firms/stifel.svg",
+      "sha256": "fd19d44568385773611c504518252c1efdfb148d1e4f2d7a706024ee5437c90c"
+    }
+  ]
+}

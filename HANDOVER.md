@@ -1,3 +1,9 @@
+# LIVE — CV practitioner career strip verified
+
+0f0610411d58dddb0bc32c2e5d51e3b0297d2f65 READY dpl_6K3mJPMm46e4xt1PbtHw8Rekhprg; mainaliashttps://thedesk.vercel.appand16assetsbyteverifiedincludingnewclientprofileimportandall5logoSVGs. docs/verification/career-logos-30nov/release.json. Userlatestrequestfulfilled: Kayyorname,20+yearsacross,actualprofilefirmlogosUBS/Commerzbank/AurelBGC/Knight/StifelontheCVnote. Actual390phoneall5imagesloaded,704client=704content,noinnerscroll;cv-career-logos.jpg.24relevanttestsandallAPI/modulebundlespassed. Allprecedingmembership/keywords/interviews/quotefixesremainlive. Thisisdocs-onlyhandoverfollowup,noredeployneeded. Preserveuntrackedabandonedfiles. No auth/mail/paychanges.
+
+---
+
 # Latest — Kayyor career logos on CV note
 
 User asks aftername20yearsandlogoswhereworked. CVpractitionernote now KayyorRao /20+yearsacross/5logos from existing data/home-practitioners.mjs Kayyorprofile ONLY: UBS,Commerzbank,AurelBGC,Knight,Stifel. Not20yearsateachfirm, no logosofotherpractitioners. Importedexistingprofile+logoassets, no newexternalassets/claims. Actual390UIall5load, cardclientHeight=scrollHeight704, screenshotcv-career-logos.jpg. Relevant24tests pass, finalbundle/whitespacechecknext. PreviousLIVE016bb617 READY dpl_DdDv5p3cBVPKUror58wTb1ySYjME; this batchnewdeploymentmustverifyexactrevision+newimportand5logoassets. Restoflatestflowunchanged. Newhandover/commit/push required.
