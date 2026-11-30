@@ -33,3 +33,5 @@ Last screen merges assessment-centre practice and crib sheet to make space for a
 free-check-preview.html is the short public review path, identical to james-swipe.html. Clearly labelled preview. It is a fixture design review, NOT a replacement for result-final-design.html and NOT a connected assessment/checkout/email path. Numeric score remains a dash; test marks are labelled earlier live QA inputs. User can inspect the design on phone; production integration and required live PDF regression runs remain outstanding. Known email/Stripe sandbox limitations unchanged.
 
 ATS copy now explains job-description skills/keyword search without claiming a universal ATS pass mark or a performed keyword check. Current Low/OK remains skills_as_claims only.
+
+ATS example update: James shows exact framework skills quote and a factual Excel rewrite grounded in his data-entry bullet and employer. Missing outcomes not invented. Hannah has amber task gaps, Sophie passes and gets no invented fault. One-example/full-review copy leaves further value without inventing additional failed checks. Measured James ATS content fits500pxcard.

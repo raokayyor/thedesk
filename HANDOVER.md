@@ -1,3 +1,5 @@
+LATEST ATS DEMONSTRATION: user requested actual CV highlight + one improved version + more value behind paid. James exact frameworkskillsquote -> 'Excel: data entry for client accounts at Patel & Co Accountants.' backed by actualCVbullet/employer. No fabricatedkeywordscore. Hannahmissingfactsamber; Sophieskillspassnoinventedfault. Firstdeploymentdpl_6epuyxTCWUwJxx6BdgTLjAS2pY26 was started for d8c9f23; mustdeployTHIS latercommitandverifybeforefinalreadyclaim. 390x844proof and500pxATS cardfitchecked. All3sourceprivacy/5card/JSchecks pass.
+
 LATEST STEERING: user requested ATS keyword explanation. Added guarded copy on job-description keyword search, truthful experience, no universal pass mark. Status still skills-only; no unapproved route-term scoring. Deploy this later commit together with5ec8291 review page.
 
 # PUBLISH REVIEW PAGE — five full-width cards + practitioner help
