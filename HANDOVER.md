@@ -1,3 +1,13 @@
+# Latest — Interviews source evidence, stronger test status, ATS practitioner/preview
+
+User request: heading Firstname, your interviews (plural); highlight actual work-experience line and ask a stable bespoke-sounding work question, HireVue on preview. New workExperienceInterview picks teaser if real internship/experience with role, else first real work line in source order; question always At{actualemployer}, what did you personally do, and what changed as a result? No model variability. No-work fallback generic responsibility question, no invented role. Explicitly visible quote allowlisted at public boundary; other findings remain hidden. Label HireVue-style practice (no affiliation/actualproduct claim). No score.
+
+Tests Practice needed31px red, extra stakes line low score can end application before interview. Both scores must5/5 for positive status (4+5stillpractice), per-score0–5advice retained, no fake1%passstat. ATS adds actual Kayyor photo/comment using rolekeywords onlywhere experience supports. Five blurred keyword-review PLACEHOLDERS, NOT five confirmedmissingterms; ATS_TERMS approval still absent. User told no confirmedmissing count whilecheckoff. Existing skillscheck/dial unchanged, duplicate verdict description omitted whenfailedcheckalreadyexplains. Removed enough duplicate spacing to keepone screen.
+
+Local390x844 revisedInterview/Tests/ATS eachclientHeight=scrollHeight704, BackNextfit. Screenshots docs/verification/card-polish-30nov are localfixtureproof.67focusedchecks passed beforefinalpreview-only edit; rerun relevant/build beforepublishing. LastLIVE a795658 READY dpl_9RVQkpSxUrBwibnsVdNmEccuAtU5 (priorloaderquote removed). This batch requiresnewREADY exactassets. No desktopredesign, no payment/mail. Handover updated and implementationSHA follows inGit.
+
+---
+
 # VERIFIED LIVE — final Stories, Back/Next, orange identity, no loader quote
 
 Production a7956588360aa3b2c55fefdf7ca119e73bef23b8 READY as dpl_9RVQkpSxUrBwibnsVdNmEccuAtU5, main alias https://thedesk.vercel.app and10exact assets verified. docs/verification/stories-phone-30nov/release.json. Includes all preceding Stories/Back/name changes and removes Cydney ONLY from loader. Browser local390 proof: explicit Back application→CV, finalBack→ATS, Close→reveal, orange identity above score, swipe+keys+labels+editedanswerNext work; desktop430frame verified. Latest screenshots reveal-name.jpg/back-next.jpg. No further UI changes requested outstanding.
