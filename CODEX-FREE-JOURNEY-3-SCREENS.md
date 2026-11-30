@@ -1,7 +1,7 @@
 # Codex: free result = 3 screens (fear → proof → fix) + new CV framework
 
 This replaces the current long result page (result-final-design.html + result-free.js) and the earlier CODEX-FREE-RESULT-CONVERT.md.
-Phone first (390px). Mock: `design/journey-3-screens.html` on branch `claude/assessment-test`.
+Phone first (390px). Mocks: `design/journey-3-screens.html` (screens 1 and 3) and `design/holding-back-swipe.html` (screen 2) on branch `claude/assessment-test`.
 
 ## 0. Pull these from branch `claude/assessment-test` first
 - `lib/cv-fault-framework.mjs`: replace yours with this one. Use its output for EVERYTHING on the result page. No other code may pick lines, reasons or firms.
@@ -35,26 +35,35 @@ I picked Barclays + J.P. Morgan and the result said Goldman Sachs. Find where Go
 - One button: **Show me why** (scrolls to screen 2).
 - No £89 on this screen.
 
-## 3. Screen 2: the proof (light)
-- Kicker: "Your CV, as a screener reads it"
-- H2: `headings.line`
-- A white "CV paper" card:
-  - `teaserLine.label` in small grey
-  - `teaserLine.text` underlined in red
-  - `teaserLine.why` in the handwritten font (Caveat), red
-  - then the next 2 flagged lines **blurred**: placeholder text of similar length, never the real text in the HTML
-- "{L−1} more lines on your CV have a problem like this." (strong: "{L−1} more lines could do more for you.") Hide this line if L−1 = 0.
-- Kicker `headings.reasons`, then reason 1 in full, reasons 2–3 blurred (placeholder text).
-- One button: **How do I fix it?** (scrolls to screen 3).
-- Nothing else on this screen: no chips, no emoji, no badges.
+## 3. Screen 2: "{N} things holding you back" (swipe cards, light)
+- Kicker: `{first name} · {route}`. H2: "{N} things holding you back", where N = number of red cards. Strong CVs can be 2 or 3.
+- A horizontal swipe of 4 cards. Use CSS scroll-snap, no library. Each card is about 85% of the width, so **the next card always peeks in from the right**. Dots underneath, and "1 of 4" on each card.
+- **Order: Lines, Applications, Tests, ATS.** The two strongest go first, because fewer people reach cards 3 and 4.
+- **Under the swiper, a one-line summary of all 4 so nothing is fully hidden:** `9 weak lines · 'Why Barclays?' not ready · Tests 5/10 · ATS low` (each item tappable; tapping jumps to its card).
+- First visit only: the swiper nudges left about 40px and back once after 1s, so students see it moves.
+- Cards. Each has a label, a big status (red = problem, green = ready) and one line of evidence. Nothing else.
+  1. **Your CV lines.** Status: `{L} weak` (strong mode: `{L} to sharpen`).
+     - Show `teaserLine.text` underlined in red, with `teaserLine.why` in Caveat.
+     - Then 2 blurred placeholder lines.
+     - Then "{L−1} more lines like this →".
+  2. **Applications.** One row per picked firm, max 3.
+     - If the firm is NOT on the CV (the `firm_fit` check): red "Not ready", with `"Why {Firm}?" Nothing on your CV gives you an answer yet.`
+     - If the firm IS on the CV: green "Ready", with `Your CV gives you something to say about {Firm}.`
+     - The first firm is shown in full; the others are blurred.
+     - If no firms were picked: "Pick your firms to check this", linking back to the firm step.
+  3. **Online tests.** Status `{n+c}/10` (amber if 5–7, red if ≤4, green if ≥8). Line: "Numbers {n}/5 · Commercial {c}/5. Most {screener} test both in the first round."
+  4. **ATS screening.** Status from the real ATS checks only (never a fixed "Low"). Evidence line = the check that failed, e.g. "Your skills say 'team player' and 'hard working'. Screening software looks for the skills {screener} list, and finds few." **Until Rao signs off the key-term lists, base this card only on the skills_as_claims check;** if that passes, show green "OK".
+- Button under the swiper: **Fix all {N}** (scrolls to screen 3). No price on this screen.
+- Track: the furthest card each student reaches, and taps on "Fix all". We'll compare against a scroll version later.
 
 ## 4. Screen 3: the ask (black)
 - Kicker "Your CV, fixed". H2 "Everything we found, fixed for you."
-- A tally, one row each: a big number, then a bold label, then a green "→ fix" line. Only show a row if its number > 0:
-  - {L} lines that undersell you → rewritten with your own facts
-  - 3 reasons you'd be screened out → each one fixed on your CV (strong mode: "3 things holding you back")
-  - {W} test questions you got wrong → 2,000+ questions on those topics (W = 10 − numerical − commercial)
-  - 1 interview question your CV will trigger → your answer built from {employer of teaserLine}
+- A tally mirroring the red cards from screen 2 (same order, red cards only), one row each: a big number or status, a bold label, then a green "→ fix" line:
+  - {L} weak lines → rewritten with your own facts
+  - 'Why {Firm}?' not ready → your answers drafted for {firms}
+  - {W} test questions wrong → 2,000+ questions on those topics (W = 10 − numerical − commercial)
+  - ATS low → every ATS issue fixed
+- Then one extra row, always: "3 reasons you'd be screened out → each one fixed" (strong mode: "3 things holding you back"). Reason 1's text is shown under it in small grey.
 - Button **Get it all fixed · £89**, then "For the year. One payment, no auto-renewal."
 - Link "See a sample fixed report first" (Amelia's sample, as now).
 - Cydney's quote: small, under the link, exact signed-off wording. Don't change it.
@@ -75,7 +84,8 @@ Run these through the live flow and screenshot each screen at 390px:
    - no "Goldman" anywhere
    - teaser "Helped with bookkeeping…" labelled "Summer Intern · Patel & Co Accountants"
    - reason 1 "Your internship reads like a list of chores…"
-2. **Sophie**, Big Four, PwC: strong mode, "Your best line, and how to make it land harder.", no "stops halfway".
+2. **Sophie**, Big Four, PwC: strong mode, fewer than 4 red cards, the ATS and tests cards follow her real results, no "stops halfway".
+   **Priya**, IB, Goldman Sachs: the Applications card shows green "Ready" for Goldman Sachs.
 3. **Hannah**, Consulting, Deloitte: no "banks", no "markets or deals", no "want finance".
 4. Same CV, answers and firms twice: same result id, same screens.
 5. No firms picked: no firm name anywhere.
