@@ -1,3 +1,9 @@
+# LIVE — interview illustration, fourth application point, competency statuses
+
+Implementationc3d58fd29d8600566163a3fe0cd1364cdde02aa2 READY dpl_XeeUh79pJb5u5kFnxUnDWipVWHcs onmainhttps://thedesk.vercel.app.11publicassets exactrevisionverified; manifestdocs/verification/application-four-30nov/release.json. Includes fourthMakeityoursprompt, redinterviewpennote, fullyrounded14pxnonshrinkingwhitebox, staticillustratedpractice3/10→8/10(userclarifiedNOTstudentassessment), largerMemberQ&Aline, competencyMissing·noevidence, perweakrowLow·evidencebutweak, separatedlockedmemberfooter. Current33tests pass; CUA390Interview704/704andApplications704/704 proofimages. No rawlockedanswers. Grades are illustration, actualassessmentunchanged. Prior0d4569blive superseded.
+
+---
+
 # Latest — competency status beside evidence
 
 Missing heading now Missing · no evidence. Removed separate Lowgroupheading; Low · evidence, but weak displayed in each weak row evidence column above blurred placeholder. No private source exposed. Membershipfooter now 🔒Membersgetcompetencyfixes with20pxmargin/12pxpadding/topborder. Pending prior50dadaa productionbuild superseded by latest.
