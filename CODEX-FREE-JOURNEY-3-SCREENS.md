@@ -56,6 +56,34 @@ I picked Barclays + J.P. Morgan and the result said Goldman Sachs. Find where Go
 - Button under the swiper: **Fix all {N}** (scrolls to screen 3). No price on this screen.
 - Track: the furthest card each student reaches, and taps on "Fix all". We'll compare against a scroll version later.
 
+## 3b. Applications card: one free "Why {Firm}?" answer, rewritten (mock: `design/why-firm-card.html`)
+This is the one thing we give away in full. It shows the quality of the £89.
+- On the Applications card, for the **first picked firm that has data in `data/why-firm.mjs`** (barclays, rothschild, gs, jpm, ms, lazard, evercore, hsbc, citi, blackrock, ey):
+  - "Not ready" + `"Why {Firm}?"` + "Write what you'd say now, in a sentence or two. We'll rewrite it using your CV and what {Firm} actually listens for."
+  - A textarea (8–600 chars) and the button **Fix my answer**.
+  - A link under it, "No idea what to say? Build it from my CV", sends an empty answer and drafts from the CV only.
+- The result replaces the card's content:
+  - **Yours**: their words, struck through in red. Skip this if they used "Build it from my CV".
+  - **Rewritten**: in full, not blurred, max 90 words.
+  - Then the firm's `tip` in a dark box headed "What they're really asking:".
+  - The "Fix all" button under the swiper becomes "Fix all {N} · {other firms} answer included" when other firms were picked.
+- If no picked firm has data: no rewrite on the card. Show the "Not ready" line only, with "Your answer for {Firm} is in your full review." Never write firm facts we don't have.
+- **New endpoint `api/why-firm-rewrite.js`**, a copy of `api/result-rewrite.js` (same owner check, sameOrigin, `useQuota('whyfirm:'+id, 3)`, Haiku, temperature 0.2, tool schema `{answer, why}`). Prompt inputs:
+  - the firm's `angle`, `listen`, `hooks[].fact` and `hooks[].link`, `avoid` + `GENERIC_AVOID` and `WHY_FIRM_STRUCTURE`
+  - the student's CV text (the internship/experience/positions lines from `parseCv`)
+  - their answer
+  - Rules:
+    - Firm facts only from `hooks[].fact`. Skip any hook that says "Know a recent result" (it needs a current fact we don't hold).
+    - Student facts only from the CV lines or their answer.
+    - Follow the 4-part structure, British English, first person, no phrase from the avoid lists.
+- **Validator, run before returning** (on failure retry once, then show "That didn't work. Try again."):
+  - no phrase from `avoid`/`GENERIC_AVOID`
+  - every number in the output appears in the CV or the answer
+  - every capitalised name in the output (other than the firm, I, and UK/US) appears in the CV, the answer or the hooks
+  - ≤ 90 words
+- Save the result on the record (`whyFirm: {firm, yours, rewritten}`), so a reload shows it and the email includes it.
+- **Check:** James, IB, Barclays. Type "Barclays is a great British bank with global reach and I've always wanted to work in banking." The rewrite must mention Patel & Co, use only Barclays hook facts, and contain none of "great British bank" / "global reach" / "always wanted".
+
 ## 4. Screen 3: the ask (black)
 - Kicker "Your CV, fixed". H2 "Everything we found, fixed for you."
 - A tally mirroring the red cards from screen 2 (same order, red cards only), one row each: a big number or status, a bold label, then a green "→ fix" line:

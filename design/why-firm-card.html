@@ -1,0 +1,100 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/x" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#cfc8bb;font-family:Figtree,sans-serif;padding:30px;width:880px}
+.row{display:flex;gap:26px}
+.col{width:390px}
+.cap{font-size:15px;font-weight:600;color:#3b372f;margin:0 0 10px 4px}
+.cap span{font-weight:400;color:#5d574d}
+.ph{width:390px;height:844px;overflow:hidden;border-radius:28px;position:relative;box-shadow:0 8px 30px rgba(0,0,0,.18)}
+.light{background:#f6f2ea;color:#1d1b18}
+.dark{background:#16140f;color:#f6f2ea}
+.pad{padding:54px 24px 24px}
+.kick{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:#8a8273}
+.dark .kick{color:#a79f90}
+.serif{font-family:'EB Garamond',serif}
+.score{font-family:'EB Garamond',serif;font-size:120px;line-height:1;font-weight:600;margin:120px 0 0}
+.score small{font-size:34px;color:#a79f90}
+.verdict{font-family:'EB Garamond',serif;font-size:34px;line-height:1.12;font-weight:600;margin:18px 0 16px}
+.sub{font-size:16px;color:#d9d2c4;line-height:1.5}
+.btn{display:block;text-align:center;font-weight:600;font-size:17px;border-radius:10px;padding:16px}
+.btn.l{background:#f6f2ea;color:#16140f}
+.btn.d{background:#16140f;color:#f6f2ea}
+.bottom{position:absolute;left:24px;right:24px;bottom:34px}
+h2{font-family:'EB Garamond',serif;font-weight:600;font-size:29px;line-height:1.12;margin:6px 0 14px}
+.paper{background:#fff;border:1px solid #e6dfd2;border-radius:4px;padding:16px 16px 6px;margin:14px 0 8px}
+.role{font-size:12.5px;color:#8a8273;margin-bottom:7px}
+.line{font-size:15px;line-height:1.45;margin:0 0 9px;padding-left:13px;position:relative}
+.line:before{content:'•';position:absolute;left:0;color:#8a8273}
+.bad{text-decoration:underline;text-decoration-color:#c2412d;text-decoration-thickness:2px;text-underline-offset:4px}
+.pen{font-family:Caveat,cursive;color:#c2412d;font-size:21px;line-height:1.12;margin:-1px 0 11px 13px}
+.blur{filter:blur(4.5px);color:#555}
+.count{font-size:14px;color:#5d574d;margin:4px 0 20px}
+ol{list-style:none;margin-top:10px}
+ol li{padding-left:26px;position:relative;margin-bottom:11px;font-size:15.5px;line-height:1.45}
+ol li b{position:absolute;left:0;top:-3px;font-family:'EB Garamond',serif;font-size:22px;color:#c2412d}
+.tally{margin:16px 0 18px;border-top:1px solid #332f27}
+.t{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #332f27}
+.n{font-family:'EB Garamond',serif;font-size:30px;font-weight:600;line-height:1;min-width:44px;color:#e8775f}
+.t div{font-size:14.5px;line-height:1.35;color:#d9d2c4}
+.t div b{color:#f6f2ea;font-weight:600;display:block;font-size:15px}
+.t div i{font-style:normal;color:#9fd3a8}
+.fine{font-size:12.5px;color:#a79f90;text-align:center;margin-top:9px}
+.link{display:block;text-align:center;color:#f6f2ea;font-size:15px;text-decoration:underline;margin-top:13px}
+.down{border-top:1px solid #332f27;margin-top:18px;padding-top:14px;font-size:13.5px;color:#a79f90;text-align:center}
+.down u{color:#d9d2c4}
+.tiny{font-size:13px;color:#a79f90;margin-top:12px;text-align:center}
+</style><style>
+.card{background:#fff;border:1px solid #e6dfd2;border-radius:10px;padding:13px 14px;margin-bottom:10px}
+.ch{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+.k{font-size:12px;letter-spacing:.07em;text-transform:uppercase;font-weight:600;color:#8a8273}
+.st{font-family:'EB Garamond',serif;font-weight:600;font-size:21px}
+.st.r{color:#c2412d}.st.a{color:#b26a12}
+.ev{font-size:14.5px;line-height:1.42;margin-bottom:3px}
+.dots{display:flex;gap:6px;justify-content:center;margin:12px 0}
+.dots i{width:7px;height:7px;border-radius:50%;background:#d3cbbd}.dots i.on{background:#16140f}
+.big{background:#fff;border:1px solid #e6dfd2;border-radius:14px;padding:20px 18px;height:470px;position:relative}
+.big .st{font-size:46px;display:block;margin:6px 0 10px}
+.peek{position:absolute;right:-300px;top:0;width:290px;height:470px;background:#fff;border:1px solid #e6dfd2;border-radius:14px}
+</style><style>
+.sheet{background:#fff;border:1px solid #e6dfd2;border-radius:14px;padding:18px}
+.q{font-family:'EB Garamond',serif;font-weight:600;font-size:24px;line-height:1.15;margin:4px 0 8px}
+.ask{font-size:14px;color:#5d574d;margin-bottom:10px;line-height:1.4}
+textarea{width:100%;height:110px;font:inherit;font-size:15px;border:1px solid #d8d0c1;border-radius:8px;padding:10px;background:#fbf9f5;resize:none}
+.alt{display:block;text-align:center;font-size:14px;color:#5d574d;text-decoration:underline;margin-top:12px}
+.lbl{font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;font-weight:600;margin:12px 0 5px}
+.yours{font-size:14.5px;line-height:1.45;color:#8a8273;text-decoration:line-through;text-decoration-color:#c2412d}
+.fixed{font-size:15px;line-height:1.5;background:#eef6ef;border-left:3px solid #3f8a4f;padding:10px 12px;border-radius:4px}
+.tip{background:#16140f;color:#f6f2ea;border-radius:10px;padding:12px 14px;font-size:14px;line-height:1.4;margin-top:12px}
+.tip b{color:#e8775f}
+</style></head><body><div class="row">
+<div class="col"><div class="cap">Card 2 · Applications <span>(tap "Fix my answer")</span></div>
+<div class="ph light"><div class="pad" style="padding-top:40px">
+ <div class="kick">2 of 4 · Applications</div>
+ <div class="sheet" style="margin-top:12px">
+  <div class="st r" style="font-size:30px">Not ready</div>
+  <div class="q">"Why Barclays?"</div>
+  <div class="ask">Write what you'd say now, in a sentence or two. We'll rewrite it using your CV and what Barclays actually listens for.</div>
+  <textarea>Barclays is a great British bank with global reach and I've always wanted to work in banking.</textarea>
+  <span class="btn d" style="margin-top:12px">Fix my answer</span>
+  <span class="alt">No idea what to say? Build it from my CV</span>
+ </div>
+ <div class="dots"><i></i><i class="on"></i><i></i><i></i></div>
+</div></div></div>
+
+<div class="col"><div class="cap">After <span>(theirs vs rewritten, in full)</span></div>
+<div class="ph light"><div class="pad" style="padding-top:40px">
+ <div class="kick">2 of 4 · Applications</div>
+ <div class="sheet" style="margin-top:12px">
+  <div class="q">"Why Barclays?"</div>
+  <div class="lbl" style="color:#c2412d">Yours</div>
+  <div class="yours">Barclays is a great British bank with global reach and I've always wanted to work in banking.</div>
+  <div class="lbl" style="color:#3f8a4f">Rewritten</div>
+  <div class="fixed">Barclays keeps UK corporate banking, a private bank and an investment bank under one roof. That matters to me because my internship at Patel &amp; Co was with small UK businesses, and I want to work with companies like that as they grow, not only on one-off deals. I'd bring the care with client numbers I built entering their accounts in Excel.</div>
+  <div class="tip"><b>What they're really asking:</b> why a UK bank with international reach, not a US bank. Answer that before they ask it.</div>
+ </div>
+ <div class="dots"><i></i><i class="on"></i><i></i><i></i></div>
+ <div class="bottom"><span class="btn d">Fix all 4 · J.P. Morgan answer included</span></div>
+</div></div></div>
+</div></body></html>
