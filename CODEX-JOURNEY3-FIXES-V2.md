@@ -126,3 +126,27 @@ Checks:
 - James: "0 proven · 5 hidden · 1 missing", Leadership first, no real hidden lines in the page source.
 - Hannah (consulting): "0 proven · 3 hidden · 3 missing".
 - Sophie: all 6 proven, with her half-marathon as Drive and her newsletter as Communication.
+
+## C. ATS card: one big verdict word (from `atsCheck(cvText, {route})`)
+```
+ATS SCREENING · 5 OF 5
+ATS readiness
+WEAK                      ← huge, serif, red (WEAK) / amber (OK) / green (STRONG)
+Software may rank you below applicants with weaker experience.
+
+✗ Key terms        3 of 10 matched
+✗ Numbers          None of your experience lines has a number
+◐ Hard skills      Adjectives software ignores
+✓ Section headings ✓ Email ✓ Dates
+
+🔒 Your 7 missing key terms and where to add them
+```
+- `atsCheck()` returns `{ level:'WEAK'|'OK'|'STRONG', score, line, checks[{label,status,detail}], topIssue, missingTerms, matched, termsTotal }`.
+- **Never "PASS" or "FAIL".** We can't know a firm's ATS settings. The word is readiness, from our 6 checks.
+- Failed or partial checks: one row each with `detail`. Passed checks go on one line of ticks.
+- `missingTerms` are **locked** (the count is shown, never the words, on the free page).
+- Remove the current "ONE CLEARER VERSION" block from this card. The line fixes live on card 1.
+- Summary line and screen 3 tally: "ATS: WEAK" (or OK / STRONG; skip the tally row if STRONG).
+- Rao still has to approve `ATS_TERMS` (10 per route) before launch. They're marked [RAO] in the file.
+
+Checks: James WEAK (35), Tom WEAK, Hannah (consulting) WEAK, Amelia OK, Sophie (Big Four) OK.

@@ -139,3 +139,8 @@ console.log('strong-CV, route and PDF tests pass');
   assert.ok(!j.rows.some(r=>/showcase|leverage|passionate/i.test(r.howTo)),'no AI-speak');
   const s=competencyFixes(CVS.sophie); const lines=s.rows.filter(r=>r.status==='shown').map(r=>r.evidence); assert.ok(new Set(lines).size>=4,'shown evidence uses different lines where possible'); assert.equal(s.shown,6,'Sophie: half-marathon = drive, newsletter = communication');
   console.log('competency fix tests pass'); }
+{ const { atsCheck } = await import('../lib/cv-fault-framework.mjs'); const fs2=await import('node:fs');
+  const r={ james:atsCheck(pdfJ,{route:'Investment banking'}), tom:atsCheck(CVS.none,{route:'Investment banking'}), sophie:atsCheck(fs2.readFileSync(new URL('./fixtures/pdf-sophie.txt',import.meta.url),'utf8'),{route:'Big Four'}), amelia:atsCheck(CVS.amelia,{route:'Investment banking'}), hannah:atsCheck(fs2.readFileSync(new URL('./fixtures/pdf-hannah.txt',import.meta.url),'utf8'),{route:'Consulting'}) };
+  for (const [k,v] of Object.entries(r)) console.log('ATS', k, v.level, v.score, '|', v.topIssue);
+  assert.equal(r.james.level,'WEAK'); assert.equal(r.tom.level,'WEAK'); assert.notEqual(r.sophie.level,'WEAK');
+  console.log('ats tests pass'); }
