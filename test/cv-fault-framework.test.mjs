@@ -109,3 +109,20 @@ const ir = runFramework(interestsOnly,{firm:'Barclays'}); assert.ok(ir.reasons[0
 assert.ok(!/Audit Intern/.test(runFramework(CVS.sophie).teaserLine.role||''), 'society line not labelled as a job');
 for (const [k,cv] of Object.entries(CVS)) { const fl=runFramework(cv).flaggedLines; assert.ok(fl.length>=3, k+' has at least 3 lines (got '+fl.length+')'); console.log(k, fl.map(l=>'['+l.tier+'] '+l.text.slice(0,50)+' -> '+l.why)); }
 console.log('sections + test gap tests pass');
+// Strong CVs: never told their work "stops halfway" when it doesn't; always 3 TRUE reasons; route-correct wording.
+for (const k of ['strong','sophie']) { const r=runFramework(CVS[k],{route:'Investment banking',firms:['Goldman Sachs']}); assert.equal(r.mode,'strong',k+' is strong'); assert.equal(r.reasons.length,3,k+' 3 reasons'); }
+assert.ok(!runFramework(CVS.strong,{firms:['Goldman Sachs']}).reasons.some(r=>r.id==='firm_fit'),'firm already on CV -> no firm_fit');
+assert.ok(runFramework(CVS.james,{firms:['Barclays','J.P. Morgan']}).firms.join()==='Barclays,J.P. Morgan','firms passed through, never defaulted');
+// PDF-extracted text (real pdf-parse output): wrapped bullets, glued dates, contact lines, labelled lines
+import fs from 'node:fs';
+const pdfJ=fs.readFileSync(new URL('./fixtures/pdf-james.txt',import.meta.url),'utf8');
+const pj=runFramework(pdfJ,{route:'Investment banking',firms:['Barclays']});
+assert.equal(pj.teaserLine.label,'Summer Intern · Patel & Co Accountants','glued date stripped from role'); assert.equal(pj.reasons[0].id,'internship_tasks_only');
+assert.ok(pj.teaserLine.text.endsWith('retail and hospitality'),'wrapped bullet joined');
+const pc=(await import('../lib/cv-fault-framework.mjs')).parseCv(pdfJ); assert.ok(!pc.lines.some(l=>/@|07700|Page 1|Languages/.test(l.text)),'contact, page number and languages never judged');
+const ph=runFramework(fs.readFileSync(new URL('./fixtures/pdf-hannah.txt',import.meta.url),'utf8'),{route:'Consulting',firms:['Deloitte']});
+assert.ok(!ph.reasons.some(r=>/markets or deals|want finance|Banks/.test(r.text)),'consulting gets consulting reasons');
+assert.ok(!ph.flaggedLines.some(l=>/References|IT:/.test(l.text)),'no junk lines');
+const ps=runFramework(fs.readFileSync(new URL('./fixtures/pdf-sophie.txt',import.meta.url),'utf8'),{route:'Big Four',firms:['PwC']});
+assert.equal(ps.mode,'strong'); assert.ok(!ps.flaggedLines.some(l=>l.text.includes('netball') && /Treasurer/.test(l.label)),'standalone line not under previous role');
+console.log('strong-CV, route and PDF tests pass');
