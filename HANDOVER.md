@@ -1,3 +1,9 @@
+# LATEST STEERING — job-ready CTA and explore link
+
+User renamed the fix-all button to "Get me job ready · £89 for the year" and requested "See a sample full report and tools →" directly underneath. Public /my.html?explore=1 is the destination (not a resurrected free-account tier). Same secondary/primary offer states and source attribution retained. This commit follows4939691 (not deployed yet); publish both in the same next production deployment.
+
+---
+
 # START HERE — firm cache identity + CV-first reason, 30 November
 
 User's10:37fixes: result assessmentFingerprint now includes all ordered targetFirms (canonical names, max3, explicit[]overrides stale legacy targetFirm), route already included.0/1/3selections produce separate saved result IDs; identical repeats reuse only their matching result. Numeric evidence-only cache intentionally remains separate from identity: same CV can reuse validated numeric marks without reusing another result's profile/ID. This avoids needless rescoring and preserves frozen numeric scores.
