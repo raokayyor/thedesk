@@ -1,0 +1,71 @@
+{
+  "sha": "07fbd91d0d3d7b0fe43bcdff0fa533e21f3c65a4",
+  "deployment": "dpl_HVH9gEY1CNYK1JjTha221pSx1BaX",
+  "url": "https://thedesk.vercel.app",
+  "assets": [
+    {
+      "path": "result-final-design.html",
+      "sha256": "e428b6769d85a0a681c05a0e024a00d9769e088b6afdf2befa7462d62b95e4c3"
+    },
+    {
+      "path": "result-free.js",
+      "sha256": "254a688ecf0e7ef0ce8cbd586fc1d318af9cb096a717fbf10ba79649592d4699"
+    },
+    {
+      "path": "result-journey.js",
+      "sha256": "8dc7791e96b51be68737f8121efe052f08cec51ed9f831f32d9cea8d21dffe08"
+    },
+    {
+      "path": "result-journey.css",
+      "sha256": "b2482ba69ef1925a4ce7217bafc77fd4d1f52fbad5eabdb78a7fb2002f6334bd"
+    },
+    {
+      "path": "assessment.html",
+      "sha256": "e2f2b68d24f8b630ed6e4c7aa0a543eafdc0042308ec9acdcc729d94925f880e"
+    },
+    {
+      "path": "assessment-targets.js",
+      "sha256": "2ea5826e0f734b2f7ba5fa897a569fd739d7f4b3fc28fa6398dc1fee41453520"
+    },
+    {
+      "path": "assessment-submit.js",
+      "sha256": "69ebdfff1caeb97b1cdbfadc2cb65a4f2b557280ba9c46d423f53c7d8e5195c2"
+    },
+    {
+      "path": "assessment-loading.js",
+      "sha256": "a2aeb57f41d6147a814d64fa5beba0e4eb73e7afb666cf58b051c985aef7a466"
+    },
+    {
+      "path": "loading-insights.js",
+      "sha256": "be4ebb1f123c874d84fddef26c6575a09bba2af92e7abaf5ae286fbe27728e6e"
+    },
+    {
+      "path": "assets/interview-practice-person.webp",
+      "sha256": "1da0f47522aeaab44a977f1ba372ab527cd041f4fea2dc1eb5af1cc385794928"
+    },
+    {
+      "path": "interview-story.js",
+      "sha256": "7764ec28ae8b2778c88c7ddf74a6df31912548c060c074c5d4095699d6bcbb29"
+    },
+    {
+      "path": "assessment-focus.css",
+      "sha256": "c40389b1d4b4a0c5b6e19cd4045fa1e51b3ebb3e18c5ac0c0f9cc9cef11b7291"
+    },
+    {
+      "path": "my.html",
+      "sha256": "d4f68f01e6f365ea1f962ccfc329b1dd63c30299bdd861f7a06943cebd354730"
+    },
+    {
+      "path": "desk-nav.js",
+      "sha256": "f9ddf3df877cc815265d4478bb7f1e66dc01b135506bdf6763e47348d9f58cf1"
+    },
+    {
+      "path": "lib/tool-links.mjs",
+      "sha256": "60df9dfa1b29d42a6617c471201d2874fdb26148c6c9816dac7664d59646143e"
+    },
+    {
+      "path": "assets/fonts/caveat-500.ttf",
+      "sha256": "7062df7fee2e131cf42c6175f12078e14b6b880df7b301299abdc4a92e4674fb"
+    }
+  ]
+}
