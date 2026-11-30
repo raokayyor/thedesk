@@ -1,3 +1,9 @@
+# Latest — simple competency tally
+
+User removes weak/hidden/missing counts under competency heading. Now actual proven/total clearly evidenced (one genuine green competency gives1/6; not the number of examples exposed). No underlying framework or tick inflation. Top padding10/headergap8; membership footer13px600 with14pxgap. Previous1c1d7d1 deployment superseded; must publish latest and verify.
+
+---
+
 # Latest — competency membership footer
 
 Directly below competency white improvement box now says Members get competency fixes. Replaces longer explanation, per user. Interview member note increased13px600 in d792899. That deployment started but superseded by this footer change; latest must be READY/exact-assets verified before live claim.
