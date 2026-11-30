@@ -1,3 +1,9 @@
+# CV practitioner note restored on explicit latest request
+
+Under realremaininglinecount (notfabricated10), actualKayyorphoto/name plus Don’t let your CV become a generic list. Quantify and qualify what you did. This explicitly overrides earlier removeCVtip request. Samecard no scoringchanges, cachebumpedcv-tip-v8. Prior0761fd1 membership/quote batch deployment dpl_4WZDFfHUQ9VtmpZYyDiNhTcFrcpt inprogress, supersededbythislatestimplementation. Tests/CUAphonefit andREADY exactassets needed beforeliveclaim. All earlier77checks passed beforethissimpleannotation.
+
+---
+
 # Latest final membership handoff and offer polish
 
 User latest overrides earlier keep249onresult: Get it all fixed now goes to existing /signup.html membership options page with Member89/Member+Practitioner249/1:1 selection and practitionerlink; no direct Stripe checkout from result. Result link includesfrom/resultid/return context, existing saved-result localstorage remains. Removed separate Wantapractitioner/249aside and its clickhandler fromresult; actual plans/paymentunchanged. Click tracksunlock_clicked. Verified local390CTAopens Membership with89and249/1:1choices; no form submitted/payment/mail. signup existing script rewritesURL toplan=member; rowcontext remainslocalsavedid.
