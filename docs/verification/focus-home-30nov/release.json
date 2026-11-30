@@ -1,6 +1,6 @@
 {
-  "sha": "938a4c6b21da3804fe90031a38c9da5eeffb0fb2",
-  "deployment": "dpl_BqEkPpBhXCCKS5GDp558TT2ZDxNn",
+  "sha": "13f2af77c257d50063665d6da72cdcbc32083de7",
+  "deployment": "dpl_82n8mLCnASvC7mUfYSz8sSAa2nHs",
   "url": "https://thedesk.vercel.app",
   "assets": [
     {
@@ -13,7 +13,7 @@
     },
     {
       "path": "result-journey.js",
-      "sha256": "8dc7791e96b51be68737f8121efe052f08cec51ed9f831f32d9cea8d21dffe08"
+      "sha256": "bb03a9ef517705587074a4bdef2b0f02ceb7663425e33cba8dfbfe6437e67360"
     },
     {
       "path": "result-journey.css",
@@ -66,6 +66,10 @@
     {
       "path": "assets/fonts/caveat-500.ttf",
       "sha256": "7062df7fee2e131cf42c6175f12078e14b6b880df7b301299abdc4a92e4674fb"
+    },
+    {
+      "path": "desk-section.js",
+      "sha256": "6030661867dc6c4a4f60cbe98503c885c0da676f06629e221621c18df2303400"
     }
   ]
 }
