@@ -22,6 +22,7 @@ export default async function handler(req,res){
  const deep=unlocked?await deepFor(row):null;const deepReady=deep?.status==='complete';
  if(deepReady && row.report?.repair){try{row.report.repair=parsePart(JSON.stringify(row.report.repair),'repair',evidenceText(row,deep));}catch{row.report={...row.report,repair:undefined};}}
  await funnelEvent(row.owner_hash,'assessment_completed',row.id).catch(()=>{});
+ if(!paid)return res.json({success:true,id:row.id,paid:false,emailReady:false,entry:assessmentEntry(row,false,false)});
  const claimed=unlocked||await resultUnlocked(row);
  if(!claimed)return res.json({success:true,id:row.id,emailReady:emailConfigured(),entry:{...assessmentEntry(row,false),deadline:await summaryDeadline(row).catch(()=>null)}});
  const publicData=publicAssessment(row.result,row.input.quiz,row.input.cvText);const conversion=conversionFacts(row.result,row.input.quiz,row.input.cvText,row.report);if(!unlocked){publicData.result=freeConversionResult(publicData.result);delete publicData.result.cvFramework;if(publicData.result.cvPreview)delete publicData.result.cvPreview.structure;publicData.result.weakLines=row.result.weakLines.slice(0,3);}
