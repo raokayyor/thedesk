@@ -1361,3 +1361,6 @@ Validation investigation underway: owner-scoped opt-in progress diagnostics adde
 
 ## 30 Nov — latest phone evidence layout
 Amber weak-evidence rows now have a full amber background. Placeholder blur sits beside Add supporting evidence, not on its own evidence line. Consistent row columns, tighter green-row gaps, readable 13px strengthened example; no extra scroll. Checked Sophie and James at 390x844; Sophie example and membership note fit. Enlarged interview video 210px at844,195px at740; end-state content fits both. Includes pending final-offer regrouping described above. New answer generator remains isolated on QA branch; not included. Focused35 tests pass. Await exact production revision verification.
+
+### Verified live — amber phone layout
+Implementation 9e08983c84c30ce925628771884704e68a4feac7 is READY on production deployment dpl_DzpeUFREaYoahzeU9focAvtsFt8u with thedesk.vercel.app alias. All 11 public asset hashes match that revision. Proof: docs/verification/amber-phone-30nov/release.json and competencies.jpg. Release checks:49 passed + added amber markup regression passed (31 journey tests). Answer QA remains unpublished. Latest documentation/test commit does not change served code.
