@@ -1,3 +1,15 @@
+# VERIFIED LIVE — complete latest phone annotations
+
+Application016bb6172850114c9196c754c1eb7253b21340a1 READY dpl_DdDv5p3cBVPKUror58wTb1ySYjME, https://thedesk.vercel.app alias verified and10publicassets exactmatch. Manifest docs/verification/card-polish-30nov/release.json. Includes all preceding0761/b24/54ab changes: worklinehighlight/stableemployerquestion/HireVue-style/pluralInterviews; strongerPracticeNeeded/Numeracy/realEVmissedtopics; actualmissingroutekeywordchecker+photo+subtitle; ✓Evidenthighlightproof; teamphoto/caption; expandedfeaturesnearinstantline; membershipCTAtoSignup+1:1choices (no directStripe/separate249resultpitch); Cydneylargequotation; samplelabelSeeasamplefix&tools; CVphoto/quantifyqualifybelowtruecount. No keywordplaceholder-only claim now: countisreal,max5blurredlength-onlypreview; established5termdictionary, notunapprovednew10terms ornewATSscore.
+
+ActualLIVE ownedSophiePDF/upload/analyse/read: SophieGrant/UniversityofWarwick,4missingroutekeywords equals checkRouteKeywords output,previewlength4andnoactualmissingTermsfield; realhighlightedworksourcematchesCVwords and questioncontainsactualemployer. ValidationinitialrawcomparisonfailedsolelyPDFtypographicpunctuation normalization; canonicalwordcomparisonpasses,noimplementationfault. Scriptoutputs/journey-mock/verify-keywords-live.mjs privatecookiesneverpersisted. No mail/payment.
+
+77fullfocusedchecks passed beforelastCVtip; final32relevantchecks pass aftertip, allAPI/modulebundlespass,diffclean. Local390CVtipcontent704=height704; greenSophie6competenciesfit, actualwrongtopicJamesfit, ATSactual5fit. MembershipCTAclickedlocallyopens signupshowingMember89/Member+Practitioner249/1:1choices,nosubmission. Screenshotslocalproofunder docs/verification/card-polish-30nov: cv-practitioner.jpg,competencies-evident.jpg,cydney-quote.jpg,ats-checked.jpg etc. Olderats.jpg isprecheckerpreview,do notmislabelaslatest. Full6checkv2ATSstillOFF, no numeric/vendorATS passclaims,overallscoreunchanged. EmailOFF/StripeTESTstillunchanged.
+
+Finalhandoverdoccommitfollowsapprelease, no redeployneededdocs-only. Usermaycontinueannotatingphone; preserve desktopexceptalreadyrequested430pxstoryframe. Abandonedfirst-fix/PNGuntrackedfilesremainunmodified/notstaged.
+
+---
+
 # CV practitioner note restored on explicit latest request
 
 Under realremaininglinecount (notfabricated10), actualKayyorphoto/name plus Don’t let your CV become a generic list. Quantify and qualify what you did. This explicitly overrides earlier removeCVtip request. Samecard no scoringchanges, cachebumpedcv-tip-v8. Prior0761fd1 membership/quote batch deployment dpl_4WZDFfHUQ9VtmpZYyDiNhTcFrcpt inprogress, supersededbythislatestimplementation. Tests/CUAphonefit andREADY exactassets needed beforeliveclaim. All earlier77checks passed beforethissimpleannotation.
