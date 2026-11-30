@@ -1,3 +1,9 @@
+# LIVE verification — V2 phone
+
+65dd0159a871c961a9b876cf43b2ef63f6c65196 is pushed and READY as dpl_HAGJF1Myn4VWxdUMUDsujpXsD8vJ; main alias https://thedesk.vercel.app verified and all ten public assets match exact commit bytes. Evidence docs/verification/journey-v2-30nov/release.json. All59 focused tests passed after the final existing-ATS choice. New provider V6 production answer quality still needs an isolated end-to-end run; do not confuse unit/local mock verification with it. User can now test the phone flow. No keyword scoring enabled.
+
+---
+
 # LATEST — phone V2 release, 30 Nov
 
 User explicitly chose KEEP EXISTING ATS CHECKS: new ATS_TERMS and atsCheck are present for future review but NOT called by freeJourneyEntry. Existing journeyChecks skills-evidence check drives the clear LOW/MEDIUM dial; no keyword counts, new numerical ATS scores or HIGH claim from this limited check. Scope disclosed. Competencies stay separate: six cards. Opening uses actual CV first name, ignores stale profile name. Counters bold; extra +2 reasons removed; sample7.3 grade removed. Interview keeps photo/transcription/more personalised questions. Strict competencyFixes from source a59790c (0 proven/5 hidden/1 missing James; Sophie6 proven); hidden evidence and howTo never sent. PDF fixes preserved.
