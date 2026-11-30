@@ -1,3 +1,9 @@
+# Latest — remove Applications answer editor
+
+User removes Write your own and we’ll fix it. Removed details/textarea/fix/build controls, retained automatic source-checked example generation and status. Removed obsolete editor dereference so automatic generation still succeeds. No fourth box added yet: previous suggestion not explicitly approved. Previous3875272 deployment pending verification; do not claim latest editor removal live before deployment.
+
+---
+
 # Latest — lock after remaining CV lines
 
 Added small accessible lock after dynamic remaining CV lines instead of arrow, at user request. Real count unchanged. Include in pending live publication;21ee67e deployment dpl_3MT9Z3PBquaoZLG9oiJT52BMDsjB was building when superseded.
