@@ -1,3 +1,13 @@
+# Latest — six full-screen Stories, 30 Nov
+
+User replaced peek swiper with Stories, no auto-advance. Reveal Show me why opens card1 overlay100svh/100vw; six labelled segments Lines/Firm/Interview/Competencies/Tests/ATS fill seen/current. Close returns reveal. Tap left/right thirds, pointer swipe, document arrow keys and bottom pinned Next all work; card6Next opens scrollable final ask. Desktop centred430px frame verified1100px viewport. No old summary/dots, no next peek, no inner scroll. Card visibility uses active class (not scroll rail), inactive cards and background reveal inert. Editing controls never trigger tap navigation; rewrite closes editor, shows redYours/greenRewritten; Next still works. No timers/auto advance. Track furthest and89unlock/249click separately. All6 cards measured390x844 contentHeight=height704; edit/Next, swipe, labels, keyboard,Close/final tested locally. Phone screenshot docs/verification/stories-phone-30nov/interview.jpg (fixture UI proof). Native getScreenshot helper sometimes stale; tab.screenshot returns correct fresh image.
+
+Interview shortened to question+silent practice image+one explanatory line, no grade, no source quote duplicates. Competencies remains separate with blurred gap question placeholder, no raw hidden evidence. ATS existing skills check only, no disclaimer; keyword lists still unapproved, do not enable new6check scoring or fabricate missing terms.
+
+Why-firm v8: banned contributed to; underlying helped action becomes supported (no ownership promotion). Concrete CV-backed closing and <=11word explanation. James practical bookkeeping experience with small retail/hospitality businesses. Do NOT claim knows businesses banking needs from helping with books; not onCV. Independent provider verifier still required. Unit63tests pass and allmodules/API bundle. Preceding6c64b4f deployment initiated dpl_86yYxogUkvXmPV1GhKeHmqxKHHHG, superseded by this Stories commit. Final current deployment follows in Git history; user asked live and told Stories not yet, deploying now. Need READY+alias+exactasset check; realV8provider check next. No mail/payment, Resendoff andStripeTEST unchanged.
+
+---
+
 # Latest phone personalisation and card cleanup — 30 Nov
 
 Actual CV full name and university appear under reveal verdict; uppercase names displayed in title case, dates stripped from institution; each card heading is Firstname, your CV/applications/interview/competencies/test results/ATS screening. No stale profile-name carryover. User first paused card work then supplied explicit new edits, now implemented.
