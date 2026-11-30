@@ -1,0 +1,23 @@
+{
+  "implementation": "72b48ea703c3e8ae32a6e93a394ab4c39db8e472",
+  "assets": 13,
+  "result": {
+    "id": "0e98e0b6c29eb307fb4e93b1fa7cb458bae24209f7babbb8",
+    "score": 37,
+    "previewLines": 3,
+    "privateLinesAbsent": true,
+    "privateDraftAbsent": true,
+    "practiceCount": 20,
+    "firms": [
+      "Barclays",
+      "J.P. Morgan",
+      "UBS"
+    ]
+  },
+  "emailReady": false,
+  "offerViewRecorded": true,
+  "testsOfferViewRecorded": true,
+  "focusedFreeTrialFiveQuestions": true,
+  "clientCannotForgePurchase": true,
+  "noCheckoutOrEmailSent": true
+}

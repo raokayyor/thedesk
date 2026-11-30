@@ -1,3 +1,11 @@
+# LIVE VERIFIED — final cards and tests pitch, 30 November
+
+Application72b48ea703c3e8ae32a6e93a394ab4c39db8e472 READY deployment dpl_BXE7zGT4Pusy44oBjmikw6pfBW4D serves https://thedesk.vercel.app . Exact Git SHA + production alias verified; immutable https://thedesk-clpm539wh-raokayyor.vercel.app .13 published static assets match tested source. Live fictional check: three firms retained,20 real practice questions summed,3 preview lines without private lines/draft, owned tests/fix_all view events accepted, forged paid event400, protected fix403. Focused free sample endpoint returns five Percentage change questions with answers absent. Evidence docs/verification/final-cards-30nov/live-check.json.
+
+33 focused UI/card/topic checks, checkout5 and additional21 email-policy/framework/card checks pass; imports bundle, showcase unchanged. No real email or payment sent. Production emailReady:false because RESEND_API_KEY absent; EMAIL_FROM exists. User was asked to add key securely and provide a recipient, no response yet. Cannot claim email enabled or end-to-end delivery tested. User can run upload/tests/results now. Final handover documentation commit follows deployed application SHA; report final pushed SHA separately.
+
+---
+
 # START HERE — final firm cards + tests pitch, 30 November
 
 Batch follows 1e86567c13a427e58bbcdc856cc2aa2ca06389f2. Latest user steering overrides the worked wrong-answer tests block and earlier one-pre-email-£89-card restriction: tests now have their own targeted membership CTA, with the small five-question free link secondary. Score0–4/5–7/8–10 stakes use framework screener noun; actual missed topics max3+remainder; strong8–10 CTA outlined. No question/answer/locked-why text in this block. Tests checkout source=tests distinct from fix_all, preserved through server-derived email stage, Stripe metadata/receipt, grouped analytics. Free five-question sample uses requested missed topic and route, same deterministic questions in display and server grading, no personal CV access required.
