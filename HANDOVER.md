@@ -1,3 +1,9 @@
+# Latest — interview personalised Q&A copy
+
+Interview member note now says Members get personalised questions and answers from their CVs. Replaces bespoke interview-types line at user request. First example, playback, photo and locked stronger answer unchanged. Prior fc140d2 additional-firm locks and c5335b5 CV review sentence pushed but not deployed; latest verified live02ec1b0.
+
+---
+
 # Latest — locked additional firm answers
 
 User requests Why Schroders / Why Vanguard lock and Unlock with membership. Additional chosen-firm answers (and fallback route answer) now explicitly say 🔒 Unlock with membership. First free example remains open, locked content remains placeholders only. Previous c5335b5 approved CV sentence pushed but not deployed. Copy-only tests below; deployment still required before live claim.
