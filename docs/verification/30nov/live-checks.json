@@ -1,0 +1,23 @@
+{
+  "implementation": "873c031b85e4c576779fd2a9ab3c47f010370e8c",
+  "staticAssets": 11,
+  "emailReady": false,
+  "upload": {
+    "status": 200,
+    "contactDetailsRemoved": true,
+    "receipt": true
+  },
+  "result": {
+    "id": "a662eac06860101616c68d8e94de5b231c7d2344d4025a21",
+    "score": 29,
+    "ats": "Low",
+    "reasons": 1,
+    "lockedPayloadClean": true
+  },
+  "sampleOpen": true,
+  "ownToolsRequirePayment": true,
+  "paidDeepGuard": true,
+  "privacyOwnerReadOnly": true,
+  "unauthenticatedCronBlocked": true,
+  "startRedirect": 307
+}

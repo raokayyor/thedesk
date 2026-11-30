@@ -1,3 +1,17 @@
+# LIVE VERIFIED — 30 November two-tier check and paid deep flow
+
+Live application commit **873c031b85e4c576779fd2a9ab3c47f010370e8c** (main implementation 019ef9c6ab57631d3806b4e142947dddda6d574e). Deployment **dpl_7b4vAXjRhzpQsNQAWU2kTRu2ugEp** is READY with exact Git SHA and production alias https://thedesk.vercel.app . Immutable https://thedesk-lqhd3j2xx-raokayyor.vercel.app . Eleven public static assets byte-match local tested source after normalising line endings. First deployment was cancelled before release after paid redirect-loop review; corrected build is the verified release.
+
+132 focused checks pass. Separate hook suites: auth8, student tester5, sample tools8, application API2, tier6. Disposable PostgreSQL deletion test passed; no live deletion. Phone browser verified 390×844 aims → CV, enabled Next after owner load, retained bottom navigation and no extra CV-step email form. Contextual email sheet/pinned bar and one-question deep progression tested locally with mocked saves; screenshots explicitly labelled previews.
+
+Actual live fictional James PDF uploaded successfully with extraction receipt. DOB, address and phone removed from extracted text before scoring. Result score29 / ATSLow, reopened unchanged; reason1 only and protected section advice absent from public payload. First rewrite disclosure blocked403 before email. Guest default desk returns owned saved check; sample tools open; own tool and deep APIs reject unpaid access402. Unauthenticated deletion read and cron are blocked. Assessment-start307 preserved. Evidence docs/verification/30nov/live-checks.json and live-phone-{start,cv}.jpg. No actual email, checkout/payment, paid full AI review, or irreversible deletion was performed in live testing.
+
+**EMAIL STILL BLOCKED:** /api/assessment-save returns emailReady:false. Requires RESEND_API_KEY + verified EMAIL_FROM in Vercel, then redeployment and real delivery/magic-link test. UI correctly disables Send rather than pretending to deliver or unlock. Email-dependent deadline/48-hour reminders cannot send yet. Inactive account retention waits for a successful 14-day warning; anonymous30-day cleanup is separately scheduled nightly. User can test upload/tests/result now. Do not claim live email or paid checkout end-to-end was verified.
+
+This documentation commit follows deployed application source; report the final pushed handover SHA separately. Working tree should be clean after push. Outstanding product review: user tests actual phone result quality; live email configuration/delivery; paid checkout and deep full review end-to-end once a legitimate paid/test member session is supplied. No scorer or showcase changes: frozen40→73 sample remains consistent.
+
+---
+
 # RELEASE CANDIDATE — two-tier check, result email and paid deep assessment, 30 November 2026
 
 User asked to check and publish for their testing. This batch follows f76cb4e on codex/sidebar-consistency. Publication is not confirmed until a READY deployment and production asset comparison are recorded below in a later handover update.
