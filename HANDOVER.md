@@ -1,3 +1,9 @@
+# LIVE — compact application, evidence colours, missed concepts, final offer
+
+Implementation15941fc61dc02e342a870891ac3ba717fabc7fe1 READYproductiondpl_EcQbvomyafQ4FChvjSJcXddXYLzvmainhttps://thedesk.vercel.app.11assets exactrevisionverified manifestdocs/verification/compact-application-30nov/release.json. Alllatestuserrequests: removedFreeexamplecount; fourapplicationexplanationrowsincludinggreen4; otherchosenfirmlocksvisible; fixedgridwidthoverflowand11wordbackendtruncation(why-cv-v9); fullyrounded16pxinterviewwhitebox+gradegrid; redmissing/amberweakcompetencylabels11pxconsistent(noLow); actualMissedtopicsundertestbands; finalofferDeepreviewfirst+allchosenWhyFirmquestions,removedinstantparagraph.41tests pass,allAPI/modulebundlepass;390applications704/704andinterviewbox/gradehorizontalfitproof. Priorbuildssuperseded. Nopayment/mailchanges. Interviewstaticillustrated3to8benchmarksnotstudentscoreunchanged.
+
+---
+
 # Latest — final offer deep review and chosen-firm answers
 
 FinaltallyfirstrowDeepreview withdeeperlinebylinereviewcopy. ApplicationrowlistsWhyFirm?forallactuallychosenfirms(noinventedJPMifnotselected),personalisedanswers. RemovedYourfixesandfullbreakdownopenafterpaymentparagraph atuserrequest. Pending9cad092build superseded.
