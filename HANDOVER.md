@@ -1,3 +1,9 @@
+# Final name placement / PDF header repair
+
+User says her name missing (only Warwick shows), then explicitly requests full name beneath Investment banking/Barclays line IN ORANGE, above score. Moved identity there, orange#e79a72. Repaired checkProfile name header extraction: CV heading before name, name beside contact columns/email, or joined directly to university. Never take University of Warwick/education headers as name. Uses actual CV, no invented name. Integration covers four merged-header variants and university-only negative.64 focused tests pass. Latest STORIES ef64a14 deployment dpl_5bZoMkCqYmC8BVrNGP5CfRzdAXds initiated, this name batch supersedes it; final SHA/deployment verification next. Desktop still no redesign beyond requested centred430 story frame.
+
+---
+
 # Latest — six full-screen Stories, 30 Nov
 
 User replaced peek swiper with Stories, no auto-advance. Reveal Show me why opens card1 overlay100svh/100vw; six labelled segments Lines/Firm/Interview/Competencies/Tests/ATS fill seen/current. Close returns reveal. Tap left/right thirds, pointer swipe, document arrow keys and bottom pinned Next all work; card6Next opens scrollable final ask. Desktop centred430px frame verified1100px viewport. No old summary/dots, no next peek, no inner scroll. Card visibility uses active class (not scroll rail), inactive cards and background reveal inert. Editing controls never trigger tap navigation; rewrite closes editor, shows redYours/greenRewritten; Next still works. No timers/auto advance. Track furthest and89unlock/249click separately. All6 cards measured390x844 contentHeight=height704; edit/Next, swipe, labels, keyboard,Close/final tested locally. Phone screenshot docs/verification/stories-phone-30nov/interview.jpg (fixture UI proof). Native getScreenshot helper sometimes stale; tab.screenshot returns correct fresh image.

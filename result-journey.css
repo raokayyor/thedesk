@@ -37,3 +37,5 @@ body.check-journey .rail{clip-path:none}.interview-card .interview-source{max-he
 .story-tab{display:block;width:100%;text-align:center;font-size:8px;line-height:1.35}.story-tab .story-segment{width:100%;min-width:0;flex:none}.story-tab>span:last-child{letter-spacing:-.02em}.stories-open #proof{box-sizing:border-box}
 
 .stories-open .rail{display:block;position:relative;overflow:hidden;touch-action:pan-y}.stories-open .rail .swipe-card{display:none;width:100%}.stories-open .rail .swipe-card.story-card-active{display:flex}
+
+#reveal .result-identity{color:#e79a72;font:600 15px/1.4 Figtree,sans-serif;margin:9px 0 0}
