@@ -1,2 +1,3 @@
 *.pdf -text
 *.zip -text
+test/fixtures/pdf-*.txt whitespace=-blank-at-eol

@@ -1,3 +1,5 @@
+LATEST CV CARD: userrequestedrealKayyorphoto+approvedquantificationtipontheYOURCVcard. Addededitorialquotewithnoreviewclaim, consultingcopydoesnotcallitfinance. Cachebumpedlive2assets. Deployment49961/dpl_BWzPxgxobYjzCFrRAeijCPzUfhgmstartedbutthislatercommitmustbedeployedforfinalphoto. GitattributesallowintentionalrawPDFfixturetrailingwhitespace;tests preserveexactwrappedinput. Fivejourneychecksrepassed,previousfull39+frameworksuiteallpass.
+
 # ACTUAL PHONE RESULT FLOW — implementation ready to deploy (not just preview)
 
 User explicitly says push actual results live, not the separate mock. This batch replaces actual unpaid /api/assessment-result entry with allowlisted journey payload, routes result-free.js to new result-journey.js/CSS, cache-busts result-final-design.html. Owned-record/paid checks remain; both claimed and unclaimed unpaid states return minimal payload, never full profile/CV/hidden lists. Paid result uses existing renderer/data branch. Numeric scorer/cache unchanged. Exactselectedfirmarray passed to framework, explicit[]wins staleGoldman; route/firms cache unchanged.
