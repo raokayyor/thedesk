@@ -1,0 +1,34 @@
+/* Critical page-level focus mode: loaded before the navigation mounts. */
+@font-face{font-family:DeskHandwriting;src:url('/assets/fonts/caveat-500.ttf') format('truetype');font-style:normal;font-weight:500;font-display:block}
+.check-journey .pen,.check-journey .demo-pen{font-family:DeskHandwriting,Caveat,serif}
+.loading-brand{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.loading-save-exit{border:0;background:none;color:inherit;font:500 13px Figtree,Arial,sans-serif;cursor:pointer;text-decoration:underline;white-space:nowrap}
+.story-save-exit{font:500 10px/1.3 Figtree,Arial,sans-serif;color:inherit;text-decoration:underline;align-self:center;white-space:nowrap;order:1}
+.reveal-save-exit{align-self:flex-end;color:inherit;font:500 12px/1.3 Figtree,Arial,sans-serif;margin:0 0 14px;text-underline-offset:3px}
+@media(max-width:1023px){
+ html.assessment-focus body.desk-shell,html.result-focus:not(.result-nav-visible) body.desk-shell{padding-bottom:0!important}
+ html.assessment-focus .desk-group-nav,html.result-focus:not(.result-nav-visible) .desk-group-nav{display:none!important}
+ html.result-focus.result-nav-visible .desk-group-nav{display:block!important;z-index:1100}
+  html.result-focus .story-final .desk-group-nav{max-width:430px;left:50%;right:auto;transform:translateX(-50%);width:100%}
+ html.result-focus .story-final #ask .final-purchase{bottom:calc(65px + env(safe-area-inset-bottom,0px));padding-bottom:10px}
+ html.result-focus .story-final #ask{padding-bottom:calc(195px + env(safe-area-inset-bottom,0px))}
+ html.result-focus .proof-foot{padding-bottom:max(16px,env(safe-area-inset-bottom))}
+ html.result-focus #reveal .next{padding-bottom:env(safe-area-inset-bottom,0px)}
+}
+@media(max-width:767px){
+ html.assessment-focus.phone-cv-first body.desk-shell .step:not(.hidden) .actions,html.assessment-focus.phone-cv-first body.desk-shell #s2 .actions{bottom:0;padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+ html.assessment-focus.phone-cv-first body.desk-shell .wrap{padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))!important}
+ html.assessment-focus body:has(#s7:not(.hidden)) .wrap,html.assessment-focus body:has(#s5:not(.hidden)) .wrap{padding-bottom:calc(82px + env(safe-area-inset-bottom,0px))!important}
+ html.assessment-focus body:has(#s1:not(.hidden)) .journey-progress{display:block!important}
+}
+
+html.result-focus .story-header .story-close{order:2}
+@media(max-width:1023px){
+ html.result-focus .desk-group-nav .desk-nav-group{padding:0;min-height:0;height:auto;border:0;border-radius:0;background:none;margin:0}
+ html.result-focus .desk-group-nav .desk-group-link{padding:4px 1px;min-height:48px;height:48px;gap:4px;font:600 11px/1.3 Figtree,Arial,sans-serif}
+ html.result-focus .desk-group-nav .desk-group-link svg{width:24px;height:24px}
+ html.result-focus .desk-group-nav{padding:8px 5px calc(8px + env(safe-area-inset-bottom,0px))}
+}
+
+.preparation-links{display:flex;gap:18px;flex-wrap:wrap;margin-top:16px}.preparation-links .sample{margin:0;text-align:left;font-size:13px}
+@media(max-width:1023px){html.result-focus.result-nav-visible body:not(.stories-open) #reveal{min-height:calc(100svh - 85px - env(safe-area-inset-bottom,0px))}}
