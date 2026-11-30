@@ -1,3 +1,15 @@
+# CONVERSION REVIEW — live checkout is still a Stripe sandbox
+
+User asked for candid conversion review, no new design changes authorized yet. Ran fictional Noah PDF through actual390×844UI: aims→upload→10questions(simulated1/5+1/5)→ready screen→loading→29result→reveal→disabled email sheet→job-ready checkout→cancel→Explore→sampleCV. ResultID6fcaee34866fd84a1464236acfb609ecfaf2e21ecbe5defe. Breakdown2856px (~3.4screens excluding reveal),5contextualemailbuttons,71pxpinnedbar. No payment or email submitted.
+
+NEW LAUNCH BLOCKER observed: job-ready button reaches an UNCLAIMED STRIPE SANDBOX (cs_test session), visible banner "No real payments are processed", merchant label stripe-cinereous-lighthouse. Existing checkout mechanics/amount are testable, but cannot claim production money collection works. Email still disabled. Evidence docs/verification/conversion-review-30nov. Do not silently change payment credentials or claim a real purchase was tested.
+
+Review judgment: urgency is clearer, tests pitch is the most concrete; proof/trust still weak. Priority recommendations only (not implemented): fix PDF bullet reconstruction/false flags; enable legitimate email and real branded payment configuration; show one useful fact-grounded before/after fix before gating; make paid immediate deliverables explicit; route weak vs strong CV copy appropriately (88score should not get blanket "Why you wouldn't be shortlisted"); sample full-report route currently takes two hops and opens cvonly=1; problem/fix pair noexperience→rewrittenlines is not a credible remedy for missing experience. Need real-user email/purchase data before claiming conversion improvement.
+
+No application code changed/deployed in this review. Last verified application33ad096, previous handover77577ba. User's five new PDFs and raw five-result snapshots remain available, with PDF parsing warning.
+
+---
+
 # LIVE VERIFIED — cache identity and job-ready offer, 30 November
 
 Application33ad096076d50013eeda1aa31156c11d78c9e95c READY deployment dpl_JBXwr6vGVn635GQcZ4MTWPjsKa8d with exact Git SHA and https://thedesk.vercel.app alias verified. Immutable https://thedesk-bd6i6r4e1-raokayyor.vercel.app .Nine published assets match local source. Same-owner real live repro with one fictional CV/1+1 tests:0firms IDf243a3badf178bacd8bdef8a00c301040a36ef89bacd1fd3,1firm ID16f5d98bfa472903db6d3940b41fef8de01f92530dfd7ff0,3firms(Barclays,JPM,Goldman) ID9df14db966133de937699c9ff9ac8af421bcc0075f3dbc29. Each repeat returns its own same ID. All score29 frozen, all lead with CV no_relevant_experience, counts5/7/21practice questions. Actual payloads rendered as local390x844 screenshots0/1/3 in docs/verification/cache-job-ready-30nov (not email-unlocked proof).

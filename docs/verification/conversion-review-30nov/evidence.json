@@ -1,0 +1,17 @@
+{
+  "date": "2026-11-30",
+  "viewport": "390x844",
+  "tested": "Fictional Noah PDF via live phone UI, all ten questions, simulated1/5+1/5, result reveal, email sheet, buy-button checkout, cancel/return, Explore to sample CV",
+  "resultId": "6fcaee34866fd84a1464236acfb609ecfaf2e21ecbe5defe",
+  "score": 29,
+  "breakdownHeightPx": 2855.78125,
+  "contextualEmailButtons": 5,
+  "pinnedEmailHeightPx": 71,
+  "emailDelivery": "Disabled in bar and sheet",
+  "checkout": "Unclaimed Stripe sandbox, cs_test, explicit no real payments processed banner; merchant label stripe-cinereous-lighthouse",
+  "price": "GBP89,12months,noauto-renewal",
+  "paymentSubmitted": false,
+  "sampleRoute": "Offer link \u2192 Explore \u2192 sample report cvonly=1",
+  "knownReportIssue": "PDF wrapped bullets split into fragments; Daniel88/9flags includes against annual reports.",
+  "appCodeChanged": false
+}
