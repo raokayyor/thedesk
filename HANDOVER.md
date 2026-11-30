@@ -1,3 +1,9 @@
+# Latest — final offer deep review and chosen-firm answers
+
+FinaltallyfirstrowDeepreview withdeeperlinebylinereviewcopy. ApplicationrowlistsWhyFirm?forallactuallychosenfirms(noinventedJPMifnotselected),personalisedanswers. RemovedYourfixesandfullbreakdownopenafterpaymentparagraph atuserrequest. Pending9cad092build superseded.
+
+---
+
 # Latest — actual missed test concepts
 
 User restorescompactMissedconceptsundertestbands. Numerical/Commercialuseownactualwrongtopicarrays,2topics+Nmore,notgenericDCFlist.Noanswersorworkedexplanations.Noconceptlineifperfect/skipped/noactualtopicdata. Pending64477e2deployment superseded bythisbatch.
