@@ -1,3 +1,15 @@
+# LATEST — phone V2 release, 30 Nov
+
+User explicitly chose KEEP EXISTING ATS CHECKS: new ATS_TERMS and atsCheck are present for future review but NOT called by freeJourneyEntry. Existing journeyChecks skills-evidence check drives the clear LOW/MEDIUM dial; no keyword counts, new numerical ATS scores or HIGH claim from this limited check. Scope disclosed. Competencies stay separate: six cards. Opening uses actual CV first name, ignores stale profile name. Counters bold; extra +2 reasons removed; sample7.3 grade removed. Interview keeps photo/transcription/more personalised questions. Strict competencyFixes from source a59790c (0 proven/5 hidden/1 missing James; Sophie6 proven); hidden evidence and howTo never sent. PDF fixes preserved.
+
+Why firm V6 source-grounded full example: UK capitals, Barclays UK-vs-US angle, no uniquely integrated claim or pasted helped-with wording; independent provider verification still mandatory. Own answer Yours strikethrough/Rewritten tested locally; Next uses rail geometry and passes after editing at390x844 and390x520. All supported firm fallback validators pass. Secondary existing249 practitioner plan retained as brief partE.
+
+59 focused checks passed before ATS user choice; 18 directly affected checks passed again after reverting keyword scoring, supplied framework suite passed, all API/module bundles pass, diff whitespace clean. Local UI screenshots under docs/verification/journey-v2-30nov are local fixture proof, not live provider proof. New V6 live provider QA still required. Previous production1cc6908 READY dpl_5q8MP5ir4NTseDRy3Xf5JpUcxZnR; this batch publication follows in Git history. Do not claim live until READY and exact asset verification. Resend unavailable/email hidden; Stripe TEST sandbox unchanged, no real payment/mail.
+
+Do not stage abandoned first-fix-gap files or intermediate PNG. Desktop deferred. Latest user request: is it live? Answered honestly not yet, publishing now. Final deployment evidence to append once verified.
+
+---
+
 # Firm drafting: final live diagnostic and safe fallback
 
 Actual v4 QA exposed the remaining cause via safe check reason: model connection failed the artificially narrow exact opening/32-word rule. Accept equivalent future-interest openings and let the real total90-word cap constrain length. Added a source-grounded editorial connection fallback for all eleven supported firms if two model attempts remain unsuitable: one exact selected CV action, one exact sourced firm hook, a proposed future-interest connection. No invented past learning or achievements; same independent factual check runs even on fallback before saving. v5 cache. Unit covers each supported firm and genuine Excel boundary. This is a deterministic safe fallback, never a fake model response or claim of live human review. Need actual v5 API QA to finish.

@@ -126,3 +126,21 @@ assert.ok(!ph.flaggedLines.some(l=>/References|IT:/.test(l.text)),'no junk lines
 const ps=runFramework(fs.readFileSync(new URL('./fixtures/pdf-sophie.txt',import.meta.url),'utf8'),{route:'Big Four',firms:['PwC']});
 assert.equal(ps.mode,'strong'); assert.ok(!ps.flaggedLines.some(l=>l.text.includes('netball') && /Treasurer/.test(l.label)),'standalone line not under previous role');
 console.log('strong-CV, route and PDF tests pass');
+// Competencies: never generous. A job title, module list or "team member" is never 'shown'.
+{ const { competencyCheck } = await import('../lib/cv-fault-framework.mjs');
+  for (const [k,cv] of Object.entries({...CVS, pdfJames: pdfJ})) { const c=competencyCheck(cv); console.log(k, c.headline, c.rows.map(r=>r.label+':'+r.status[0]).join(' '), '| Q:', c.question); }
+  const j=competencyCheck(pdfJ); assert.equal(j.shown,0,'James shows no competency clearly'); assert.equal(j.gap,'leadership');
+  assert.ok(!j.rows.some(r=>r.evidence && /Shadowed/.test(r.evidence)),'shadowing never counts');
+  assert.ok(!j.rows.some(r=>r.evidence && /^[•\-]/.test(r.evidence)),'clean evidence, no bullets');
+  const s=competencyCheck(CVS.sophie); assert.ok(s.shown>=4,'Sophie shows most');
+  console.log('competency tests pass'); }
+{ const { competencyFixes } = await import('../lib/cv-fault-framework.mjs');
+  const j=competencyFixes(pdfJ); assert.equal(j.fixes,6); assert.ok(j.rows.every(r=>r.howTo && r.uses),'every gap has a fix and a source');
+  assert.ok(!j.rows.some(r=>/showcase|leverage|passionate/i.test(r.howTo)),'no AI-speak');
+  const s=competencyFixes(CVS.sophie); const lines=s.rows.filter(r=>r.status==='shown').map(r=>r.evidence); assert.ok(new Set(lines).size>=4,'shown evidence uses different lines where possible'); assert.equal(s.shown,6,'Sophie: half-marathon = drive, newsletter = communication');
+  console.log('competency fix tests pass'); }
+{ const { atsCheck } = await import('../lib/cv-fault-framework.mjs'); const fs2=await import('node:fs');
+  const r={ james:atsCheck(pdfJ,{route:'Investment banking'}), tom:atsCheck(CVS.none,{route:'Investment banking'}), sophie:atsCheck(fs2.readFileSync(new URL('./fixtures/pdf-sophie.txt',import.meta.url),'utf8'),{route:'Big Four'}), amelia:atsCheck(CVS.amelia,{route:'Investment banking'}), hannah:atsCheck(fs2.readFileSync(new URL('./fixtures/pdf-hannah.txt',import.meta.url),'utf8'),{route:'Consulting'}) };
+  for (const [k,v] of Object.entries(r)) console.log('ATS', k, v.level, v.score, '|', v.topIssue);
+  assert.equal(r.james.level,'WEAK'); assert.equal(r.tom.level,'WEAK'); assert.notEqual(r.sophie.level,'WEAK');
+  console.log('ats tests pass'); }
