@@ -44,6 +44,21 @@ body{background:#d9d3c7;font-family:Figtree,sans-serif;display:flex;justify-cont
 .ticks{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
 .ticks i{font-style:normal;font-size:12.5px;background:#eef6ef;color:#2f6b3c;border-radius:20px;padding:3px 9px}
 .bl{filter:blur(4.5px);font-size:14.5px;line-height:1.45;color:#333;user-select:none}
+.vid{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:16/9;background:linear-gradient(160deg,#cfc6b6 0%,#a99f8e 55%,#7d7466 100%)}
+.vid .photo{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center}
+.vid .head{position:absolute;left:50%;top:22%;width:64px;height:76px;margin-left:-32px;border-radius:50%;background:#6b5446}
+.vid .body{position:absolute;left:50%;bottom:-30px;width:190px;height:120px;margin-left:-95px;border-radius:90px 90px 0 0;background:#2c2f45}
+.vid .ph-note{position:absolute;left:10px;top:40px;font-size:10px;color:#3a352c;background:rgba(255,255,255,.7);padding:2px 6px;border-radius:4px}
+.vid .hud{position:absolute;left:10px;right:10px;top:9px;display:flex;align-items:center;gap:7px;color:#fff;font-size:12px;text-shadow:0 1px 2px rgba(0,0,0,.5)}
+.vid .hud .dot{width:8px;height:8px}
+.vid .hud .lab{color:#fff;flex:1;font-size:12px}
+.vid .hud .time{color:#fff}
+.vid .cap{position:absolute;left:0;right:0;bottom:0;padding:26px 12px 10px;background:linear-gradient(transparent,rgba(0,0,0,.82) 45%);color:#fff;font-size:13.5px;line-height:1.38;min-height:40px}
+.vid .wave{position:absolute;right:10px;top:30px;width:70px;height:18px;margin:0}
+.vid .wave span{background:#fff}
+.vid .sound{position:absolute;right:10px;bottom:auto;top:52px;font-size:10.5px;color:#fff;border-color:rgba(255,255,255,.6);padding:2px 7px}
+.cap .mark{text-decoration:underline;text-decoration-color:transparent;text-decoration-thickness:2px;text-underline-offset:3px;transition:text-decoration-color .4s}
+.cap .mark.on{text-decoration-color:#ff8a70}
 </style></head><body>
 <div class="ph">
   <div class="bars"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div>
@@ -52,11 +67,13 @@ body{background:#d9d3c7;font-family:Figtree,sans-serif;display:flex;justify-cont
   <div class="pad">
     <div class="kick">Interview · the question your CV will trigger</div>
     <div class="q">"What were you responsible for at Patel &amp; Co Accountants, and what did your work achieve?"</div>
-    <div class="player" onclick="skip()" title="Tap to skip">
-      <div class="top"><span class="dot" id="dot"></span><span class="lab" id="lab">Answering</span><span class="time" id="time">00:00</span><span class="sound">🔊 Tap for sound</span></div>
+    <div class="vid" onclick="skip()">
+      <div class="photo"><div class="head"></div><div class="body"></div></div>
+      <div class="ph-note">[your existing interview photo]</div>
+      <div class="hud"><span class="dot" id="dot"></span><span class="lab" id="lab">Answering</span><span class="time" id="time">00:00</span></div>
       <div class="wave" id="wave"></div>
-      <div class="tlab">Transcribing</div>
-      <div class="tx" id="tx"></div>
+      <span class="sound">🔊 Tap for sound</span>
+      <div class="cap" id="tx"></div>
     </div>
     <div class="pen" id="pen">Says what you did, not what it achieved.</div>
     <div class="note" id="note" style="margin-top:6px">This is the answer most students give.</div>
@@ -71,7 +88,7 @@ body{background:#d9d3c7;font-family:Figtree,sans-serif;display:flex;justify-cont
 </div>
 <script>
 const words="At Patel & Co I was |responsible for| bookkeeping and data entry for small business clients, and I shadowed the partner in client meetings.".split(' ');
-const wave=document.getElementById('wave');for(let i=0;i<34;i++)wave.appendChild(document.createElement('span'));
+const wave=document.getElementById('wave');for(let i=0;i<14;i++)wave.appendChild(document.createElement('span'));
 let timers=[];
 function run(){
   timers.forEach(clearTimeout);clearInterval(window.wv);clearInterval(window.tk);timers=[];
