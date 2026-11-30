@@ -1,3 +1,9 @@
+# LIVE — latest member copy and compact competency tally
+
+Implementation0d4569bafef6cceb227c25f102b46d3853e7702e READY production dpl_5LVy5i2ibK4dPvsDc7oYDJTwcaad on https://thedesk.vercel.app.11publicassets exact Gitrevision verified; manifest docs/verification/member-wording-30nov/release.json. Includes all pendingCVsentence/lock/additionalfirmmembershiplabels, removedmanualapplicationeditor, personalisedQ&A13pxmembernote, uniformcompetencies, actualproven/6tally(nohidden/missingcounts), weakgroupLow—evidencebutweak, footerMembersgetcompetencyfixes, plainTestspreparationcopy, ATSmembercaptionlineheight1.2block. 33focusedtests pass; no invented3/8grades. Fourthapplicationpersonalisationbox remains suggestion only. Older deployments superseded. Handover docs commit follows this implementation.
+
+---
+
 # Latest — simple competency tally
 
 User removes weak/hidden/missing counts under competency heading. Now actual proven/total clearly evidenced (one genuine green competency gives1/6; not the number of examples exposed). No underlying framework or tick inflation. Top padding10/headergap8; membership footer13px600 with14pxgap. Previous1c1d7d1 deployment superseded; must publish latest and verify.
