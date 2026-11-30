@@ -1,3 +1,9 @@
+# Latest — actual missed test concepts
+
+User restorescompactMissedconceptsundertestbands. Numerical/Commercialuseownactualwrongtopicarrays,2topics+Nmore,notgenericDCFlist.Noanswersorworkedexplanations.Noconceptlineifperfect/skipped/noactualtopicdata. Pending64477e2deployment superseded bythisbatch.
+
+---
+
 # Latest — competency evidence colours and matching type
 
 Missingcompetencyname+No clear evidence redb42318, Evidence,butweak ambera36617(noLow). Both evidence-status labels11px500lineheight1.3 same margins. Actualclassificationunchanged. Prior0b631dfcompactApplication/roundedInterviewbuildsuperseded; latestmustdeployandverify.
