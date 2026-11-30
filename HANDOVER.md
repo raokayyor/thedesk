@@ -1,3 +1,9 @@
+# Latest — competency status beside evidence
+
+Missing heading now Missing · no evidence. Removed separate Lowgroupheading; Low · evidence, but weak displayed in each weak row evidence column above blurred placeholder. No private source exposed. Membershipfooter now 🔒Membersgetcompetencyfixes with20pxmargin/12pxpadding/topborder. Pending prior50dadaa productionbuild superseded by latest.
+
+---
+
 # Latest — clarified demonstration grades
 
 User explicitly clarifies3/10belongs deliberatelyweak illustrated interview answer, NOTCV/studentassessment. Added3/10bycommonanswertext and3→8/10insidewhiteblurredstronganswerpreview. Existing HireVue-stylepractice·illustration label stays; progression accessible label illustratespractice. No student score/backend scorer values changed; values are static demonstration benchmarks, not provider output. Also pendingApplicationpoint4actualbox and rounded14px nonshrinkinginterviewbox. Need updatedtests and390fit beforedeploy.

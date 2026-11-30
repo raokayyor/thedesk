@@ -132,3 +132,5 @@ body.check-journey .ask-swipe .journey-testimonial{margin:28px 0 0;padding:34px 
 .animated-interview .demo-pen{color:#b42318}
 .animated-interview .demo-pen{flex:none;font-size:20px;line-height:1.1;margin:8px 0 0;min-height:0}.animated-interview .demo-common{flex:none;margin:7px 0;font-size:12px;line-height:1.35}
 .stories-open .rail .application-card{padding-top:12px;padding-bottom:12px}
+
+.competency-weak-status{display:block;margin:0 0 3px;font:500 10px/1.25 Figtree,sans-serif;color:#a36617}.stories-open .competency-card .card-change{margin-top:20px;padding-top:12px;border-top:1px solid #e6dfd2}
