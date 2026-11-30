@@ -35,3 +35,5 @@ free-check-preview.html is the short public review path, identical to james-swip
 ATS copy now explains job-description skills/keyword search without claiming a universal ATS pass mark or a performed keyword check. Current Low/OK remains skills_as_claims only.
 
 ATS example update: James shows exact framework skills quote and a factual Excel rewrite grounded in his data-entry bullet and employer. Missing outcomes not invented. Hannah has amber task gaps, Sophie passes and gets no invented fault. One-example/full-review copy leaves further value without inventing additional failed checks. Measured James ATS content fits500pxcard.
+
+Tools-first membership revision: last page now leads with interviews, tests, applications, AC+cribsheet, then CV fixes. Main CTA Explore full membership opens /my.html?explore=1; report remains smaller secondary link. £89/year terms unchanged in substance. Review CTA is now a real browse link, not fake checkout.
