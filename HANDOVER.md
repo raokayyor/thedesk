@@ -1,3 +1,13 @@
+# FINAL FOLLOW-UP — Interview explicitly sells more personalised questions
+
+User says make clear this is ONE question and put “Get more personalised questions” under the camera preview. Added “Get more personalised questions in your full review.” above existing practitioner/grading line; no duplicate in-card checkout. Assets six-cards3.
+
+IMPORTANT: live v2 firm-answer QA returned422 because its unconstrained whole-paragraph generation kept drifting outside source facts. Fixed cause instead of weakening validator: v3 model selects exactly one CV source and one sourced firm hook and writes ONLY a short future-interest connection. Server composes factual sentences from those actual sources, preserves supporting role and numbers, and rejects any changed script or invented past learning. Same independent fact verification still runs before saving. This produces a finished paragraph, never a list of CV bullets or personal-link homework. Need live Barclays/BlackRock v3 checks after this deployment.
+
+bdbf11cea7bec62e3aef4e61d524a9708a5954bb is READY on production as dpl_2pHiGqBYHNwTHtJay45dhUZVp344 (main alias verified): latest compact loader, Interview photo and Missing evidence wording are live. Browser-owned oldNoah actual result has six fullwidth cards, saved competency19/100, real tests1+1/topics and ATS dial; inspected actual DOM and phoneATS screenshot. User is assessing conversion and may annotate further. Do not declare firm generation done until the v3 checks above pass. No actual mail/payment; prior known blockers unchanged.
+
+---
+
 # FINAL PHONE ANNOTATIONS — publish this exact batch
 
 User explicitly says push now. Add real Kayyor photo beside Interview transcription/grading line (no claimed personal review). ATS wording is “Missing evidence” on before-example, dial and summary/final issue. Six-card asset version six-cards2. Loading one-current-check + fixed £50k + fixed shared Cydney + rotating other tips included from preceding50dccd6. Further guard rejects inferred “gave me / sharpened my / ground-level view” and unsupported domestic-depth comparisons in firm drafts. Next: deploy this batch and verify production files + live owned result; do not confuse localhost interview tile annotation with actual live result.

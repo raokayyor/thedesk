@@ -3,7 +3,7 @@ import {sameOrigin,ownedRecord,sql,hash,apiFailure} from '../lib/report-store.mj
 import {allow} from '../lib/accounts.mjs';
 import {WHY_REWRITE_VERSION,whyRewriteInput,validateWhyRewrite,whyRewritePrompt} from '../lib/why-firm-rewrite.mjs';
 export const maxDuration=90;
-const schema={type:'object',additionalProperties:false,required:['script','evidenceIds','firmFactIds'],properties:{script:{type:'string'},evidenceIds:{type:'array',items:{type:'string'}},firmFactIds:{type:'array',items:{type:'string'}}}};
+const schema={type:'object',additionalProperties:false,required:['connection','evidenceIds','firmFactIds'],properties:{connection:{type:'string'},evidenceIds:{type:'array',items:{type:'string'}},firmFactIds:{type:'array',items:{type:'string'}}}};
 export default async function handler(req,res){
  res.setHeader('Cache-Control','private, no-store');res.setHeader('Vary','Cookie');if(req.method!=='POST')return res.status(405).end();if(!sameOrigin(req,res))return;
  try{
