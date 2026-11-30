@@ -1,0 +1,51 @@
+{
+  "sha": "38d6c72de691b0462a944c89843b403bb8da8c53",
+  "deployment": "dpl_68BBMMS73x1qzkAdbe8k87t1kLdb",
+  "url": "https://thedesk.vercel.app",
+  "assets": [
+    {
+      "path": "result-final-design.html",
+      "sha256": "223266f90ff8faaa27d73a481410ac3e867611752dc820fcfac1f472e9218b89"
+    },
+    {
+      "path": "result-free.js",
+      "sha256": "254a688ecf0e7ef0ce8cbd586fc1d318af9cb096a717fbf10ba79649592d4699"
+    },
+    {
+      "path": "result-journey.js",
+      "sha256": "7cfabbbcf416dfdcd4ed7a64bc3f24968dccd0d868b6d8dce2cef1fdb99e8fdf"
+    },
+    {
+      "path": "result-journey.css",
+      "sha256": "a9994af9bb9f777f559e98893580f8d90d1ef64a670cf7f58ab9df94ea5036ee"
+    },
+    {
+      "path": "assessment.html",
+      "sha256": "cc8784308539a53c2bcad05ddc5426dc36eadb622f8c2f9c48cc2ab2aefe9e4c"
+    },
+    {
+      "path": "assessment-targets.js",
+      "sha256": "2ea5826e0f734b2f7ba5fa897a569fd739d7f4b3fc28fa6398dc1fee41453520"
+    },
+    {
+      "path": "assessment-submit.js",
+      "sha256": "69ebdfff1caeb97b1cdbfadc2cb65a4f2b557280ba9c46d423f53c7d8e5195c2"
+    },
+    {
+      "path": "assessment-loading.js",
+      "sha256": "1332fca698dbacca66b9c3026cdedc054fb6613c054dbf39aec315fef3e21f72"
+    },
+    {
+      "path": "loading-insights.js",
+      "sha256": "be4ebb1f123c874d84fddef26c6575a09bba2af92e7abaf5ae286fbe27728e6e"
+    },
+    {
+      "path": "assets/interview-practice-person.webp",
+      "sha256": "1da0f47522aeaab44a977f1ba372ab527cd041f4fea2dc1eb5af1cc385794928"
+    },
+    {
+      "path": "interview-story.js",
+      "sha256": "7764ec28ae8b2778c88c7ddf74a6df31912548c060c074c5d4095699d6bcbb29"
+    }
+  ]
+}

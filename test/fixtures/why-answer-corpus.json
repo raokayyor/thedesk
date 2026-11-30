@@ -1,0 +1,990 @@
+[
+  {
+    "id": "case-001",
+    "name": "Maya Desai",
+    "type": "regression",
+    "route": "Sales & Trading / Markets",
+    "firms": [
+      "J.P. Morgan"
+    ],
+    "cv": "Fictional CV for The Desk product testing - no real person or employment history.\nMaya Desai\nEDUCATION\nUniversity of Manchester, BSc Mathematics and Economics, 2024-2027. Predicted 2:1.\nModules: Probability 72%, Econometrics 68%.\nEXPERIENCE\nFinance Intern, Northmere Manufacturing, June-August 2026\n- Compared monthly sales for 18 product lines in Excel.\n- Created a weekly dashboard showing revenue and gross margin by product.\n- Helped the finance manager prepare the monthly reporting pack.\nCafe Team Member, Station House Cafe, October 2024-present\n- Served customers and handled cash during busy shifts.\nPOSITIONS OF RESPONSIBILITY\nTreasurer, University Climbing Club, September 2025-present\n- Managed a GBP 4,500 annual budget and kept a record of membership payments.\n- Organised two trips with the committee.\nSKILLS\nExcel: pivot tables and charts used in the sales dashboard. Python: pandas coursework.\nINTERESTS\nI follow Bank of England rate decisions and their effect on sterling. Indoor climbing."
+  },
+  {
+    "id": "case-002",
+    "name": "Sophie Grant",
+    "type": "regression",
+    "route": "Asset Management / Investing",
+    "firms": [
+      "BlackRock"
+    ],
+    "cv": "Sophie Grant\r\nsophie.grant@warwick.ac.uk · +44 7700 900456 · Coventry\r\nEducation\r\nUniversity of Warwick, BSc Economics      2023 – 2026\r\nPredicted First Class Honours\r\nProfessional Experience\r\nSpring Insight Programme, a UK investment bank    April 2025\r\n•Worked in a team of 5 to build a pitch for a mid-cap acquisition and presented it to 2 Vice Presidents; our \r\nteam’s pitch was ranked first of 8\r\nAudit Intern, regional accountancy firm    July – August 2025\r\n•Tested 40 revenue transactions for a manufacturing client and flagged 3 that were booked in the wrong \r\nperiod, which the senior adjusted before sign-off\r\nLeadership & Activities\r\nTreasurer, Warwick Investment Society    2024 – 2025\r\n•Managed a £6,000 budget and organised 4 speaker events with 120+ attendees in total\r\nMember, university netball team\r\nSkills\r\nExcel (DCF, comps, pivot tables), Python (pandas)\r\nInterests\r\nHalf-marathon running (1:52); writing a weekly markets newsletter for 300 subscribers\r\n"
+  },
+  {
+    "id": "case-003",
+    "name": "James Patel",
+    "type": "thin-evidence",
+    "route": "Investment Banking / IBD",
+    "firms": [
+      "Barclays"
+    ],
+    "cv": "JAMES PATEL\r\nLeeds, LS2 9JT | 07700 900123 | james.patel@student.leeds.ac.uk | linkedin.com/in/jamespatel\r\nEDUCATION\r\nLeeds University Business SchoolSep 2023 – Jun 2026\r\nBSc Accounting and Finance – Predicted 2:1\r\nRelevant modules: Financial Accounting, Corporate Finance, Statistics\r\nA-levels: Maths (A), Economics (A), History (B)\r\nWORK EXPERIENCE\r\nPatel & Co Accountants – Summer InternJuly 2024\r\n•Helped with bookkeeping for small business clients across a range of different sectors including retail \r\nand hospitality \r\n•Did data entry in Excel for client accounts\r\n•Shadowed the partner in client meetings\r\nNext plc – Sales Assistant (part-time)Sep 2023 – Present\r\n•Helped customers and worked on the till\r\n•Responsible for stock\r\nPOSITIONS OF RESPONSIBILITY\r\n•Member, Leeds Finance Society\r\n•Football team member\r\nSKILLS & INTERESTS\r\nSkills: Excel, PowerPoint, good communication, team player, hard working\r\nLanguages: English (native), Gujarati (conversational)\r\nInterests: investing, football, travelling\r\nPage 1 of 1\r\n"
+  },
+  {
+    "id": "case-004",
+    "name": "Hannah Lewis",
+    "type": "no-target-firm",
+    "route": "Consulting / Advisory",
+    "firms": [],
+    "cv": "HANNAH OKAFOR\r\nhannah.okafor@nottingham.ac.uk | 07700 900789 | Nottingham NG7 2RD\r\nEducation\r\nUniversity of Nottingham — BA Geography — 2023-2026 — Predicted 2:1\r\nDissertation: Flood risk and insurance pricing in the East Midlands\r\nExperience\r\nMarketing Intern | Local charity | Summer 2025\r\n•Ran the charity’s Instagram account\r\n•Helped organise a fundraising event that raised £2,400\r\nWaitress | Zizzi | 2023–Present\r\n•Served tables in a busy restaurant\r\nExtracurricular Activities\r\nSocial Secretary | Geography Society | 2024-2025\r\n•Organised socials for members\r\nAdditional Information\r\nIT: Excel, Canva\r\nStrengths: strong communication skills, organised\r\nInterests: travelling, cooking, netball\r\nReferences available on request\r\n"
+  },
+  {
+    "id": "case-005",
+    "name": "Elena Ahmad",
+    "type": "non-finance-experience",
+    "route": "Investment Banking / IBD",
+    "firms": [
+      "Barclays"
+    ],
+    "cv": "Fictional CV for product testing.\nElena Ahmad\nEDUCATION\nUniversity of Warwick, BSc Mathematics, 2024-2027.\nPredicted 2:1.\nEXPERIENCE\nRetail Assistant, Elm Retail Group 5, June-August 2026\n- Served customers and handled cash during busy weekend shifts.\n- Recorded daily sales and checked till totals against the cash collected.\nPart-time Assistant, Campus Cafe 5, 2024-present\n- Served customers and handled cash during busy shifts.\nPOSITIONS OF RESPONSIBILITY\nMember, University Careers Society\n- Organised one careers event with a committee of four.\nSKILLS\nExcel: comparison tables and charts used in coursework.\nINTERESTS\nWriting a fortnightly newsletter about businesses I have researched.\n"
+  },
+  {
+    "id": "case-006",
+    "name": "Farah Ahmad",
+    "type": "work-evidence",
+    "route": "Investment Banking / IBD",
+    "firms": [
+      "Barclays"
+    ],
+    "cv": "Fictional CV for product testing.\nFarah Ahmad\nEDUCATION\nUniversity of Leeds, BSc Economics, 2024-2027.\nPredicted 2:1.\nEXPERIENCE\nSpring Insight Participant, Firth Research 6, June-August 2026\n- Worked in a team of 5 to build a pitch for a mid-cap acquisition and presented it to two reviewers.\n- Compared three listed businesses using revenue growth and operating margins.\nPart-time Assistant, Campus Cafe 6, 2024-present\n- Served customers and handled cash during busy shifts.\nPOSITIONS OF RESPONSIBILITY\nMember, University Careers Society\n- Organised one careers event with a committee of four.\nSKILLS\nExcel: comparison tables and charts used in coursework.\nINTERESTS\nI follow Bank of England rate decisions and sterling.\n"
+  },
+  {
+    "id": "case-007",
+    "name": "George Ahmad",
+    "type": "work-evidence",
+    "route": "Investment Banking / IBD",
+    "firms": [
+      "Barclays"
+    ],
+    "cv": "Fictional CV for product testing.\nGeorge Ahmad\nEDUCATION\nUniversity of Bristol, BSc Mathematics, 2024-2027.\nPredicted 2:1.\nEXPERIENCE\nOperations Intern, Grove Logistics 7, June-August 2026\n- Mapped the weekly dispatch process and identified repeated data entry in 5 steps.\n- Built an Excel tracker for delivery errors and summarised the recurring causes.\nPart-time Assistant, Campus Cafe 7, 2024-present\n- Served customers and handled cash during busy shifts.\nPOSITIONS OF RESPONSIBILITY\nMember, University Careers Society\n- Organised one careers event with a committee of four.\nSKILLS\nExcel: comparison tables and charts used in coursework.\nINTERESTS\nWriting a fortnightly newsletter about businesses I have researched.\n"
+  },
+  {
+    "id": "case-008",
+    "name": "Harriet Ahmad",
+    "type": "society-evidence",
+    "route": "Investment Banking / IBD",
+    "firms": [
+      "Barclays"
+    ],
+    "cv": "Fictional CV for product testing.\nHarriet Ahmad\nEDUCATION\nUniversity of Manchester, BSc Economics, 2024-2027.\nPredicted 2:1.\nEXPERIENCE\nTreasurer, Hill Community Trust 8, June-August 2026\n- Managed a GBP 3570 annual budget and kept a record of membership payments.\n- Organised 5 speaker events with the committee.\nPart-time Assistant, Campus Cafe 8, 2024-present\n- Served customers and handled cash during busy shifts.\nPOSITIONS OF RESPONSIBILITY\nMember, University Careers Society\n- Organised one careers event with a committee of four.\nSKILLS\nExcel: comparison tables and charts used in coursework.\nINTERESTS\nI follow Bank of England rate decisions and sterling.\n"
+  },
+  {
+    "id": "case-009",
+    "name": "Isaac Ahmad",
+    "type": "work-evidence",
+    "route": "Investment Banking / IBD",
+    "firms": [
+      "Barclays"
+    ],
+    "cv": "Fictional CV for product testing.\nIsaac Ahmad\nEDUCATION\nUniversity of Nottingham, BSc Mathematics, 2024-2027.\nPredicted 2:1.\nEXPERIENCE\nStudent Consultant, Ivy Consulting Project 9, June-August 2026\n- Analysed 25 customer survey responses and recommended a clearer booking process.\n- Presented the findings to the owner, who tested the revised form.\nPart-time Assistant, Campus Cafe 9, 2024-present\n- Served customers and handled cash during busy shifts.\nPOSITIONS OF RESPONSIBILITY\nMember, University Careers Society\n- Organised one careers event with a committee of four.\nSKILLS\nExcel: comparison tables and charts used in coursework.\nINTERESTS\nWriting a fortnightly newsletter about businesses I have researched.\n"
+  },
+  {
+    "id": "case-010",
+    "name": "Jasmine Ahmad",
+    "type": "work-evidence",
+    "route": "Investment Banking / IBD",
+    "firms": [
+      "Barclays"
+    ],
+    "cv": "Fictional CV for product testing.\nJasmine Ahmad\nEDUCATION\nUniversity of Warwick, BSc Economics, 2024-2027.\nPredicted 2:1.\nEXPERIENCE\nAccounts Assistant, Juniper Services 10, June-August 2026\n- Reconciled 36 supplier invoices against delivery records and flagged missing references.\n- Created an Excel log showing which discrepancies still needed a response.\nPart-time Assistant, Campus Cafe 10, 2024-present\n- Served customers and handled cash during busy shifts.\nPOSITIONS OF RESPONSIBILITY\nMember, University Careers Society\n- Organised one careers event with a committee of four.\nSKILLS\nExcel: comparison tables and charts used in coursework.\nINTERESTS\nI follow Bank of England rate decisions and sterling.\n"
+  },
+  {
+    "id": "case-011",
+    "name": "Kai Ahmad",
+    "type": "work-evidence",
+    "route": "Investment Banking / IBD",
+    "firms": [
+      "J.P. Morgan"
+    ],
+    "cv": "Fictional CV for product testing.\nKai Ahmad\nEDUCATION\nUniversity of Leeds, BSc Mathematics, 2024-2027.\nPredicted 2:1.\nEXPERIENCE\nFinance Intern, Ashford Manufacturing 11, June-August 2026\n- Compared monthly sales for 22 product lines in Excel.\n- Created a weekly dashboard showing revenue and gross margin by product.\nPart-time Assistant, Campus Cafe 11, 2024-present\n- Served customers and handled cash during busy shifts.\nPOSITIONS OF RESPONSIBILITY\nMember, University Careers Society\n- Organised one careers event with a committee of four.\nSKILLS\nExcel: comparison tables and charts used in coursework.\nINTERESTS\nWriting a fortnightly newsletter about businesses I have researched.\n"
+  },
+  {
+    "id": "case-012",
+    "name": "Leila Ahmad",
+    "type": "work-evidence",
+    "route": "Investment Banking / IBD",
+    "firms": [
+      "J.P. Morgan"
+    ],
+    "cv": "Fictional CV for product testing.\nLeila Ahmad\nEDUCATION\nUniversity of Bristol, BSc Economics, 2024-2027.\nPredicted 2:1.\nEXPERIENCE\nAudit Intern, Birch Regional Accountants 12, June-August 2026\n- Tested 43 revenue transactions for a manufacturing client and flagged 3 booked in the wrong period.\n- Prepared a summary of the exceptions for the audit senior.\nPart-time Assistant, Campus Cafe 12, 2024-present\n- Served customers and handled cash during busy shifts.\nPOSITIONS OF RESPONSIBILITY\nMember, University Careers Society\n- Organised one careers event with a committee of four.\nSKILLS\nExcel: comparison tables and charts used in coursework.\nINTERESTS\nI follow Bank of England rate decisions and sterling.\n"
+  },
+  {
+    "id": "case-013",
+    "name": "Mohammed Ahmad",
+    "type": "work-evidence",
+    "route": "Investment Banking / IBD",
+    "firms": [
+      "J.P. Morgan"
+    ],
+    "cv": "Fictional CV for product testing.\nMohammed Ahmad\nEDUCATION\nUniversity of Manchester, BSc Mathematics, 2024-2027.\nPredicted 2:1.\nEXPERIENCE\nResearch Intern, Cedar Analytics 13, June-August 2026\n- Researched 24 UK software companies for an acquisition screen and flagged 3 that met the recurring revenue brief.\n- Presented the comparison table to the project team.\nPart-time Assistant, Campus Cafe 13, 2024-present\n- Served customers and handled cash during busy shifts.\nPOSITIONS OF RESPONSIBILITY\nMember, University Careers Society\n- Organised one careers event with a committee of four.\nSKILLS\nExcel: comparison tables and charts used in coursework.\nINTERESTS\nWriting a fortnightly newsletter about businesses I have researched.\n"
+  },
+  {
+    "id": "case-014",
+    "name": "Niamh Ahmad",
+    "type": "work-evidence",
+    "route": "Investment Banking / IBD",
+    "firms": [
+      "J.P. Morgan"
+    ],
+    "cv": "Fictional CV for product testing.\nNiamh Ahmad\nEDUCATION\nUniversity of Nottingham, BSc Economics, 2024-2027.\nPredicted 2:1.\nEXPERIENCE\nCharity Volunteer, Dale Charity 14, June-August 2026\n- Interviewed 35 service users and compared the reasons they could not attend sessions.\n- Created a short report recommending a later start time, which the charity trialled.\nPart-time Assistant, Campus Cafe 14, 2024-present\n- Served customers and handled cash during busy shifts.\nPOSITIONS OF RESPONSIBILITY\nMember, University Careers Society\n- Organised one careers event with a committee of four.\nSKILLS\nExcel: comparison tables and charts used in coursework.\nINTERESTS\nI follow Bank of England rate decisions and sterling.\n"
+  },
+  {
+    "id": "case-015",
+    "name": "Oscar Ahmad",
+    "type": "non-finance-experience",
+    "route": "Investment Banking / IBD",
+    "firms": [
+      "J.P. Morgan"
+    ],
+    "cv": "Fictional CV for product testing.\nOscar Ahmad\nEDUCATION\nUniversity of Warwick, BSc Mathematics, 2024-2027.\nPredicted 2:1.\nEXPERIENCE\nRetail Assistant, Elm Retail Group 15, June-August 2026\n- Served customers and handled cash during busy weekend shifts.\n- Recorded daily sales and checked till totals against the cash collected.\nPart-time Assistant, Campus Cafe 15, 2024-present\n- Served customers and handled cash during busy shifts.\nPOSITIONS OF RESPONSIBILITY\nMember, University Careers Society\n- Organised one careers event with a committee of four.\nSKILLS\nExcel: comparison tables and charts used in coursework.\nINTERESTS\nWriting a fortnightly newsletter about businesses I have researched.\n"
+  },
+  {
+    "id": "case-016",
+    "name": "Priya Ahmad",
+    "type": "work-evidence",
+    "route": "Investment Banking / IBD",
+    "firms": [
+      "J.P. Morgan"
+    ],
+    "cv": "Fictional CV for product testing.\nPriya Ahmad\nEDUCATION\nUniversity of Leeds, BSc Economics, 2024-2027.\nPredicted 2:1.\nEXPERIENCE\nSpring Insight Participant, Firth Research 16, June-August 2026\n- Worked in a team of 3 to build a pitch for a mid-cap acquisition and presented it to two reviewers.\n- Compared three listed businesses using revenue growth and operating margins.\nPart-time Assistant, Campus Cafe 16, 2024-present\n- Served customers and handled cash during busy shifts.\nPOSITIONS OF RESPONSIBILITY\nMember, University Careers Society\n- Organised one careers event with a committee of four.\nSKILLS\nExcel: comparison tables and charts used in coursework.\nINTERESTS\nI follow Bank of England rate decisions and sterling.\n"
+  },
+  {
+    "id": "case-017",
+    "name": "Quinn Ahmad",
+    "type": "work-evidence",
+    "route": "Investment Banking / IBD",
+    "firms": [
+      "J.P. Morgan"
+    ],
+    "cv": "Fictional CV for product testing.\nQuinn Ahmad\nEDUCATION\nUniversity of Bristol, BSc Mathematics, 2024-2027.\nPredicted 2:1.\nEXPERIENCE\nOperations Intern, Grove Logistics 17, June-August 2026\n- Mapped the weekly dispatch process and identified repeated data entry in 3 steps.\n- Built an Excel tracker for delivery errors and summarised the recurring causes.\nPart-time Assistant, Campus Cafe 17, 2024-present\n- Served customers and handled cash during busy shifts.\nPOSITIONS OF RESPONSIBILITY\nMember, University Careers Society\n- Organised one careers event with a committee of four.\nSKILLS\nExcel: comparison tables and charts used in coursework.\nINTERESTS\nWriting a fortnightly newsletter about businesses I have researched.\n"
+  },
+  {
+    "id": "case-018",
+    "name": "Ravi Ahmad",
+    "type": "society-evidence",
+    "route": "Investment Banking / IBD",
+    "firms": [],
+    "cv": "Fictional CV for product testing.\nRavi Ahmad\nEDUCATION\nUniversity of Manchester, BSc Economics, 2024-2027.\nPredicted 2:1.\nEXPERIENCE\nTreasurer, Hill Community Trust 18, June-August 2026\n- Managed a GBP 3670 annual budget and kept a record of membership payments.\n- Organised 3 speaker events with the committee.\nPart-time Assistant, Campus Cafe 18, 2024-present\n- Served customers and handled cash during busy shifts.\nPOSITIONS OF RESPONSIBILITY\nMember, University Careers Society\n- Organised one careers event with a committee of four.\nSKILLS\nExcel: comparison tables and charts used in coursework.\nINTERESTS\nI follow Bank of England rate decisions and sterling.\n"
+  },
+  {
+    "id": "case-019",
+    "name": "Sana Ahmad",
+    "type": "work-evidence",
+    "route": "Investment Banking / IBD",
+    "firms": [
+      "J.P. Morgan"
+    ],
+    "cv": "Fictional CV for product testing.\nSana Ahmad\nEDUCATION\nUniversity of Nottingham, BSc Mathematics, 2024-2027.\nPredicted 2:1.\nEXPERIENCE\nStudent Consultant, Ivy Consulting Project 19, June-August 2026\n- Analysed 35 customer survey responses and recommended a clearer booking process.\n- Presented the findings to the owner, who tested the revised form.\nPart-time Assistant, Campus Cafe 19, 2024-present\n- Served customers and handled cash during busy shifts.\nPOSITIONS OF RESPONSIBILITY\nMember, University Careers Society\n- Organised one careers event with a committee of four.\nSKILLS\nExcel: comparison tables and charts used in coursework.\nINTERESTS\nWriting a fortnightly newsletter about businesses I have researched.\n"
+  },
+  {
+    "id": "case-020",
+    "name": "Theo Ahmad",
+    "type": "work-evidence",
+    "route": "Investment Banking / IBD",
+    "firms": [
+      "J.P. Morgan"
+    ],
+    "cv": "Fictional CV for product testing.\nTheo Ahmad\nEDUCATION\nUniversity of Warwick, BSc Economics, 2024-2027.\nPredicted 2:1.\nEXPERIENCE\nAccounts Assistant, Juniper Services 20, June-August 2026\n- Reconciled 46 supplier invoices against delivery records and flagged missing references.\n- Created an Excel log showing which discrepancies still needed a response.\nPart-time Assistant, Campus Cafe 20, 2024-present\n- Served customers and handled cash during busy shifts.\nPOSITIONS OF RESPONSIBILITY\nMember, University Careers Society\n- Organised one careers event with a committee of four.\nSKILLS\nExcel: comparison tables and charts used in coursework.\nINTERESTS\nI follow Bank of England rate decisions and sterling.\n"
+  },
+  {
+    "id": "case-021",
+    "name": "Aisha Bennett",
+    "type": "work-evidence",
+    "route": "Investment Banking / IBD",
+    "firms": [
+      "Goldman Sachs"
+    ],
+    "cv": "Fictional CV for product testing.\nAisha Bennett\nEDUCATION\nUniversity of Leeds, BSc Mathematics, 2024-2027.\nPredicted 2:1.\nEXPERIENCE\nFinance Intern, Ashford Manufacturing 21, June-August 2026\n- Compared monthly sales for 32 product lines in Excel.\n- Created a weekly dashboard showing revenue and gross margin by product.\nPart-time Assistant, Campus Cafe 21, 2024-present\n- Served customers and handled cash during busy shifts.\nPOSITIONS OF RESPONSIBILITY\nMember, University Careers Society\n- Organised one careers event with a committee of four.\nSKILLS\nExcel: comparison tables and charts used in coursework.\nINTERESTS\nWriting a fortnightly newsletter about businesses I have researched.\n"
+  },
+  {
+    "id": "case-022",
+    "name": "Ben Bennett",
+    "type": "work-evidence",
+    "route": "Investment Banking / IBD",
+    "firms": [
+      "Goldman Sachs"
+    ],
+    "cv": "Fictional CV for product testing.\nBen Bennett\nEDUCATION\nUniversity of Bristol, BSc Economics, 2024-2027.\nPredicted 2:1.\nEXPERIENCE\nAudit Intern, Birch Regional Accountants 22, June-August 2026\n- Tested 53 revenue transactions for a manufacturing client and flagged 3 booked in the wrong period.\n- Prepared a summary of the exceptions for the audit senior.\nPart-time Assistant, Campus Cafe 22, 2024-present\n- Served customers and handled cash during busy shifts.\nPOSITIONS OF RESPONSIBILITY\nMember, University Careers Society\n- Organised one careers event with a committee of four.\nSKILLS\nExcel: comparison tables and charts used in coursework.\nINTERESTS\nI follow Bank of England rate decisions and sterling.\n"
+  },
+  {
+    "id": "case-023",
+    "name": "Chloe Bennett",
+    "type": "work-evidence",
+    "route": "Investment Banking / IBD",
+    "firms": [
+      "Goldman Sachs"
+    ],
+    "cv": "Fictional CV for product testing.\nChloe Bennett\nEDUCATION\nUniversity of Manchester, BSc Mathematics, 2024-2027.\nPredicted 2:1.\nEXPERIENCE\nResearch Intern, Cedar Analytics 23, June-August 2026\n- Researched 34 UK software companies for an acquisition screen and flagged 5 that met the recurring revenue brief.\n- Presented the comparison table to the project team.\nPart-time Assistant, Campus Cafe 23, 2024-present\n- Served customers and handled cash during busy shifts.\nPOSITIONS OF RESPONSIBILITY\nMember, University Careers Society\n- Organised one careers event with a committee of four.\nSKILLS\nExcel: comparison tables and charts used in coursework.\nINTERESTS\nWriting a fortnightly newsletter about businesses I have researched.\n"
+  },
+  {
+    "id": "case-024",
+    "name": "Daniel Bennett",
+    "type": "work-evidence",
+    "route": "Investment Banking / IBD",
+    "firms": [
+      "Goldman Sachs"
+    ],
+    "cv": "Fictional CV for product testing.\nDaniel Bennett\nEDUCATION\nUniversity of Nottingham, BSc Economics, 2024-2027.\nPredicted 2:1.\nEXPERIENCE\nCharity Volunteer, Dale Charity 24, June-August 2026\n- Interviewed 45 service users and compared the reasons they could not attend sessions.\n- Created a short report recommending a later start time, which the charity trialled.\nPart-time Assistant, Campus Cafe 24, 2024-present\n- Served customers and handled cash during busy shifts.\nPOSITIONS OF RESPONSIBILITY\nMember, University Careers Society\n- Organised one careers event with a committee of four.\nSKILLS\nExcel: comparison tables and charts used in coursework.\nINTERESTS\nI follow Bank of England rate decisions and sterling.\n"
+  },
+  {
+    "id": "case-025",
+    "name": "Elena Bennett",
+    "type": "non-finance-experience",
+    "route": "Investment Banking / IBD",
+    "firms": [
+      "Goldman Sachs"
+    ],
+    "cv": "Fictional CV for product testing.\nElena Bennett\nEDUCATION\nUniversity of Warwick, BSc Mathematics, 2024-2027.\nPredicted 2:1.\nEXPERIENCE\nRetail Assistant, Elm Retail Group 25, June-August 2026\n- Served customers and handled cash during busy weekend shifts.\n- Recorded daily sales and checked till totals against the cash collected.\nPart-time Assistant, Campus Cafe 25, 2024-present\n- Served customers and handled cash during busy shifts.\nPOSITIONS OF RESPONSIBILITY\nMember, University Careers Society\n- Organised one careers event with a committee of four.\nSKILLS\nExcel: comparison tables and charts used in coursework.\nINTERESTS\nWriting a fortnightly newsletter about businesses I have researched.\n"
+  },
+  {
+    "id": "case-026",
+    "name": "Farah Bennett",
+    "type": "work-evidence",
+    "route": "Investment Banking / IBD",
+    "firms": [
+      "Goldman Sachs"
+    ],
+    "cv": "Fictional CV for product testing.\nFarah Bennett\nEDUCATION\nUniversity of Leeds, BSc Economics, 2024-2027.\nPredicted 2:1.\nEXPERIENCE\nSpring Insight Participant, Firth Research 26, June-August 2026\n- Worked in a team of 4 to build a pitch for a mid-cap acquisition and presented it to two reviewers.\n- Compared three listed businesses using revenue growth and operating margins.\nPart-time Assistant, Campus Cafe 26, 2024-present\n- Served customers and handled cash during busy shifts.\nPOSITIONS OF RESPONSIBILITY\nMember, University Careers Society\n- Organised one careers event with a committee of four.\nSKILLS\nExcel: comparison tables and charts used in coursework.\nINTERESTS\nI follow Bank of England rate decisions and sterling.\n"
+  },
+  {
+    "id": "case-027",
+    "name": "George Bennett",
+    "type": "work-evidence",
+    "route": "Investment Banking / IBD",
+    "firms": [
+      "Goldman Sachs"
+    ],
+    "cv": "Fictional CV for product testing.\nGeorge Bennett\nEDUCATION\nUniversity of Bristol, BSc Mathematics, 2024-2027.\nPredicted 2:1.\nEXPERIENCE\nOperations Intern, Grove Logistics 27, June-August 2026\n- Mapped the weekly dispatch process and identified repeated data entry in 5 steps.\n- Built an Excel tracker for delivery errors and summarised the recurring causes.\nPart-time Assistant, Campus Cafe 27, 2024-present\n- Served customers and handled cash during busy shifts.\nPOSITIONS OF RESPONSIBILITY\nMember, University Careers Society\n- Organised one careers event with a committee of four.\nSKILLS\nExcel: comparison tables and charts used in coursework.\nINTERESTS\nWriting a fortnightly newsletter about businesses I have researched.\n"
+  },
+  {
+    "id": "case-028",
+    "name": "Harriet Bennett",
+    "type": "society-evidence",
+    "route": "Investment Banking / IBD",
+    "firms": [
+      "Goldman Sachs"
+    ],
+    "cv": "Fictional CV for product testing.\nHarriet Bennett\nEDUCATION\nUniversity of Manchester, BSc Economics, 2024-2027.\nPredicted 2:1.\nEXPERIENCE\nTreasurer, Hill Community Trust 28, June-August 2026\n- Managed a GBP 3770 annual budget and kept a record of membership payments.\n- Organised 5 speaker events with the committee.\nPart-time Assistant, Campus Cafe 28, 2024-present\n- Served customers and handled cash during busy shifts.\nPOSITIONS OF RESPONSIBILITY\nMember, University Careers Society\n- Organised one careers event with a committee of four.\nSKILLS\nExcel: comparison tables and charts used in coursework.\nINTERESTS\nI follow Bank of England rate decisions and sterling.\n"
+  },
+  {
+    "id": "case-029",
+    "name": "Isaac Bennett",
+    "type": "work-evidence",
+    "route": "Investment Banking / IBD",
+    "firms": [
+      "Goldman Sachs"
+    ],
+    "cv": "Fictional CV for product testing.\nIsaac Bennett\nEDUCATION\nUniversity of Nottingham, BSc Mathematics, 2024-2027.\nPredicted 2:1.\nEXPERIENCE\nStudent Consultant, Ivy Consulting Project 29, June-August 2026\n- Analysed 45 customer survey responses and recommended a clearer booking process.\n- Presented the findings to the owner, who tested the revised form.\nPart-time Assistant, Campus Cafe 29, 2024-present\n- Served customers and handled cash during busy shifts.\nPOSITIONS OF RESPONSIBILITY\nMember, University Careers Society\n- Organised one careers event with a committee of four.\nSKILLS\nExcel: comparison tables and charts used in coursework.\nINTERESTS\nWriting a fortnightly newsletter about businesses I have researched.\n"
+  },
+  {
+    "id": "case-030",
+    "name": "Jasmine Bennett",
+    "type": "work-evidence",
+    "route": "Investment Banking / IBD",
+    "firms": [
+      "Goldman Sachs"
+    ],
+    "cv": "Fictional CV for product testing.\nJasmine Bennett\nEDUCATION\nUniversity of Warwick, BSc Economics, 2024-2027.\nPredicted 2:1.\nEXPERIENCE\nAccounts Assistant, Juniper Services 30, June-August 2026\n- Reconciled 56 supplier invoices against delivery records and flagged missing references.\n- Created an Excel log showing which discrepancies still needed a response.\nPart-time Assistant, Campus Cafe 30, 2024-present\n- Served customers and handled cash during busy shifts.\nPOSITIONS OF RESPONSIBILITY\nMember, University Careers Society\n- Organised one careers event with a committee of four.\nSKILLS\nExcel: comparison tables and charts used in coursework.\nINTERESTS\nI follow Bank of England rate decisions and sterling.\n"
+  },
+  {
+    "id": "case-031",
+    "name": "Kai Bennett",
+    "type": "work-evidence",
+    "route": "Investment Banking / IBD",
+    "firms": [
+      "Rothschild & Co"
+    ],
+    "cv": "Fictional CV for product testing.\nKai Bennett\nEDUCATION\nUniversity of Leeds, BSc Mathematics, 2024-2027.\nPredicted 2:1.\nEXPERIENCE\nFinance Intern, Ashford Manufacturing 31, June-August 2026\n- Compared monthly sales for 42 product lines in Excel.\n- Created a weekly dashboard showing revenue and gross margin by product.\nPart-time Assistant, Campus Cafe 31, 2024-present\n- Served customers and handled cash during busy shifts.\nPOSITIONS OF RESPONSIBILITY\nMember, University Careers Society\n- Organised one careers event with a committee of four.\nSKILLS\nExcel: comparison tables and charts used in coursework.\nINTERESTS\nWriting a fortnightly newsletter about businesses I have researched.\n"
+  },
+  {
+    "id": "case-032",
+    "name": "Leila Bennett",
+    "type": "work-evidence",
+    "route": "Investment Banking / IBD",
+    "firms": [
+      "Rothschild & Co"
+    ],
+    "cv": "Fictional CV for product testing.\nLeila Bennett\nEDUCATION\nUniversity of Bristol, BSc Economics, 2024-2027.\nPredicted 2:1.\nEXPERIENCE\nAudit Intern, Birch Regional Accountants 32, June-August 2026\n- Tested 63 revenue transactions for a manufacturing client and flagged 3 booked in the wrong period.\n- Prepared a summary of the exceptions for the audit senior.\nPart-time Assistant, Campus Cafe 32, 2024-present\n- Served customers and handled cash during busy shifts.\nPOSITIONS OF RESPONSIBILITY\nMember, University Careers Society\n- Organised one careers event with a committee of four.\nSKILLS\nExcel: comparison tables and charts used in coursework.\nINTERESTS\nI follow Bank of England rate decisions and sterling.\n"
+  },
+  {
+    "id": "case-033",
+    "name": "Mohammed Bennett",
+    "type": "work-evidence",
+    "route": "Investment Banking / IBD",
+    "firms": [
+      "Rothschild & Co"
+    ],
+    "cv": "Fictional CV for product testing.\nMohammed Bennett\nEDUCATION\nUniversity of Manchester, BSc Mathematics, 2024-2027.\nPredicted 2:1.\nEXPERIENCE\nResearch Intern, Cedar Analytics 33, June-August 2026\n- Researched 44 UK software companies for an acquisition screen and flagged 3 that met the recurring revenue brief.\n- Presented the comparison table to the project team.\nPart-time Assistant, Campus Cafe 33, 2024-present\n- Served customers and handled cash during busy shifts.\nPOSITIONS OF RESPONSIBILITY\nMember, University Careers Society\n- Organised one careers event with a committee of four.\nSKILLS\nExcel: comparison tables and charts used in coursework.\nINTERESTS\nWriting a fortnightly newsletter about businesses I have researched.\n"
+  },
+  {
+    "id": "case-034",
+    "name": "Niamh Bennett",
+    "type": "work-evidence",
+    "route": "Investment Banking / IBD",
+    "firms": [
+      "Rothschild & Co"
+    ],
+    "cv": "Fictional CV for product testing.\nNiamh Bennett\nEDUCATION\nUniversity of Nottingham, BSc Economics, 2024-2027.\nPredicted 2:1.\nEXPERIENCE\nCharity Volunteer, Dale Charity 34, June-August 2026\n- Interviewed 55 service users and compared the reasons they could not attend sessions.\n- Created a short report recommending a later start time, which the charity trialled.\nPart-time Assistant, Campus Cafe 34, 2024-present\n- Served customers and handled cash during busy shifts.\nPOSITIONS OF RESPONSIBILITY\nMember, University Careers Society\n- Organised one careers event with a committee of four.\nSKILLS\nExcel: comparison tables and charts used in coursework.\nINTERESTS\nI follow Bank of England rate decisions and sterling.\n"
+  },
+  {
+    "id": "case-035",
+    "name": "Oscar Bennett",
+    "type": "non-finance-experience",
+    "route": "Investment Banking / IBD",
+    "firms": [],
+    "cv": "Fictional CV for product testing.\nOscar Bennett\nEDUCATION\nUniversity of Warwick, BSc Mathematics, 2024-2027.\nPredicted 2:1.\nEXPERIENCE\nRetail Assistant, Elm Retail Group 35, June-August 2026\n- Served customers and handled cash during busy weekend shifts.\n- Recorded daily sales and checked till totals against the cash collected.\nPart-time Assistant, Campus Cafe 35, 2024-present\n- Served customers and handled cash during busy shifts.\nPOSITIONS OF RESPONSIBILITY\nMember, University Careers Society\n- Organised one careers event with a committee of four.\nSKILLS\nExcel: comparison tables and charts used in coursework.\nINTERESTS\nWriting a fortnightly newsletter about businesses I have researched.\n"
+  },
+  {
+    "id": "case-036",
+    "name": "Priya Bennett",
+    "type": "work-evidence",
+    "route": "Investment Banking / IBD",
+    "firms": [
+      "Rothschild & Co"
+    ],
+    "cv": "Fictional CV for product testing.\nPriya Bennett\nEDUCATION\nUniversity of Leeds, BSc Economics, 2024-2027.\nPredicted 2:1.\nEXPERIENCE\nSpring Insight Participant, Firth Research 36, June-August 2026\n- Worked in a team of 5 to build a pitch for a mid-cap acquisition and presented it to two reviewers.\n- Compared three listed businesses using revenue growth and operating margins.\nPart-time Assistant, Campus Cafe 36, 2024-present\n- Served customers and handled cash during busy shifts.\nPOSITIONS OF RESPONSIBILITY\nMember, University Careers Society\n- Organised one careers event with a committee of four.\nSKILLS\nExcel: comparison tables and charts used in coursework.\nINTERESTS\nI follow Bank of England rate decisions and sterling.\n"
+  },
+  {
+    "id": "case-037",
+    "name": "Quinn Bennett",
+    "type": "work-evidence",
+    "route": "Investment Banking / IBD",
+    "firms": [
+      "Rothschild & Co"
+    ],
+    "cv": "Fictional CV for product testing.\nQuinn Bennett\nEDUCATION\nUniversity of Bristol, BSc Mathematics, 2024-2027.\nPredicted 2:1.\nEXPERIENCE\nOperations Intern, Grove Logistics 37, June-August 2026\n- Mapped the weekly dispatch process and identified repeated data entry in 3 steps.\n- Built an Excel tracker for delivery errors and summarised the recurring causes.\nPart-time Assistant, Campus Cafe 37, 2024-present\n- Served customers and handled cash during busy shifts.\nPOSITIONS OF RESPONSIBILITY\nMember, University Careers Society\n- Organised one careers event with a committee of four.\nSKILLS\nExcel: comparison tables and charts used in coursework.\nINTERESTS\nWriting a fortnightly newsletter about businesses I have researched.\n"
+  },
+  {
+    "id": "case-038",
+    "name": "Ravi Bennett",
+    "type": "society-evidence",
+    "route": "Investment Banking / IBD",
+    "firms": [
+      "Rothschild & Co"
+    ],
+    "cv": "Fictional CV for product testing.\nRavi Bennett\nEDUCATION\nUniversity of Manchester, BSc Economics, 2024-2027.\nPredicted 2:1.\nEXPERIENCE\nTreasurer, Hill Community Trust 38, June-August 2026\n- Managed a GBP 3870 annual budget and kept a record of membership payments.\n- Organised 3 speaker events with the committee.\nPart-time Assistant, Campus Cafe 38, 2024-present\n- Served customers and handled cash during busy shifts.\nPOSITIONS OF RESPONSIBILITY\nMember, University Careers Society\n- Organised one careers event with a committee of four.\nSKILLS\nExcel: comparison tables and charts used in coursework.\nINTERESTS\nI follow Bank of England rate decisions and sterling.\n"
+  },
+  {
+    "id": "case-039",
+    "name": "Sana Bennett",
+    "type": "work-evidence",
+    "route": "Investment Banking / IBD",
+    "firms": [
+      "Rothschild & Co"
+    ],
+    "cv": "Fictional CV for product testing.\nSana Bennett\nEDUCATION\nUniversity of Nottingham, BSc Mathematics, 2024-2027.\nPredicted 2:1.\nEXPERIENCE\nStudent Consultant, Ivy Consulting Project 39, June-August 2026\n- Analysed 55 customer survey responses and recommended a clearer booking process.\n- Presented the findings to the owner, who tested the revised form.\nPart-time Assistant, Campus Cafe 39, 2024-present\n- Served customers and handled cash during busy shifts.\nPOSITIONS OF RESPONSIBILITY\nMember, University Careers Society\n- Organised one careers event with a committee of four.\nSKILLS\nExcel: comparison tables and charts used in coursework.\nINTERESTS\nWriting a fortnightly newsletter about businesses I have researched.\n"
+  },
+  {
+    "id": "case-040",
+    "name": "Theo Bennett",
+    "type": "work-evidence",
+    "route": "Investment Banking / IBD",
+    "firms": [
+      "Rothschild & Co"
+    ],
+    "cv": "Fictional CV for product testing.\nTheo Bennett\nEDUCATION\nUniversity of Warwick, BSc Economics, 2024-2027.\nPredicted 2:1.\nEXPERIENCE\nAccounts Assistant, Juniper Services 40, June-August 2026\n- Reconciled 66 supplier invoices against delivery records and flagged missing references.\n- Created an Excel log showing which discrepancies still needed a response.\nPart-time Assistant, Campus Cafe 40, 2024-present\n- Served customers and handled cash during busy shifts.\nPOSITIONS OF RESPONSIBILITY\nMember, University Careers Society\n- Organised one careers event with a committee of four.\nSKILLS\nExcel: comparison tables and charts used in coursework.\nINTERESTS\nI follow Bank of England rate decisions and sterling.\n"
+  },
+  {
+    "id": "case-041",
+    "name": "Aisha Chow",
+    "type": "work-evidence",
+    "route": "Sales & Trading / Markets",
+    "firms": [
+      "J.P. Morgan"
+    ],
+    "cv": "Fictional CV for product testing.\nAisha Chow\nEDUCATION\nUniversity of Leeds, BSc Mathematics, 2024-2027.\nPredicted 2:1.\nEXPERIENCE\nFinance Intern, Ashford Manufacturing 41, June-August 2026\n- Compared monthly sales for 52 product lines in Excel.\n- Created a weekly dashboard showing revenue and gross margin by product.\nPart-time Assistant, Campus Cafe 41, 2024-present\n- Served customers and handled cash during busy shifts.\nPOSITIONS OF RESPONSIBILITY\nMember, University Careers Society\n- Organised one careers event with a committee of four.\nSKILLS\nExcel: comparison tables and charts used in coursework.\nINTERESTS\nWriting a fortnightly newsletter about businesses I have researched.\n"
+  },
+  {
+    "id": "case-042",
+    "name": "Ben Chow",
+    "type": "work-evidence",
+    "route": "Sales & Trading / Markets",
+    "firms": [
+      "J.P. Morgan"
+    ],
+    "cv": "Fictional CV for product testing.\nBen Chow\nEDUCATION\nUniversity of Bristol, BSc Economics, 2024-2027.\nPredicted 2:1.\nEXPERIENCE\nAudit Intern, Birch Regional Accountants 42, June-August 2026\n- Tested 73 revenue transactions for a manufacturing client and flagged 3 booked in the wrong period.\n- Prepared a summary of the exceptions for the audit senior.\nPart-time Assistant, Campus Cafe 42, 2024-present\n- Served customers and handled cash during busy shifts.\nPOSITIONS OF RESPONSIBILITY\nMember, University Careers Society\n- Organised one careers event with a committee of four.\nSKILLS\nExcel: comparison tables and charts used in coursework.\nINTERESTS\nI follow Bank of England rate decisions and sterling.\n"
+  },
+  {
+    "id": "case-043",
+    "name": "Chloe Chow",
+    "type": "work-evidence",
+    "route": "Sales & Trading / Markets",
+    "firms": [
+      "J.P. Morgan"
+    ],
+    "cv": "Fictional CV for product testing.\nChloe Chow\nEDUCATION\nUniversity of Manchester, BSc Mathematics, 2024-2027.\nPredicted 2:1.\nEXPERIENCE\nResearch Intern, Cedar Analytics 43, June-August 2026\n- Researched 54 UK software companies for an acquisition screen and flagged 5 that met the recurring revenue brief.\n- Presented the comparison table to the project team.\nPart-time Assistant, Campus Cafe 43, 2024-present\n- Served customers and handled cash during busy shifts.\nPOSITIONS OF RESPONSIBILITY\nMember, University Careers Society\n- Organised one careers event with a committee of four.\nSKILLS\nExcel: comparison tables and charts used in coursework.\nINTERESTS\nWriting a fortnightly newsletter about businesses I have researched.\n"
+  },
+  {
+    "id": "case-044",
+    "name": "Daniel Chow",
+    "type": "work-evidence",
+    "route": "Sales & Trading / Markets",
+    "firms": [
+      "J.P. Morgan"
+    ],
+    "cv": "Fictional CV for product testing.\nDaniel Chow\nEDUCATION\nUniversity of Nottingham, BSc Economics, 2024-2027.\nPredicted 2:1.\nEXPERIENCE\nCharity Volunteer, Dale Charity 44, June-August 2026\n- Interviewed 65 service users and compared the reasons they could not attend sessions.\n- Created a short report recommending a later start time, which the charity trialled.\nPart-time Assistant, Campus Cafe 44, 2024-present\n- Served customers and handled cash during busy shifts.\nPOSITIONS OF RESPONSIBILITY\nMember, University Careers Society\n- Organised one careers event with a committee of four.\nSKILLS\nExcel: comparison tables and charts used in coursework.\nINTERESTS\nI follow Bank of England rate decisions and sterling.\n"
+  },
+  {
+    "id": "case-045",
+    "name": "Elena Chow",
+    "type": "non-finance-experience",
+    "route": "Sales & Trading / Markets",
+    "firms": [
+      "J.P. Morgan"
+    ],
+    "cv": "Fictional CV for product testing.\nElena Chow\nEDUCATION\nUniversity of Warwick, BSc Mathematics, 2024-2027.\nPredicted 2:1.\nEXPERIENCE\nRetail Assistant, Elm Retail Group 45, June-August 2026\n- Served customers and handled cash during busy weekend shifts.\n- Recorded daily sales and checked till totals against the cash collected.\nPart-time Assistant, Campus Cafe 45, 2024-present\n- Served customers and handled cash during busy shifts.\nPOSITIONS OF RESPONSIBILITY\nMember, University Careers Society\n- Organised one careers event with a committee of four.\nSKILLS\nExcel: comparison tables and charts used in coursework.\nINTERESTS\nWriting a fortnightly newsletter about businesses I have researched.\n"
+  },
+  {
+    "id": "case-046",
+    "name": "Farah Chow",
+    "type": "work-evidence",
+    "route": "Sales & Trading / Markets",
+    "firms": [
+      "J.P. Morgan"
+    ],
+    "cv": "Fictional CV for product testing.\nFarah Chow\nEDUCATION\nUniversity of Leeds, BSc Economics, 2024-2027.\nPredicted 2:1.\nEXPERIENCE\nSpring Insight Participant, Firth Research 46, June-August 2026\n- Worked in a team of 3 to build a pitch for a mid-cap acquisition and presented it to two reviewers.\n- Compared three listed businesses using revenue growth and operating margins.\nPart-time Assistant, Campus Cafe 46, 2024-present\n- Served customers and handled cash during busy shifts.\nPOSITIONS OF RESPONSIBILITY\nMember, University Careers Society\n- Organised one careers event with a committee of four.\nSKILLS\nExcel: comparison tables and charts used in coursework.\nINTERESTS\nI follow Bank of England rate decisions and sterling.\n"
+  },
+  {
+    "id": "case-047",
+    "name": "George Chow",
+    "type": "work-evidence",
+    "route": "Sales & Trading / Markets",
+    "firms": [
+      "J.P. Morgan"
+    ],
+    "cv": "Fictional CV for product testing.\nGeorge Chow\nEDUCATION\nUniversity of Bristol, BSc Mathematics, 2024-2027.\nPredicted 2:1.\nEXPERIENCE\nOperations Intern, Grove Logistics 47, June-August 2026\n- Mapped the weekly dispatch process and identified repeated data entry in 5 steps.\n- Built an Excel tracker for delivery errors and summarised the recurring causes.\nPart-time Assistant, Campus Cafe 47, 2024-present\n- Served customers and handled cash during busy shifts.\nPOSITIONS OF RESPONSIBILITY\nMember, University Careers Society\n- Organised one careers event with a committee of four.\nSKILLS\nExcel: comparison tables and charts used in coursework.\nINTERESTS\nWriting a fortnightly newsletter about businesses I have researched.\n"
+  },
+  {
+    "id": "case-048",
+    "name": "Harriet Chow",
+    "type": "society-evidence",
+    "route": "Sales & Trading / Markets",
+    "firms": [
+      "J.P. Morgan"
+    ],
+    "cv": "Fictional CV for product testing.\nHarriet Chow\nEDUCATION\nUniversity of Manchester, BSc Economics, 2024-2027.\nPredicted 2:1.\nEXPERIENCE\nTreasurer, Hill Community Trust 48, June-August 2026\n- Managed a GBP 3970 annual budget and kept a record of membership payments.\n- Organised 5 speaker events with the committee.\nPart-time Assistant, Campus Cafe 48, 2024-present\n- Served customers and handled cash during busy shifts.\nPOSITIONS OF RESPONSIBILITY\nMember, University Careers Society\n- Organised one careers event with a committee of four.\nSKILLS\nExcel: comparison tables and charts used in coursework.\nINTERESTS\nI follow Bank of England rate decisions and sterling.\n"
+  },
+  {
+    "id": "case-049",
+    "name": "Isaac Chow",
+    "type": "work-evidence",
+    "route": "Sales & Trading / Markets",
+    "firms": [
+      "J.P. Morgan"
+    ],
+    "cv": "Fictional CV for product testing.\nIsaac Chow\nEDUCATION\nUniversity of Nottingham, BSc Mathematics, 2024-2027.\nPredicted 2:1.\nEXPERIENCE\nStudent Consultant, Ivy Consulting Project 49, June-August 2026\n- Analysed 65 customer survey responses and recommended a clearer booking process.\n- Presented the findings to the owner, who tested the revised form.\nPart-time Assistant, Campus Cafe 49, 2024-present\n- Served customers and handled cash during busy shifts.\nPOSITIONS OF RESPONSIBILITY\nMember, University Careers Society\n- Organised one careers event with a committee of four.\nSKILLS\nExcel: comparison tables and charts used in coursework.\nINTERESTS\nWriting a fortnightly newsletter about businesses I have researched.\n"
+  },
+  {
+    "id": "case-050",
+    "name": "Jasmine Chow",
+    "type": "work-evidence",
+    "route": "Sales & Trading / Markets",
+    "firms": [
+      "J.P. Morgan"
+    ],
+    "cv": "Fictional CV for product testing.\nJasmine Chow\nEDUCATION\nUniversity of Warwick, BSc Economics, 2024-2027.\nPredicted 2:1.\nEXPERIENCE\nAccounts Assistant, Juniper Services 50, June-August 2026\n- Reconciled 76 supplier invoices against delivery records and flagged missing references.\n- Created an Excel log showing which discrepancies still needed a response.\nPart-time Assistant, Campus Cafe 50, 2024-present\n- Served customers and handled cash during busy shifts.\nPOSITIONS OF RESPONSIBILITY\nMember, University Careers Society\n- Organised one careers event with a committee of four.\nSKILLS\nExcel: comparison tables and charts used in coursework.\nINTERESTS\nI follow Bank of England rate decisions and sterling.\n"
+  },
+  {
+    "id": "case-051",
+    "name": "Kai Chow",
+    "type": "work-evidence",
+    "route": "Sales & Trading / Markets",
+    "firms": [
+      "Goldman Sachs"
+    ],
+    "cv": "Fictional CV for product testing.\nKai Chow\nEDUCATION\nUniversity of Leeds, BSc Mathematics, 2024-2027.\nPredicted 2:1.\nEXPERIENCE\nFinance Intern, Ashford Manufacturing 51, June-August 2026\n- Compared monthly sales for 62 product lines in Excel.\n- Created a weekly dashboard showing revenue and gross margin by product.\nPart-time Assistant, Campus Cafe 51, 2024-present\n- Served customers and handled cash during busy shifts.\nPOSITIONS OF RESPONSIBILITY\nMember, University Careers Society\n- Organised one careers event with a committee of four.\nSKILLS\nExcel: comparison tables and charts used in coursework.\nINTERESTS\nWriting a fortnightly newsletter about businesses I have researched.\n"
+  },
+  {
+    "id": "case-052",
+    "name": "Leila Chow",
+    "type": "work-evidence",
+    "route": "Sales & Trading / Markets",
+    "firms": [],
+    "cv": "Fictional CV for product testing.\nLeila Chow\nEDUCATION\nUniversity of Bristol, BSc Economics, 2024-2027.\nPredicted 2:1.\nEXPERIENCE\nAudit Intern, Birch Regional Accountants 52, June-August 2026\n- Tested 83 revenue transactions for a manufacturing client and flagged 3 booked in the wrong period.\n- Prepared a summary of the exceptions for the audit senior.\nPart-time Assistant, Campus Cafe 52, 2024-present\n- Served customers and handled cash during busy shifts.\nPOSITIONS OF RESPONSIBILITY\nMember, University Careers Society\n- Organised one careers event with a committee of four.\nSKILLS\nExcel: comparison tables and charts used in coursework.\nINTERESTS\nI follow Bank of England rate decisions and sterling.\n"
+  },
+  {
+    "id": "case-053",
+    "name": "Mohammed Chow",
+    "type": "work-evidence",
+    "route": "Sales & Trading / Markets",
+    "firms": [
+      "Goldman Sachs"
+    ],
+    "cv": "Fictional CV for product testing.\nMohammed Chow\nEDUCATION\nUniversity of Manchester, BSc Mathematics, 2024-2027.\nPredicted 2:1.\nEXPERIENCE\nResearch Intern, Cedar Analytics 53, June-August 2026\n- Researched 64 UK software companies for an acquisition screen and flagged 3 that met the recurring revenue brief.\n- Presented the comparison table to the project team.\nPart-time Assistant, Campus Cafe 53, 2024-present\n- Served customers and handled cash during busy shifts.\nPOSITIONS OF RESPONSIBILITY\nMember, University Careers Society\n- Organised one careers event with a committee of four.\nSKILLS\nExcel: comparison tables and charts used in coursework.\nINTERESTS\nWriting a fortnightly newsletter about businesses I have researched.\n"
+  },
+  {
+    "id": "case-054",
+    "name": "Niamh Chow",
+    "type": "work-evidence",
+    "route": "Sales & Trading / Markets",
+    "firms": [
+      "Goldman Sachs"
+    ],
+    "cv": "Fictional CV for product testing.\nNiamh Chow\nEDUCATION\nUniversity of Nottingham, BSc Economics, 2024-2027.\nPredicted 2:1.\nEXPERIENCE\nCharity Volunteer, Dale Charity 54, June-August 2026\n- Interviewed 75 service users and compared the reasons they could not attend sessions.\n- Created a short report recommending a later start time, which the charity trialled.\nPart-time Assistant, Campus Cafe 54, 2024-present\n- Served customers and handled cash during busy shifts.\nPOSITIONS OF RESPONSIBILITY\nMember, University Careers Society\n- Organised one careers event with a committee of four.\nSKILLS\nExcel: comparison tables and charts used in coursework.\nINTERESTS\nI follow Bank of England rate decisions and sterling.\n"
+  },
+  {
+    "id": "case-055",
+    "name": "Oscar Chow",
+    "type": "non-finance-experience",
+    "route": "Sales & Trading / Markets",
+    "firms": [
+      "Goldman Sachs"
+    ],
+    "cv": "Fictional CV for product testing.\nOscar Chow\nEDUCATION\nUniversity of Warwick, BSc Mathematics, 2024-2027.\nPredicted 2:1.\nEXPERIENCE\nRetail Assistant, Elm Retail Group 55, June-August 2026\n- Served customers and handled cash during busy weekend shifts.\n- Recorded daily sales and checked till totals against the cash collected.\nPart-time Assistant, Campus Cafe 55, 2024-present\n- Served customers and handled cash during busy shifts.\nPOSITIONS OF RESPONSIBILITY\nMember, University Careers Society\n- Organised one careers event with a committee of four.\nSKILLS\nExcel: comparison tables and charts used in coursework.\nINTERESTS\nWriting a fortnightly newsletter about businesses I have researched.\n"
+  },
+  {
+    "id": "case-056",
+    "name": "Priya Chow",
+    "type": "work-evidence",
+    "route": "Sales & Trading / Markets",
+    "firms": [
+      "Goldman Sachs"
+    ],
+    "cv": "Fictional CV for product testing.\nPriya Chow\nEDUCATION\nUniversity of Leeds, BSc Economics, 2024-2027.\nPredicted 2:1.\nEXPERIENCE\nSpring Insight Participant, Firth Research 56, June-August 2026\n- Worked in a team of 4 to build a pitch for a mid-cap acquisition and presented it to two reviewers.\n- Compared three listed businesses using revenue growth and operating margins.\nPart-time Assistant, Campus Cafe 56, 2024-present\n- Served customers and handled cash during busy shifts.\nPOSITIONS OF RESPONSIBILITY\nMember, University Careers Society\n- Organised one careers event with a committee of four.\nSKILLS\nExcel: comparison tables and charts used in coursework.\nINTERESTS\nI follow Bank of England rate decisions and sterling.\n"
+  },
+  {
+    "id": "case-057",
+    "name": "Quinn Chow",
+    "type": "work-evidence",
+    "route": "Sales & Trading / Markets",
+    "firms": [
+      "Goldman Sachs"
+    ],
+    "cv": "Fictional CV for product testing.\nQuinn Chow\nEDUCATION\nUniversity of Bristol, BSc Mathematics, 2024-2027.\nPredicted 2:1.\nEXPERIENCE\nOperations Intern, Grove Logistics 57, June-August 2026\n- Mapped the weekly dispatch process and identified repeated data entry in 3 steps.\n- Built an Excel tracker for delivery errors and summarised the recurring causes.\nPart-time Assistant, Campus Cafe 57, 2024-present\n- Served customers and handled cash during busy shifts.\nPOSITIONS OF RESPONSIBILITY\nMember, University Careers Society\n- Organised one careers event with a committee of four.\nSKILLS\nExcel: comparison tables and charts used in coursework.\nINTERESTS\nWriting a fortnightly newsletter about businesses I have researched.\n"
+  },
+  {
+    "id": "case-058",
+    "name": "Ravi Chow",
+    "type": "society-evidence",
+    "route": "Sales & Trading / Markets",
+    "firms": [
+      "Goldman Sachs"
+    ],
+    "cv": "Fictional CV for product testing.\nRavi Chow\nEDUCATION\nUniversity of Manchester, BSc Economics, 2024-2027.\nPredicted 2:1.\nEXPERIENCE\nTreasurer, Hill Community Trust 58, June-August 2026\n- Managed a GBP 4070 annual budget and kept a record of membership payments.\n- Organised 3 speaker events with the committee.\nPart-time Assistant, Campus Cafe 58, 2024-present\n- Served customers and handled cash during busy shifts.\nPOSITIONS OF RESPONSIBILITY\nMember, University Careers Society\n- Organised one careers event with a committee of four.\nSKILLS\nExcel: comparison tables and charts used in coursework.\nINTERESTS\nI follow Bank of England rate decisions and sterling.\n"
+  },
+  {
+    "id": "case-059",
+    "name": "Sana Chow",
+    "type": "work-evidence",
+    "route": "Sales & Trading / Markets",
+    "firms": [
+      "Goldman Sachs"
+    ],
+    "cv": "Fictional CV for product testing.\nSana Chow\nEDUCATION\nUniversity of Nottingham, BSc Mathematics, 2024-2027.\nPredicted 2:1.\nEXPERIENCE\nStudent Consultant, Ivy Consulting Project 59, June-August 2026\n- Analysed 75 customer survey responses and recommended a clearer booking process.\n- Presented the findings to the owner, who tested the revised form.\nPart-time Assistant, Campus Cafe 59, 2024-present\n- Served customers and handled cash during busy shifts.\nPOSITIONS OF RESPONSIBILITY\nMember, University Careers Society\n- Organised one careers event with a committee of four.\nSKILLS\nExcel: comparison tables and charts used in coursework.\nINTERESTS\nWriting a fortnightly newsletter about businesses I have researched.\n"
+  },
+  {
+    "id": "case-060",
+    "name": "Theo Chow",
+    "type": "work-evidence",
+    "route": "Sales & Trading / Markets",
+    "firms": [
+      "Goldman Sachs"
+    ],
+    "cv": "Fictional CV for product testing.\nTheo Chow\nEDUCATION\nUniversity of Warwick, BSc Economics, 2024-2027.\nPredicted 2:1.\nEXPERIENCE\nAccounts Assistant, Juniper Services 60, June-August 2026\n- Reconciled 86 supplier invoices against delivery records and flagged missing references.\n- Created an Excel log showing which discrepancies still needed a response.\nPart-time Assistant, Campus Cafe 60, 2024-present\n- Served customers and handled cash during busy shifts.\nPOSITIONS OF RESPONSIBILITY\nMember, University Careers Society\n- Organised one careers event with a committee of four.\nSKILLS\nExcel: comparison tables and charts used in coursework.\nINTERESTS\nI follow Bank of England rate decisions and sterling.\n"
+  },
+  {
+    "id": "case-061",
+    "name": "Aisha Davies",
+    "type": "work-evidence",
+    "route": "Asset Management / Investing",
+    "firms": [
+      "BlackRock"
+    ],
+    "cv": "Fictional CV for product testing.\nAisha Davies\nEDUCATION\nUniversity of Leeds, BSc Mathematics, 2024-2027.\nPredicted 2:1.\nEXPERIENCE\nFinance Intern, Ashford Manufacturing 61, June-August 2026\n- Compared monthly sales for 72 product lines in Excel.\n- Created a weekly dashboard showing revenue and gross margin by product.\nPart-time Assistant, Campus Cafe 61, 2024-present\n- Served customers and handled cash during busy shifts.\nPOSITIONS OF RESPONSIBILITY\nMember, University Careers Society\n- Organised one careers event with a committee of four.\nSKILLS\nExcel: comparison tables and charts used in coursework.\nINTERESTS\nWriting a fortnightly newsletter about businesses I have researched.\n"
+  },
+  {
+    "id": "case-062",
+    "name": "Ben Davies",
+    "type": "work-evidence",
+    "route": "Asset Management / Investing",
+    "firms": [
+      "BlackRock"
+    ],
+    "cv": "Fictional CV for product testing.\nBen Davies\nEDUCATION\nUniversity of Bristol, BSc Economics, 2024-2027.\nPredicted 2:1.\nEXPERIENCE\nAudit Intern, Birch Regional Accountants 62, June-August 2026\n- Tested 93 revenue transactions for a manufacturing client and flagged 3 booked in the wrong period.\n- Prepared a summary of the exceptions for the audit senior.\nPart-time Assistant, Campus Cafe 62, 2024-present\n- Served customers and handled cash during busy shifts.\nPOSITIONS OF RESPONSIBILITY\nMember, University Careers Society\n- Organised one careers event with a committee of four.\nSKILLS\nExcel: comparison tables and charts used in coursework.\nINTERESTS\nI follow Bank of England rate decisions and sterling.\n"
+  },
+  {
+    "id": "case-063",
+    "name": "Chloe Davies",
+    "type": "work-evidence",
+    "route": "Asset Management / Investing",
+    "firms": [
+      "BlackRock"
+    ],
+    "cv": "Fictional CV for product testing.\nChloe Davies\nEDUCATION\nUniversity of Manchester, BSc Mathematics, 2024-2027.\nPredicted 2:1.\nEXPERIENCE\nResearch Intern, Cedar Analytics 63, June-August 2026\n- Researched 74 UK software companies for an acquisition screen and flagged 5 that met the recurring revenue brief.\n- Presented the comparison table to the project team.\nPart-time Assistant, Campus Cafe 63, 2024-present\n- Served customers and handled cash during busy shifts.\nPOSITIONS OF RESPONSIBILITY\nMember, University Careers Society\n- Organised one careers event with a committee of four.\nSKILLS\nExcel: comparison tables and charts used in coursework.\nINTERESTS\nWriting a fortnightly newsletter about businesses I have researched.\n"
+  },
+  {
+    "id": "case-064",
+    "name": "Daniel Davies",
+    "type": "work-evidence",
+    "route": "Asset Management / Investing",
+    "firms": [
+      "BlackRock"
+    ],
+    "cv": "Fictional CV for product testing.\nDaniel Davies\nEDUCATION\nUniversity of Nottingham, BSc Economics, 2024-2027.\nPredicted 2:1.\nEXPERIENCE\nCharity Volunteer, Dale Charity 64, June-August 2026\n- Interviewed 85 service users and compared the reasons they could not attend sessions.\n- Created a short report recommending a later start time, which the charity trialled.\nPart-time Assistant, Campus Cafe 64, 2024-present\n- Served customers and handled cash during busy shifts.\nPOSITIONS OF RESPONSIBILITY\nMember, University Careers Society\n- Organised one careers event with a committee of four.\nSKILLS\nExcel: comparison tables and charts used in coursework.\nINTERESTS\nI follow Bank of England rate decisions and sterling.\n"
+  },
+  {
+    "id": "case-065",
+    "name": "Elena Davies",
+    "type": "non-finance-experience",
+    "route": "Asset Management / Investing",
+    "firms": [
+      "BlackRock"
+    ],
+    "cv": "Fictional CV for product testing.\nElena Davies\nEDUCATION\nUniversity of Warwick, BSc Mathematics, 2024-2027.\nPredicted 2:1.\nEXPERIENCE\nRetail Assistant, Elm Retail Group 65, June-August 2026\n- Served customers and handled cash during busy weekend shifts.\n- Recorded daily sales and checked till totals against the cash collected.\nPart-time Assistant, Campus Cafe 65, 2024-present\n- Served customers and handled cash during busy shifts.\nPOSITIONS OF RESPONSIBILITY\nMember, University Careers Society\n- Organised one careers event with a committee of four.\nSKILLS\nExcel: comparison tables and charts used in coursework.\nINTERESTS\nWriting a fortnightly newsletter about businesses I have researched.\n"
+  },
+  {
+    "id": "case-066",
+    "name": "Farah Davies",
+    "type": "work-evidence",
+    "route": "Asset Management / Investing",
+    "firms": [
+      "BlackRock"
+    ],
+    "cv": "Fictional CV for product testing.\nFarah Davies\nEDUCATION\nUniversity of Leeds, BSc Economics, 2024-2027.\nPredicted 2:1.\nEXPERIENCE\nSpring Insight Participant, Firth Research 66, June-August 2026\n- Worked in a team of 5 to build a pitch for a mid-cap acquisition and presented it to two reviewers.\n- Compared three listed businesses using revenue growth and operating margins.\nPart-time Assistant, Campus Cafe 66, 2024-present\n- Served customers and handled cash during busy shifts.\nPOSITIONS OF RESPONSIBILITY\nMember, University Careers Society\n- Organised one careers event with a committee of four.\nSKILLS\nExcel: comparison tables and charts used in coursework.\nINTERESTS\nI follow Bank of England rate decisions and sterling.\n"
+  },
+  {
+    "id": "case-067",
+    "name": "George Davies",
+    "type": "work-evidence",
+    "route": "Asset Management / Investing",
+    "firms": [
+      "BlackRock"
+    ],
+    "cv": "Fictional CV for product testing.\nGeorge Davies\nEDUCATION\nUniversity of Bristol, BSc Mathematics, 2024-2027.\nPredicted 2:1.\nEXPERIENCE\nOperations Intern, Grove Logistics 67, June-August 2026\n- Mapped the weekly dispatch process and identified repeated data entry in 5 steps.\n- Built an Excel tracker for delivery errors and summarised the recurring causes.\nPart-time Assistant, Campus Cafe 67, 2024-present\n- Served customers and handled cash during busy shifts.\nPOSITIONS OF RESPONSIBILITY\nMember, University Careers Society\n- Organised one careers event with a committee of four.\nSKILLS\nExcel: comparison tables and charts used in coursework.\nINTERESTS\nWriting a fortnightly newsletter about businesses I have researched.\n"
+  },
+  {
+    "id": "case-068",
+    "name": "Harriet Davies",
+    "type": "society-evidence",
+    "route": "Asset Management / Investing",
+    "firms": [
+      "BlackRock"
+    ],
+    "cv": "Fictional CV for product testing.\nHarriet Davies\nEDUCATION\nUniversity of Manchester, BSc Economics, 2024-2027.\nPredicted 2:1.\nEXPERIENCE\nTreasurer, Hill Community Trust 68, June-August 2026\n- Managed a GBP 4170 annual budget and kept a record of membership payments.\n- Organised 5 speaker events with the committee.\nPart-time Assistant, Campus Cafe 68, 2024-present\n- Served customers and handled cash during busy shifts.\nPOSITIONS OF RESPONSIBILITY\nMember, University Careers Society\n- Organised one careers event with a committee of four.\nSKILLS\nExcel: comparison tables and charts used in coursework.\nINTERESTS\nI follow Bank of England rate decisions and sterling.\n"
+  },
+  {
+    "id": "case-069",
+    "name": "Isaac Davies",
+    "type": "work-evidence",
+    "route": "Asset Management / Investing",
+    "firms": [],
+    "cv": "Fictional CV for product testing.\nIsaac Davies\nEDUCATION\nUniversity of Nottingham, BSc Mathematics, 2024-2027.\nPredicted 2:1.\nEXPERIENCE\nStudent Consultant, Ivy Consulting Project 69, June-August 2026\n- Analysed 85 customer survey responses and recommended a clearer booking process.\n- Presented the findings to the owner, who tested the revised form.\nPart-time Assistant, Campus Cafe 69, 2024-present\n- Served customers and handled cash during busy shifts.\nPOSITIONS OF RESPONSIBILITY\nMember, University Careers Society\n- Organised one careers event with a committee of four.\nSKILLS\nExcel: comparison tables and charts used in coursework.\nINTERESTS\nWriting a fortnightly newsletter about businesses I have researched.\n"
+  },
+  {
+    "id": "case-070",
+    "name": "Jasmine Davies",
+    "type": "work-evidence",
+    "route": "Asset Management / Investing",
+    "firms": [
+      "BlackRock"
+    ],
+    "cv": "Fictional CV for product testing.\nJasmine Davies\nEDUCATION\nUniversity of Warwick, BSc Economics, 2024-2027.\nPredicted 2:1.\nEXPERIENCE\nAccounts Assistant, Juniper Services 70, June-August 2026\n- Reconciled 96 supplier invoices against delivery records and flagged missing references.\n- Created an Excel log showing which discrepancies still needed a response.\nPart-time Assistant, Campus Cafe 70, 2024-present\n- Served customers and handled cash during busy shifts.\nPOSITIONS OF RESPONSIBILITY\nMember, University Careers Society\n- Organised one careers event with a committee of four.\nSKILLS\nExcel: comparison tables and charts used in coursework.\nINTERESTS\nI follow Bank of England rate decisions and sterling.\n"
+  },
+  {
+    "id": "case-071",
+    "name": "Kai Davies",
+    "type": "work-evidence",
+    "route": "Accounting / Audit",
+    "firms": [
+      "EY"
+    ],
+    "cv": "Fictional CV for product testing.\nKai Davies\nEDUCATION\nUniversity of Leeds, BSc Mathematics, 2024-2027.\nPredicted 2:1.\nEXPERIENCE\nFinance Intern, Ashford Manufacturing 71, June-August 2026\n- Compared monthly sales for 82 product lines in Excel.\n- Created a weekly dashboard showing revenue and gross margin by product.\nPart-time Assistant, Campus Cafe 71, 2024-present\n- Served customers and handled cash during busy shifts.\nPOSITIONS OF RESPONSIBILITY\nMember, University Careers Society\n- Organised one careers event with a committee of four.\nSKILLS\nExcel: comparison tables and charts used in coursework.\nINTERESTS\nWriting a fortnightly newsletter about businesses I have researched.\n"
+  },
+  {
+    "id": "case-072",
+    "name": "Leila Davies",
+    "type": "work-evidence",
+    "route": "Accounting / Audit",
+    "firms": [
+      "EY"
+    ],
+    "cv": "Fictional CV for product testing.\nLeila Davies\nEDUCATION\nUniversity of Bristol, BSc Economics, 2024-2027.\nPredicted 2:1.\nEXPERIENCE\nAudit Intern, Birch Regional Accountants 72, June-August 2026\n- Tested 103 revenue transactions for a manufacturing client and flagged 3 booked in the wrong period.\n- Prepared a summary of the exceptions for the audit senior.\nPart-time Assistant, Campus Cafe 72, 2024-present\n- Served customers and handled cash during busy shifts.\nPOSITIONS OF RESPONSIBILITY\nMember, University Careers Society\n- Organised one careers event with a committee of four.\nSKILLS\nExcel: comparison tables and charts used in coursework.\nINTERESTS\nI follow Bank of England rate decisions and sterling.\n"
+  },
+  {
+    "id": "case-073",
+    "name": "Mohammed Davies",
+    "type": "work-evidence",
+    "route": "Accounting / Audit",
+    "firms": [
+      "EY"
+    ],
+    "cv": "Fictional CV for product testing.\nMohammed Davies\nEDUCATION\nUniversity of Manchester, BSc Mathematics, 2024-2027.\nPredicted 2:1.\nEXPERIENCE\nResearch Intern, Cedar Analytics 73, June-August 2026\n- Researched 84 UK software companies for an acquisition screen and flagged 3 that met the recurring revenue brief.\n- Presented the comparison table to the project team.\nPart-time Assistant, Campus Cafe 73, 2024-present\n- Served customers and handled cash during busy shifts.\nPOSITIONS OF RESPONSIBILITY\nMember, University Careers Society\n- Organised one careers event with a committee of four.\nSKILLS\nExcel: comparison tables and charts used in coursework.\nINTERESTS\nWriting a fortnightly newsletter about businesses I have researched.\n"
+  },
+  {
+    "id": "case-074",
+    "name": "Niamh Davies",
+    "type": "work-evidence",
+    "route": "Accounting / Audit",
+    "firms": [
+      "EY"
+    ],
+    "cv": "Fictional CV for product testing.\nNiamh Davies\nEDUCATION\nUniversity of Nottingham, BSc Economics, 2024-2027.\nPredicted 2:1.\nEXPERIENCE\nCharity Volunteer, Dale Charity 74, June-August 2026\n- Interviewed 95 service users and compared the reasons they could not attend sessions.\n- Created a short report recommending a later start time, which the charity trialled.\nPart-time Assistant, Campus Cafe 74, 2024-present\n- Served customers and handled cash during busy shifts.\nPOSITIONS OF RESPONSIBILITY\nMember, University Careers Society\n- Organised one careers event with a committee of four.\nSKILLS\nExcel: comparison tables and charts used in coursework.\nINTERESTS\nI follow Bank of England rate decisions and sterling.\n"
+  },
+  {
+    "id": "case-075",
+    "name": "Oscar Davies",
+    "type": "non-finance-experience",
+    "route": "Accounting / Audit",
+    "firms": [
+      "EY"
+    ],
+    "cv": "Fictional CV for product testing.\nOscar Davies\nEDUCATION\nUniversity of Warwick, BSc Mathematics, 2024-2027.\nPredicted 2:1.\nEXPERIENCE\nRetail Assistant, Elm Retail Group 75, June-August 2026\n- Served customers and handled cash during busy weekend shifts.\n- Recorded daily sales and checked till totals against the cash collected.\nPart-time Assistant, Campus Cafe 75, 2024-present\n- Served customers and handled cash during busy shifts.\nPOSITIONS OF RESPONSIBILITY\nMember, University Careers Society\n- Organised one careers event with a committee of four.\nSKILLS\nExcel: comparison tables and charts used in coursework.\nINTERESTS\nWriting a fortnightly newsletter about businesses I have researched.\n"
+  },
+  {
+    "id": "case-076",
+    "name": "Priya Davies",
+    "type": "work-evidence",
+    "route": "Accounting / Audit",
+    "firms": [
+      "EY"
+    ],
+    "cv": "Fictional CV for product testing.\nPriya Davies\nEDUCATION\nUniversity of Leeds, BSc Economics, 2024-2027.\nPredicted 2:1.\nEXPERIENCE\nSpring Insight Participant, Firth Research 76, June-August 2026\n- Worked in a team of 3 to build a pitch for a mid-cap acquisition and presented it to two reviewers.\n- Compared three listed businesses using revenue growth and operating margins.\nPart-time Assistant, Campus Cafe 76, 2024-present\n- Served customers and handled cash during busy shifts.\nPOSITIONS OF RESPONSIBILITY\nMember, University Careers Society\n- Organised one careers event with a committee of four.\nSKILLS\nExcel: comparison tables and charts used in coursework.\nINTERESTS\nI follow Bank of England rate decisions and sterling.\n"
+  },
+  {
+    "id": "case-077",
+    "name": "Quinn Davies",
+    "type": "work-evidence",
+    "route": "Accounting / Audit",
+    "firms": [
+      "EY"
+    ],
+    "cv": "Fictional CV for product testing.\nQuinn Davies\nEDUCATION\nUniversity of Bristol, BSc Mathematics, 2024-2027.\nPredicted 2:1.\nEXPERIENCE\nOperations Intern, Grove Logistics 77, June-August 2026\n- Mapped the weekly dispatch process and identified repeated data entry in 3 steps.\n- Built an Excel tracker for delivery errors and summarised the recurring causes.\nPart-time Assistant, Campus Cafe 77, 2024-present\n- Served customers and handled cash during busy shifts.\nPOSITIONS OF RESPONSIBILITY\nMember, University Careers Society\n- Organised one careers event with a committee of four.\nSKILLS\nExcel: comparison tables and charts used in coursework.\nINTERESTS\nWriting a fortnightly newsletter about businesses I have researched.\n"
+  },
+  {
+    "id": "case-078",
+    "name": "Ravi Davies",
+    "type": "society-evidence",
+    "route": "Accounting / Audit",
+    "firms": [
+      "EY"
+    ],
+    "cv": "Fictional CV for product testing.\nRavi Davies\nEDUCATION\nUniversity of Manchester, BSc Economics, 2024-2027.\nPredicted 2:1.\nEXPERIENCE\nTreasurer, Hill Community Trust 78, June-August 2026\n- Managed a GBP 4270 annual budget and kept a record of membership payments.\n- Organised 3 speaker events with the committee.\nPart-time Assistant, Campus Cafe 78, 2024-present\n- Served customers and handled cash during busy shifts.\nPOSITIONS OF RESPONSIBILITY\nMember, University Careers Society\n- Organised one careers event with a committee of four.\nSKILLS\nExcel: comparison tables and charts used in coursework.\nINTERESTS\nI follow Bank of England rate decisions and sterling.\n"
+  },
+  {
+    "id": "case-079",
+    "name": "Sana Davies",
+    "type": "work-evidence",
+    "route": "Accounting / Audit",
+    "firms": [
+      "EY"
+    ],
+    "cv": "Fictional CV for product testing.\nSana Davies\nEDUCATION\nUniversity of Nottingham, BSc Mathematics, 2024-2027.\nPredicted 2:1.\nEXPERIENCE\nStudent Consultant, Ivy Consulting Project 79, June-August 2026\n- Analysed 95 customer survey responses and recommended a clearer booking process.\n- Presented the findings to the owner, who tested the revised form.\nPart-time Assistant, Campus Cafe 79, 2024-present\n- Served customers and handled cash during busy shifts.\nPOSITIONS OF RESPONSIBILITY\nMember, University Careers Society\n- Organised one careers event with a committee of four.\nSKILLS\nExcel: comparison tables and charts used in coursework.\nINTERESTS\nWriting a fortnightly newsletter about businesses I have researched.\n"
+  },
+  {
+    "id": "case-080",
+    "name": "Theo Davies",
+    "type": "work-evidence",
+    "route": "Accounting / Audit",
+    "firms": [
+      "EY"
+    ],
+    "cv": "Fictional CV for product testing.\nTheo Davies\nEDUCATION\nUniversity of Warwick, BSc Economics, 2024-2027.\nPredicted 2:1.\nEXPERIENCE\nAccounts Assistant, Juniper Services 80, June-August 2026\n- Reconciled 106 supplier invoices against delivery records and flagged missing references.\n- Created an Excel log showing which discrepancies still needed a response.\nPart-time Assistant, Campus Cafe 80, 2024-present\n- Served customers and handled cash during busy shifts.\nPOSITIONS OF RESPONSIBILITY\nMember, University Careers Society\n- Organised one careers event with a committee of four.\nSKILLS\nExcel: comparison tables and charts used in coursework.\nINTERESTS\nI follow Bank of England rate decisions and sterling.\n"
+  },
+  {
+    "id": "case-081",
+    "name": "Aisha Evans",
+    "type": "work-evidence",
+    "route": "Consulting / Advisory",
+    "firms": [
+      "EY"
+    ],
+    "cv": "Fictional CV for product testing.\nAisha Evans\nEDUCATION\nUniversity of Leeds, BSc Mathematics, 2024-2027.\nPredicted 2:1.\nEXPERIENCE\nFinance Intern, Ashford Manufacturing 81, June-August 2026\n- Compared monthly sales for 92 product lines in Excel.\n- Created a weekly dashboard showing revenue and gross margin by product.\nPart-time Assistant, Campus Cafe 81, 2024-present\n- Served customers and handled cash during busy shifts.\nPOSITIONS OF RESPONSIBILITY\nMember, University Careers Society\n- Organised one careers event with a committee of four.\nSKILLS\nExcel: comparison tables and charts used in coursework.\nINTERESTS\nWriting a fortnightly newsletter about businesses I have researched.\n"
+  },
+  {
+    "id": "case-082",
+    "name": "Ben Evans",
+    "type": "work-evidence",
+    "route": "Consulting / Advisory",
+    "firms": [
+      "EY"
+    ],
+    "cv": "Fictional CV for product testing.\nBen Evans\nEDUCATION\nUniversity of Bristol, BSc Economics, 2024-2027.\nPredicted 2:1.\nEXPERIENCE\nAudit Intern, Birch Regional Accountants 82, June-August 2026\n- Tested 113 revenue transactions for a manufacturing client and flagged 3 booked in the wrong period.\n- Prepared a summary of the exceptions for the audit senior.\nPart-time Assistant, Campus Cafe 82, 2024-present\n- Served customers and handled cash during busy shifts.\nPOSITIONS OF RESPONSIBILITY\nMember, University Careers Society\n- Organised one careers event with a committee of four.\nSKILLS\nExcel: comparison tables and charts used in coursework.\nINTERESTS\nI follow Bank of England rate decisions and sterling.\n"
+  },
+  {
+    "id": "case-083",
+    "name": "Chloe Evans",
+    "type": "work-evidence",
+    "route": "Consulting / Advisory",
+    "firms": [
+      "EY"
+    ],
+    "cv": "Fictional CV for product testing.\nChloe Evans\nEDUCATION\nUniversity of Manchester, BSc Mathematics, 2024-2027.\nPredicted 2:1.\nEXPERIENCE\nResearch Intern, Cedar Analytics 83, June-August 2026\n- Researched 94 UK software companies for an acquisition screen and flagged 5 that met the recurring revenue brief.\n- Presented the comparison table to the project team.\nPart-time Assistant, Campus Cafe 83, 2024-present\n- Served customers and handled cash during busy shifts.\nPOSITIONS OF RESPONSIBILITY\nMember, University Careers Society\n- Organised one careers event with a committee of four.\nSKILLS\nExcel: comparison tables and charts used in coursework.\nINTERESTS\nWriting a fortnightly newsletter about businesses I have researched.\n"
+  },
+  {
+    "id": "case-084",
+    "name": "Daniel Evans",
+    "type": "work-evidence",
+    "route": "Consulting / Advisory",
+    "firms": [
+      "EY"
+    ],
+    "cv": "Fictional CV for product testing.\nDaniel Evans\nEDUCATION\nUniversity of Nottingham, BSc Economics, 2024-2027.\nPredicted 2:1.\nEXPERIENCE\nCharity Volunteer, Dale Charity 84, June-August 2026\n- Interviewed 105 service users and compared the reasons they could not attend sessions.\n- Created a short report recommending a later start time, which the charity trialled.\nPart-time Assistant, Campus Cafe 84, 2024-present\n- Served customers and handled cash during busy shifts.\nPOSITIONS OF RESPONSIBILITY\nMember, University Careers Society\n- Organised one careers event with a committee of four.\nSKILLS\nExcel: comparison tables and charts used in coursework.\nINTERESTS\nI follow Bank of England rate decisions and sterling.\n"
+  },
+  {
+    "id": "case-085",
+    "name": "Elena Evans",
+    "type": "non-finance-experience",
+    "route": "Consulting / Advisory",
+    "firms": [
+      "EY"
+    ],
+    "cv": "Fictional CV for product testing.\nElena Evans\nEDUCATION\nUniversity of Warwick, BSc Mathematics, 2024-2027.\nPredicted 2:1.\nEXPERIENCE\nRetail Assistant, Elm Retail Group 85, June-August 2026\n- Served customers and handled cash during busy weekend shifts.\n- Recorded daily sales and checked till totals against the cash collected.\nPart-time Assistant, Campus Cafe 85, 2024-present\n- Served customers and handled cash during busy shifts.\nPOSITIONS OF RESPONSIBILITY\nMember, University Careers Society\n- Organised one careers event with a committee of four.\nSKILLS\nExcel: comparison tables and charts used in coursework.\nINTERESTS\nWriting a fortnightly newsletter about businesses I have researched.\n"
+  },
+  {
+    "id": "case-086",
+    "name": "Farah Evans",
+    "type": "work-evidence",
+    "route": "Consulting / Advisory",
+    "firms": [],
+    "cv": "Fictional CV for product testing.\nFarah Evans\nEDUCATION\nUniversity of Leeds, BSc Economics, 2024-2027.\nPredicted 2:1.\nEXPERIENCE\nSpring Insight Participant, Firth Research 86, June-August 2026\n- Worked in a team of 4 to build a pitch for a mid-cap acquisition and presented it to two reviewers.\n- Compared three listed businesses using revenue growth and operating margins.\nPart-time Assistant, Campus Cafe 86, 2024-present\n- Served customers and handled cash during busy shifts.\nPOSITIONS OF RESPONSIBILITY\nMember, University Careers Society\n- Organised one careers event with a committee of four.\nSKILLS\nExcel: comparison tables and charts used in coursework.\nINTERESTS\nI follow Bank of England rate decisions and sterling.\n"
+  },
+  {
+    "id": "case-087",
+    "name": "George Evans",
+    "type": "work-evidence",
+    "route": "Consulting / Advisory",
+    "firms": [
+      "EY"
+    ],
+    "cv": "Fictional CV for product testing.\nGeorge Evans\nEDUCATION\nUniversity of Bristol, BSc Mathematics, 2024-2027.\nPredicted 2:1.\nEXPERIENCE\nOperations Intern, Grove Logistics 87, June-August 2026\n- Mapped the weekly dispatch process and identified repeated data entry in 5 steps.\n- Built an Excel tracker for delivery errors and summarised the recurring causes.\nPart-time Assistant, Campus Cafe 87, 2024-present\n- Served customers and handled cash during busy shifts.\nPOSITIONS OF RESPONSIBILITY\nMember, University Careers Society\n- Organised one careers event with a committee of four.\nSKILLS\nExcel: comparison tables and charts used in coursework.\nINTERESTS\nWriting a fortnightly newsletter about businesses I have researched.\n"
+  },
+  {
+    "id": "case-088",
+    "name": "Harriet Evans",
+    "type": "society-evidence",
+    "route": "Consulting / Advisory",
+    "firms": [
+      "EY"
+    ],
+    "cv": "Fictional CV for product testing.\nHarriet Evans\nEDUCATION\nUniversity of Manchester, BSc Economics, 2024-2027.\nPredicted 2:1.\nEXPERIENCE\nTreasurer, Hill Community Trust 88, June-August 2026\n- Managed a GBP 4370 annual budget and kept a record of membership payments.\n- Organised 5 speaker events with the committee.\nPart-time Assistant, Campus Cafe 88, 2024-present\n- Served customers and handled cash during busy shifts.\nPOSITIONS OF RESPONSIBILITY\nMember, University Careers Society\n- Organised one careers event with a committee of four.\nSKILLS\nExcel: comparison tables and charts used in coursework.\nINTERESTS\nI follow Bank of England rate decisions and sterling.\n"
+  },
+  {
+    "id": "case-089",
+    "name": "Isaac Evans",
+    "type": "work-evidence",
+    "route": "Consulting / Advisory",
+    "firms": [
+      "EY"
+    ],
+    "cv": "Fictional CV for product testing.\nIsaac Evans\nEDUCATION\nUniversity of Nottingham, BSc Mathematics, 2024-2027.\nPredicted 2:1.\nEXPERIENCE\nStudent Consultant, Ivy Consulting Project 89, June-August 2026\n- Analysed 105 customer survey responses and recommended a clearer booking process.\n- Presented the findings to the owner, who tested the revised form.\nPart-time Assistant, Campus Cafe 89, 2024-present\n- Served customers and handled cash during busy shifts.\nPOSITIONS OF RESPONSIBILITY\nMember, University Careers Society\n- Organised one careers event with a committee of four.\nSKILLS\nExcel: comparison tables and charts used in coursework.\nINTERESTS\nWriting a fortnightly newsletter about businesses I have researched.\n"
+  },
+  {
+    "id": "case-090",
+    "name": "Jasmine Evans",
+    "type": "work-evidence",
+    "route": "Consulting / Advisory",
+    "firms": [
+      "EY"
+    ],
+    "cv": "Fictional CV for product testing.\nJasmine Evans\nEDUCATION\nUniversity of Warwick, BSc Economics, 2024-2027.\nPredicted 2:1.\nEXPERIENCE\nAccounts Assistant, Juniper Services 90, June-August 2026\n- Reconciled 116 supplier invoices against delivery records and flagged missing references.\n- Created an Excel log showing which discrepancies still needed a response.\nPart-time Assistant, Campus Cafe 90, 2024-present\n- Served customers and handled cash during busy shifts.\nPOSITIONS OF RESPONSIBILITY\nMember, University Careers Society\n- Organised one careers event with a committee of four.\nSKILLS\nExcel: comparison tables and charts used in coursework.\nINTERESTS\nI follow Bank of England rate decisions and sterling.\n"
+  },
+  {
+    "id": "case-091",
+    "name": "Kai Evans",
+    "type": "work-evidence",
+    "route": "General Finance",
+    "firms": [
+      "Barclays"
+    ],
+    "cv": "Fictional CV for product testing.\nKai Evans\nEDUCATION\nUniversity of Leeds, BSc Mathematics, 2024-2027.\nPredicted 2:1.\nEXPERIENCE\nFinance Intern, Ashford Manufacturing 91, June-August 2026\n- Compared monthly sales for 102 product lines in Excel.\n- Created a weekly dashboard showing revenue and gross margin by product.\nPart-time Assistant, Campus Cafe 91, 2024-present\n- Served customers and handled cash during busy shifts.\nPOSITIONS OF RESPONSIBILITY\nMember, University Careers Society\n- Organised one careers event with a committee of four.\nSKILLS\nExcel: comparison tables and charts used in coursework.\nINTERESTS\nWriting a fortnightly newsletter about businesses I have researched.\n"
+  },
+  {
+    "id": "case-092",
+    "name": "Leila Evans",
+    "type": "work-evidence",
+    "route": "General Finance",
+    "firms": [
+      "Barclays"
+    ],
+    "cv": "Fictional CV for product testing.\nLeila Evans\nEDUCATION\nUniversity of Bristol, BSc Economics, 2024-2027.\nPredicted 2:1.\nEXPERIENCE\nAudit Intern, Birch Regional Accountants 92, June-August 2026\n- Tested 123 revenue transactions for a manufacturing client and flagged 3 booked in the wrong period.\n- Prepared a summary of the exceptions for the audit senior.\nPart-time Assistant, Campus Cafe 92, 2024-present\n- Served customers and handled cash during busy shifts.\nPOSITIONS OF RESPONSIBILITY\nMember, University Careers Society\n- Organised one careers event with a committee of four.\nSKILLS\nExcel: comparison tables and charts used in coursework.\nINTERESTS\nI follow Bank of England rate decisions and sterling.\n"
+  },
+  {
+    "id": "case-093",
+    "name": "Mohammed Evans",
+    "type": "work-evidence",
+    "route": "General Finance",
+    "firms": [
+      "Barclays"
+    ],
+    "cv": "Fictional CV for product testing.\nMohammed Evans\nEDUCATION\nUniversity of Manchester, BSc Mathematics, 2024-2027.\nPredicted 2:1.\nEXPERIENCE\nResearch Intern, Cedar Analytics 93, June-August 2026\n- Researched 104 UK software companies for an acquisition screen and flagged 3 that met the recurring revenue brief.\n- Presented the comparison table to the project team.\nPart-time Assistant, Campus Cafe 93, 2024-present\n- Served customers and handled cash during busy shifts.\nPOSITIONS OF RESPONSIBILITY\nMember, University Careers Society\n- Organised one careers event with a committee of four.\nSKILLS\nExcel: comparison tables and charts used in coursework.\nINTERESTS\nWriting a fortnightly newsletter about businesses I have researched.\n"
+  },
+  {
+    "id": "case-094",
+    "name": "Niamh Evans",
+    "type": "work-evidence",
+    "route": "General Finance",
+    "firms": [
+      "Barclays"
+    ],
+    "cv": "Fictional CV for product testing.\nNiamh Evans\nEDUCATION\nUniversity of Nottingham, BSc Economics, 2024-2027.\nPredicted 2:1.\nEXPERIENCE\nCharity Volunteer, Dale Charity 94, June-August 2026\n- Interviewed 115 service users and compared the reasons they could not attend sessions.\n- Created a short report recommending a later start time, which the charity trialled.\nPart-time Assistant, Campus Cafe 94, 2024-present\n- Served customers and handled cash during busy shifts.\nPOSITIONS OF RESPONSIBILITY\nMember, University Careers Society\n- Organised one careers event with a committee of four.\nSKILLS\nExcel: comparison tables and charts used in coursework.\nINTERESTS\nI follow Bank of England rate decisions and sterling.\n"
+  },
+  {
+    "id": "case-095",
+    "name": "Oscar Evans",
+    "type": "non-finance-experience",
+    "route": "General Finance",
+    "firms": [
+      "Barclays"
+    ],
+    "cv": "Fictional CV for product testing.\nOscar Evans\nEDUCATION\nUniversity of Warwick, BSc Mathematics, 2024-2027.\nPredicted 2:1.\nEXPERIENCE\nRetail Assistant, Elm Retail Group 95, June-August 2026\n- Served customers and handled cash during busy weekend shifts.\n- Recorded daily sales and checked till totals against the cash collected.\nPart-time Assistant, Campus Cafe 95, 2024-present\n- Served customers and handled cash during busy shifts.\nPOSITIONS OF RESPONSIBILITY\nMember, University Careers Society\n- Organised one careers event with a committee of four.\nSKILLS\nExcel: comparison tables and charts used in coursework.\nINTERESTS\nWriting a fortnightly newsletter about businesses I have researched.\n"
+  },
+  {
+    "id": "case-096",
+    "name": "Priya Evans",
+    "type": "work-evidence",
+    "route": "General Finance",
+    "firms": [
+      "Barclays"
+    ],
+    "cv": "Fictional CV for product testing.\nPriya Evans\nEDUCATION\nUniversity of Leeds, BSc Economics, 2024-2027.\nPredicted 2:1.\nEXPERIENCE\nSpring Insight Participant, Firth Research 96, June-August 2026\n- Worked in a team of 5 to build a pitch for a mid-cap acquisition and presented it to two reviewers.\n- Compared three listed businesses using revenue growth and operating margins.\nPart-time Assistant, Campus Cafe 96, 2024-present\n- Served customers and handled cash during busy shifts.\nPOSITIONS OF RESPONSIBILITY\nMember, University Careers Society\n- Organised one careers event with a committee of four.\nSKILLS\nExcel: comparison tables and charts used in coursework.\nINTERESTS\nI follow Bank of England rate decisions and sterling.\n"
+  },
+  {
+    "id": "case-097",
+    "name": "Quinn Evans",
+    "type": "work-evidence",
+    "route": "General Finance",
+    "firms": [
+      "Barclays"
+    ],
+    "cv": "Fictional CV for product testing.\nQuinn Evans\nEDUCATION\nUniversity of Bristol, BSc Mathematics, 2024-2027.\nPredicted 2:1.\nEXPERIENCE\nOperations Intern, Grove Logistics 97, June-August 2026\n- Mapped the weekly dispatch process and identified repeated data entry in 3 steps.\n- Built an Excel tracker for delivery errors and summarised the recurring causes.\nPart-time Assistant, Campus Cafe 97, 2024-present\n- Served customers and handled cash during busy shifts.\nPOSITIONS OF RESPONSIBILITY\nMember, University Careers Society\n- Organised one careers event with a committee of four.\nSKILLS\nExcel: comparison tables and charts used in coursework.\nINTERESTS\nWriting a fortnightly newsletter about businesses I have researched.\n"
+  },
+  {
+    "id": "case-098",
+    "name": "Ravi Evans",
+    "type": "society-evidence",
+    "route": "General Finance",
+    "firms": [
+      "Barclays"
+    ],
+    "cv": "Fictional CV for product testing.\nRavi Evans\nEDUCATION\nUniversity of Manchester, BSc Economics, 2024-2027.\nPredicted 2:1.\nEXPERIENCE\nTreasurer, Hill Community Trust 98, June-August 2026\n- Managed a GBP 4470 annual budget and kept a record of membership payments.\n- Organised 3 speaker events with the committee.\nPart-time Assistant, Campus Cafe 98, 2024-present\n- Served customers and handled cash during busy shifts.\nPOSITIONS OF RESPONSIBILITY\nMember, University Careers Society\n- Organised one careers event with a committee of four.\nSKILLS\nExcel: comparison tables and charts used in coursework.\nINTERESTS\nI follow Bank of England rate decisions and sterling.\n"
+  },
+  {
+    "id": "case-099",
+    "name": "Sana Evans",
+    "type": "work-evidence",
+    "route": "General Finance",
+    "firms": [
+      "Barclays"
+    ],
+    "cv": "Fictional CV for product testing.\nSana Evans\nEDUCATION\nUniversity of Nottingham, BSc Mathematics, 2024-2027.\nPredicted 2:1.\nEXPERIENCE\nStudent Consultant, Ivy Consulting Project 99, June-August 2026\n- Analysed 115 customer survey responses and recommended a clearer booking process.\n- Presented the findings to the owner, who tested the revised form.\nPart-time Assistant, Campus Cafe 99, 2024-present\n- Served customers and handled cash during busy shifts.\nPOSITIONS OF RESPONSIBILITY\nMember, University Careers Society\n- Organised one careers event with a committee of four.\nSKILLS\nExcel: comparison tables and charts used in coursework.\nINTERESTS\nWriting a fortnightly newsletter about businesses I have researched.\n"
+  },
+  {
+    "id": "case-100",
+    "name": "Theo Evans",
+    "type": "work-evidence",
+    "route": "General Finance",
+    "firms": [
+      "Barclays"
+    ],
+    "cv": "Fictional CV for product testing.\nTheo Evans\nEDUCATION\nUniversity of Warwick, BSc Economics, 2024-2027.\nPredicted 2:1.\nEXPERIENCE\nAccounts Assistant, Juniper Services 100, June-August 2026\n- Reconciled 126 supplier invoices against delivery records and flagged missing references.\n- Created an Excel log showing which discrepancies still needed a response.\nPart-time Assistant, Campus Cafe 100, 2024-present\n- Served customers and handled cash during busy shifts.\nPOSITIONS OF RESPONSIBILITY\nMember, University Careers Society\n- Organised one careers event with a committee of four.\nSKILLS\nExcel: comparison tables and charts used in coursework.\nINTERESTS\nI follow Bank of England rate decisions and sterling.\n"
+  }
+]
