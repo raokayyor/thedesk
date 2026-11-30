@@ -1,4 +1,5 @@
-import {savedCheckLanding} from '../lib/check-destination.mjs';
+import {savedCheckHome} from '../lib/saved-check-home.mjs';
+import {savedCheckLanding,latestOwnedCheck} from '../lib/check-destination.mjs';
 import {WEIGHTS,currentAssessmentScore} from '../lib/assessment-scoring.mjs';
 import {nextExploreDeadlines} from '../lib/explore-deadline.mjs';
 import {loadTargets,withTargets} from '../lib/assessment-target-store.mjs';
@@ -151,7 +152,7 @@ export default async function handler(req, res) {
     await initStore();
     const p = await A.principal(req, res);
     const paid = await A.isPaidOwner(p);
-    if(!paid&&req.query?.view!=='programmes'){const landing=await savedCheckLanding(req,res);if(req.method==='GET'&&!req.query?.view)return res.json(landing?.redirect?landing:await exploreDesk());return res.status(402).json({error:'Your full review and personal tools are included in £89 for the year.',upgrade:true,next:landing?.redirect||'/assessment-start.html'});}
+    if(!paid&&req.query?.view!=='programmes'){const landing=await savedCheckLanding(req,res);if(req.method==='GET'&&!req.query?.view){const row=await latestOwnedCheck(req,res);return res.json(row?savedCheckHome(await exploreDesk(),row,landing):await exploreDesk());}return res.status(402).json({error:'Your full review and personal tools are included in £89 for the year.',upgrade:true,next:landing?.redirect||'/assessment-start.html'});}
     await A.quotaLeft('desk-home-init', 1); // creates the saved-items tables on first use
 
     // Programmes students can add from the tracker: everything not yet closed, grouped by sector.
