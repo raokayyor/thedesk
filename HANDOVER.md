@@ -1,3 +1,9 @@
+# Latest — lock after remaining CV lines
+
+Added small accessible lock after dynamic remaining CV lines instead of arrow, at user request. Real count unchanged. Include in pending live publication;21ee67e deployment dpl_3MT9Z3PBquaoZLG9oiJT52BMDsjB was building when superseded.
+
+---
+
 # Latest — publish member wording and formatting
 
 ATS locked keyword caption now says Members get the missing terms and guidance on where their experience supports them. User explicitly requests all current changes LIVE: CV detailed review sentence, extra firms Unlock with membership, personalised interviewQ&A, uniform competency spacing and plain Tests preparation message. Cachebumpmembers-copy-v16. Verify exact new deployment before live claim.
