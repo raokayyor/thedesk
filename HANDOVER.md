@@ -1,3 +1,9 @@
+# 1 Dec — optional 1:1 help tile
+
+Final result £249 Membership +2 sessions block replaced with single full-width clickable Want1:1 personalised help? tile, links /one-to-one.html (existing page, user will redesign). No package/price in this tile. Homepage practitioner tier unchanged by this specific final-screen request. Includes CV-only verdict, application locked expansion, missing-CV label, ATS risk statements and named news. Cache-busted JS/CSS import chain.
+
+---
+
 # 1 Dec — named news heading
 
 Story7 and final reopening tile now News bespoke to {firstName}, fallback you. Existing briefing content/data unchanged. Previous ATS statements, CV-only verdict, applications expansion and missing competency label included. Cache chain bumped; release syntax checked.

@@ -248,3 +248,5 @@ body.check-journey .ask-swipe .journey-testimonial{margin:28px 0 0;padding:34px 
 @media(max-height:720px){.stories-open .animated-interview .locked-answer-lines>span:nth-child(n+2){display:none}.stories-open .animated-interview .interview-practitioner{margin-top:4px}.stories-open .animated-interview .guided-answer{margin-top:4px}}
 
 .why-answer-framework{font:400 12px/1.35 Figtree,sans-serif;color:#675f52;margin:9px 0;padding:8px 0;border-top:1px solid #e6dfd2}
+
+.final-help-tile{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:18px 0;padding:19px 20px;border:1px solid #ffffff4d;border-radius:14px;background:#ffffff0d;color:#fff;text-decoration:none;font:600 19px/1.3 Figtree,Arial,sans-serif;min-height:72px}.final-help-tile:hover{background:#ffffff18}.final-help-tile:focus-visible{outline:3px solid #e9b490;outline-offset:3px}
