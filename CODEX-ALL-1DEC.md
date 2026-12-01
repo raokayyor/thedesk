@@ -214,3 +214,19 @@ Run James (IB, Barclays + J.P. Morgan) and Sophie (Big Four, PwC) through the li
 - every story
 - the final screen
 - the briefing tile and its free view
+
+---
+# AMENDMENT (Rao): the briefing is also STORY 7, the last story
+- Stories become 7: `Lines · {Firm1} · Interview · Competencies · Tests · ATS · Today`. Progress bar = 7 segments; "x OF 7".
+- **Story 7 "Today" = the free briefing view (Part 3), inside the story frame:**
+  - kicker "TODAY · {Tue 1 Dec} · 7 OF 7"
+  - `headline`
+  - the 3 tick chips
+  - "In 30 seconds" (`summary3`)
+  - "The angle · what most people miss" (`takeaway.nuance`, in full)
+  - "For you · {route}" (`routeAngles[route]`, in full)
+  - "Your 60-second interview answer": the first sentence, 2 blurred placeholder lines, "🔒 Full answer + the follow-up they'll ask · Members"
+- No £89 button inside the story. Next → goes to the final "Everything we found, fixed" screen as before.
+- Must fit 390×844 with no inner scroll. If tight, cut `summary3` to 2 bullets first.
+- If no valid briefing is available (API error or older than 3 days), skip story 7 and show 6 stories.
+- The final screen keeps a small tile "Today's market story →" that reopens story 7, and adds a fix-screen row: "Today's market story → every weekday morning, with your interview answer".
