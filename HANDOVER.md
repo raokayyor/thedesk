@@ -1,3 +1,9 @@
+# 1 Dec — CV-only verdict when tests skipped
+
+Skipped tests already remain null/not taken and overallScore null; CV evidence stays out of80. Reveal now uses the existing framework verdict bands on the CV percentage, prefixed On your CV alone, instead of generic Your CV evidence reviewed. No score changed and no zero test marks fabricated. All31 free journey tests pass; new regression checks all four CV-only bands including strong64/80→competitive and weaker40/80→read not shortlisted. Selectively staged verdict hunk only; other unfinished competency changes preserved. Production verification pending.
+
+---
+
 # LIVE — homepage CTA and interview controls
 
 Production dpl_EHh9EzKCYAJj8PdUuZLuSpXuygqQ READY SHA aab9b552bc788d3d8cb90e070a292522c79285da, all public aliases verified; index/home CSS/free-try JS/trial CSS byte hashes match. Browser actual Amelia ready=1 sample starts guide closed; clicking opens; after question audio ends guide remains closed and Answer now fixed bottom12px (bottom832 on844 viewport). Recording answer replacement code verified by tests/source; physical camera/microphone not exercised. Live homepage Check my CV free label and quote8px gap confirmed. Screenshots outputs/homepage-trim-01dec/check-cv-free-live.jpg and interview-closed-live.jpg. All previous phone quote/desktop grid changes included.
