@@ -1,3 +1,7 @@
+# 1 Dec — seminar label
+
+User requested removal of Free from live seminar. Both rendered title and no-JS fallback now Q&A · Investment Banking; host retains Kayyor Rao · Founder & MD and actual former-firm logos. Cache-busted homepage script. Previous cab7e94 full Barclays crib/SJT release verified READY with production aliases. This wording release pending production verification.
+
 # 1 Dec — full free personal Barclays crib / clear SJT choices
 
 Explicit user authorization:their OWN CV, entire Barclays crib sheet free. Added deterministic six-section full sheet from framework-parsed CV spans + approved Barclays fact + clearly marked personalisation prompts. Full introduction/stories/coaching/whyBarclays/questions/gaps; no real content blurred. Other firms rejected in trial; firm/applicationdocument previews remainlocked. Saved legacy partialcrib upgraded onGET/POST without stale partialcache. New private/no-store owned /api/crib-pdf uses tasterContext ownership, refusesotherfirms and sample/noownCV; PDFonepage two-column. PDF skill used; threefixturePDFs pagecount1, renderedJamesvisuallyreviewed viaPoppler. Phoneownsheet sixsections0locked/nohorizontaloverflow; actualdownload throughfixtureAPI confirmed (mockowncontext,notproductionownershipclaim). Finalresult freecribtile added todiscoverit.
