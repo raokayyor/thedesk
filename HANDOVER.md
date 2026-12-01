@@ -1,3 +1,5 @@
+Latest steering: remove firm-in-news line from Applications. Replace beneath answer with plain framework explanation: CV proof, firm facts, motivation and role understanding. No sourced deal metadata removed from backend; display only changed.43 relevant tests pass.
+
 # 1 Dec — interview wording and short-phone fit
 
 Removed interview HireVue-style illustration label and Replay control/binding. Practitioner explains ownership, decision, reasoning and outcome. Story frame uses header/minmax-content/footer grid; shorter-height competency row spacing and removal of repeated coaching paragraph keep the full strengthened example visible. Interview video flexes within available height, fewer blurred placeholder lines on short screens; no content score/fact changes. CUA Sophie green example and interview fit390x667 and390x844 with card scrollHeight==clientHeight and membership copy above footer. Screenshots outputs/personal-briefing-proof/competencies-667.jpg and interview-ownership.jpg. Why-firm framework integration remains active work; do not confuse preview writer with live generator.
