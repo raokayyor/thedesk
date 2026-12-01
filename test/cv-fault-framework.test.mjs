@@ -152,3 +152,16 @@ console.log('strong-CV, route and PDF tests pass');
   assert.ok(gradeWhyFirm("Barclays is a great British bank with global reach and I've always wanted to work in banking.", 'barclays', pdfJ).score <= 3, 'generic answer scores low');
   const a = buildWhyFirm(CVS.amelia, 'jpm'); assert.ok(a.answer.includes('4 companies'), 'keeps the student number');
   console.log('why-firm tests pass'); }
+// Why-firm hard rules: every answer we show passes the validator; invented facts are rejected.
+{ const { buildWhyFirm, validateWhyFirm } = await import('../lib/why-firm-answer.mjs'); const fs3 = await import('node:fs');
+  const all = { ...CVS }; for (const f of ['pdf-james','pdf-sophie','pdf-hannah']) all[f] = fs3.readFileSync(new URL(`./fixtures/${f}.txt`, import.meta.url), 'utf8');
+  for (const [k, cv] of Object.entries(all)) for (const firm of ['barclays','jpm','pwc']) {
+    const r = buildWhyFirm(cv, firm);
+    if (r.unavailable) { assert.ok(firm === 'pwc', `${k}/${firm} unexpectedly unavailable: ${r.errors}`); continue; }
+    const v = validateWhyFirm(r.answer, firm, cv, r.proofLine); assert.ok(v.ok, `${k}/${firm}: ${v.errors}`);
+  }
+  const j = buildWhyFirm(all['pdf-james'], 'barclays');
+  assert.ok(!validateWhyFirm(j.answer.replace('Patel & Co Accountants', 'Goldman Sachs'), 'barclays', all['pdf-james'], j.proofLine).ok, 'invented employer rejected');
+  assert.ok(!validateWhyFirm(j.answer.replace('small business clients', '42 small business clients'), 'barclays', all['pdf-james'], j.proofLine).ok, 'invented number rejected');
+  assert.ok(!validateWhyFirm(j.answer + ' Barclays has a great reputation.', 'barclays', all['pdf-james'], j.proofLine).ok, 'extra sentence + banned phrase rejected');
+  console.log('why-firm hard-rule tests pass'); }
