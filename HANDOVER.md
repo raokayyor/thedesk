@@ -1,3 +1,9 @@
+# Native public-route recognition
+
+Direct legacy API with explicit path works200, but Vercel public rewrite does not deliver that path in the expected query field. Recognise the original request URL and named page parameter as well; narrow taster=group guard remains. Added regression for both Vercel request shapes. Latest Why-firm20files verifiedlive; native public check remains required.
+
+---
+
 # Native trial legacy routing guard
 
 Production still selected the catch-all legacy taster rule despite the narrower rewrite. api/legacy-entry now delegates ONLY path=group-exercise.html&taster=group to the existing access-controlled tool-entry handler instead of redirecting; legacy function includes HTML assets. Regression covers native delegation and unrelated legacy paths. Must verify public native200 after this deployment. No paid access bypass. Delegation retains the original request object (including prototype header getters/cookies).
