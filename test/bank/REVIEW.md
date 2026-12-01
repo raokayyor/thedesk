@@ -130,3 +130,4 @@ Should prove: leadership, commercial, communication, analytical
 | Produced a 10-page note on ASML that the analyst used in a team meeting | Fine |
 | Worked weekend shifts in a busy fine-dining restaurant | Hurting |
 | Managed a £20,000 student portfolio sector with 4 analysts, returning 8% over the year | Fine |
+Also counted as drive on its own: Self-employed, Freelance or Founder in a job title.

@@ -36,7 +36,7 @@ export function makeCv(seed, { quality, route } = {}) {
 export function labelsFor(cv) {
   const lines = [...cv.experience, ...cv.positions].flatMap(x => x.bullets.map(b => ({ text: b.t, tier: b.tier })));
   const comp = new Set();
-  for (const x of [...cv.experience, ...cv.positions]) { x.bullets.forEach(b => b.comp.forEach(c => comp.add(c))); if (LEAD_TITLE.test(x.role)) comp.add('leadership'); (x.comp || []).forEach(c => comp.add(c)); }
+  for (const x of [...cv.experience, ...cv.positions]) { x.bullets.forEach(b => b.comp.forEach(c => comp.add(c))); if (LEAD_TITLE.test(x.role)) comp.add('leadership'); if (/\b(self-employed|freelance|founder)\b/i.test(x.role)) comp.add('drive'); (x.comp || []).forEach(c => comp.add(c)); }
   return { lines, comp: [...comp].sort(), hurting: lines.filter(l => l.tier === 'hurting').length, sharpen: lines.filter(l => l.tier === 'sharpen').length };
 }
 
