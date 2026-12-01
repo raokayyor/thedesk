@@ -1,3 +1,5 @@
+LIVE restoration:8d7a19e09d73310404215c2dabd5f7c374ec6d78, dpl_GtLc83fXTEZFkLuzZ5JEkgMFMeLG READY exactSHA/mainalias,34asset hashes,57tests pass; production browser confirms original story7. Screenshot outputs/personal-briefing-proof/restored-news-live.jpg.
+
 # 1 Dec — restore news-first story7
 
 User rejected personalised Story7 layout. Restore exact592c60e news-first story markup: date, headline, summary3, original angle, route, pitch preview, daily membership note; keep scrolling and inactive-card CSS fix. Member-page personal cards/macro and backend retained. Why-firm unchanged: approved firm opening, separate deal line. Incomplete longer writer unpublished.
