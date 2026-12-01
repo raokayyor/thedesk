@@ -23,3 +23,7 @@ test('firm targets remain authoritative and CV does not become confirmed persona
  const c=editorialContext(row,'Barclays');assert.equal(c.sources.find(s=>s.id==='cv').kind,'cv');assert(!c.sources.some(s=>s.id==='own-answer'));
  assert.equal(editorialContext(row,'Barclays','My own reason').sources.find(s=>s.id==='own-answer').kind,'candidate-confirmed');
 });
+test('writer receives both platform and deal evidence, with exact individual CV lines',()=>{
+ const c=editorialContext(row,'Barclays');assert.match(c.sources.find(s=>s.id==='firm').text,/corporate and investment banking/);assert(c.sources.some(s=>s.id.startsWith('cv-line-')));
+ const m=editorialContext({input:{...row.input,profile:{targetSector:'Sales & Trading / Markets',targetFirms:['Goldman Sachs']}}},'Goldman Sachs');assert.match(m.sources.find(s=>s.id==='firm').text,/markets business/);assert(!m.dealFlow);
+});
