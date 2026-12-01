@@ -5,7 +5,8 @@ function addMembershipNote(){
   const headline=root.querySelector('h1,h4');if(!headline)continue;
   const note=document.createElement('p');note.className='briefing-membership-note';
   note.textContent='Members get this daily, with the interpretation and a ready-to-practise interview answer.';
-  headline.insertAdjacentElement('afterend',note);
+  const personal=root.querySelectorAll('.briefing-personal');
+  (personal.length?personal[personal.length-1]:headline).insertAdjacentElement('afterend',note);
  }
 }
 new MutationObserver(addMembershipNote).observe(document.body,{childList:true,subtree:true});

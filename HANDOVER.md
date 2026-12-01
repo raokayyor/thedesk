@@ -1,3 +1,15 @@
+# 1 Dec — 12:10 James follow-up release
+
+Story7 now personalises from the owned saved check: first name, exact chosen-firm matches, actual missed concepts and CV-sector matches, max3 in firm/concept/CV order. James fixture shows JPM, EV/EBITDA and Patel retail. Public response stays cacheable without personal data; owned/member responses private no-store; full pitch/follow-up withheld publicly. Added validated macro to member page and renamed interpretation to What this actually means. Generic summary/macro omitted in personal story; news remains scrollable per latest user choice. Fixed scroll CSS so inactive news cannot affect other stories.
+
+Barclays keeps exact approved sentence1; buildWhyFirm validation runs before display. Sourced deal fact now separately underneath as Barclays in the news. Restored final Membership +2 sessions (£249), free-tools link and Today's market story button reopening story7; £89 remains pinned.
+
+57 relevant tests pass, import/build check passes, whitespace check passes; fetched branch aligned0/0. James local integration fixtures checked390x844 stories2/4/7/final; screenshots outputs/personal-briefing-proof. These are synthetic fixture UI proofs, not a new live scorer run; fixture reveal score is not evidence of actual grading. Production deploy pending this commit; verify READY/SHA/mainalias/public byte hashes before live claim. Previous live592c60e verified32hashes, manifest docs/verification/briefing-scroll-01dec/release.json.
+
+Preserved separate unfinished editorial writer/rubric changes UNSTAGED. Do not upload local CV benchmark artifacts. New editorial writer still Preview-only and unpassed. Daily member emails NOT live: RESEND_API_KEY and CRON_SECRET absent; no emails sent.
+
+---
+
 # 1 Dec — scrollable market story (small production batch)
 
 Latest user chose scrollable news rather than squeezing it into one static screen. Added briefing-scroll.css: only story7 scrolls vertically, readable14px body, existing story header and Back/Next footer stay outside scroll pane. Standalone briefing page also remains naturally scrollable. Added semantic membership paragraph after the loaded headline: "Members get this daily, with the interpretation and a ready-to-practise interview answer." Small observer handles asynchronous story loading. Entry HTML loads both new files. This batch intentionally excludes unfinished personalisation/email/editorial working-tree changes.37 relevant local tests and JS syntax check pass; phone and production verification pending. Deploy automatically per user standing instruction, then record actual READY/SHA/hashes. Preserve all unrelated uncommitted changes and local-only benchmark outputs.

@@ -4,8 +4,8 @@ const track=(event,block)=>{if(id)fetch('/api/result-event',{method:'POST',heade
 const returnPath='/result-final-design.html?id='+encodeURIComponent(id)+'#ask',join='/signup.html?'+new URLSearchParams({from:'briefing',assessmentId:id,return:id?returnPath:'/my.html'});
 if(id){document.querySelector('[data-close]').href=returnPath;const back=document.querySelector('[data-return]');back.hidden=false;back.href=join;back.textContent='Your result · Get it all fixed · £89 →';back.onclick=()=>track('unlock_clicked','briefing_return');void fetch('/api/assessment-result?id='+encodeURIComponent(id)).then(r=>r.json()).then(data=>{if(Number.isFinite(data.entry?.score))back.textContent='Your result: '+data.entry.score+'/'+(data.entry.max||100)+' · Get it all fixed · £89 →';}).catch(()=>{});}
 try{
- let r=await fetch('/api/briefing?'+new URLSearchParams({view:'member',...(date?{date}:{})}));
- if(r.status===402)r=await fetch('/api/briefing'+(date?'?date='+encodeURIComponent(date):''));
+ let r=await fetch('/api/briefing?'+new URLSearchParams({view:'member',...(id?{assessmentId:id}:{}),...(date?{date}:{})}));
+ if(r.status===402)r=await fetch('/api/briefing?'+new URLSearchParams({...date?{date}:{},...id?{assessmentId:id}:{}}));
  const b=await r.json();if(!r.ok)throw Error(b.error||'Briefing unavailable');root.innerHTML=briefingMarkup(b,{route,id});
  if(!b.member){const cta=document.querySelector('[data-briefing-cta]');cta.hidden=false;cta.querySelector('a').href=join;cta.querySelector('a').onclick=()=>track('unlock_clicked','briefing');}
  track('briefing_opened','briefing');
