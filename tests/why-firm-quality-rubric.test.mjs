@@ -39,6 +39,14 @@ test('a motivation cannot be justified by the CV or an official bank page',()=>{
  const i=input();i.review.claims[1].sourceId='cv';i.review.claims[1].sourceQuote='I analysed accounts.';
  assert.ok(assessWhyFirmReview(i).errors.includes('Motivation requires candidate confirmation'));
 });
+test('suggested motivation is allowed only when visibly marked and never becomes confirmed evidence',()=>{
+ const i=input();i.answer+=' [Confirm: I want to work with UK businesses.]';i.sources.push({id:'proposal',kind:'proposed-motivation',text:'I want to work with UK businesses.'});i.review.claims.push({quote:'I want to work with UK businesses.',type:'proposed-motivation',sourceId:'proposal',sourceQuote:'I want to work with UK businesses.',supported:true});
+ assert.equal(assessWhyFirmReview(i).errors.length,0);i.answer=i.answer.replace('[Confirm: ','').replace(/\]$/,'');assert.ok(assessWhyFirmReview(i).errors.includes('Suggested motivation must be visibly marked for confirmation'));
+});
+test('PDF quote typography can differ, but fabricated words and ellipses still fail',()=>{
+ const i=input();i.sources[0].text='I analysed\n accounts.';i.review.claims[0].sourceQuote='I analysed accounts.';assert.equal(assessWhyFirmReview(i).errors.length,0);
+ i.review.claims[0].sourceQuote='I analysed … accounts.';assert.equal(assessWhyFirmReview(i).score,null);
+});
 test('forged answer excerpts and source passages reject the review',()=>{
  const i=input();i.review.dimensions.proof.quote='I raised £10m.';i.review.claims[0].sourceQuote='I raised £10m.';
  const r=assessWhyFirmReview(i);assert.equal(r.score,null);assert.ok(r.errors.length>=2);
