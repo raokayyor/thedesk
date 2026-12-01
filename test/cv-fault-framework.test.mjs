@@ -178,3 +178,10 @@ console.log('strong-CV, route and PDF tests pass');
   const s = personaliseBriefing(B, { firstName: 'Sophie', route: 'big4', firms: ['PwC'], cvText: CVS.sophie, missedTopics: ['Accruals'] });
   assert.ok(!s.firm && !s.concept, 'no forced matches for Sophie');
   console.log('briefing personalisation tests pass', JSON.stringify(j.cv)); }
+// Proof relevance: Barclays (UK businesses angle) picks the client/sector line, not data entry
+{ const { buildWhyFirm } = await import('../lib/why-firm-answer.mjs');
+  // full CV line names clients + sectors → chosen; the short test CV says only 'Helped with bookkeeping', so its client-accounts line wins (correct)
+  assert.ok(/bookkeeping for small business clients/.test(buildWhyFirm(pdfJ, 'barclays').parts.proof), 'Barclays proof = client/sector line');
+  assert.ok(/client accounts/.test(buildWhyFirm(CVS.james, 'barclays').parts.proof), 'short CV: the line that names clients');
+  assert.ok(/4 companies/.test(buildWhyFirm(CVS.amelia, 'jpm').parts.proof), 'J.P. Morgan proof keeps Amelia\'s screening line');
+  console.log('proof relevance tests pass'); }
