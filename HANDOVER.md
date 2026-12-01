@@ -1,3 +1,9 @@
+# 1 Dec — homepage CTA wording
+
+User requested homepage assessment buttons read Check my CV free. Changed hero/phone/desktop/free tier/member tier labels to Check my CV free →; destinations unchanged. Previous production ea725da9ab5c96b27187fc5b3542c93a8b2ba5fa READY exactSHA/allaliases, five live asset hashes verified. Actual Amelia sample guide closed on entry and opens by click; floating action measured fixed bottom12px,52px high. No physical recording test performed. Screenshot outputs/homepage-trim-01dec/interview-closed-live.jpg. Homepage desktop local1024/1280/1440 no horizontal overflow; phone stylesheet rules below1024 unchanged except earlier approved quote gap.
+
+---
+
 # 1 Dec — desktop homepage and interview controls
 
 Desktop homepage only at min1024:1180px container, two-column hero/card+seminar, decoder and practitioner/testimonial sections, aligned three pricing tiers with same five member ticks/collapsed details; approved two desktop copy edits. Local1440x900 height2653px, no horizontal overflow, hero CV card ends505px. Phone quote spacing fixed separately eca4c23 (deployment dpl_3rreYstxR3M8wVh16twdarnZuBKM).
