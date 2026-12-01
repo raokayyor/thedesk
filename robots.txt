@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /result-final-design.html
+Disallow: /deep-assessment.html
+Disallow: /account
+Sitemap: https://www.thedeskfinance.co.uk/sitemap.xml

@@ -206,6 +206,50 @@
   ],
   "redirects": [
     {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "thedeskfinance.co.uk"
+        }
+      ],
+      "destination": "https://www.thedeskfinance.co.uk/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.thedeskfinance.com"
+        }
+      ],
+      "destination": "https://www.thedeskfinance.co.uk/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "thedeskfinance.com"
+        }
+      ],
+      "destination": "https://www.thedeskfinance.co.uk/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/:path((?!api/stripe-webhook$).*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "thedesk.vercel.app"
+        }
+      ],
+      "destination": "https://www.thedeskfinance.co.uk/:path*",
+      "permanent": true
+    },
+    {
       "source": "/assessment-start.html",
       "destination": "/assessment.html",
       "permanent": false
@@ -227,7 +271,7 @@
       "/((?!api/).*\\.html)"
     ]
   },
-  "buildCommand": "node scripts/build-amelia-showcase.mjs --check",
+  "buildCommand": "node scripts/build-site-meta.mjs && node scripts/build-amelia-showcase.mjs --check",
   "outputDirectory": ".",
   "headers": [
     {

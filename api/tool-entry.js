@@ -1,3 +1,4 @@
+import {siteUrl} from '../lib/site-url.mjs';
 import {readFile} from 'node:fs/promises';
 import {currentAccount,entitlement} from '../lib/accounts.mjs';
 import {TOOL_LINKS,TOOL_FILES} from '../lib/tool-links.mjs';
@@ -16,5 +17,6 @@ export default async function handler(req,res){res.setHeader('Cache-Control','pr
  if(!member&&file==='interview-start.html')html=html.replace('<script src="/tool-preview-access.js"></script>','').replace('<body>','<body data-trial-setup="1">').replace('</head>','<link rel="stylesheet" href="/interview-trial-entry.css"><script>if(matchMedia("(max-width:900px)").matches&&new URLSearchParams(location.search).get("cv")!=="sample")document.documentElement.classList.add("interview-cv-choice");</script><script src="/interview-trial-entry.js" defer></script></head>').replace('<main>','<main><section id="interviewCvChoice" hidden><div class="eyebrow">Interview coach</div><h1>Which CV would you like to use?</h1><p>Use your own CV for a personal answer, or try the interview with Amelia’s sample.</p><a class="btn" id="interviewUseCv" href="/assessment-start.html">Use my CV →</a><p class="small">Your free assessment makes the answer personal to you.</p><button type="button" class="secondary" id="interviewSampleCv">Continue with sample CV →</button></section>').replace('</body>','<script src="/interview-trial-setup.js"></script></body>');
  if(!member)html=html.replace('data-trial-engine=""','data-trial-engine="'+(key==='aptitude'&&req.query.type==='verbal'?'verbal':TOOL_LINKS[key].engine)+'"').replace('data-trial-key=""','data-trial-key="'+key+'"');
  else html=html.replace('</head>','<link rel="stylesheet" href="/trial-mode.css"></head>').replace('</body>','<script type="module" src="/trial-carryover.js"></script></body>');
+ html=html.replace(/(<link rel="canonical" href=")[^"]+("s*>)/,'$1'+siteUrl('/'+file)+'$2').replace(/(<meta property="og:url" content=")[^"]+("s*>)/,'$1'+siteUrl('/'+file)+'$2');
  res.setHeader('Content-Type','text/html; charset=utf-8');return req.method==='HEAD'?res.end():res.send(html);
  }catch(error){return apiFailure(res,error)}}

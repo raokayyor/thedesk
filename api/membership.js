@@ -1,3 +1,4 @@
+import {siteOrigin} from '../lib/site-url.mjs';
 import {localReturn,upgradedReturn} from '../lib/tier-journey.mjs';
 import {randomBytes} from 'node:crypto';
 import Stripe from 'stripe';
@@ -36,7 +37,7 @@ export default async function handler(req,res){
   if(access.active&&Date.parse(access.until)>Date.now()+14*86400000)return res.status(400).json({error:'Renewal opens two weeks before your access ends.'});
   if(!await allow('membership-checkout:'+account.id,5))return res.status(429).json({error:'Please try again later.'});
   if(!process.env.STRIPE_SECRET_KEY)return res.status(503).json({error:'Checkout is temporarily unavailable.'});
-  const origin=new URL(process.env.VERCEL_ENV==='preview'?`https://${req.headers.host}`:process.env.APP_ORIGIN||`https://${req.headers.host}`).origin;
+  const origin=siteOrigin();
   const returnTo=localReturn(b.return);const session=await new Stripe(process.env.STRIPE_SECRET_KEY).checkout.sessions.create({mode:'payment',custom_text:{submit:{message:MEMBERSHIP_CHECKOUT_DESCRIPTION}},customer_email:account.email,client_reference_id:account.id,metadata:{accountId:account.id,membershipKind:'account',productVersion:MEMBERSHIP_VERSION,returnTo},line_items:[{price_data:{currency:'gbp',unit_amount:MEMBERSHIP_AMOUNT,product_data:{name:'The Desk Membership',description:MEMBERSHIP_CHECKOUT_DESCRIPTION+' · Preparation tools, deep CV assessment, interview and application practice, and up to 12 rechecks.'}},quantity:1}],success_url:origin+'/upgrade-return.html?session_id={CHECKOUT_SESSION_ID}',cancel_url:origin+'/membership-start.html?checkout=cancelled'+(b.renew===true?'&renew=1':'')+'&return='+encodeURIComponent(returnTo),payment_intent_data:{metadata:{accountId:account.id,membershipKind:'account',productVersion:MEMBERSHIP_VERSION,returnTo}}});
   await initMemberships();await sql().query('INSERT INTO desk_membership_checkouts(session_id,account_id) VALUES($1,$2)',[session.id,account.id]);return res.json({url:session.url});
  }

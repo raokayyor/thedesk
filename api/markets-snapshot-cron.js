@@ -1,3 +1,4 @@
+import {siteOrigin} from '../lib/site-url.mjs';
 import {timingSafeEqual} from 'node:crypto';
 import {sql,apiFailure} from '../lib/report-store.mjs';
 import {emailReady,sendEmail,emailLayout,escHtml as esc} from '../lib/email.mjs';
@@ -11,7 +12,7 @@ export default async function handler(req,res){
  if(process.env.VERCEL_ENV!=='production'||!emailReady())return res.json({sent:0,disabled:true});
  try{
  await sql().query(`CREATE TABLE IF NOT EXISTS desk_market_deliveries(email text NOT NULL,week date NOT NULL,sent_at timestamptz,lease_until timestamptz,PRIMARY KEY(email,week))`);
- const week=weekOf(),origin=process.env.APP_ORIGIN||'https://thedesk.vercel.app';
+ const week=weekOf(),origin=siteOrigin();
  const subscribers=await sql().query(`SELECT s.email,s.unsubscribe_token,a.id AS account_id FROM desk_briefing_subscribers s JOIN desk_accounts a ON lower(a.email)=s.email LEFT JOIN desk_market_deliveries d ON d.email=s.email AND d.week=$1 WHERE s.topic='markets-weekly' AND d.sent_at IS NULL AND (d.lease_until IS NULL OR d.lease_until<now()) ORDER BY s.created_at LIMIT 20`,[week]);
  let sent=0;
  for(const s of subscribers){

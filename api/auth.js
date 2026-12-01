@@ -1,3 +1,4 @@
+import {siteOrigin} from '../lib/site-url.mjs';
 import {loginDestination} from '../lib/check-destination.mjs';
 import {signupProfile} from '../lib/signup-profile.mjs';
 import { timingSafeEqual, randomBytes } from 'node:crypto';
@@ -12,7 +13,7 @@ export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).end();
   if (!sameOrigin(req, res)) return;
   const body = req.body || {};
-  const origin = new URL(process.env.VERCEL_ENV==='preview'?`https://${req.headers.host}`:process.env.APP_ORIGIN || `https://${req.headers.host}`).origin;
+  const origin = siteOrigin();
   const ip = String(req.headers['x-forwarded-for'] || req.socket?.remoteAddress || 'unknown').split(',')[0].trim();
   try {
     if (body.action === 'request'||body.action==='signup'||body.action==='tester-signup') {

@@ -1,3 +1,4 @@
+import {siteOrigin} from '../lib/site-url.mjs';
 import {readFile,writeFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {TRIAL_QUESTION} from '../lib/trial-analysis-guide.mjs';
@@ -7,7 +8,7 @@ const scorerHash=createHash('sha256').update((await Promise.all(files.map(f=>rea
 const target=new URL('samples/amelia-interview-showcase.json',root);
 if(process.argv.includes('--check')){const saved=JSON.parse(await readFile(target,'utf8'));if(saved.scorerHash!==scorerHash)throw Error('Amelia showcase scores are stale. Run node scripts/build-amelia-showcase.mjs against the deployed scorer.');console.log('Showcase matches current scorer');process.exit(0);}
 const before='At Redcliffe Partners I supported the team with research on software companies. I looked at the information and helped put it in a spreadsheet. We discussed which companies looked good. I just tried to help the team make a recommendation and got through it.';
-const base=process.env.SHOWCASE_BASE_URL||'https://thedesk.vercel.app';let cookie='';
+const base=process.env.SHOWCASE_BASE_URL||siteOrigin();let cookie='';
 async function request(body){const response=await fetch(base+'/api/free-tasters'+(body?'':'?tool=interview'),{method:body?'POST':'GET',headers:{Origin:base,...(cookie?{Cookie:cookie}:{}),...(body?{'Content-Type':'application/json'}:{})},...(body?{body:JSON.stringify({tool:'interview',action:'win',inputMode:'typed',...body})}:{})});const cookies=response.headers.getSetCookie();if(cookies.length)cookie=cookies.map(c=>c.split(';')[0]).join('; ');const data=await response.json();if(!response.ok)throw Error('Live scorer failed: '+response.status+' '+(data.error||''));return data;}
 const ctx=await request();if(!ctx.sample||ctx.question!==TRIAL_QUESTION)throw Error('Expected anonymous Amelia analysis trial');
 const weak=await request({text:before,attemptId:'showcase-'+scorerHash+'-before'});if(!Number.isFinite(weak.win?.score)||weak.win.before!==before||!weak.win.after)throw Error('Missing scored weak answer and real rewrite');

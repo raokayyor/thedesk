@@ -1,3 +1,4 @@
+import {siteOrigin} from '../lib/site-url.mjs';
 import authHandler from './auth.js';
 import { timingSafeEqual } from 'node:crypto';
 import { owner, sameOrigin, apiFailure, hash, sql } from '../lib/report-store.mjs';
@@ -12,7 +13,7 @@ import * as O from '../lib/outcomes.mjs';
 // POST { action: request | signout | delete-item | outcome }
 // POST { action: staff-link | staff-outcome | staff-outcome-to-knowledge }  staff
 const staffOk = req => { const e = process.env.PRACTITIONER_SUPPORT_KEY || ''; const a = Buffer.from(String(req.headers.authorization || '').replace(/^Bearer /, '')), b = Buffer.from(e); return !!e && a.length === b.length && timingSafeEqual(a, b); };
-const originOf = req => new URL(process.env.APP_ORIGIN || `https://${req.headers.host}`).origin;
+const originOf = req => siteOrigin();
 
 export default async function handler(req, res) {
   try {

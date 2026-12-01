@@ -1,3 +1,4 @@
+import {siteOrigin} from '../lib/site-url.mjs';
 import {upsertAccount,startSession,linkAssessment} from '../lib/accounts.mjs';
 // Staff-only test runner: runs the free assessment and the paid Full Cycle report
 // for the fictional personas in samples/test-personas.json, so staff can compare
@@ -48,7 +49,7 @@ function answersFor(p) {
 // Call a real handler in-process with a fake request from the test owner.
 function invoke(handler, req, body) {
   const host = req.headers.host;
-  const origin = new URL(process.env.APP_ORIGIN || `https://${host}`).origin;
+  const origin = siteOrigin();
   const fakeReq = { method: 'POST', body, query: {}, headers: { host, origin, cookie: `desk_owner=${TEST_OWNER}`, 'x-forwarded-for': '127.0.0.1' } };
   return new Promise((resolve, reject) => {
     let code = 200;

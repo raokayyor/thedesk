@@ -1,3 +1,4 @@
+import {siteOrigin} from './lib/site-url.mjs';
 // Optional approved portraits: missing files keep the supplied initials/current photo.
 (() => {
   function useIfPresent(path, apply) {
@@ -14,6 +15,6 @@
   }
   useIfPresent('/assets/people/kayyor-rao-founder.jpg', src => {
     const portrait = document.querySelector('.founder .portrait'); if (portrait) portrait.src = src;
-    const og = document.querySelector('meta[property="og:image"]'); if (og) og.content = new URL(src, 'https://thedesk.vercel.app').href;
+    const og = document.querySelector('meta[property="og:image"]'); if (og) og.content = new URL(src, siteOrigin()).href;
   });
 })();

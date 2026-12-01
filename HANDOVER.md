@@ -1,3 +1,9 @@
+# 1 Dec — canonical domain migration (deployment pending verification)
+
+User requested www.thedeskfinance.co.uk primary, SITE_URL + EMAIL_FROM production/preview. Domain links/metadata/checkout migrated; old Stripe webhook retained, dual signing secrets supported. 44 relevant assertions pass, imports bundle and showcase hash passes. See docs/DOMAIN-MIGRATION-1DEC.md for remaining vercel.app references and external setup blockers. Google Workspace signup prepared in browser tab189; password/terms user handoff pending. Stripe tab190 requires login; new endpoint not registered yet. Resend delivery not configured. Preserve prior uncommitted phone/competency/testimonial/trial changes; excluded from domain commit. Do not upload CV benchmark artifacts.
+
+---
+
 # LIVE phone fixes / framework candidate awaiting provider test
 
 Production386624ab475d2da69fb54848085f56159a4e1ff7, dpl_E5Zpp5kpR1Qha6qhEXzywdMnkVct READY exactSHA/mainalias,34hashes checked,43relevant tests pass. Live browser confirms no interview HireVue label/Replay; ownership quote; no overflow at actual720pxheight; Applications shows requested framework caption and no firm-news line. Local green competency example fits390x667 and390x844 in full. Manifest docs/verification/phone-fit-01dec/release.json.
