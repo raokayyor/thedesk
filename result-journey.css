@@ -175,3 +175,42 @@ body.check-journey .ask-swipe .journey-testimonial{margin:28px 0 0;padding:34px 
 .stories-open .competency-card .competency-row.hidden{grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr)}
 .competency-card .competency-support>.blur{width:32px;max-width:32px;flex-basis:32px}
 @media(max-height:780px){.animated-interview .demo-common{margin:4px 0}.animated-interview .strong-answer-preview{padding-bottom:8px}}
+/* Practitioner notes share the dark, compact treatment used by the tests offer. */
+.stories-open .test-practitioner.cv-practitioner,.stories-open .ats-example .test-practitioner.ats-practitioner{background:#16140f;color:#f6f2ea;border:0;border-radius:12px;padding:12px;margin-top:12px;gap:10px;flex:none}
+.stories-open .cv-practitioner strong,.stories-open .ats-practitioner strong{color:#fff;font-size:12px}
+.stories-open .cv-practitioner p,.stories-open .cv-practitioner q,.stories-open .ats-example .ats-practitioner p{color:#f6f2ea;font-weight:400;line-height:1.35}
+.stories-open .cv-practitioner .cv-experience{color:#d2ccbf}
+.stories-open .cv-practitioner .cv-firm-logos{display:flex;width:fit-content;max-width:100%;background:#f6f2ea;padding:3px 5px;border-radius:4px;margin:5px 0 7px}
+.stories-open .cv-practitioner>img,.stories-open .ats-practitioner>img{width:34px;height:34px;border-radius:50%;object-fit:cover}
+
+.animated-interview .interview-practitioner{display:flex;align-items:center;gap:10px;background:#16140f;color:#f6f2ea;padding:9px 11px;border-radius:12px;margin:8px 0 0;flex:none}
+.interview-practitioner img{width:32px;height:32px;flex:none;object-fit:cover;border-radius:50%}
+.animated-interview .interview-practitioner p{font:400 12.5px/1.3 Figtree,sans-serif;color:#f6f2ea;margin:0}
+.animated-interview .member-interview-note{font-weight:700;font-size:13px;line-height:1.3;margin:7px 0 0}
+.animated-interview .strong-answer-head{padding-right:0}.animated-interview .strong-answer-head b{max-width:none}.animated-interview .strong-answer-head>span{max-width:none}
+.animated-interview .demo-common{display:flex;align-items:center;gap:6px}.animated-interview .demo-common .answer-replay{margin:0 0 0 auto;padding:2px 0;font-size:10px;flex:none}
+.animated-interview .answer-player{height:clamp(170px,calc(100svh - 550px),200px)}
+.animated-interview .strong-answer-preview{padding-top:9px;padding-bottom:9px}
+
+/* One grid and rhythm for every competency status. */
+.stories-open .competency-card .competency-row,.stories-open .competency-card .competency-row.hidden,.stories-open .competency-card .competency-row.proven,.stories-open .competency-card .competency-row.missing{grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);padding:7px 8px;margin:3px 0;gap:9px;align-items:start;border:0;border-radius:7px}
+.stories-open .competency-card .competency-row.proven{background:#e6f3e8;color:#245c38}
+.competency-card .competency-row.proven dt,.competency-card .competency-row.proven dd{color:#245c38}
+.competency-card .competency-row dd>.competency-row-action,.competency-card .competency-weak-status,.competency-card .competency-missing-status{font:500 11px/1.3 Figtree,sans-serif;margin:0 0 3px}
+.competency-card .competency-row q:before,.competency-card .competency-row q:after{content:none}
+.competency-card .competency-row.proven .blur{display:block;white-space:nowrap;overflow:hidden;height:14px;line-height:14px;margin:2px 0 0}
+@media(max-height:780px){.animated-interview .answer-player{height:170px}.animated-interview .interview-practitioner{margin-top:6px}.animated-interview .member-interview-note{margin-top:5px}}
+
+/* The approved four-part answer uses the same rubric for both versions. */
+.structured-application [hidden]{display:none!important}
+.structured-application textarea{box-sizing:border-box;width:100%;resize:none;min-height:70px;padding:10px;border:1px solid #d8d1c7;border-radius:10px;font:14px/1.35 Figtree,sans-serif}
+.structured-application [data-why-input]>p{font-size:13px;margin:6px 0}
+.structured-application button[data-rewrite]{width:100%;background:#16140f;color:white;padding:11px;border:0;border-radius:10px;font-weight:600;margin:6px 0}
+.structured-application .why-build{display:block;margin:3px auto 9px;background:none;border:0;text-decoration:underline;font-size:12px;padding:5px}
+.why-structure{background:white;border:1px solid #e6dfd2;border-radius:12px;padding:11px;margin-top:8px;font:13px/1.3 Figtree,sans-serif}.why-structure p{margin:5px 0}
+.why-number,.why-part>b{border-radius:4px;padding:0 4px;font:600 11px Figtree,sans-serif}.part-0{background:#e8eefb}.part-1{background:#fbeee0}.part-2{background:#e6f3e8}.part-3{background:#f3e8f6}
+.why-parts{background:white;border:1px solid #e6dfd2;border-radius:12px;padding:10px;font:14px/1.5 Figtree,sans-serif;margin:5px 0 8px}.why-part{box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:1px 2px}
+.why-rubric{font:11px/1.3 Figtree,sans-serif}.why-rubric>div{display:flex;gap:10px;margin:4px 0}.why-rubric>div>:first-child{flex:1}.why-rubric>div>:not(:first-child){width:30px;text-align:center}
+.structured-application .old-answer{font:12px/1.35 Figtree,sans-serif;color:#a33c30;text-decoration:line-through;margin:4px 0 8px;max-height:49px;overflow:hidden}
+.structured-application .answer-label,.structured-application [data-before]>small{display:block;font:600 12px/1.3 Figtree,sans-serif}.structured-application .answer-label>b,.structured-application [data-own-grade]{float:right;font-size:21px;color:#2f7a4f}.structured-application [data-own-grade]{color:#b42318}.why-score-label{font-weight:400;font-size:10px;color:#6e6a63}
+.why-missing{font:11px/1.3 Figtree,sans-serif;color:#6e6a63;margin:7px 0}.why-other-firms p{font:13px/1.3 Figtree,sans-serif;margin:7px 0}.why-other-firms small{font-size:11px;color:#777}.structured-application .really{margin:8px 0 0;font:600 12px/1.3 Figtree,sans-serif}

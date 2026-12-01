@@ -1,3 +1,17 @@
+# 1 Dec — structured Why-firm rules + practitioner / Assessment Day batch
+
+User supplied CODEX-WHY-FIRM-RULES.md and approved Barclays/JPM scripts from claude/assessment-test. Supersedes the unpublished AI-writer experiment: why-firm-rewrite now uses deterministic buildWhyFirm and gradeWhyFirm, no Anthropic import/call, retaining same-origin, owned-record, quota and saved-draft checks. All outputs validated before response; unavailable firms return structure only, never model fallback. First chosen firm remains authoritative (no skipping to a supported firm). Old report caches no longer populate this story.
+
+Imported lib/why-firm-answer.mjs; additionally bound validator proof to the selected actual CV action and bring phrase to its matched source, preventing approval of an unrelated but approved skill. Tightened remaining broad bookkeeping/Excel/research/valuation/presentation patterns. Four approved parts and actual computed rubric scores: PDF James9, Sophie10, Hannah10; generic James answer1. Score labelled structure score, not recruitment outcome. Other firm scripts still require Rao approval. Do not publish invented scripts or claim 100 independently reviewed answers passed: previous template QA was0/100; new checks are deterministic validation/rubric tests.
+
+Applications entry: own-answer box, Score and fix, Build from CV. After: struck-through own answer, computed scores, four tinted numbered parts, honest part table (James proof partial), missing-number/result note, other firms locked. Never ship real text in blurred placeholders. CUA390x844 and390x740 Jamesafter fit (last632.6 vs card651 at740); Sophieafter fit; Next works after typing; EY unavailable shows structure only. Screenshots local outputs/structured-why-proof (not published CV benchmark outputs).
+
+Also completes pending user UI batch: Lines/ATS practitioner black cards; Interview black Kayyor comment + bolder member note; consistent green/red/amber competency rows (no redundant Evident badge). Assessment hub trial CTA Start Assessment Day opens native interactive Group Exercise, Harbour preloaded,3min bounded trial, not written generic teaser. Server restricts free trial toHarbour; ledger scoped group:harbour-v1. CUA observed preloaded native brief; no microphone started. Fixed voice-label null dereference during this check.
+
+Checks:44 UI/builder/interview/group tests pass;10 endpoint/access/AssessmentDay tests pass; existing test/cv-fault-framework.test.mjs passes; API/module bundle passes; whitespace check required before commit. Production publication pending below; use Git history for final implementation SHA. Emails remain off and payments test only. Preserve unrelated untracked files and docs/verification/why-answer-100 (upload blocked by automatic approval review; local only).
+
+---
+
 # Latest — stronger final tool offer and larger interview video
 
 FinalpageDeepreview+realweaklinecountonebox;Interviewssecond;firmguides+bespokeapplications;interviewcribsheet;ATS+competenciescombined;actualtestmarks+2Kpractice;Assessmentcentre. Pinned89stays,249notrestored. Videonowresponsive145..210pxusing100svh−545(740pxheight195px,844px210px),previous100pxcompacttootinyperuser. Needphonefitat740/844beforepublish. LongeranswerQA isolatedonbranchcodex/application-answer-qa-30nov,previewdpl_F889k8r2yPMzcLERir67Yiro82b7;donotpromoteQA.

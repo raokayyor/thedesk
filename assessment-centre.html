@@ -43,6 +43,7 @@ select{font:inherit;font-size:15px;padding:10px 12px;border:1px solid #c9c1b5;bo
 @media (max-width:900px){.grid3,.grid2{grid-template-columns:1fr}}
 @media(max-width:700px){#hero{grid-template-columns:1fr!important}#hero>div:last-child{border-left:0!important;padding-left:0!important;border-top:1px solid rgba(255,255,255,.15);padding-top:16px}}
 @media(max-width:700px){#hero .hub-hero-actions{display:none!important}}
+.assessment-day-trial{display:inline-flex;align-items:flex-start;flex-direction:column;gap:4px;font-size:13px;margin-top:4px}.assessment-day-trial small{font-size:11px;font-weight:400;color:#d5dce0}
 </style>
 <script type="module" src="/public-session.js"></script></head>
 <body>
@@ -119,7 +120,7 @@ select{font:inherit;font-size:15px;padding:10px 12px;border:1px solid #c9c1b5;bo
     const k = $('firm').value, p = packs[k];
     if (!p) { $('firmInfo').textContent = 'Choose a firm for a short breakdown of its assessment format.'; return; }
     const label = bank.firms[k].label, brief=globalThis.DeskAssessmentBriefs?.[k];
-    $('firmInfo').innerHTML = brief ? `<div style="color:#fff;font-weight:700;margin-bottom:8px">${esc(label)} · ${esc(brief.title)}</div><ul class="reported" style="color:#d5dce0;padding-left:18px;margin:8px 0">${brief.points.map(point=>`<li style="margin:6px 0">${esc(point)}</li>`).join('')}</ul><a href="${esc(brief.source)}" target="_blank" rel="noopener" style="font-size:12px;color:#d5dce0">${esc(brief.sourceType)} ↗</a><div style="font-size:11px;margin-top:6px">Checked 16 Nov 2026 · Your programme invitation takes precedence.</div>` : 'The format is set out in your programme invitation.';
+    $('firmInfo').innerHTML = brief ? `<div style="color:#fff;font-weight:700;margin-bottom:8px">${esc(label)} · ${esc(brief.title)}</div><ul class="reported" style="color:#d5dce0;padding-left:18px;margin:8px 0">${brief.points.map(point=>`<li style="margin:6px 0">${esc(point)}</li>`).join('')}</ul>${trialHub?'<a class="btn ghost assessment-day-trial" href="/group-exercise.html?taster=group&amp;scenario=harbour">Start Assessment Day <small>Free trial · one preloaded exercise</small></a>':`<a href="${esc(brief.source)}" target="_blank" rel="noopener" style="font-size:12px;color:#d5dce0">${esc(brief.sourceType)} ↗</a>`}<div style="font-size:11px;margin-top:6px">Checked 16 Nov 2026 · Your programme invitation takes precedence.</div>` : 'The format is set out in your programme invitation.';
     $('cribLink').href = new URLSearchParams(location.search).get('trial')==='1'?'/ac-crib.html?trial=1':'/ac-crib.html?firm=' + encodeURIComponent(k);
   }
   $('firm').addEventListener('change', showFirm);

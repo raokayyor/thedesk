@@ -41,7 +41,7 @@ export default async function handler(req, res) {
       }
       if(req.query.view==='cases')return res.json({member:paid,rubric:CASE_RUBRIC,cases:Object.values(CASES).map(publicCase)});
       if(req.query.view==='inbox')return res.json({member:paid,inbox:publicInbox()});
-      if(req.query.taster==='1'){await tasterContext(req,res);return res.json({member:false,taster:true,voice:voiceConfigured(),scale:SCALE,behaviours:BEHAVIOURS,scenarios:Object.values(SCENARIOS).slice(0,4),personas:Object.fromEntries(Object.entries(PERSONAS).map(([k,v])=>[k,{name:v.name,style:v.style}]))});}return res.json({ member: paid, preview: process.env.VERCEL_ENV==='preview', voice: voiceConfigured(), scale: SCALE, behaviours: BEHAVIOURS, scenarios: Object.values(SCENARIOS), personas: Object.fromEntries(Object.entries(PERSONAS).map(([k, v]) => [k, { name: v.name, style: v.style }])) });
+      if(req.query.taster==='1'){await tasterContext(req,res);return res.json({member:false,taster:true,voice:voiceConfigured(),scale:SCALE,behaviours:BEHAVIOURS,scenarios:[SCENARIOS.harbour],personas:Object.fromEntries(Object.entries(PERSONAS).map(([k,v])=>[k,{name:v.name,style:v.style}]))});}return res.json({ member: paid, preview: process.env.VERCEL_ENV==='preview', voice: voiceConfigured(), scale: SCALE, behaviours: BEHAVIOURS, scenarios: Object.values(SCENARIOS), personas: Object.fromEntries(Object.entries(PERSONAS).map(([k, v]) => [k, { name: v.name, style: v.style }])) });
     }
     if (req.method !== 'POST') return res.status(405).end();
     if (!sameOrigin(req, res)) return;
@@ -65,8 +65,9 @@ export default async function handler(req, res) {
 
     if (b.action === 'group-turn' || b.action === 'group-feedback') {
       if (!paid&&!taster) return upsell(res);
+      if(taster&&b.scenario!=='harbour')return res.status(403).json({error:'Your free trial uses the preloaded Harbour & Co exercise.'});
       if(taster&&b.action==='group-feedback'){await completeTaster(taster);return res.status(402).json({error:'Your three-minute taster is complete. See how you were scored with membership.',upgrade:true,tasterComplete:true});}
-      if(taster&&Date.now()-Number((await sql().query("UPDATE desk_free_tasters SET state=jsonb_set(state,'{roundStarted}',to_jsonb(COALESCE((state->>'roundStarted')::bigint,$3::bigint))) WHERE account_id=$1 AND tool=$2 RETURNING state->>'roundStarted' AS started",[taster.account.id,taster.tool,Date.now()]))[0].started)>180000){await completeTaster(taster);return res.status(402).json({error:'Your three-minute taster is complete.',upgrade:true,tasterComplete:true});}
+      if(taster&&Date.now()-Number((await sql().query("UPDATE desk_free_tasters SET state=jsonb_set(state,'{roundStarted}',to_jsonb(COALESCE((state->>'roundStarted')::bigint,$3::bigint))) WHERE account_id=$1 AND tool=$2 RETURNING state->>'roundStarted' AS started",[taster.account.id,taster.ledgerTool||taster.tool,Date.now()]))[0].started)>180000){await completeTaster(taster);return res.status(402).json({error:'Your three-minute taster is complete.',upgrade:true,tasterComplete:true});}
       const mode=b.mode==='debate'?'debate':'open';
       let sc = SCENARIOS[b.scenario]; if (!sc) return res.status(400).json({ error: 'Choose a scenario.' });
       const chair=['you','dominic','priya','sam'].includes(b.chair)?b.chair:'you';const updates=globalThis.DeskGroupUpdates.list(sc.id,b.newsCount);sc={...sc,chair,cast:roundCast(b.roundSeed,sc.options.length),extra:sc.extra+(updates.length?'\nFICTIONAL CASE UPDATES (newer facts supersede original values):\n'+updates.map((u,i)=>(i+1)+'. '+u.title+': '+u.text).join('\n')+'\nReassess the arguments and your recommendation using the revised facts.':'')};
