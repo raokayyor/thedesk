@@ -4,7 +4,7 @@ Mock: design/salary-stakes-mock.html. One sourced graduate starting-salary range
 
 ### 1. Data — lib/salary-ranges.mjs (single source of truth, Rao-approved, dated)
 export const SALARY_RANGES = {
-  ib:         { range: '£48k–£69k', role: 'Analyst roles in London',              source: 'PrepLounge, UK investment banking salaries 2026' },
+  ib:         { range: '£60k–£65k', role: 'First-year analyst roles at London banks', source: 'Canary Wharfian IB salary guide (updated May 2026)' },
   markets:    { range: '£49k–£71k', role: 'Trading analyst roles in London',      source: 'Payscale, early-career trading analyst, London 2026' },
   am:         { range: '£30k–£50k', role: 'Asset and wealth management graduate schemes', source: 'Advertised UK graduate schemes 2026–27 (Bright Network, TARGETjobs)' },
   big4:       { range: '£30k–£36k', role: 'Big Four graduate roles in London',    source: 'City AM, London graduate salaries 2026' },
@@ -34,7 +34,7 @@ export const SALARY_CHECKED = '2026-12-01';
 - No route salary → no box; screen as today.
 
 ### 4. Check
-- James (IB, Summer Internship): score line "This internship is the usual route into analyst roles in London starting at £48k–£69k base." + source; £89 box "£48k–£69k vs £89".
+- James (IB, Summer Internship): score line "This internship is the usual route into first-year analyst roles at London banks starting at £60k–£65k base." + source; £89 box "£60k–£65k vs £89".
 - Sophie (Big Four, graduate): "Big Four graduate roles in London start at £30k–£36k base salary."
 - Not sure yet: no line, no box.
 - No salary text anywhere says or implies they will earn it.
