@@ -1,3 +1,9 @@
+# 1 Dec — interview wording and short-phone fit
+
+Removed interview HireVue-style illustration label and Replay control/binding. Practitioner explains ownership, decision, reasoning and outcome. Story frame uses header/minmax-content/footer grid; shorter-height competency row spacing and removal of repeated coaching paragraph keep the full strengthened example visible. Interview video flexes within available height, fewer blurred placeholder lines on short screens; no content score/fact changes. CUA Sophie green example and interview fit390x667 and390x844 with card scrollHeight==clientHeight and membership copy above footer. Screenshots outputs/personal-briefing-proof/competencies-667.jpg and interview-ownership.jpg. Why-firm framework integration remains active work; do not confuse preview writer with live generator.
+
+---
+
 LIVE restoration:8d7a19e09d73310404215c2dabd5f7c374ec6d78, dpl_GtLc83fXTEZFkLuzZ5JEkgMFMeLG READY exactSHA/mainalias,34asset hashes,57tests pass; production browser confirms original story7. Screenshot outputs/personal-briefing-proof/restored-news-live.jpg.
 
 # 1 Dec — restore news-first story7

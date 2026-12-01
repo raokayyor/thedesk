@@ -219,3 +219,30 @@ body.check-journey .ask-swipe .journey-testimonial{margin:28px 0 0;padding:34px 
 
 .why-deal-tag{display:flex;gap:6px;align-items:baseline;font:700 9px/1.25 Figtree,sans-serif;color:#a74420;background:#fff0e3;border-radius:5px;padding:3px 5px;margin:4px 0 3px}.why-deal-tag span{font-weight:400;color:#665645}.why-deal-source{display:block;font:400 9px/1.2 Figtree,sans-serif;margin:-3px 0 5px;color:#66747b}.structured-application .why-rubric>div{margin:3px 0}
 .why-firm-news{font:11px/1.35 Figtree,sans-serif;margin:8px 0;color:#665e52;padding:7px 0;border-top:1px solid #e6dfd2}.why-firm-news a{color:inherit;text-decoration:underline}.final-session-bundle{padding:17px 0;border-top:1px solid #484237;border-bottom:1px solid #484237;margin:16px 0}.final-session-bundle h3{font:600 23px/1.15 'EB Garamond',Georgia,serif;margin:0 0 7px}.final-session-bundle p{font-size:13px;color:#ccc4b6;margin:5px 0 10px}.final-session-bundle a,.final-tools-free{font:600 13px/1.4 Figtree,sans-serif;color:#f4f1e9}.final-tools-free{display:block;margin:15px 0}
+
+/* Fit the evidence and the open example above navigation on shorter phones. */
+.stories-open #proof{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.stories-open .rail{height:100%;min-height:0}
+.stories-open .competency-card .competency-rows{flex:none;margin:0}
+.stories-open .competency-card .competency-improvement{flex:none;margin-top:8px}
+.stories-open .competency-card .card-change{flex:none}
+.stories-open .animated-interview .answer-player{flex:1 1 180px;min-height:130px;max-height:190px;height:auto}
+.stories-open .animated-interview .member-interview-note{flex:none}
+@media(max-height:780px){
+ .stories-open .rail .competency-card{padding:8px 20px}
+ .stories-open .competency-card .card-top{margin-bottom:5px}
+ .stories-open .rail .competency-card .competency-rows .competency-row{padding:4px 8px;margin:2px 0;gap:7px}
+ .stories-open .competency-card .competency-headline{margin:0 0 4px;font-size:23px}
+ .stories-open .competency-card .competency-improvement{margin-top:6px;padding:7px 9px}
+ .stories-open .competency-card .card-change{margin-top:7px;padding-top:6px}
+ .stories-open .animated-interview .demo-source>p{-webkit-line-clamp:1}
+ .stories-open .animated-interview .demo-question{font-size:21px;line-height:1.08;margin:4px 0 7px}
+ .stories-open .animated-interview .answer-player{min-height:112px;max-height:165px}
+ .stories-open .animated-interview .strong-answer-preview{padding:8px 10px;min-height:0}
+ .stories-open .animated-interview .locked-answer-lines>span:last-child{display:none}
+ .stories-open .animated-interview .guided-answer{margin-top:5px;min-height:24px}
+ .stories-open .animated-interview .interview-practitioner{padding:7px 9px;margin-top:6px}
+ .stories-open .animated-interview .interview-practitioner p{font-size:12px;line-height:1.25}
+}
+
+@media(max-height:720px){.stories-open .animated-interview .locked-answer-lines>span:nth-child(n+2){display:none}.stories-open .animated-interview .interview-practitioner{margin-top:4px}.stories-open .animated-interview .guided-answer{margin-top:4px}}
