@@ -8,7 +8,7 @@ export default async function handler(req,res){res.setHeader('Cache-Control','pr
  const account=await currentAccount(req),member=!!account&&(await entitlement(account.id)).active;
  if(TOOL_LINKS[key].public){res.setHeader('Location',TOOL_LINKS[key].path);return res.status(303).end();}
  if(member&&file==='members-only.html'){res.setHeader('Location',TOOL_LINKS[key].full||TOOL_LINKS[key].path);return res.status(303).end();}
- if(!member&&key==='interview'&&file!=='interview-start.html'&&String(req.query.ready||'')!=='1'){const q=new URLSearchParams(Object.entries(req.query).filter(([k])=>k!=='file'));q.set('trial','1');res.setHeader('Location','/interview-start.html?'+q);return res.status(303).end();}
+ if(!member&&key==='interview'){const q=new URLSearchParams();for(const k of ['id','assessmentId','testing'])if(typeof req.query[k]==='string')q.set(k,req.query[k]);res.setHeader('Location','/interview-taster.html'+(q.size?'?'+q:''));return res.status(303).end();}
  if(member&&key==='practitioners'){res.setHeader('Location','/my.html#practitionerPanel');return res.status(303).end();}
  if(!member&&key==='group'&&req.query.taster!=='group'){const q=new URLSearchParams(Object.entries(req.query).filter(([k])=>k!=='file'));q.set('taster','group');res.setHeader('Location','/group-exercise.html?'+q);return res.status(303).end();}
  let html=await readFile(new URL('../'+(member?(file==='cv.html'?'cv-editor.html':file==='crib-sheet.html'?'ac-crib.html':file):key==='assessment'?'assessment-centre.html':key==='group'?'group-exercise.html':file==='interview-start.html'?'interview-start.html':'trial-tool.html'),import.meta.url),'utf8');
