@@ -1,3 +1,13 @@
+# 1 Dec — editorial Why-firm rubric (not a new live answer generator)
+
+User rejected weak sample answers and explicitly requested one rubric combining their template and ALL four coaching sites. Implemented lib/why-firm-quality-rubric.mjs plus WHY-FIRM-QUALITY-RUBRIC.md: eight anchored dimensions totalling100;60 points firm/role, personal reasoning and CV proof;85 minimum and every dimension3/4; core weakness caps59; evidenced reviewer ratings, claim/source audit, candidate-confirmed motivation, dated official deal provenance, hard rejection including semantic repetition. No keyword-based claim of editorial quality. People/Platform/Proof and user's original four parts combined; written limits from actual prompt, no arbitrary4-sentence90-word editorial restriction. Real people/deals optional and interpreted, never invented.
+
+Shared lib/why-firm-framework.mjs v2 includes the full rubric in writing instructions. Broader local application/deep/free-answer work from preceding turns remains UNCOMMITTED and UNDEPLOYED; this batch commits the self-contained rubric/framework/tests/doc only. Existing deterministic free-answer assembler and gradeWhyFirm are STILL structure-only and not migrated to this editorial gate. Do not claim outputs pass85, a100-CV quality benchmark passed, or new answers are live. Next: migrate generator, use semantic review with exact evidence, revise weak outputs and enforce the gate before release; preserve phone layout.
+
+Checks:27 rubric/application-help/deep/application-draft tests pass with --test-isolation=none; CV framework suite passes; whitespace check passes. Node isolated test runner hit sandbox spawnEPERM; same tests run successfully without child isolation. Git fetched, local2 ahead0 behind before batch; no forced operations. Preserve unrelated local-only benchmark and UI files, especially docs/verification/why-answer-100 (upload previously rejected). Production remains edc703a verified earlier, no deployment in this batch. Push status recorded in final response.
+
+---
+
 # LIVE — automatic approved answer display
 
 edc703a86e15393f9ed33aa27cee7996f440a175 READY production dpl_AyWmgqse6qEANnTD3Sj3wipsqRQU with mainalias.20asset hashes verified against commit; native Assessment Day still200. Manifest docs/verification/automatic-answer-01dec/release.json. Approved answers now appear immediately without input/tap/POST. Optional comparison+Next phone checked.37 relevant tests and import bundle pass. Thomas/Goldman remains separate: new GS script NOT approved/published, Thomas evidence/result link requested and not received. Do not claim his answer has been completed. Draft in chat has explicit gaps. No actual Thomas CV exists in current local files/open result.
