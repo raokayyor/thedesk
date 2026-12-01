@@ -14,6 +14,9 @@
   "deal": { "name": "Buyer / Target", "status": "announced|reported|speculation", "value": "£… / €…", "advisers": ["only advisers named in the announcement"], "source": "url" },
   "pitch": "130–150 word spoken answer to: What is a recent market story you've been following?",
   "followUp": { "q": "…", "a": "2 sentences" },
+  "firmMentions": [ { "firm": "canonical name from the FIRM LIST below", "line": "≤ 25 words: what the firm did in today's news", "source": "url" } ],
+  "concepts": [ { "topic": "e.g. EV/EBITDA", "keys": ["lower-case aliases used to match a student's missed test topics"], "line": "≤ 30 words: the concept shown in today's real numbers", "source": "url" } ],
+  "sectors": [ { "sector": "e.g. retail", "keys": ["lower-case words that would appear on a student's CV, e.g. retail, shop, supermarket"], "line": "≤ 25 words: how today's news hits businesses in this sector" } ],
   "routeAngles": { "ib": "1–2 sentences", "markets": "…", "am": "…", "big4": "…", "consulting": "…" },
   "sources": [ { "title": "…", "url": "…" } ]
 }
@@ -26,3 +29,11 @@
 4. Word limits: roundup ≤ 250 words total; pitch 130–150; followUp.a ≤ 2 sentences.
 5. British English. No "world-class", "prestigious", "passionate".
 6. If research fails or sources are thin, write nothing and keep yesterday's `latest.json`.
+
+## Personalisation fields (written every day)
+- `firmMentions`: every firm from the FIRM LIST that appears in today's sourced news (advising, reporting results, being bought, hiring, fined…). Empty array if none. Never stretch: the firm must actually be in a source.
+- `concepts`: 2–4 finance concepts that today's news shows with real numbers (e.g. EV/EBITDA, takeover premium, merger arbitrage spread, inflation vs rates, bond yields, dividend yield). Keys must include the common names students see in tests: e.g. EV/EBITDA → ["ev/ebitda","ev / ebitda","ebitda multiple","enterprise value"].
+- `sectors`: 2–5 sectors hit by today's news, with CV-style keywords (retail, hospitality, restaurant, housebuilding, property, mining, energy, pharma, banking, insurance, manufacturing, tech, consulting, audit, charity…).
+
+FIRM LIST (canonical names): Goldman Sachs, J.P. Morgan, Morgan Stanley, Bank of America, Citi, Barclays, HSBC, UBS, Deutsche Bank, BNP Paribas, Lloyds, NatWest, Santander, Investec, Rothschild & Co, Lazard, Evercore, Jefferies, Perella Weinberg, Centerview, PJT Partners, Moelis, Houlihan Lokey, BlackRock, Schroders, Fidelity, M&G, Legal & General, Deloitte, PwC, EY, KPMG, McKinsey, BCG, Bain.
+Count a bank's division as the bank (J.P. Morgan Cazenove → J.P. Morgan; Rothschild & Co → Rothschild & Co).

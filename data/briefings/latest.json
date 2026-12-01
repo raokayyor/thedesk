@@ -136,5 +136,145 @@
   "FTSE up early on miners; **GSK** the biggest faller.",
   "**Vesuvius** agreed a 542p takeover, but trades at 472p."
  ],
- "macro": "Prices are rising again because of the energy shock from the Middle East, and food is now following. So a Bank of England rise on 17 December looks likely. Higher rates hit UK borrowers first, which is why housebuilders fell while global miners rose."
+ "macro": "Prices are rising again because of the energy shock from the Middle East, and food is now following. So a Bank of England rise on 17 December looks likely. Higher rates hit UK borrowers first, which is why housebuilders fell while global miners rose.",
+ "firmMentions": [
+  {
+   "firm": "J.P. Morgan",
+   "line": "J.P. Morgan Cazenove is a lead financial adviser and joint broker to Vesuvius on its agreed sale to RHI Magnesita.",
+   "source": "https://www.investments.halifax.co.uk/research-centre/news-centre/article/?id=36384518&type=rns"
+  },
+  {
+   "firm": "Rothschild & Co",
+   "line": "Rothschild & Co is a lead financial adviser to Vesuvius on the RHI Magnesita deal.",
+   "source": "https://www.investments.halifax.co.uk/research-centre/news-centre/article/?id=36384518&type=rns"
+  },
+  {
+   "firm": "Perella Weinberg",
+   "line": "Perella Weinberg is a lead financial adviser to Vesuvius on the RHI Magnesita deal.",
+   "source": "https://www.investments.halifax.co.uk/research-centre/news-centre/article/?id=36384518&type=rns"
+  },
+  {
+   "firm": "Jefferies",
+   "line": "Jefferies is financial adviser and joint broker to Vesuvius, and separately published takeover scenarios for Imperial Brands.",
+   "source": "https://www.investments.halifax.co.uk/research-centre/news-centre/article/?id=36384518&type=rns"
+  },
+  {
+   "firm": "Lloyds",
+   "line": "Lloyds is reported to be front-runner to buy specialist lender Aldermore (reported, not confirmed).",
+   "source": "https://www.mpamag.com/uk/mortgage-types/specialist-finance/lloyds-edges-ahead-in-race-for-aldermore/599285"
+  }
+ ],
+ "concepts": [
+  {
+   "topic": "EV/EBITDA",
+   "keys": [
+    "ev/ebitda",
+    "ev / ebitda",
+    "ebitda multiple",
+    "enterprise value",
+    "ev/ebitda valuation",
+    "ev / ebitda valuation"
+   ],
+   "line": "Vesuvius is being bought at about 8.9x EBITDA: the price of the whole business, including debt, divided by a year's operating profit of £218m.",
+   "source": "https://uk.advfn.com/stock-market/london/vesuvius-VSVS/share-news/RHI-Magnesita-N-V-RECOMMENDED-ACQUISITION-OF-VESU/99804719"
+  },
+  {
+   "topic": "Enterprise value vs equity value",
+   "keys": [
+    "enterprise value vs equity value",
+    "equity value",
+    "enterprise value"
+   ],
+   "line": "Vesuvius's shares are valued at about £1.38bn (equity value), but the whole business at about £1.94bn (enterprise value), because the buyer also takes on its debt.",
+   "source": "https://www.tipranks.com/news/company-announcements/rhi-magnesita-agrees-recommended-offer-for-vesuvius"
+  },
+  {
+   "topic": "Takeover premium",
+   "keys": [
+    "premium",
+    "takeover premium",
+    "control premium"
+   ],
+   "line": "RHI is paying about 47% more than Vesuvius's share price before talks were public: that's the premium for taking control.",
+   "source": "https://www.tipranks.com/news/company-announcements/rhi-magnesita-agrees-recommended-offer-for-vesuvius"
+  },
+  {
+   "topic": "Inflation and interest rates",
+   "keys": [
+    "inflation",
+    "interest rates",
+    "base rate",
+    "percentage change",
+    "cpi"
+   ],
+   "line": "Food prices rose 3.3% in a year. When prices rise faster than the 2% target, the Bank of England raises rates to cool spending.",
+   "source": "https://www.bloomberg.com/news/articles/2026-12-01/food-sends-uk-shop-price-inflation-to-33-month-high-brc-says"
+  }
+ ],
+ "sectors": [
+  {
+   "sector": "retail",
+   "keys": [
+    "retail",
+    "shop",
+    "store",
+    "supermarket",
+    "sales assistant",
+    "till",
+    "customers"
+   ],
+   "line": "Shop prices are rising at their fastest since February 2024, led by food, so retailers face harder choices on pricing before Christmas."
+  },
+  {
+   "sector": "hospitality",
+   "keys": [
+    "hospitality",
+    "restaurant",
+    "cafe",
+    "café",
+    "bar",
+    "pub",
+    "hotel",
+    "waiter",
+    "waitress",
+    "barista"
+   ],
+   "line": "Higher food and transport costs squeeze restaurants and cafés, which can't always pass them on to customers."
+  },
+  {
+   "sector": "housebuilding",
+   "keys": [
+    "housebuilding",
+    "construction",
+    "property",
+    "estate agent",
+    "surveying",
+    "mortgage"
+   ],
+   "line": "Housebuilders were among Monday's biggest fallers, as likely higher rates make mortgages dearer for buyers."
+  },
+  {
+   "sector": "mining",
+   "keys": [
+    "mining",
+    "commodities",
+    "metals",
+    "geology",
+    "energy",
+    "oil"
+   ],
+   "line": "Miners led the FTSE higher on firmer copper and silver prices."
+  },
+  {
+   "sector": "manufacturing",
+   "keys": [
+    "manufacturing",
+    "engineering",
+    "factory",
+    "industrial",
+    "steel"
+   ],
+   "line": "UK factory activity grew at its fastest since May, and Vesuvius, which supplies steelmakers, agreed a takeover."
+  }
+ ]
 }
