@@ -1,0 +1,164 @@
+{
+  "sha": "7482a6d62e06b3a9745cc6f831a51b007d4fed36",
+  "deployment": "dpl_5M9fLWrPavaBDH1YUhtnsEqaKtyh",
+  "base": "https://www.thedeskfinance.co.uk",
+  "checkedAt": "2026-12-01T14:14:45.195Z",
+  "checks": [
+    {
+      "path": "lib/site-url.mjs",
+      "status": 200,
+      "sha256": "edfbad2b1eebba62cc40cad2687c03ba7a5da9eb77588bfa01699669c32abac3"
+    },
+    {
+      "path": "lib/email.mjs",
+      "status": 200,
+      "sha256": "6bf8db28289605234a1289911c6251d4a347b794ae481c8488e0203c457bf809"
+    },
+    {
+      "path": "lib/accounts.mjs",
+      "status": 200,
+      "sha256": "0b31bd61a73c945ec853d5cef56a55d42a5cdd0430ba299561701d6f832f9433"
+    },
+    {
+      "path": "lib/result-emails.mjs",
+      "status": 200,
+      "sha256": "57a1e84e82e95308d3fc191be9e1ece5ec288ab96b3b11b9d7d5715067f84c24"
+    },
+    {
+      "path": "lib/check-email.mjs",
+      "status": 200,
+      "sha256": "73566c53f2b3fb175a710f5ce2a762fd0242386e7c07a622c908019cde9a307a"
+    },
+    {
+      "path": "lib/membership-renewals.mjs",
+      "status": 200,
+      "sha256": "3eac79ea495461ed9fe454a9ccce1a92d9fd4499c9e9853b633c85317d86919a"
+    },
+    {
+      "path": "web-analytics.js",
+      "status": 200,
+      "sha256": "2975fe5384ce0a7ef945fcaf0603b819e5de36683ec6a3ea608a1c1c174eaffc"
+    },
+    {
+      "path": "about-photos.js",
+      "status": 200,
+      "sha256": "5ccbbb1be3d9967b8878d0d4685891f5bb68804b8f672278efb03604de036777"
+    },
+    {
+      "path": "interview-bank.js",
+      "status": 200,
+      "sha256": "6243342bde65578040254bc754322abdc88fb2d30e92c7b400d60fc81654f330"
+    },
+    {
+      "path": "interview.bundle.js",
+      "status": 200,
+      "sha256": "c35d4a5c2909cd4063342cd1d5a7ab246249f7d138da70650b4d46fa9e398eb6"
+    },
+    {
+      "path": "index.html",
+      "status": 200,
+      "sha256": "88596d64042f9ce004846d62b660952deb4a362cd8a900c5f6dc8451eb7c0964"
+    },
+    {
+      "path": "about.html",
+      "status": 200,
+      "sha256": "4ba6e09a7587976144dfd974691220158ca9fc71ebaeaaa4f0e0b72cf10ef332"
+    },
+    {
+      "path": "briefing.html",
+      "status": 200,
+      "sha256": "f545003a8e69f1bb14fe9cd7493c184e329a36c376aaa1348bf6140aed66817e"
+    },
+    {
+      "path": "assessment.html",
+      "status": 200,
+      "sha256": "75513381b0adb904cd8a7d1e023a1cb88add41b02a4e73f9908e6ad83e48eeec"
+    },
+    {
+      "path": "result-final-design.html",
+      "status": 200,
+      "sha256": "aa313b4cb743af069306e72544a69756550df4d4a1bbf4ef62b7303ddb75d2c8"
+    },
+    {
+      "path": "sitemap.xml",
+      "status": 200,
+      "sha256": "a2b096b86ac37a69229c5642deb6f53cb4d08819b2f1f10f802b8909389db33f"
+    },
+    {
+      "path": "robots.txt",
+      "status": 200,
+      "sha256": "fd7e7f3d10f15c8693789adf477e57a5d5ad88811d7ad4fdee06a59407bff710"
+    },
+    {
+      "host": "thedesk.vercel.app",
+      "hops": [
+        {
+          "url": "https://thedesk.vercel.app/briefing.html?route=ib",
+          "status": 308,
+          "location": "https://www.thedeskfinance.co.uk/briefing.html?route=ib"
+        },
+        {
+          "url": "https://www.thedeskfinance.co.uk/briefing.html?route=ib",
+          "status": 200,
+          "location": null
+        }
+      ]
+    },
+    {
+      "host": "thedeskfinance.com",
+      "hops": [
+        {
+          "url": "https://thedeskfinance.com/briefing.html?route=ib",
+          "status": 308,
+          "location": "https://www.thedeskfinance.com/briefing.html?route=ib"
+        },
+        {
+          "url": "https://www.thedeskfinance.com/briefing.html?route=ib",
+          "status": 308,
+          "location": "https://www.thedeskfinance.co.uk/briefing.html?route=ib"
+        },
+        {
+          "url": "https://www.thedeskfinance.co.uk/briefing.html?route=ib",
+          "status": 200,
+          "location": null
+        }
+      ]
+    },
+    {
+      "host": "www.thedeskfinance.com",
+      "hops": [
+        {
+          "url": "https://www.thedeskfinance.com/briefing.html?route=ib",
+          "status": 308,
+          "location": "https://www.thedeskfinance.co.uk/briefing.html?route=ib"
+        },
+        {
+          "url": "https://www.thedeskfinance.co.uk/briefing.html?route=ib",
+          "status": 200,
+          "location": null
+        }
+      ]
+    },
+    {
+      "host": "thedeskfinance.co.uk",
+      "hops": [
+        {
+          "url": "https://thedeskfinance.co.uk/briefing.html?route=ib",
+          "status": 308,
+          "location": "https://www.thedeskfinance.co.uk/briefing.html?route=ib"
+        },
+        {
+          "url": "https://www.thedeskfinance.co.uk/briefing.html?route=ib",
+          "status": 200,
+          "location": null
+        }
+      ]
+    },
+    {
+      "oldWebhookStatus": 405
+    },
+    {
+      "newWebhookUnsignedStatus": 400
+    }
+  ]
+}

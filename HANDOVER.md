@@ -1,3 +1,11 @@
+# LIVE canonical domain · 7482a6d
+
+Production dpl_5M9fLWrPavaBDH1YUhtnsEqaKtyh READY exact SHA7482a6d62e06b3a9745cc6f831a51b007d4fed36 + all five domain aliases confirmed.23 live asset/redirect/webhook checks passed (17 byte hashes, all four legacy hosts including repaired bare .co.uk, old webhook GET405, new unsignedPOST400). Dynamic tool canonical tags verified200; invalid-email form reaches400 rather than cross-origin403. Manifest docs/verification/domain-01dec/release.json.
+
+Cloudflare account signed in with user assistance, zone thedeskfinance.co.uk. Added missing apex A216.150.1.1 DNS-only; now resolves and308 redirects to www. Google Workspace kayyor.rao account created by user, Admin verified user login; Google ownership TXT added, MX smtp.google.com priority1 and Google SPF added. Ownership/Gmail activation, aliases, DKIM and real mail delivery still being completed. Preserve existing Resend send/rsend CNAME + DKIM + DMARC records. Stripe dashboard still requires login; keep old webhook and old secret. No payments/refunds/email tests sent.
+
+---
+
 # 1 Dec — canonical domain migration (deployment pending verification)
 
 User requested www.thedeskfinance.co.uk primary, SITE_URL + EMAIL_FROM production/preview. Domain links/metadata/checkout migrated; old Stripe webhook retained, dual signing secrets supported. 44 relevant assertions pass, imports bundle and showcase hash passes. See docs/DOMAIN-MIGRATION-1DEC.md for remaining vercel.app references and external setup blockers. Google Workspace signup prepared in browser tab189; password/terms user handoff pending. Stripe tab190 requires login; new endpoint not registered yet. Resend delivery not configured. Preserve prior uncommitted phone/competency/testimonial/trial changes; excluded from domain commit. Do not upload CV benchmark artifacts.
