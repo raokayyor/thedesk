@@ -1,5 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';import{registerHooks}from'node:module';import{readFileSync}from'node:fs';
-process.env.ANTHROPIC_API_KEY='test-only';
+process.env.ANTHROPIC_API_KEY='test-only';process.env.VERCEL_ENV='preview';
 const state=globalThis.__whyApi={origin:true,owner:true,quota:true,writes:0,cv:readFileSync('test/fixtures/pdf-james.txt','utf8'),firms:['Barclays']};
 registerHooks({resolve(s,c,n){if(s.endsWith('/report-store.mjs'))return{url:'test:why-store',shortCircuit:true};if(s.endsWith('/why-firm-editorial.mjs'))return{url:'test:editorial',shortCircuit:true};if(s.endsWith('/accounts.mjs'))return{url:'test:why-accounts',shortCircuit:true};if(s==='@anthropic-ai/sdk')throw Error('Structured endpoint must not use a model');return n(s,c)},load(u,c,n){const src={
  'test:why-store':`export const sameOrigin=()=>globalThis.__whyApi.origin;export const ownedRecord=async()=>globalThis.__whyApi.owner?{id:'owned',owner_hash:'owner',input:{cvText:globalThis.__whyApi.cv,profile:{targetFirms:globalThis.__whyApi.firms}}}:null;export const hash=s=>s;export const sql=()=>({query:async()=>{globalThis.__whyApi.writes++}});export const apiFailure=(r,e)=>r.status(503).json({error:e.message});`,
