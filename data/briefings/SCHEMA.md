@@ -7,6 +7,7 @@
   "date": "2026-12-01",
   "generatedAt": "ISO timestamp",
   "headline": "One-line story of the day (≤ 12 words)",
+  "summary3": ["3 one-line bullets (≤ 14 words each) for the free 30-second read: rates/macro, markets, deal"],
   "roundup": [ { "tag": "UK rates|UK prices|FTSE|US overnight|Deal", "text": "≤ 2 short sentences, key numbers in **bold**", "sources": ["url"] } ],
   "takeaway": { "everyday": "why it matters to UK consumers/businesses", "nuance": "the contradiction interviewers test", "divisions": [ { "division": "M&A|ECM|DCM|Restructuring|Sales & Trading|FIG M&A", "why": "one line" } ] },
   "deal": { "name": "Buyer / Target", "status": "announced|reported|speculation", "value": "£… / €…", "advisers": ["only advisers named in the announcement"], "source": "url" },
