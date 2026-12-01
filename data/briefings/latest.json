@@ -1,7 +1,7 @@
 {
  "date": "2026-12-01",
- "generatedAt": "2026-12-01T11:20:00Z",
- "headline": "Rate rise looks likely as food prices climb; Vesuvius agrees takeover",
+ "generatedAt": "2026-12-01T11:25:00Z",
+ "headline": "Vesuvius agrees a 542p deal; its shares say 472p",
  "roundup": [
   {
    "tag": "UK rates",
@@ -20,9 +20,9 @@
   },
   {
    "tag": "FTSE",
-   "text": "The **FTSE 100** and **FTSE 250** rose as miners extended their rally to a third session. On Monday the FTSE 250 fell **0.8%**, dragged by housebuilders after a sell-off in **Vistry**.",
+   "text": "The **FTSE 100** rose **0.65%** early on miners, then pared gains to **10,741** by mid-morning; **GSK** was the biggest faller, down **2.13%**. On Monday the **FTSE 250** fell **0.8%** as housebuilders slid after a sell-off in **Vistry**.",
    "sources": [
-    "https://www.proactiveinvestors.com/companies/news/1102698/markets-live-ftse-100-rises-as-miners-extend-rally-1102698.html",
+    "https://www.proactiveinvestors.com/companies/news/1102698/markets-live-ftse-100-and-ftse-250-pare-early-gains-1102698.html",
     "https://www.share-talk.com/what-happened-overnight-tuesday-1st-december-2026/"
    ]
   },
@@ -36,20 +36,24 @@
   },
   {
    "tag": "Deal",
-   "text": "**RHI Magnesita** agreed to buy **Vesuvius** for **470p** cash plus **0.028** new RHIM shares, valuing it at about **£1.38bn**. J.P. Morgan Cazenove, Perella Weinberg and Rothschild & Co lead for Vesuvius.",
+   "text": "**RHI Magnesita** agreed to buy **Vesuvius** for **470p** cash plus **0.028** new RHIM shares, worth **541.7p** on Friday's prices. Yet Vesuvius shares closed at **471.6p**, barely above the cash part alone.",
    "sources": [
-    "https://www.tipranks.com/news/company-announcements/rhi-magnesita-agrees-recommended-offer-for-vesuvius",
-    "https://www.investments.halifax.co.uk/research-centre/news-centre/article/?id=36384518&type=rns"
+    "https://www.asktraders.com/analysis/vesuvius-backs-rhi-magnesita-takeover/",
+    "https://www.tipranks.com/news/company-announcements/rhi-magnesita-agrees-recommended-offer-for-vesuvius"
    ]
   }
  ],
  "takeaway": {
   "everyday": "Food is getting dearer again because of weaker harvests and higher transport costs. That keeps pressure on the Bank of England to raise rates, which means pricier mortgages and business loans.",
-  "nuance": "UK prices are rising, yet the FTSE 100 went up. Its biggest companies earn mostly abroad (miners, energy), while the more UK-focused FTSE 250 fell on housebuilders, which are sensitive to rates.",
+  "nuance": "The deal says 542p; the market says 472p. When a target trades well below an agreed price, investors are pricing the risk the deal doesn't complete. Here the buyer is Vesuvius's largest competitor, the deal is a reverse takeover for RHI, and RHI warned the same day that conditions would stay challenging. The gap is the market's bet against completion, and merger-arbitrage funds are paid to take that bet.",
   "divisions": [
    {
     "division": "M&A",
     "why": "Advisers on both sides of RHI Magnesita / Vesuvius earn fees when the deal completes."
+   },
+   {
+    "division": "Sales & Trading",
+    "why": "Merger-arbitrage funds buy Vesuvius below the offer and need financing, stock borrow and hedging from banks."
    },
    {
     "division": "ECM",
@@ -58,42 +62,34 @@
    {
     "division": "DCM",
     "why": "The cash part needs financing, at a time when borrowing is getting dearer."
-   },
-   {
-    "division": "Sales & Trading",
-    "why": "Rates desks are positioning for the 17 December decision."
    }
   ]
  },
  "deal": {
   "name": "RHI Magnesita / Vesuvius",
   "status": "announced",
-  "value": "c.£1,384m equity; c.£1,941m enterprise value",
+  "value": "c.£1,384m equity; 541.7p per share on 27 Nov prices",
   "advisers": [
    "J.P. Morgan Cazenove",
    "Perella Weinberg",
    "Rothschild & Co",
    "Jefferies"
   ],
-  "source": "https://www.tipranks.com/news/company-announcements/rhi-magnesita-agrees-recommended-offer-for-vesuvius"
+  "source": "https://www.asktraders.com/analysis/vesuvius-backs-rhi-magnesita-takeover/"
  },
- "pitch": "One story I've been following is RHI Magnesita's agreed takeover of Vesuvius, announced yesterday. What interests me is the timing. The Bank of England has just started raising rates again because of energy-driven inflation, which makes debt-funded deals more expensive. Yet this deal still happened, at around 549p a share, a premium of about 47%. It also took over a year: RHI's first approach was 448p, and the board rejected several offers before agreeing. For me it shows two things. First, strategic buyers with a clear industrial logic will still pay up even when financing is dearer. Second, how a deal is paid for matters: part cash, part shares, so the buyer isn't relying only on borrowing. I'd expect more consolidation like this among UK mid-caps whose share prices look cheap next to their earnings.",
+ "pitch": "A story I've been following is RHI Magnesita's agreed takeover of Vesuvius. On paper it's worth about 542p a share, but on the day it was announced Vesuvius shares closed around 472p, barely above the 470p cash part. That gap interests me more than the headline. It tells you the market isn't sure the deal completes. RHI is Vesuvius's biggest competitor, so I'd expect close competition scrutiny, and RHI warned the same day that trading would stay challenging, which puts the share part of the price at risk. Against that, Cevian, which owns about 23%, has committed to back it. So for me the lesson is that an agreed deal isn't a done deal: the price shows what the board accepted, the share price shows what investors believe will happen.",
  "followUp": {
-  "q": "Is about 8.9x EBITDA a fair price for Vesuvius?",
-  "a": "It only means something next to comparable industrial deals and the synergies RHI expects. The board rejected several lower offers and Cevian, the largest shareholder, backed this one, which suggests the people closest to the business saw it as fair value."
+  "q": "If you were an arbitrage fund, would you buy Vesuvius at 472p?",
+  "a": "Only if I thought the chance of completion was higher than the market implies, because the upside is about 70p and the downside is the share falling back towards its pre-bid level. I'd want a view on the competition review and on RHI's share price, since part of the payment is in RHI shares."
  },
  "routeAngles": {
-  "ib": "Vesuvius is a classic public M&A deal: a 47% premium, a year of rejected bids, and a cash-and-shares mix. Know who advised and why the board finally said yes.",
-  "markets": "A December hike looks priced in, so watch gilt yields and sterling on the 17th. The surprise would be the Bank holding, not raising.",
+  "ib": "An agreed deal isn't a closed deal. Vesuvius trading at 472p against a 542p offer shows what investors think of completion risk, which is exactly what advisers manage after announcement.",
+  "markets": "Vesuvius's 15% gap to the offer price is a merger-arbitrage trade. Know how arbs size the gap: upside to the offer against downside if the deal breaks.",
   "am": "Rising food inflation and a likely rate rise favour exporters and miners over UK-focused shares. That's why the FTSE 100 and FTSE 250 moved differently.",
   "big4": "Cash-and-share deals need careful due diligence and valuation work, and transaction services teams earn fees on both. Rising rates also squeeze clients' borrowing.",
   "consulting": "Food retailers are being hit by weaker harvests and transport costs. A client question would be: how do you protect margin without losing shoppers before Christmas?"
  },
  "sources": [
-  {
-   "title": "FTSE 100 today: miners gain for third session (Investing.com)",
-   "url": "https://www.investing.com/news/stock-market-news/ftse-100-today-stocks-rise-as-miners-gain-for-third-straight-session-5057660"
-  },
   {
    "title": "Food sends UK shop price inflation to 33-month high (Bloomberg)",
    "url": "https://www.bloomberg.com/news/articles/2026-12-01/food-sends-uk-shop-price-inflation-to-33-month-high-brc-says"
@@ -117,6 +113,22 @@
   {
    "title": "Stock market today, Nov 30 (Motley Fool)",
    "url": "https://www.fool.com/coverage/stock-market-today/2026/11/30/stock-market-today-nov-30-ai-stocks-rebound-but-s-and-p-500-and-nasdaq-post-worst-november-since-2008/"
+  },
+  {
+   "title": "Markets Live: FTSE 100 and FTSE 250 pare early gains (Proactive)",
+   "url": "https://www.proactiveinvestors.com/companies/news/1102698/markets-live-ftse-100-and-ftse-250-pare-early-gains-1102698.html"
+  },
+  {
+   "title": "Vesuvius backs RHI Magnesita takeover; shares closed at 471.6p (AskTraders)",
+   "url": "https://www.asktraders.com/analysis/vesuvius-backs-rhi-magnesita-takeover/"
+  },
+  {
+   "title": "RHI Magnesita agrees Vesuvius takeover, warns on demand outlook (Alliance News)",
+   "url": "https://www.morningstar.com/news/alliance-news/1796051922736728800/rhi-magnesita-agrees-vesuvius-takeover-warns-on-demand-outlook"
+  },
+  {
+   "title": "Reverse takeover notice in the RNS (Reuters/TradingView)",
+   "url": "https://in.tradingview.com/news/reuters.com,2026-11-30:newsml_RSd2428Fa:0-reg-rhi-magnesita-n-v-vesuvius-plc-recommended-acquisition-of-vesuvius-plc"
   }
  ]
 }
