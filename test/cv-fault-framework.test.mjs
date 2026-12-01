@@ -185,3 +185,43 @@ console.log('strong-CV, route and PDF tests pass');
   assert.ok(/client accounts/.test(buildWhyFirm(CVS.james, 'barclays').parts.proof), 'short CV: the line that names clients');
   assert.ok(/4 companies/.test(buildWhyFirm(CVS.amelia, 'jpm').parts.proof), 'J.P. Morgan proof keeps Amelia\'s screening line');
   console.log('proof relevance tests pass'); }
+
+// ---- Fresh-CV bank (Dec 1): the framework must find what a reader would find ----
+{
+  const { competencyCheck: cc, runFramework: rf } = await import('../lib/cv-fault-framework.mjs');
+  const fs2 = await import('node:fs');
+  const read = f => fs2.readFileSync(new URL('./fixtures/' + f, import.meta.url), 'utf8');
+  const st = (r, id) => r.rows.find(x => x.id === id).status;
+  const priya = read('cv-priya-markets.txt'), tom = read('cv-tom-consulting.txt');
+  const cp = cc(priya), ct = cc(tom);
+  assert.equal(st(cp, 'leadership'), 'shown', 'Priya: Head of Research + runs a competition = leadership');
+  assert.equal(st(cp, 'commercial'), 'shown', 'Priya: weekly market updates = commercial');
+  assert.equal(st(cp, 'communication'), 'shown', 'Priya: tutoring = communication');
+  assert.equal(st(ct, 'leadership'), 'shown', 'Tom: captain / assistant manager = leadership');
+  assert.equal(st(ct, 'commercial'), 'shown', 'Tom: cut waste by 15% = commercial');
+  assert.equal(st(ct, 'drive'), 'shown', 'Tom: raised £4,000 / introduced a system = drive');
+  assert.equal(st(ct, 'analytical'), 'shown', 'Tom: analysed survey data from 1,200 residents');
+  const ft = rf(tom, { route: 'consulting' });
+  assert.ok(!ft.flaggedLines.some(l => l.tier === 'hurting' && /\d/.test(l.text) && !/^(helped|responsible|did|assisted)/i.test(l.text)), 'a line with a number and an action is never hurting');
+  assert.ok(!ft.flaggedLines.some(l => /cut waste by 15%|Raised £4,000|team of 8/.test(l.text) && l.tier === 'hurting'), 'Tom\'s strongest lines are not hurting');
+  // Same CV in, same result out.
+  assert.deepEqual(rf(priya, { route: 'markets' }), rf(priya, { route: 'markets' }));
+  assert.deepEqual(cc(tom), cc(tom));
+  console.log('ok - fresh CV bank (Priya, Tom)');
+}
+
+// ---- Consistency across CVs: weaker CVs must never look better than stronger ones ----
+{
+  const F = await import('../lib/cv-fault-framework.mjs');
+  const fs3 = await import('node:fs');
+  const rd = f => fs3.readFileSync(new URL('./fixtures/' + f, import.meta.url), 'utf8');
+  const run = (f, r) => ({ fw: F.runFramework(rd(f), { route: r }), ats: F.atsCheck(rd(f), { route: r }), comp: F.competencyCheck(rd(f)) });
+  const james = run('pdf-james.txt', 'ib'), priya = run('cv-priya-markets.txt', 'markets'), tom = run('cv-tom-consulting.txt', 'consulting'), sophie = run('pdf-sophie.txt', 'big4');
+  assert.ok(james.fw.hurtingCount > priya.fw.hurtingCount && priya.fw.hurtingCount > tom.fw.hurtingCount, 'hurting: James > Priya > Tom');
+  assert.equal(sophie.fw.hurtingCount, 0, 'strong CV has no hurting lines');
+  assert.ok(james.ats.score < priya.ats.score && james.ats.score < tom.ats.score && sophie.ats.score > priya.ats.score, 'ATS order matches CV quality');
+  assert.equal(james.ats.level, 'WEAK'); assert.notEqual(priya.ats.level, 'WEAK'); assert.notEqual(tom.ats.level, 'WEAK');
+  assert.ok(james.comp.shown < priya.comp.shown && james.comp.shown < tom.comp.shown, 'competencies order matches CV quality');
+  for (const x of [james, priya, tom, sophie]) assert.equal(x.fw.markedCount, x.fw.hurtingCount + x.fw.sharpenCount);
+  console.log('ok - cross-CV consistency');
+}
