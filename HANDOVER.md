@@ -1,3 +1,9 @@
+# LIVE — result wording and optional help tile
+
+Production dpl_HTYtGtxxMffsiWMnFnr98oM2niqq READY SHA91771769f8c22da023ad1c218a6589fc8dcf170c and all five public aliases confirmed. Five live asset hashes verified: lib/free-journey, result-journey JS/CSS, result-free JS, result-final-design HTML. Includes CV-only verdict with skipped tests excluded, locked Applications expansion link, Missing/no evidence on your CV, ATS risk statements, named news heading, final Want1:1 personalised help tile replacing249bundle.32 local result tests pass. Test-only follow-up46dbfb2 pushed (no runtime changes). User can refresh saved result; no need rerun check. /one-to-one.html exists but user intends to redesign.
+
+---
+
 # 1 Dec — optional 1:1 help tile
 
 Final result £249 Membership +2 sessions block replaced with single full-width clickable Want1:1 personalised help? tile, links /one-to-one.html (existing page, user will redesign). No package/price in this tile. Homepage practitioner tier unchanged by this specific final-screen request. Includes CV-only verdict, application locked expansion, missing-CV label, ATS risk statements and named news. Cache-busted JS/CSS import chain.
