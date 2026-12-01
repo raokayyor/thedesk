@@ -20,7 +20,7 @@ export default async function handler(req,res){
   const workKey=row.id+':'+key;
   if(!running.has(workKey))running.set(workKey,writeEditorialWhy(row,req.body?.firm,own));
   try{result=await running.get(workKey);}finally{running.delete(workKey);}
-  if(result.unavailable)return res.json({unavailable:true,needsEvidence:true,error:'This draft needs more work before we can show it. Your check is saved; you can continue.'});
+  if(result.unavailable)return res.json({unavailable:true,needsEvidence:true,error:'This draft needs more work before we can show it. Your check is saved; you can continue.',...(process.env.VERCEL_ENV==='preview'&&req.body?.reviewDebug===true?{diagnostics:result.diagnostics}:{} )});
   await sql().query("UPDATE desk_assessments SET report=jsonb_set(report,'{whyRewrites}',COALESCE(report->'whyRewrites','{}'::jsonb)||$1::jsonb) WHERE id=$2",[JSON.stringify({[key]:result.draft}),row.id]);
   return res.json(result);
  }catch(e){return apiFailure(res,e);}

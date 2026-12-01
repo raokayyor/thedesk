@@ -2,6 +2,8 @@
 
 Read `HANDOVER.md` before starting work. Fetch `origin/codex/sidebar-consistency`, inspect the working tree and compare local/remote history before updating the checkout. Preserve uncommitted work; resolve divergence safely. Never force-push or commit secrets.
 
+User standing instruction (1 Dec): deploy completed website batches automatically after checks; do not wait for another "push it live" request. Verify production READY, intended SHA and served assets before telling the user it is live. Fix failing checks before promotion and report the specific delay.
+
 Read the relevant `CODEX-*.md` guidance, particularly `CODEX-ALL-24NOV.md`. Preserve the existing sidebar unless the user explicitly requests changes. Run this user's work on their local computer, not a cloud workspace.
 
 After each completed batch:
