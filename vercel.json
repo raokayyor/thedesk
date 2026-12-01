@@ -1,6 +1,8 @@
 {
   "functions": {
-    "api/legacy-entry.js": {"includeFiles": "*.html"},
+    "api/legacy-entry.js": {
+      "includeFiles": "*.html"
+    },
     "api/pilot-access.js": {
       "includeFiles": "samples/amelia-report-v3-preview.json",
       "maxDuration": 300
@@ -88,12 +90,7 @@
       "destination": "/api/legacy-entry"
     },
     {
-      "source": "/group-exercise.html",
-      "has": [{"type": "query", "key": "taster", "value": "group"}],
-      "destination": "/api/tool-entry?file=group-exercise.html"
-    },
-    {
-      "source": "/:page([^/]+\\.html)",
+      "source": "/:page((?!group-exercise\\.html)[^/]+\\.html)",
       "has": [
         {
           "type": "query",

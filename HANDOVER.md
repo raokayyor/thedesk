@@ -1,3 +1,9 @@
+# Native group excluded from legacy rewrite
+
+Removed redundant has-specific route and excluded group-exercise.html directly from the broad legacy taster matcher using negative lookahead. Public group URLs now have one unambiguous tool-entry rewrite, preserving taster query. Regex regression checks group excluded and old test taster still included; API remains access controlled. Guarded legacy delegation retained for old direct API links.
+
+---
+
 # Native public-route recognition
 
 Direct legacy API with explicit path works200, but Vercel public rewrite does not deliver that path in the expected query field. Recognise the original request URL and named page parameter as well; narrow taster=group guard remains. Added regression for both Vercel request shapes. Latest Why-firm20files verifiedlive; native public check remains required.
