@@ -191,7 +191,8 @@ footer{border-top:1px solid var(--line);padding-block:20px 32px;font-size:13px;c
 (async function(){
 "use strict";
 var targetQuery=new URLSearchParams(location.search),targetFirmNames=(targetQuery.get('firms')||'').split(',').map(function(s){return s.trim()}).filter(Boolean).slice(0,3),targetFirmKeys=targetFirmNames.map(function(s){return s.toLowerCase().replace(/[^a-z0-9]/g,'')}),targetOnly=targetFirmKeys.length>0;
-function cur(){return P.filter(function(p){return targetOnly?targetFirmKeys.indexOf(p.firm.toLowerCase().replace(/[^a-z0-9]/g,''))>=0:p.sector===SECTOR})}
+var requestedRoute=targetQuery.get('route')||'',routeMatcher=requestedRoute?(await import('/lib/deadlines-story.mjs?v=20261201-sector')).deadlineRoute:null;
+function cur(){return P.filter(function(p){return targetOnly?targetFirmKeys.indexOf(p.firm.toLowerCase().replace(/[^a-z0-9]/g,''))>=0:routeMatcher?routeMatcher(p,requestedRoute):p.sector===SECTOR})}
 var CHECKED=null,P=[];try{var response=await fetch('/api/programmes',{cache:'no-store'});if(!response.ok)throw Error('Programme data unavailable');var data=await response.json();CHECKED=data.checked;P=data.programmes;document.getElementById('trackerTrust').textContent="Every date is checked against the firm's own careers page. Last full check: "+(CHECKED||'not completed')+". Older snapshot rows still need rechecking; confirm the official posting before applying.";}catch(error){document.getElementById('trackerTrust').textContent='Programme data could not load. Please refresh.';return;}
 var londonParts=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/London",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date());var calendar={};londonParts.forEach(function(p){calendar[p.type]=p.value});var today=new Date(Date.UTC(+calendar.year,+calendar.month-1,+calendar.day));
 var MODE="free";var contextParams=new URLSearchParams(location.search),contextId=contextParams.get("id"),contextSample=contextParams.get("sample");var contextQuery=contextId&&/^[a-f0-9]{48}$/.test(contextId)?"?id="+encodeURIComponent(contextId):["emily","elliot","amelia"].includes(contextSample)?"?sample="+encodeURIComponent(contextSample):"";var fullCycleUrl=contextQuery?"/fullcycle-plan.html"+contextQuery+location.hash:"/assessment-start.html";document.getElementById("backToPlan").href=fullCycleUrl;
@@ -368,7 +369,7 @@ function render(){
 
 }
 function setSector(x){
-  targetOnly=false;
+  targetOnly=false;routeMatcher=null;
   SECTOR=x;EX=EXS[x]||EXS.bb;
   document.getElementById("sBB").setAttribute("aria-pressed",String(x==="bb"));
   document.getElementById("sB4").setAttribute("aria-pressed",String(x==="big4"));
@@ -390,7 +391,7 @@ document.getElementById("exportList").onclick=function(){var items=P.filter(func
 document.addEventListener('desk:trackerchanged',function(){fetch('/api/desk-home?view=shortlist',{credentials:'same-origin',cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(d){if(d){mine=d.list||{};render();}}).catch(function(){})});
 if(targetQuery.get('route')){var route=targetQuery.get('route');SECTOR=/asset|^am$/i.test(route)?'am':/big.?four|audit|account|consult/i.test(route)?'big4':'bb';}
 if(contextSample==="emily")setSector("big4");else{drawTop();render();}
-if(targetOnly){var notice=document.createElement('p');notice.className='storage-note';notice.textContent='Showing your firms: '+targetFirmNames.join(' · ')+'. ';var reset=document.createElement('button');reset.type='button';reset.textContent='Show all programmes';reset.onclick=function(){targetOnly=false;drawTop();render();notice.remove();};notice.append(reset);document.getElementById('fFirm').parentElement.before(notice);}
+if(targetOnly||routeMatcher){var notice=document.createElement('p');notice.className='storage-note';notice.textContent=targetOnly?'Showing your firms: '+targetFirmNames.join(' · ')+'. ':'Showing '+requestedRoute+' programmes. ';var reset=document.createElement('button');reset.type='button';reset.textContent='Show all programmes';reset.onclick=function(){targetOnly=false;routeMatcher=null;drawTop();render();notice.remove();};notice.append(reset);document.getElementById('fFirm').parentElement.before(notice);}
 })();
 </script>
 

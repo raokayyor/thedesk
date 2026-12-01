@@ -1,3 +1,9 @@
+# 1 Dec — Option A correction: sector deadlines, two seminar cards
+
+User rejected big-number fallback and firm targeting; new brief is two sectorprogramme cards +two seminar cards. What’snext now ignores pickedbanks/stage forrows, selects2 distinctfirms inroute, trackerlinkrouteonly. IBexcludesnonbanksectors andtrackerroutefilteruses shareddeadlineRoute, ratherthanallbankdivisions. Trackerfiltersstillclearable;legacyfirmlinksremain supported. No giantopen-countcard. Whiteprogramme/seminarcards, smallkicker, serifsectorheading, strongerprogrammenames, outlinedseminarbuttons perOptionA. ActualapprovedphotoKayyor;othersinitials ifnoapprovedphoto, neverplaceholderportrait. Bothseminarlinks independentlytrackid/openness andmemberlinksfinishat£89.
+
+13deadline/unitchecks pass includingbank/stageindependence,exactly2rows/2sessions. Local390x844previewwithactualtracker:cardclient/scroll682/682,secondseminarbottom703<foot768. SourceoldrowslabelledOpenintracker/Checkcurrentdates;checked13Octretained. Productionverificationpending. Allunrelatedpendingworkpreserved.
+
 # LIVE — What’s next / tasters / latest story changes
 
 Production dpl_8xf9HgLzihAZKZ4gnXZb9uueNbWB READY exactSHA a6120bff925ed16756406b810f11fca1dc8ff90d with all5publicaliases. Served14runtimeassets matchcommittedrelease (story/taster/seminar JS/CSS,helper/programmes/profile/results). API/deadlines liveIBreturnsBarclayssnapshotopen+JPMunconfirmed;AMPeter12Dec;MarketsDarren18Dec;ownedPriyaSummerstagefallbackreal8sectorprogrammes+Kayyor4Dec. Nulloptionaltrackerlinkguard029d947 andstagefallbacka6120bf included.
