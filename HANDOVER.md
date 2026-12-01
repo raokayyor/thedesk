@@ -1,3 +1,11 @@
+# 1 Dec — desktop homepage and interview controls
+
+Desktop homepage only at min1024:1180px container, two-column hero/card+seminar, decoder and practitioner/testimonial sections, aligned three pricing tiers with same five member ticks/collapsed details; approved two desktop copy edits. Local1440x900 height2653px, no horizontal overflow, hero CV card ends505px. Phone quote spacing fixed separately eca4c23 (deployment dpl_3rreYstxR3M8wVh16twdarnZuBKM).
+
+Free interview: initial CV guide closed; enlarged explicit summary; phone recording/Answer now stays fixed with safe-area clearance; recording opens CV answer and moves it into practitioner-tip position, hiding tip. Release selectively stages HEAD-based JS/HTML to exclude unfinished analytics/pretrial changes.14 interview tests pass against working code; release JS syntax passes. Remaining responsive/live checks follow deployment.
+
+---
+
 # 1 Dec — phone quote mark spacing
 
 Fixed homepage phone testimonial override: restored34px top padding so orange quotation badge clears the first line (measured8px gap at390x844), keeping other padding compact. Cache-busted homepage-phone.css. Local visual check passes; production verification pending. Only homepage CSS/index/handover included; unrelated unfinished work preserved.
