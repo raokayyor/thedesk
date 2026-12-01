@@ -1,3 +1,9 @@
+# LIVE — homepage trim verified, 1 Dec
+
+Implementation 0cf7f1e598cd0ed8963a749dd29cb628ed773a47, production dpl_GaABQdPcDRjhqQp4BVrda5G4hnwf READY, exact SHA and all five public aliases verified. Live index.html and homepage-phone.css normalized SHA256 match committed files. Live390x844:3057px document height, five phone ticks, approved Cydney in people section, details opens/closes; no new production console errors (old local errors predate fix). Screenshots outputs/homepage-trim-01dec/pricing-live.jpg and homepage-live.jpg. Desktop hero span deliberately unchanged; phone explore-first removed. Daily emailed briefing tick withheld. All unrelated unfinished work remains uncommitted.
+
+---
+
 # 1 Dec — homepage trim, production release in progress
 
 Homepage-only batch: removed goldman prompt, every-round swipe and final CTA sections; moved approved pricing testimonial into people section; removed people sessions link; five phone membership ticks including applications and a real practitioner, daily-email tick withheld until scheduled delivery works. Rechecks/Community remain in collapsed details. Updated sample-report label and assessment CTA, removed phone pricing links and £99 single session; desktop three tiers retained from £249. Quiet explore link before footer. Desktop hero-copy span retained exactly per explicit instruction (therefore desktop-only explore-first remains). Removed obsolete round-strip listeners/references to prevent null errors. CSS cache version bumped.
