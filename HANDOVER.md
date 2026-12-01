@@ -1,3 +1,9 @@
+# LIVE — James follow-up, 1 Dec
+
+Implementation7e5538bea981e133596bc90ff6e6497fd1a1c0f2 pushed and production dpl_CdavL3opmACTUqxztRbkwphnaTjA READY, exact SHA and thedesk.vercel.app alias confirmed.34 public asset hashes match. Anonymous briefing200 with no full pitch/follow-up; unowned assessment404 private no-store; member402. Manifest docs/verification/briefing-personal-01dec/release.json. Browser verified actual owned Noah result on live site: correct name, missed EV/EBITDA, retail-CV match, no forced JPM match, scrollable news and fixed navigation. James390x844 fixture screenshots2/4/7/final saved locally; fixture proof is not a live scorer result. User can test now. Daily member email delivery and unfinished editorial writer remain pending as below.
+
+---
+
 # 1 Dec — 12:10 James follow-up release
 
 Story7 now personalises from the owned saved check: first name, exact chosen-firm matches, actual missed concepts and CV-sector matches, max3 in firm/concept/CV order. James fixture shows JPM, EV/EBITDA and Patel retail. Public response stays cacheable without personal data; owned/member responses private no-store; full pitch/follow-up withheld publicly. Added validated macro to member page and renamed interpretation to What this actually means. Generic summary/macro omitted in personal story; news remains scrollable per latest user choice. Fixed scroll CSS so inactive news cannot affect other stories.

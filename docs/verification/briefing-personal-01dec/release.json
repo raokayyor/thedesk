@@ -1,0 +1,143 @@
+{
+  "sha": "7e5538bea981e133596bc90ff6e6497fd1a1c0f2",
+  "deployment": "dpl_CdavL3opmACTUqxztRbkwphnaTjA",
+  "url": "https://thedesk.vercel.app",
+  "assets": [
+    {
+      "path": "lib/briefing-personal.mjs",
+      "sha256": "3497b9f54bd5175beeb822762833e051f0a2b72e6562d99d1d0709b3546c9281"
+    },
+    {
+      "path": "lib/briefing-source.mjs",
+      "sha256": "1c86a584b6bb296ea4feecc25b1bcb0c609c9ea422c79195bda9005bbcbe1d94"
+    },
+    {
+      "path": "briefing-scroll.css",
+      "sha256": "5a11985a820dc49b59acd8c8ad4d1a5082e27f8cec044030352abe23e1e2a5ee"
+    },
+    {
+      "path": "briefing-membership-note.js",
+      "sha256": "0c8b5542dd863b68d2be1a7ed70dc8442632ac61e8730a2a5d71ec45aa59bb39"
+    },
+    {
+      "path": "briefing.html",
+      "sha256": "c13f41fcaa593ac1e8eb12e5db8e4c876b5c16d801159ef55252ae3e26e2bbff"
+    },
+    {
+      "path": "briefing.js",
+      "sha256": "ab44729d46e298ea5b3ce43adf988f2d7ab452faad0ea2af512624b492f339b9"
+    },
+    {
+      "path": "briefing.css",
+      "sha256": "fad354082f0531177117185674643436a5fb8b633d6b2340893eaece4d99176d"
+    },
+    {
+      "path": "briefing-view.mjs",
+      "sha256": "da12d97942ffaf1743e0240946ce8f8372c526b8d6331eb6556ad5e914b7154d"
+    },
+    {
+      "path": "daily-briefing-card.js",
+      "sha256": "9efd51bfee931727870fd08381568f84169f3577067dd7b5eb035b80b7512ab1"
+    },
+    {
+      "path": "lib/daily-briefing.mjs",
+      "sha256": "79b083e0bf357f4c1c3a16a4628b633421f9468c6cdf27f3a240757e5cb7eb6c"
+    },
+    {
+      "path": "data/free-why-firm-answers.mjs",
+      "sha256": "9968880407cb388d0cb3581f2094003648568ed040a40b65a23fd1d47b690449"
+    },
+    {
+      "path": "data/why-firm-deals.mjs",
+      "sha256": "4711e6d230b79c2d526c2f50f269dbdf5fe4607299f17444280958a50a445a10"
+    },
+    {
+      "path": "lib/why-firm-framework.mjs",
+      "sha256": "c74e4e895055f6fd6fb5bee024c7934294e82dfca4b5f4753273713fc59814eb"
+    },
+    {
+      "path": "lib/why-firm-quality-rubric.mjs",
+      "sha256": "01711b3c714a6ab2010cb2c00efb7e9e3894ae11a260496b026f494dac864f48"
+    },
+    {
+      "path": "result-final-design.html",
+      "sha256": "38a43326a12b119e8fe68f5db739dc5b1dce96f7a4620c274ed6be5bc4e5738a"
+    },
+    {
+      "path": "result-free.js",
+      "sha256": "254a688ecf0e7ef0ce8cbd586fc1d318af9cb096a717fbf10ba79649592d4699"
+    },
+    {
+      "path": "result-journey.js",
+      "sha256": "d625fc11c7fc6239d6d81456e07aba53571972f0596f1b457f45d2b6873b62c3"
+    },
+    {
+      "path": "result-journey.css",
+      "sha256": "e76e3e458ba2ecc39324bbe4597ae97deaf14be7a2100d678d8071a8a7319440"
+    },
+    {
+      "path": "assessment.html",
+      "sha256": "e2f2b68d24f8b630ed6e4c7aa0a543eafdc0042308ec9acdcc729d94925f880e"
+    },
+    {
+      "path": "assessment-targets.js",
+      "sha256": "2ea5826e0f734b2f7ba5fa897a569fd739d7f4b3fc28fa6398dc1fee41453520"
+    },
+    {
+      "path": "assessment-submit.js",
+      "sha256": "69ebdfff1caeb97b1cdbfadc2cb65a4f2b557280ba9c46d423f53c7d8e5195c2"
+    },
+    {
+      "path": "assessment-loading.js",
+      "sha256": "a2aeb57f41d6147a814d64fa5beba0e4eb73e7afb666cf58b051c985aef7a466"
+    },
+    {
+      "path": "loading-insights.js",
+      "sha256": "be4ebb1f123c874d84fddef26c6575a09bba2af92e7abaf5ae286fbe27728e6e"
+    },
+    {
+      "path": "assets/interview-practice-person.webp",
+      "sha256": "1da0f47522aeaab44a977f1ba372ab527cd041f4fea2dc1eb5af1cc385794928"
+    },
+    {
+      "path": "interview-story.js",
+      "sha256": "2e823b234ca01ba846c1f64303e0802aec26fdedcd7abe19d0ee85cc616c1844"
+    },
+    {
+      "path": "assessment-focus.css",
+      "sha256": "c40389b1d4b4a0c5b6e19cd4045fa1e51b3ebb3e18c5ac0c0f9cc9cef11b7291"
+    },
+    {
+      "path": "my.html",
+      "sha256": "e977ebc34a03034600cd6cc9145260776fce440b6bbd0f0ec1daf076135a507b"
+    },
+    {
+      "path": "desk-nav.js",
+      "sha256": "f9ddf3df877cc815265d4478bb7f1e66dc01b135506bdf6763e47348d9f58cf1"
+    },
+    {
+      "path": "lib/tool-links.mjs",
+      "sha256": "60df9dfa1b29d42a6617c471201d2874fdb26148c6c9816dac7664d59646143e"
+    },
+    {
+      "path": "assets/fonts/caveat-500.ttf",
+      "sha256": "7062df7fee2e131cf42c6175f12078e14b6b880df7b301299abdc4a92e4674fb"
+    },
+    {
+      "path": "desk-section.js",
+      "sha256": "6030661867dc6c4a4f60cbe98503c885c0da676f06629e221621c18df2303400"
+    },
+    {
+      "path": "group-setup-ui.js",
+      "sha256": "9f88780efd402c570d2c0bb2a056f700a0961413ec8feb78ac38b4c8cac50b40"
+    },
+    {
+      "path": "lib/why-firm-answer.mjs",
+      "sha256": "1dde92f5436439785f6b4c9d3c44ac8f8fcda66c2f6439e4d6650414bcfcc509"
+    },
+    {
+      "path": "lib/structured-why-firm.mjs",
+      "sha256": "e75c0e5695f2a7fdbc28eaa3905498911c6fc33b37c89ae5ab9cba7e9a6f2433"
+    }
+  ]
+}
