@@ -1,3 +1,9 @@
+# 1 Dec — Applications expansion / missing competency label
+
+Added Let’s expand this answer 🔒 at end of application framework blurb, linking to final membership screen. Missing group now Missing · no evidence on your CV; red row copy No evidence on your CV. Cache-busted result import chain. Selectively staged copy changes only, preserving unfinished compact layout. CV-only verdict previous0018da5 remains included.
+
+---
+
 # 1 Dec — CV-only verdict when tests skipped
 
 Skipped tests already remain null/not taken and overallScore null; CV evidence stays out of80. Reveal now uses the existing framework verdict bands on the CV percentage, prefixed On your CV alone, instead of generic Your CV evidence reviewed. No score changed and no zero test marks fabricated. All31 free journey tests pass; new regression checks all four CV-only bands including strong64/80→competitive and weaker40/80→read not shortlisted. Selectively staged verdict hunk only; other unfinished competency changes preserved. Production verification pending.
