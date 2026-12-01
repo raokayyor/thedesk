@@ -20,9 +20,15 @@ Goal: cut the phone homepage from ~4.7 screens to ~3.3. Two clear CTAs (hero + �
 - Kicker text: `Membership` → `Membership · £89 for the year`
 - Keep the H2 "A whole recruiting year for less than one CV rewrite."
 - Main tier on phone:
-  - `.member-phone-list`: add a 4th item `Up to 12 rechecks to track your progress` (same wording as the full list).
-  - **Keep** `details.member-included` ("See everything included", collapsed by default) directly under the 4 ticks, so the full list is one tap away without adding length.
-  - Keep "See a sample member report →".
+  - `.member-phone-list` becomes these 6 ticks (in this order):
+    1. Every weak CV line fixed
+    2. Interview coach for your firm
+    3. Application answers for your firms
+    4. Tests and assessment centre practice
+    5. One question to a real practitioner
+    6. Daily markets briefing, emailed every weekday — **only add this once the members-only briefing email is live**; until then show 5 ticks.
+  - **Keep** `details.member-included` ("See everything included", collapsed by default) directly under the ticks. Make sure its list includes "Up to 12 rechecks over 12 months" and "Community" (already there) and, once live, the daily briefing.
+  - Link text: "See a sample member report →" → "See what members get: a sample report →" (same href).
   - Button text: `Start with my free assessment →` → `Start my free assessment →` (same href `/assessment-start.html`).
   - Remove `p.small` "Everything works on phone and laptop. The deepest interview review is on laptop."
 - Remove `.phone-pricing-links` entirely (the "Or start free: your score and the 3 lines…" and "Want a person? Sessions from £99 →" links).
