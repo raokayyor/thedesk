@@ -1,3 +1,9 @@
+# 1 Dec — phone quote mark spacing
+
+Fixed homepage phone testimonial override: restored34px top padding so orange quotation badge clears the first line (measured8px gap at390x844), keeping other padding compact. Cache-busted homepage-phone.css. Local visual check passes; production verification pending. Only homepage CSS/index/handover included; unrelated unfinished work preserved.
+
+---
+
 # LIVE — homepage trim verified, 1 Dec
 
 Implementation 0cf7f1e598cd0ed8963a749dd29cb628ed773a47, production dpl_GaABQdPcDRjhqQp4BVrda5G4hnwf READY, exact SHA and all five public aliases verified. Live index.html and homepage-phone.css normalized SHA256 match committed files. Live390x844:3057px document height, five phone ticks, approved Cydney in people section, details opens/closes; no new production console errors (old local errors predate fix). Screenshots outputs/homepage-trim-01dec/pricing-live.jpg and homepage-live.jpg. Desktop hero span deliberately unchanged; phone explore-first removed. Daily emailed briefing tick withheld. All unrelated unfinished work remains uncommitted.
