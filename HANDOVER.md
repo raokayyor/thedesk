@@ -1,3 +1,7 @@
+# LIVE — E2 Lines story verified
+
+Production dpl_6mEE8dFTsX7mnXdeeKfti3upEqQM READY exactSHA b515931461def78dd780e143e3128b8e2fe68dea/all5publicaliases. Five E2 assets match release plus latest framework/helper match. LiveownedPriya390x844:11lines=9hurting+2sharpen; groups5+4+2, role/org labels restored; client=scroll704, bottomcopy657<foot755, Back/Nextvisible. ATS switch verifiedlight rgb246242234; Linesreselected; screenshot outputs/e2-live-phone.jpg, tab205deliverable, viewportreset. Seven exactrelease tests pass. Finalhandovercommit docs-only; runtime staysb515931.
+
 # E2 follow-up — role dates preserved
 
 Runtime b515931461def78dd780e143e3128b8e2fe68dea fixes live-discovered date-only role overwrite (date rows now preserve preceding role), prevents blank group labels, and keeps reporting phrase intact in prompts. Seven exact staged-code tests pass (framework suite + six tests including dates regression). Deployment dpl_6mEE8dFTsX7mnXdeeKfti3upEqQM pending final READY/phone verification. Initial E2 deployment7840a88 READY/all5aliases and five served files matched; live Priya11count9hurting2sharpen reconciled but exposed role-label issue, hence follow-up. James/Sophie/Hannah390x844 all client=scroll716. Do not claim live until latest SHA confirmed.
