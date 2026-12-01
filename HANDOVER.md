@@ -1,3 +1,7 @@
+# E2 follow-up — role dates preserved
+
+Runtime b515931461def78dd780e143e3128b8e2fe68dea fixes live-discovered date-only role overwrite (date rows now preserve preceding role), prevents blank group labels, and keeps reporting phrase intact in prompts. Seven exact staged-code tests pass (framework suite + six tests including dates regression). Deployment dpl_6mEE8dFTsX7mnXdeeKfti3upEqQM pending final READY/phone verification. Initial E2 deployment7840a88 READY/all5aliases and five served files matched; live Priya11count9hurting2sharpen reconciled but exposed role-label issue, hence follow-up. James/Sophie/Hannah390x844 all client=scroll716. Do not claim live until latest SHA confirmed.
+
 # 1 Dec — E2 dark Lines story
 
 Replaced Lines story with user screenshot E2: dark-only story theme, real count/split, up to three role/section count groups, one cream teaser card, framework-fixed three questions, remaining-count full-review line; no practitioner panel on this story. Other stories remain light. New server lineGroups contain role/org/count/worst only; hurting+sharpen equals lineCount; ready lines excluded. Max two main work roles plus remainder; employers shortened to20characters. No hidden line text/reason/fix added. Fixed LINE_HOW_TO prompts template-filled only from teaser text/role. CSS awaited before mount. Exact staged-code tests: five new group/payload/template tests + framework suite pass; syntax/whitespace pass. Local390x844 James/Sophie card client=scroll716, bottomcopy696/674<foot766. Production pending; preserve unrelated dirty changes.
