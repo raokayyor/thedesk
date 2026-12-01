@@ -106,3 +106,43 @@ Card: `background:var(--card); border:1px solid var(--line); border-radius:18px;
 - 390×844: zero visual change from today.
 - Upload, paste, consent, skip-tests, back/forward, Save & exit, restart and analytics events all still work.
 - Bump `?v=` on changed CSS/JS.
+
+---
+
+## PART C — Spacing system for every assessment screen (desktop ≥1024px)
+
+Applies to every screen in the flow: s1–s8, the test question screens (#numericalQuiz / #commercialQuiz), the review, and the loading screen (.assessment-loading). Today they are all cramped at the top with ~60% of the screen empty below. Use ONE spacing scale and stop each screen looking like a stretched phone. Phone stays as-is.
+
+### 1. Scale (use only these)
+4 · 8 · 12 · 16 · 24 · 32 · 48 · 64px. Expose as CSS vars: --s1:4px … --s8:64px. No one-off margins.
+
+### 2. Vertical rhythm on every step
+- Header → step rail: 24px. Step rail → content: 40px.
+- Eyebrow/kicker → H1: 12px. H1 → lede: 12px. Lede → first field group: 32px.
+- Between field groups (e.g. route chips → firm chips; dropzone → paste link → consent): 32px. Label → its chips/inputs: 12px. Chip gap: 10px.
+- Last field → action row: 40px. Action row → reassurance line: 12px.
+- Remove the thin `<hr>`-style divider above the action row on desktop; the 40px gap replaces it.
+- Content block min-height: `calc(100vh - 220px)` with the action row at the natural end (not pinned to the bottom of the viewport). Vertically, the content sits in the top ~70% of the screen — never squashed into the top 25% like now.
+
+### 3. Action row (all steps)
+- `display:flex; gap:12px; align-items:center`. Primary button on the left at max-width 460px, min-height 58px. "← Back" becomes a quiet text button (no box) to the right of / under the primary, 15px muted. On test screens keep "← Back" left and "Continue →" right but within the left column width, not stretched across 1180px.
+
+### 4. Test question screens (numerical + commercial)
+- Left column: question number ("Question 2 of 5", 13px uppercase muted) → 12px → question text (serif 28px/1.25, max-width 34ch) → 24px → any data table/chart (full left-column width, 15px, row padding 10px 14px) → 32px → answer options.
+- Answer options: 2×2 grid when 4 options (gap 12px), else a single column; each option min-height 64px, padding 16px 18px, radius 12px, 16px text, clear selected state (ink border 2px + tick). Keyboard: 1–4 / A–D select, Enter continues.
+- Right panel (per Part B, s5/s7): progress dots (5), guide time, "Calculator allowed · no pass or fail". Panel aligned to the top of the question.
+
+### 5. Review (s8)
+- Left: H1 → lede → "What are you preparing for next?" options as a 3-up row of option cards (min-height 72px) → 40px → email field (if shown) → actions. Right: the story checklist panel per Part B.
+
+### 6. Loading screen (.assessment-loading)
+- Same 1180px container and step rail (Step 4 current).
+- Two columns `1.1fr .9fr; gap 56px`: LEFT = .loading-kicker, .loading-title (46px), .loading-intro (18px), .loading-progress bar (full left width, 8px tall, radius 4px), .loading-checks list (each row 44px tall, 16px text, 12px between symbol and text). RIGHT = the insight card (.desk-loading-insight) and .loading-person as one stacked panel card with the Part B panel styling.
+- Remove any max-width that keeps .loading-layout in a narrow column on desktop.
+
+### 7. Copy fix (tiny)
+- The progress label currently says "Step 4 of 4 · Commercial test" on the test screens. With the new rail, tests are Step 3. Make the text label (if kept anywhere) match: "Step 3 of 4 · Commercial test", and "Step 3 of 4 · Numerical test".
+
+### 8. Check (add to Part B check)
+- At 1440×900 and 1280×800, screenshot every screen (s1, s2, s3 intro, a numerical question, a commercial question, s8, loading) and confirm: no screen has its content in the top quarter only; gaps match the scale above; buttons never stretch wider than 460px; right panel present on every screen.
+- At 390×844, every one of those screens is pixel-identical to today.
