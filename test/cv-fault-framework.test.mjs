@@ -144,3 +144,11 @@ console.log('strong-CV, route and PDF tests pass');
   for (const [k,v] of Object.entries(r)) console.log('ATS', k, v.level, v.score, '|', v.topIssue);
   assert.equal(r.james.level,'WEAK'); assert.equal(r.tom.level,'WEAK'); assert.notEqual(r.sophie.level,'WEAK');
   console.log('ats tests pass'); }
+// Why-firm: assembled answer always passes the rubric; generic answers score low; nothing invented.
+{ const { buildWhyFirm, gradeWhyFirm } = await import('../lib/why-firm-answer.mjs');
+  const j = buildWhyFirm(pdfJ, 'barclays'); assert.ok(j.grade.score >= 9 && j.words <= 90, 'template passes rubric');
+  assert.ok(!/helped with|great British|global reach|always wanted/i.test(j.answer), 'no weak or generic wording');
+  assert.ok(j.answer.includes('Patel & Co'), 'proof from CV');
+  assert.ok(gradeWhyFirm("Barclays is a great British bank with global reach and I've always wanted to work in banking.", 'barclays', pdfJ).score <= 3, 'generic answer scores low');
+  const a = buildWhyFirm(CVS.amelia, 'jpm'); assert.ok(a.answer.includes('4 companies'), 'keeps the student number');
+  console.log('why-firm tests pass'); }
