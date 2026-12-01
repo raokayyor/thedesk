@@ -1,3 +1,15 @@
+# Native trial legacy routing guard
+
+Production still selected the catch-all legacy taster rule despite the narrower rewrite. api/legacy-entry now delegates ONLY path=group-exercise.html&taster=group to the existing access-controlled tool-entry handler instead of redirecting; legacy function includes HTML assets. Regression covers native delegation and unrelated legacy paths. Must verify public native200 after this deployment. No paid access bypass.
+
+---
+
+# 1 Dec — production routing follow-up
+
+44c3558 deployed READY dpl_912Ppp2JuZpFjZcy4s4fw4oh9Cbn with main alias;20 public assets exact-hash verified. Native Group release check caught a legacy broad taster rewrite stripping taster=group and causing302/303loop. e485996 adds a narrowly matched group taster rewrite BEFORE legacy rule; API access controls unchanged. Two Assessment Day entry tests pass, including routing precedence. Follow-up production dpl_D2fFr4SivUTSQWUqr6sWVcy1p5oP building; verify READY/main alias/SHA plus public assets and native response before calling complete.
+
+---
+
 # 1 Dec — structured Why-firm rules + practitioner / Assessment Day batch
 
 User supplied CODEX-WHY-FIRM-RULES.md and approved Barclays/JPM scripts from claude/assessment-test. Supersedes the unpublished AI-writer experiment: why-firm-rewrite now uses deterministic buildWhyFirm and gradeWhyFirm, no Anthropic import/call, retaining same-origin, owned-record, quota and saved-draft checks. All outputs validated before response; unavailable firms return structure only, never model fallback. First chosen firm remains authoritative (no skipping to a supported firm). Old report caches no longer populate this story.

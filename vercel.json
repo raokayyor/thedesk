@@ -1,5 +1,6 @@
 {
   "functions": {
+    "api/legacy-entry.js": {"includeFiles": "*.html"},
     "api/pilot-access.js": {
       "includeFiles": "samples/amelia-report-v3-preview.json",
       "maxDuration": 300
