@@ -4,11 +4,11 @@ Mock: design/salary-stakes-mock.html. One sourced graduate starting-salary range
 
 ### 1. Data — lib/salary-ranges.mjs (single source of truth, Rao-approved, dated)
 export const SALARY_RANGES = {
-  ib:         { headline: '£60k+', range: '£60k–£65k', role: 'First-year analyst roles at London banks', source: 'Canary Wharfian IB salary guide (updated May 2026)' },
-  markets:    { headline: '£49k+', range: '£49k–£71k', role: 'Trading analyst roles in London', source: 'Payscale, early-career trading analyst, London 2026' },
-  am:         { headline: '£36k+', range: '£36k–£50k', role: 'Asset and wealth management graduate schemes in London', source: 'Advertised London graduate schemes 2026–27 (St. James’s Place, Rathbones, Schroders/Cazenove)' },
-  big4:       { headline: '£35k',  range: '£30k–£36k', role: 'Big Four graduate roles in London', source: 'City AM, London graduate salaries 2026', headlineLabel: 'typical London starting salary' },
-  consulting: { headline: '£50k',  range: '£49.5k–£52k', role: 'Graduate roles at London strategy consulting firms', source: 'Whali / PrepLounge, UK graduate salaries 2026 (MBB)', headlineLabel: 'at London strategy firms' },
+  ib:         { headline: '~£60k', range: '£60k–£65k', role: 'First-year analyst roles at London banks', source: 'Canary Wharfian IB salary guide (updated May 2026)' },
+  markets:    { headline: '~£50k', range: '£49k–£71k', role: 'Trading analyst roles in London', source: 'Payscale, early-career trading analyst, London 2026' },
+  am:         { headline: '~£40k', range: '£36k–£50k', role: 'Asset and wealth management graduate schemes in London', source: 'Advertised London graduate schemes 2026–27 (St. James’s Place, Rathbones, Schroders/Cazenove)' },
+  big4:       { headline: '~£35k', range: '£30k–£36k', role: 'Big Four graduate roles in London', source: 'City AM, London graduate salaries 2026', headlineLabel: 'typical London starting salary' },
+  consulting: { headline: '~£50k', range: '£49.5k–£52k', role: 'Graduate roles at London strategy consulting firms', source: 'Whali / PrepLounge, UK graduate salaries 2026 (MBB)', headlineLabel: 'at London strategy firms' },
 };
 export const SALARY_CHECKED = '2026-12-01';
 - Route "Not sure yet" / unknown → no salary line anywhere.
