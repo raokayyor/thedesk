@@ -1,0 +1,5 @@
+import {salaryForRoute} from './lib/salary-ranges.mjs';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const source=s=>s.url?`<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.source)}</a>`:esc(s.source);
+export function salaryRevealMarkup(route){const s=salaryForRoute(route);return s?`<aside class="salary-reveal"><p>Starting salaries in London: <strong>${esc(s.headline)}</strong></p><small>${source(s)} · base only</small></aside>`:'';}
+export function salaryStakesMarkup(route){const s=salaryForRoute(route);return s?`<aside class="salary-stakes"><div class="salary-stakes-grid"><div><small>WHAT’S AT STAKE</small><strong>${esc(s.headline)}</strong><p>${esc(s.box)}</p></div><span class="salary-vs">vs</span><div><small>YOUR MEMBERSHIP</small><strong class="membership-price">£89</strong><p>the whole recruiting year</p></div></div><p class="salary-stakes-source">Salary: ${source(s)} · base only. Not a promise of an offer.</p></aside>`:'';}
