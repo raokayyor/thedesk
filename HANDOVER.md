@@ -1,3 +1,13 @@
+# LIVE — 1 Dec structured Why-firm and interactive Assessment Day
+
+Implementation aab51bb4a1966210258c0a718f54b5d100e875b0 is READY on production dpl_C3HQ9kvhSNiLHdHbULbC6ua8a5bh, main alias https://thedesk.vercel.app. Verified20 public asset hashes against this commit, plus HTTP200 native Group Exercise HTML with no preview-access gate. Manifest docs/verification/structured-why-01dec/release.json. The legacy taster catch-all excludes group-exercise.html; public trial no longer loops. Existing access controls and bounded Harbour trial retained.
+
+Why-firm: new approved4-part builder + hard validation, no model call, actual structure scores (James9; Sophie/Hannah10; Jamesgeneric1); other firms structure-only pending approved scripts. Phone before/after and Next tested at390x844; Jamesafter also390x740. Local screenshots outputs/structured-why-proof/james-before.jpg, james-after.jpg, sophie-after.jpg. Existing100-answer AI-writer benchmark remains failed and unpublished; do not imply this new deterministic rubric is an independent editorial-quality score.
+
+Final checks48 builder/story/group/entry tests pass; separate7 assessment-centre API and2 Why-firm API tests pass; existing framework suite passes; module/API bundling passes. Native routing tests also preserve original request/prototype authentication headers. This documentation commit follows the implementation; no new runtime changes. Unrelated untracked work preserved. Emails off, payments test; unapproved12 firm scripts outstanding.
+
+---
+
 # Native group excluded from legacy rewrite
 
 Removed redundant has-specific route and excluded group-exercise.html directly from the broad legacy taster matcher using negative lookahead. Public group URLs now have one unambiguous tool-entry rewrite, preserving taster query. Regex regression checks group excluded and old test taster still included; API remains access controlled. Guarded legacy delegation retained for old direct API links.
