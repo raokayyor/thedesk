@@ -1,3 +1,7 @@
+# 1 Dec — latest ATS and deadlines polish
+
+Runtime ed3b9d6048238363062824034746b52f6aabbc83 removes ATS How we fix this link and obsolete click handler. Syntax and staged whitespace checks pass. Production dpl_Hdb6CVZ1KaPqU4YPtaSV5A96Na6V deploying; verify READY/exact SHA/public served JS before calling live. Prior runtime 2cc1bbe includes Your deadlines heading, two sector programmes/two seminars, consulting scroll, insurance/actuarial exclusion, temporary Brigitte portrait (existing illustrative alt retained), application Expanded in membership label. Fifteen deadline tests pass. Unrelated dirty work preserved. Brigitte session naturally stops being upcoming at 17:00 GMT on 1 Dec; do not change its date to force display.
+
 # 1 Dec — Option A correction: sector deadlines, two seminar cards
 
 User rejected big-number fallback and firm targeting; new brief is two sectorprogramme cards +two seminar cards. What’snext now ignores pickedbanks/stage forrows, selects2 distinctfirms inroute, trackerlinkrouteonly. IBexcludesnonbanksectors andtrackerroutefilteruses shareddeadlineRoute, ratherthanallbankdivisions. Trackerfiltersstillclearable;legacyfirmlinksremain supported. No giantopen-countcard. Whiteprogramme/seminarcards, smallkicker, serifsectorheading, strongerprogrammenames, outlinedseminarbuttons perOptionA. ActualapprovedphotoKayyor;othersinitials ifnoapprovedphoto, neverplaceholderportrait. Bothseminarlinks independentlytrackid/openness andmemberlinksfinishat£89.
