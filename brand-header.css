@@ -1,0 +1,8 @@
+@import url('https://fonts.googleapis.com/css2?family=Figtree:wght@600&display=swap');
+.desk-wordmark{display:inline-flex!important;flex-direction:column;align-items:flex-start;justify-content:center;gap:0;line-height:1;text-decoration:none!important;white-space:nowrap;color:inherit}
+.desk-wordmark-name{display:block;font:inherit;letter-spacing:inherit;line-height:1}
+.desk-brand-tagline{display:block;font:600 10.5px/1.2 Figtree,Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--mute,#6b747a);margin-top:2px;white-space:nowrap}
+header:has(>.desk-wordmark),.top:has(>.desk-wordmark),.loading-brand{align-items:center}
+.loading-brand>.desk-wordmark{font:inherit;color:inherit}
+.desk-public-brand-header{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-bottom:24px}
+@media(min-width:1024px){.desk-brand-tagline{font-size:11.5px}.hero .hero-coach-pill{display:none!important}}

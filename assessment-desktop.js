@@ -7,8 +7,8 @@
  const stories=()=>{const state=window.deskAssessmentTargets||{},firm=state.firms?.[0];return [
  ['Your lines','The CV line most likely to get you rejected, and why'],
  [firm?'Why '+firm+'?':'Why this firm?',firm?'A stronger answer, built from your own CV':"Pick a firm and we'll build the answer from your CV"],
- ['Interview','The answer most students give, and what scores higher'],
  ['Competencies',"Which of six you've proven, hidden or are missing"],
+ ['Interview','The answer most students give, and what scores higher'],
  ['Tests','Where your numerical and commercial sit'],
  ['CV screening','How your CV reads to an automated screen: weak, OK or strong'],
  ['Today',"This morning's markets story, explained for your route"]];};

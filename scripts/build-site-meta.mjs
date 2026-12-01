@@ -8,6 +8,7 @@ for(const page of pages){
  let html=before.replace(/<link\b[^>]*\brel=["']canonical["'][^>]*>\s*/gi,'').replace(/<meta\b[^>]*(?:property|name)=["'](?:og:url|twitter:url)["'][^>]*>\s*/gi,'');
  if(!/<head\b/i.test(html))html=html.replace(/(<html\b[^>]*>)/i,'$1<head></head>');
  html=html.replace(/(<head\b[^>]*>)/i,'$1\n<link rel="canonical" href="'+canonical+'">\n<meta property="og:url" content="'+canonical+'">');
+ if(!html.includes('data-desk-brand-assets'))html=html.replace('</head>',"<link rel=\"stylesheet\" href=\"/brand-header.css?v=20261201-tagline\" data-desk-brand-assets><script src=\"/brand-header.js?v=20261201-tagline\" defer></script></head>");
  html=html.replace(/https:\/\/thedesk\.vercel\.app/g,origin);
  if(html!==before)await writeFile(file,html);
 }

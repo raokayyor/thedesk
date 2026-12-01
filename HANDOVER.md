@@ -1,3 +1,15 @@
+# 1 Dec — shared brand, scrollable stories, reordered cards, membership rundown
+
+Shared brand-header CSS/JS on tracked root public pages and build metadata injection:Finance career coach tagline10.5phone/11.5desktop, same root link, dynamic loading brand supported. Homepage title updated, duplicate desktop hero pill hidden. Phone header measured390:brand right184 navleft222; loadingexit left293 vsbrandright184. Otherpublicheaders checked phone390 inclabout/howwescore/samplefullcycle/briefing. Desktop homepage hero CTA/card abovefold, grid retained. Header-only page changes selectively staged fromHEAD to preserve unrelated pending work and line endings.
+
+Homepage seminar now Free · Kayyor Rao · Founder&MD, Previously at UBS/Commerzbank/BGC logos from actual profile. Desktop assessment retains no-scroll1280x800 aftertagline (button766) with bottompadding20.
+
+User NOW authorizes all result stories scrollable rather than clipping:activecards overflowauto, no visible-copy line clamps, video16:9 >=150px, pinnedBackNext; new Scrollformore hint only when needed.390x667 interview measured614px content in527px card, wheel87px reaches fullmembernote beforefooter, no lost content. Competencies moved beforeInterview (3/7 vs4/7), navigation/animation/desktop storylist updated. ATS label Keywords you are missing. Final news tile remainsremoved, Story7retained.
+
+Membership signup removes free-score introduction/free-sample link and adds fullfeature rundown with existing member-plan action. No daily-email claim while scheduled delivery notlive.32 result tests and16upload/target/restart tests pass. Browserproof outputs/homepage-trim-01dec inclphonebranding/interviewscrollbottom/desktopassessment. Personal fullBarclays crib sheet explicitly authorized next:student's ownCV, allsections+downloadfree; otherfirmsmember. Notyetimplemented in this commit.
+
+---
+
 # 1 Dec — desktop assessment context panels
 
 New assessment-desktop.js/CSS activate only >=1024px, add four-step rail and sticky context aside without replacing original sections/inputs/IDs/actions. Route/firm heading reads selected targets; all seven real stories listed. CV sketch swaps only after actual loaded status, not selected/pending consent.230px desktop drop zone uses same file input change/upload handler, no consent changes. All tests s3–s7 showStep3; reviewStep4. Breakpoint exit removes all added nodes and restores paste link order. Homepage Free8mins latest steering included. PartA already live grid retained with newer Check my CV free wording.
