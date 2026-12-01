@@ -1,0 +1,127 @@
+{
+  "sha": "857cb9b0957526106bc50088f9ba812de849b805",
+  "deployment": "dpl_GUtR1LX8dqLbdk9pnupAYWi85Vqr",
+  "url": "https://thedesk.vercel.app",
+  "assets": [
+    {
+      "path": "briefing.html",
+      "sha256": "c41c58a8ad264b6b263a4df77eff59ebb49c70e476a547bc9438fb48a731b723"
+    },
+    {
+      "path": "briefing.js",
+      "sha256": "522acc8c4894bf724eab04202abae80d3e944de8861c8a5aeec828edceb691f9"
+    },
+    {
+      "path": "briefing.css",
+      "sha256": "827405aa90f71cc137bb91be188a0cfe395cf1de97a2267bddf513e8ceb71d7c"
+    },
+    {
+      "path": "briefing-view.mjs",
+      "sha256": "af2c4f63fcbbdae175aac95192f8a83f2f8612ffb5d467bd645a53c52fce340e"
+    },
+    {
+      "path": "daily-briefing-card.js",
+      "sha256": "61707240d187b5e0fdc5f000d1f5d60f1f059e0cff1ac014ec14ba4f7da63243"
+    },
+    {
+      "path": "lib/daily-briefing.mjs",
+      "sha256": "e0c0808946410cc3db53673608fb27cf54cc94dcf970d45e2537e501c5929ec8"
+    },
+    {
+      "path": "data/free-why-firm-answers.mjs",
+      "sha256": "9968880407cb388d0cb3581f2094003648568ed040a40b65a23fd1d47b690449"
+    },
+    {
+      "path": "data/why-firm-deals.mjs",
+      "sha256": "4711e6d230b79c2d526c2f50f269dbdf5fe4607299f17444280958a50a445a10"
+    },
+    {
+      "path": "lib/why-firm-framework.mjs",
+      "sha256": "c74e4e895055f6fd6fb5bee024c7934294e82dfca4b5f4753273713fc59814eb"
+    },
+    {
+      "path": "lib/why-firm-quality-rubric.mjs",
+      "sha256": "01711b3c714a6ab2010cb2c00efb7e9e3894ae11a260496b026f494dac864f48"
+    },
+    {
+      "path": "result-final-design.html",
+      "sha256": "e428b6769d85a0a681c05a0e024a00d9769e088b6afdf2befa7462d62b95e4c3"
+    },
+    {
+      "path": "result-free.js",
+      "sha256": "254a688ecf0e7ef0ce8cbd586fc1d318af9cb096a717fbf10ba79649592d4699"
+    },
+    {
+      "path": "result-journey.js",
+      "sha256": "88fa01ce5acc9227d078c4abc0086b6ead26d817fe79e970689361a7e0cd9d7b"
+    },
+    {
+      "path": "result-journey.css",
+      "sha256": "afa0b2450714d7262817c2d26803f3ff3e854c9500ee53cada26ce4a6040f9d0"
+    },
+    {
+      "path": "assessment.html",
+      "sha256": "e2f2b68d24f8b630ed6e4c7aa0a543eafdc0042308ec9acdcc729d94925f880e"
+    },
+    {
+      "path": "assessment-targets.js",
+      "sha256": "2ea5826e0f734b2f7ba5fa897a569fd739d7f4b3fc28fa6398dc1fee41453520"
+    },
+    {
+      "path": "assessment-submit.js",
+      "sha256": "69ebdfff1caeb97b1cdbfadc2cb65a4f2b557280ba9c46d423f53c7d8e5195c2"
+    },
+    {
+      "path": "assessment-loading.js",
+      "sha256": "a2aeb57f41d6147a814d64fa5beba0e4eb73e7afb666cf58b051c985aef7a466"
+    },
+    {
+      "path": "loading-insights.js",
+      "sha256": "be4ebb1f123c874d84fddef26c6575a09bba2af92e7abaf5ae286fbe27728e6e"
+    },
+    {
+      "path": "assets/interview-practice-person.webp",
+      "sha256": "1da0f47522aeaab44a977f1ba372ab527cd041f4fea2dc1eb5af1cc385794928"
+    },
+    {
+      "path": "interview-story.js",
+      "sha256": "2e823b234ca01ba846c1f64303e0802aec26fdedcd7abe19d0ee85cc616c1844"
+    },
+    {
+      "path": "assessment-focus.css",
+      "sha256": "c40389b1d4b4a0c5b6e19cd4045fa1e51b3ebb3e18c5ac0c0f9cc9cef11b7291"
+    },
+    {
+      "path": "my.html",
+      "sha256": "e977ebc34a03034600cd6cc9145260776fce440b6bbd0f0ec1daf076135a507b"
+    },
+    {
+      "path": "desk-nav.js",
+      "sha256": "f9ddf3df877cc815265d4478bb7f1e66dc01b135506bdf6763e47348d9f58cf1"
+    },
+    {
+      "path": "lib/tool-links.mjs",
+      "sha256": "60df9dfa1b29d42a6617c471201d2874fdb26148c6c9816dac7664d59646143e"
+    },
+    {
+      "path": "assets/fonts/caveat-500.ttf",
+      "sha256": "7062df7fee2e131cf42c6175f12078e14b6b880df7b301299abdc4a92e4674fb"
+    },
+    {
+      "path": "desk-section.js",
+      "sha256": "6030661867dc6c4a4f60cbe98503c885c0da676f06629e221621c18df2303400"
+    },
+    {
+      "path": "group-setup-ui.js",
+      "sha256": "9f88780efd402c570d2c0bb2a056f700a0961413ec8feb78ac38b4c8cac50b40"
+    },
+    {
+      "path": "lib/why-firm-answer.mjs",
+      "sha256": "1ea32f66c33d61e2d2cb6f074ac0353fd563426a5e1ccc7a13d95814e067f4d9"
+    },
+    {
+      "path": "lib/structured-why-firm.mjs",
+      "sha256": "e75c0e5695f2a7fdbc28eaa3905498911c6fc33b37c89ae5ab9cba7e9a6f2433"
+    }
+  ]
+}

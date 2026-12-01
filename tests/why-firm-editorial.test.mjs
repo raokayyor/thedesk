@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 import {writeEditorialWhy,editorialContext} from '../lib/why-firm-editorial.mjs';
 import {WHY_FIRM_QUALITY_CRITERIA} from '../lib/why-firm-quality-rubric.mjs';
 const row={input:{cvText:readFileSync('test/fixtures/pdf-james.txt','utf8'),profile:{targetSector:'Investment Banking / IBD',targetFirms:['Barclays','J.P. Morgan']}}};
-const parts={angle:'Barclays combines corporate and investment banking.',link:'This role would connect company analysis with financing decisions.',proof:'At Patel & Co Accountants, I worked on bookkeeping for small business clients.',bring:'That experience provides a grounding in business financial records.'};
+const parts={angle:'Barclays combines corporate and investment banking.',link:'This role would connect company analysis with financing decisions.',proof:editorialContext(row,'Barclays').canonicalProof,bring:'That experience provides a grounding in business financial records.'};
 function review(){return {dimensions:Object.fromEntries(WHY_FIRM_QUALITY_CRITERIA.map(c=>[c.id,{rating:4,quote:parts.proof,reason:'Mock reviewer judgment, not an assessment of this fixture.',sourceIds:['cv']}])),claims:Object.values(parts).map(quote=>({quote,type:'prospective',sourceId:'cv',sourceQuote:'Helped with bookkeeping',supported:true})),claimAuditComplete:true,failures:[]};}
 test('writer calls a separate reviewer and releases only after a passing gate',async()=>{
  const calls=[];const r=await writeEditorialWhy(row,'Barclays','',async x=>{calls.push(x.name);return x.name==='submit_answer'?{parts}:review()});
