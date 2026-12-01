@@ -1,3 +1,9 @@
+# 1 Dec — scrollable market story (small production batch)
+
+Latest user chose scrollable news rather than squeezing it into one static screen. Added briefing-scroll.css: only story7 scrolls vertically, readable14px body, existing story header and Back/Next footer stay outside scroll pane. Standalone briefing page also remains naturally scrollable. Added semantic membership paragraph after the loaded headline: "Members get this daily, with the interpretation and a ready-to-practise interview answer." Small observer handles asynchronous story loading. Entry HTML loads both new files. This batch intentionally excludes unfinished personalisation/email/editorial working-tree changes.37 relevant local tests and JS syntax check pass; phone and production verification pending. Deploy automatically per user standing instruction, then record actual READY/SHA/hashes. Preserve all unrelated uncommitted changes and local-only benchmark outputs.
+
+---
+
 # LIVE briefing baseline857cb9b / editorial-v3 candidate
 
 Briefing baseline production dpl_GUtR1LX8dqLbdk9pnupAYWi85Vqr READY+mainalias+SHA857cb9b0957526106bc50088f9ba812de849b805 verified30asset hashes +public /api/briefing200 date1Dec with NO full pitch/followUp. Manifest docs/verification/briefing-01dec/release.json (safe to commit). User informed briefing live, writer NOT live. Normal production endpoint still deterministic untileditorialverified.

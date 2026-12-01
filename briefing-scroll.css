@@ -1,0 +1,9 @@
+/* News is readable, scrollable content; story navigation stays outside this pane. */
+.stories-open #proof .rail .swipe-card.briefing-story{display:block;overflow-y:auto;overscroll-behavior-y:contain;touch-action:pan-y;-webkit-overflow-scrolling:touch;padding-bottom:28px}
+.stories-open .briefing-story .briefing-content{font:14px/1.45 Figtree,Arial,sans-serif}
+.stories-open .briefing-story .briefing-content h4{font-size:27px;line-height:1.1}
+.stories-open .briefing-story .briefing-content h5{font-size:11px;line-height:1.35}
+.stories-open .briefing-story .briefing-summary li{margin:7px 0}
+.stories-open .briefing-story .briefing-angle,.stories-open .briefing-story .briefing-route,.stories-open .briefing-story .briefing-pitch{padding:13px 14px;margin:12px 0}
+.briefing-page{height:auto;min-height:100svh;overflow-y:auto}
+.briefing-content .briefing-membership-note{font:600 13px/1.4 Figtree,Arial,sans-serif;color:#356e50;background:#e7efe5;border-left:3px solid #39835a;border-radius:0 7px 7px 0;padding:10px 12px;margin:12px 0}
