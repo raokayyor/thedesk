@@ -1,3 +1,11 @@
+# LIVE phone fixes / framework candidate awaiting provider test
+
+Production386624ab475d2da69fb54848085f56159a4e1ff7, dpl_E5Zpp5kpR1Qha6qhEXzywdMnkVct READY exactSHA/mainalias,34hashes checked,43relevant tests pass. Live browser confirms no interview HireVue label/Replay; ownership quote; no overflow at actual720pxheight; Applications shows requested framework caption and no firm-news line. Local green competency example fits390x667 and390x844 in full. Manifest docs/verification/phone-fit-01dec/release.json.
+
+New writer candidate628a7bce85245cb7dcd683053753546682e097fc pushed PREVIEW ONLY (production routing unchanged);18writer/rubric tests pass. Preview dpl_ETu12PnEEbmuPsyjU2s1idSXkjeY, https://thedesk-m92nir82a-raokayyor.vercel.app. No new actual provider test yet. Automatic review REJECTED creation of15minute shareable preview access link: access-control change not specifically authorized. Pending asynchronous question asks approval for this15minute link, anyone holding it could accesspreview, production unchanged. Do not circumvent rejection or claim writer live. User explicitly wants People/Platform/Proof to drive actual reasoning; source method alreadyshared withdeep/application tools, livefreepathstilllegacy until qualityverified. Approved syntheticJames payload may be tested onpreview/Anthropic, but linkpermissionstillpending. Raw CVbenchmark files remain local only. No daily emails sent; missingRESEND_API_KEY/CRON_SECRET remains.
+
+---
+
 Latest steering: remove firm-in-news line from Applications. Replace beneath answer with plain framework explanation: CV proof, firm facts, motivation and role understanding. No sourced deal metadata removed from backend; display only changed.43 relevant tests pass.
 
 # 1 Dec — interview wording and short-phone fit
