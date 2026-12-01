@@ -1,6 +1,6 @@
 # 1 Dec — seminar label
 
-User requested removal of Free from live seminar. Both rendered title and no-JS fallback now Q&A · Investment Banking; host retains Kayyor Rao · Founder & MD and actual former-firm logos. Cache-busted homepage script. Previous cab7e94 full Barclays crib/SJT release verified READY with production aliases. This wording release pending production verification.
+User requested removal of Free from live seminar. Both rendered title and no-JS fallback now Q&A · Investment Banking; host retains Kayyor Rao · Founder & MD and actual former-firm logos. Cache-busted homepage script. Previous cab7e94 full Barclays crib/SJT release verified READY with production aliases. LIVE: implementation873b7ef2f61c455642d3b503540c6f17d32540b7, production dpl_5D3mDymTPZPGxqi4QJ7aE4Pdv4gJ READY exactSHA/allfivepublicaliases. Served index.html and home-open-session.js matchHEAD after newline normalization. JSsyntax and mockedrender passed. Priorbranding/desktop/story/crib files11servedhashes match too; PDFunsupportedfirm403/noCV404/private-no-store verified.
 
 # 1 Dec — full free personal Barclays crib / clear SJT choices
 
