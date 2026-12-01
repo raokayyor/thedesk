@@ -62,3 +62,15 @@ Track opens of the tile from the result, the expand of "Read the full answer", a
 - A broken file (delete `pitch`) → the API serves the previous valid day.
 - `briefing.html?route=big4` shows the Big Four angle ("Cash-and-share deals need careful due diligence…").
 - The tile is on the final screen under £89; tapping it opens the page with the return bar.
+
+## UPDATE: the FREE view (from the result tile). Mock: `design/briefing-free-view.html`
+Free users get a one-screen version that gives real value and locks the interview part:
+- **Header:** "Today · {Tue 1 Dec} · 2-minute read", then H1 `headline`.
+- **Three green tick chips:** "✓ Saves you an hour of news", "✓ What it means", "✓ For your interview".
+- **"In 30 seconds":** 3 bullets, one short line each. Add `summary3: [..3 strings..]` to the schema; the task writes them.
+- **"The angle · what most people miss":** `takeaway.nuance` IN FULL. This is the free gift.
+- **"For you · {route}":** `routeAngles[route]` IN FULL.
+- **"Your 60-second interview answer":** the first sentence of `pitch`, then 2 blurred placeholder lines (never the real text in the HTML), then "🔒 Full answer + the follow-up they'll ask · Members".
+- **Pinned CTA:** "Get it every weekday · in your £89" → checkout. Leave 70px bottom padding so it never covers the lock row.
+- Fits 390×844 with the CTA pinned.
+- Members see the full page (roundup, divisions, full pitch + follow-up, sources).
