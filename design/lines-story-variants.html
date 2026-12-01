@@ -1,0 +1,103 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/x" rel="stylesheet"><style>
+*{box-sizing:border-box;margin:0;padding:0}body{background:#d9d3c7;font-family:Figtree,sans-serif;padding:26px;width:1300px}
+.row{display:flex;gap:24px}.cap{font-weight:600;font-size:15px;color:#3b372f;margin:0 0 10px 4px}
+.ph{width:390px;height:844px;background:#f6f2ea;border-radius:28px;position:relative;overflow:hidden;box-shadow:0 8px 30px rgba(0,0,0,.18)}
+.bars{display:flex;gap:4px;padding:14px 16px 4px}.bars i{flex:1;height:3px;border-radius:2px;background:#d8d0c1}.bars i.on{background:#1d1b18}
+.labels{display:flex;justify-content:space-between;padding:0 16px;font-size:9.5px;color:#8a8273}.labels b{color:#1d1b18}
+.pad{padding:16px 20px 0}.top{display:flex;justify-content:space-between}.kick{font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:#8a8273}
+.nav{position:absolute;left:20px;right:20px;bottom:22px;display:grid;grid-template-columns:110px 1fr;gap:10px}
+.nav div{background:#1f2a2e;color:#fff;text-align:center;font-weight:600;font-size:16px;border-radius:10px;padding:14px}
+.serif{font-family:'EB Garamond',serif;font-weight:600}
+.red{color:#b3261e}
+/* A: reviewer's notes table */
+.A h2{font-size:27px;line-height:1.1;margin:10px 0 4px}.A .sub{font-size:13.5px;color:#6d665a;margin-bottom:14px}
+.tbl{border-top:2px solid #1d1b18}
+.tr{display:grid;grid-template-columns:1fr 74px;gap:10px;padding:9px 0;border-bottom:1px solid #e2dace;align-items:center}
+.tr .w{font-size:10.5px;color:#8a8273;margin-bottom:4px}
+.tr .rd{height:8px;background:#2a2723}
+.tag{font-size:10.5px;font-weight:700;text-align:right;letter-spacing:.04em;text-transform:uppercase}
+.tag.h{color:#b3261e}.tag.s{color:#9a5b0c}
+.tr.open{background:#fbf3ef;margin:0 -10px;padding:10px}
+.tr.open .t{font-size:13.5px;font-weight:600}.tr.open .c{font-family:'EB Garamond',serif;font-style:italic;font-size:14px;color:#b3261e;margin-top:3px}
+.thead{display:flex;justify-content:space-between;font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:#1d1b18;padding:6px 0}
+.foot{font-size:12.5px;color:#6d665a;margin-top:10px}
+/* B: assessor sheet */
+.B .big{display:flex;align-items:baseline;gap:8px;margin:10px 0 2px}.B .big .n{font-size:64px;line-height:.9}.B .big span{font-size:18px;color:#6d665a}
+.B h2{font-size:22px;line-height:1.15;margin-bottom:14px}
+.sec{display:grid;grid-template-columns:1fr auto;align-items:center;padding:10px 0;border-bottom:1px solid #e2dace}
+.sec b{font-size:14px}.sec small{display:block;font-size:11.5px;color:#8a8273}
+.dots{display:flex;gap:4px}.dots i{width:10px;height:10px;border-radius:2px;background:#e2dace}.dots i.m{background:#b3261e}.dots i.s{background:#c98a2a}
+.ex{margin-top:14px;border:1px solid #1d1b18;padding:12px 14px;background:#fff}
+.ex .k{font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:#8a8273}
+.ex .t{font-size:15px;font-weight:600;margin:4px 0 4px;text-decoration:line-through;text-decoration-color:#b3261e;text-decoration-thickness:2px}
+.ex .c{font-size:13px;color:#3b372f}
+.key{display:flex;gap:14px;font-size:11px;color:#6d665a;margin-top:8px}.key span{display:flex;gap:5px;align-items:center}.key i{width:9px;height:9px;border-radius:2px;display:inline-block}
+/* C: dark editorial */
+.C{background:#141210!important;color:#efe9de}
+.C .bars i{background:#3a362f}.C .bars i.on{background:#efe9de}.C .labels{color:#7d766a}.C .labels b{color:#efe9de}.C .kick{color:#8f887b}
+.C .n{font-size:150px;line-height:.82;margin-top:14px;color:#efe9de}
+.C .h{font-size:28px;line-height:1.1;margin:6px 0 18px}
+.C .rule{height:1px;background:#3a362f;margin:0 0 14px}
+.C .q{font-family:'EB Garamond',serif;font-size:24px;line-height:1.2;color:#efe9de}
+.C .q s{text-decoration-color:#d2483c;text-decoration-thickness:2px}
+.C .from{font-size:11.5px;color:#8f887b;margin-top:6px;letter-spacing:.04em}
+.C .c{font-family:'EB Garamond',serif;font-style:italic;font-size:16px;color:#e0796d;margin-top:10px}
+.C .list{margin-top:18px}.C .li{display:grid;grid-template-columns:118px 1fr;gap:10px;align-items:center;padding:6px 0;border-top:1px solid #2a2722;font-size:11.5px;color:#8f887b}
+.C .li i{height:7px;background:#3a362f;display:block}
+.C .nav div{background:#efe9de;color:#141210}.C .nav div:first-child{background:#2a2722;color:#efe9de}
+</style></head><body><div class="row">
+
+<div><div class="cap">A · Reviewer's notes</div><div class="ph A">
+<div class="bars"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="labels"><b>Lines</b><span>Barclays</span><span>Comp.</span><span>Interview</span><span>ATS</span><span>Tests</span><span>What’s next</span></div>
+<div class="pad"><div class="top"><div class="kick">James, your CV</div><div class="kick">1 of 7</div></div>
+<h2 class="serif"><span class="red">8 lines</span> a screener would mark down</h2>
+<div class="sub">One opened for you. The other seven, with reasons and rewrites, are in your full review.</div>
+<div class="thead"><span>Line</span><span>Verdict</span></div>
+<div class="tbl">
+<div class="tr open"><div><div class="w">Finance Intern · Harrison &amp; Co</div><div class="t">Responsible for filing and admin</div><div class="c">Says what you were there for, not what you did.</div></div><div class="tag h">Hurting</div></div>
+<div class="tr"><div><div class="w">Finance Intern · Harrison &amp; Co</div><div class="rd" style="width:82%"></div></div><div class="tag h">Hurting</div></div>
+<div class="tr"><div><div class="w">Finance Intern · Harrison &amp; Co</div><div class="rd" style="width:55%"></div></div><div class="tag h">Hurting</div></div>
+<div class="tr"><div><div class="w">Sales Assistant · Next Retail</div><div class="rd" style="width:70%"></div></div><div class="tag s">Sharpen</div></div>
+<div class="tr"><div><div class="w">Sales Assistant · Next Retail</div><div class="rd" style="width:38%"></div></div><div class="tag s">Sharpen</div></div>
+<div class="tr"><div><div class="w">Positions of responsibility</div><div class="rd" style="width:62%"></div></div><div class="tag s">Sharpen</div></div>
+<div class="tr"><div><div class="w">Interests</div><div class="rd" style="width:44%"></div></div><div class="tag s">Sharpen</div></div>
+<div class="tr"><div><div class="w">+1 more</div><div class="rd" style="width:50%"></div></div><div class="tag s">Sharpen</div></div>
+</div></div>
+<div class="nav"><div>← Back</div><div>Next →</div></div></div></div>
+
+<div><div class="cap">B · Assessor's sheet, by section</div><div class="ph B">
+<div class="bars"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="labels"><b>Lines</b><span>Barclays</span><span>Comp.</span><span>Interview</span><span>ATS</span><span>Tests</span><span>What’s next</span></div>
+<div class="pad"><div class="top"><div class="kick">James, your CV</div><div class="kick">1 of 7</div></div>
+<div class="big serif"><span class="n red">8</span><span>of 12 lines marked down</span></div>
+<h2 class="serif">Your internship is where it hurts most.</h2>
+<div class="sec"><div><b>Finance Intern</b><small>Harrison &amp; Co Accountants</small></div><div class="dots"><i class="m"></i><i class="m"></i><i class="m"></i></div></div>
+<div class="sec"><div><b>Sales Assistant</b><small>Next Retail</small></div><div class="dots"><i class="s"></i><i class="s"></i></div></div>
+<div class="sec"><div><b>Positions of responsibility</b><small>2 lines</small></div><div class="dots"><i class="s"></i><i></i></div></div>
+<div class="sec"><div><b>Interests</b><small>1 line</small></div><div class="dots"><i class="s"></i></div></div>
+<div class="sec"><div><b>Education</b><small>3 lines</small></div><div class="dots"><i></i><i></i><i class="s"></i></div></div>
+<div class="key"><span><i style="background:#b3261e"></i>Hurting</span><span><i style="background:#c98a2a"></i>Sharpen</span><span><i style="background:#e2dace"></i>Fine</span></div>
+<div class="ex"><div class="k">One of the eight</div><div class="t">Responsible for filing and admin</div><div class="c">Says what you were there for, not what you did. Your internship reads like a list of chores.</div></div>
+</div>
+<div class="nav"><div>← Back</div><div>Next →</div></div></div></div>
+
+<div><div class="cap">C · Dark editorial</div><div class="ph C">
+<div class="bars"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="labels"><b>Lines</b><span>Barclays</span><span>Comp.</span><span>Interview</span><span>ATS</span><span>Tests</span><span>What’s next</span></div>
+<div class="pad"><div class="top"><div class="kick">James, your CV</div><div class="kick">1 of 7</div></div>
+<div class="n serif">8</div>
+<div class="h serif">lines a screener would mark down.</div>
+<div class="rule"></div>
+<div class="q">“<s>Responsible for filing and admin</s>”</div>
+<div class="from">FINANCE INTERN · HARRISON &amp; CO ACCOUNTANTS</div>
+<div class="c">Says what you were there for, not what you did.</div>
+<div class="list">
+<div class="li"><span>Harrison &amp; Co</span><i style="width:80%"></i></div>
+<div class="li"><span>Harrison &amp; Co</span><i style="width:52%"></i></div>
+<div class="li"><span>Next Retail</span><i style="width:68%"></i></div>
+<div class="li"><span>Next Retail</span><i style="width:36%"></i></div>
+<div class="li"><span>Positions</span><i style="width:58%"></i></div>
+<div class="li"><span>Interests</span><i style="width:40%"></i></div>
+<div class="li"><span>Education</span><i style="width:48%"></i></div>
+</div></div>
+<div class="nav"><div>← Back</div><div>Next →</div></div></div></div>
+
+</div></body></html>
