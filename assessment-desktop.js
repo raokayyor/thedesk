@@ -10,8 +10,7 @@
  ['Competencies',"Which of six you've proven, hidden or are missing"],
  ['Interview','The answer most students give, and what scores higher'],
  ['CV screening','How your CV reads to an automated screen: weak, OK or strong'],
- ['Tests','Where your numerical and commercial sit'],
- ['Today',"This morning's markets story, explained for your route"]];};
+ ['Tests','Where your numerical and commercial sit']];};
  const list=(ticks=false)=>'<ol class="desktop-story-list">'+stories().map(([title,text],i)=>'<li><span>'+(ticks?'✓':i+1)+'</span><div><strong>'+esc(title)+'</strong><p>'+esc(text)+'</p></div></li>').join('')+'</ol>';
  const meter=n=>'<span class="desktop-band" aria-label="Example '+n+' of 5">'+Array.from({length:5},(_,i)=>'<i class="'+(i<n?'filled':'')+'"></i>').join('')+'</span>';
  function content(step){

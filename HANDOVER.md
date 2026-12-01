@@ -1,3 +1,9 @@
+# 1 Dec — latest: six assessment stories; briefing stays outside
+
+User explicitly removed dailybriefing from free result/assessment: no seventhcard, no fetch/import/mount, no finalTodaytile, sixprogresscounts. Retained latestdirectordering CompetenciesbeforeInterview/ATSbeforeTests:Lines,Applications,Competencies,Interview,ATS,Tests. Desktopsidepanel sixitems. Memberbriefing untouched; publicbriefing headline+Whatthisactuallymeans only+weekdaymembershipCTA. Dailyemailhomepageclaimremainsoff.
+
+ApplicationExpandhere withblurredplaceholder nowcalledwithinbothstructuredanswer renderers,atendinsideanswerbox (previous initialdeploymentdefinedhelperwithoutcallingit;fixed0c3d98e). ProductionQAalsofoundnewtasterlistedintoolcataloguecausedserverproxyredirectloop;removedmapping,explicitproxypass,newnonmembertool-entryredirectdirectlytopublictaster. Relevant41tests pass in exactcommitted003d3e7checkout. Latest0c3d98edeploymentinflight; thissixstoryreleasepending.
+
 # 1 Dec — three-screen free tasters and latest result-story edits
 
 Free interview now direct question → typed/microphone answer → deterministic10point feedback,40wordgate,exact evidence quotes,shared teamworkquestion. No CV setup, camera or locked options; saved real CV teamwork evidence optional, fresh context generic. Existing member setup unchanged. Group taster Harbour essentials fit390x844,no readtimer; Priya/open mode,3minute timer starts inroom,option sheets,speak/type,4behaviour assessor sheet fromexisting six-behaviour framework,exact transcriptquotes/Nothingnoted. Removed old free-feedback402 gate; cached feedback completestrial onlyafter scoring; newgroupledger harbour-v2 avoids old abandoned/completedpartial runs. AIcasefacts unchanged, member20min engine retained.
