@@ -1,3 +1,4 @@
+import {FREE_WHY_FIRM_ANSWERS} from './free-why-firm-answers.mjs';
 import {FIRM_PACK_REFERENCE} from './firm-pack-reference.mjs';
 // "Why this firm?" helper: what each firm is really listening for.
 // Facts come from interview-firm-packs.js (`know`, `why`), which sources each firm's own site.
@@ -158,9 +159,11 @@ for(const [key,entry] of Object.entries(WHY_FIRM)) {
  entry.source=pack.source;entry.label=pack.label;entry.reallyAsking=entry.tip;
  entry.hooks=entry.hooks.map(h=>({...h,research:/^Know a recent/.test(h.fact)}));
 }
+// All free-assessment firms share the same sourced platform bank with application tools.
+for(const [key,entry]of Object.entries(FREE_WHY_FIRM_ANSWERS))if(!WHY_FIRM[key])WHY_FIRM[key]={label:entry.label,source:entry.source,angle:entry.angle,listen:entry.angle,tip:'Explain '+entry.angle.toLowerCase()+', then connect it to an example you can support.',reallyAsking:entry.angle,question:'Why '+entry.label+'?',questionStatus:'The Desk practice question · not confirmed employer wording',hooks:[{fact:entry.say,link:entry.why,research:false}],avoid:[...GENERIC_AVOID]};
 const normal=s=>String(s||'').toLowerCase().replace(/[^a-z0-9]/g,'');
 export function whyFirmKey(value) {
- const v=normal(value),aliases={goldmansachs:'gs',jpmorgan:'jpm',jpmorganchase:'jpm',morganstanley:'ms',deutschebank:'db',bankofamerica:'bofa',bankofamericamerrill:'bofa',rothschildco:'rothschild',ernstyoung:'ey'};
- return WHY_FIRM[v]?v:aliases[v]||Object.keys(WHY_FIRM).find(k=>normal(WHY_FIRM[k].label)===v)||null;
+ const v=normal(value),aliases={goldmansachs:'gs',perellaweinberg:'pwp',perellaweinbergpartners:'pwp',centerviewpartners:'centerview',pjtpartners:'pjt',guggenheimsecurities:'guggenheim',jpmorgan:'jpm',jpmorganchase:'jpm',morganstanley:'ms',deutschebank:'db',bankofamerica:'bofa',bankofamericamerrill:'bofa',rothschildco:'rothschild',ernstyoung:'ey'};
+ return WHY_FIRM[v]?v:aliases[v]||Object.keys(WHY_FIRM).find(k=>normal(WHY_FIRM[k].label)===v)||Object.keys(FREE_WHY_FIRM_ANSWERS).find(k=>normal(FREE_WHY_FIRM_ANSWERS[k].label)===v)||null;
 }
 export function whyFirmFor(key) { return WHY_FIRM[whyFirmKey(key)] || null; }
