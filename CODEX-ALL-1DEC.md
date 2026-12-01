@@ -230,3 +230,11 @@ Run James (IB, Barclays + J.P. Morgan) and Sophie (Big Four, PwC) through the li
 - Must fit 390×844 with no inner scroll. If tight, cut `summary3` to 2 bullets first.
 - If no valid briefing is available (API error or older than 3 days), skip story 7 and show 6 stories.
 - The final screen keeps a small tile "Today's market story →" that reopens story 7, and adds a fix-screen row: "Today's market story → every weekday morning, with your interview answer".
+
+---
+# AMENDMENT 2 (Rao): rename the angle + add a macro box
+- Rename "The angle · what most people miss" to **"What this actually means"** everywhere (story 7, free view, member page). It still uses `takeaway.nuance`.
+- New box **"The big picture · macro"** = the new field `macro` (≤ 45 words, already in today's file and in SCHEMA.md).
+  - Story 7 / free view order: headline → ticks → In 30 seconds → **The big picture · macro** → **What this actually means** → For you · {route} → locked interview answer.
+  - To fit one screen in story 7, cut `summary3` to its 2nd and 3rd bullets (the macro box covers rates).
+  - Member page: put the macro box right after the roundup.
