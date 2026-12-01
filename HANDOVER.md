@@ -1,3 +1,9 @@
+# LIVE — automatic approved answer display
+
+edc703a86e15393f9ed33aa27cee7996f440a175 READY production dpl_AyWmgqse6qEANnTD3Sj3wipsqRQU with mainalias.20asset hashes verified against commit; native Assessment Day still200. Manifest docs/verification/automatic-answer-01dec/release.json. Approved answers now appear immediately without input/tap/POST. Optional comparison+Next phone checked.37 relevant tests and import bundle pass. Thomas/Goldman remains separate: new GS script NOT approved/published, Thomas evidence/result link requested and not received. Do not claim his answer has been completed. Draft in chat has explicit gaps. No actual Thomas CV exists in current local files/open result.
+
+---
+
 # 1 Dec — answer visible immediately (user correction)
 
 User reports Applications hides answer and Thomas/Goldman unsupported. Fixed the independent display issue: freeJourneyEntry now includes the validated approved-script answer/parts/actual grade, rendered immediately with no typing, build tap, provider call or quota-consuming POST needed to VIEW. Optional Compare with my own answer switches to input and scores via existing owned/quota endpoint; comparison/Next checked in CUA390x844. Local screenshot outputs/automatic-answer-proof/answer-on-open.jpg. Unavailable firm scripts stay structure-only: do not relabel them as functioning generated answers.
