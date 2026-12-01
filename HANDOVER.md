@@ -1,3 +1,9 @@
+# 1 Dec — restore news-first story7
+
+User rejected personalised Story7 layout. Restore exact592c60e news-first story markup: date, headline, summary3, original angle, route, pitch preview, daily membership note; keep scrolling and inactive-card CSS fix. Member-page personal cards/macro and backend retained. Why-firm unchanged: approved firm opening, separate deal line. Incomplete longer writer unpublished.
+
+---
+
 # LIVE — James follow-up, 1 Dec
 
 Implementation7e5538bea981e133596bc90ff6e6497fd1a1c0f2 pushed and production dpl_CdavL3opmACTUqxztRbkwphnaTjA READY, exact SHA and thedesk.vercel.app alias confirmed.34 public asset hashes match. Anonymous briefing200 with no full pitch/follow-up; unowned assessment404 private no-store; member402. Manifest docs/verification/briefing-personal-01dec/release.json. Browser verified actual owned Noah result on live site: correct name, missed EV/EBITDA, retail-CV match, no forced JPM match, scrollable news and fixed navigation. James390x844 fixture screenshots2/4/7/final saved locally; fixture proof is not a live scorer result. User can test now. Daily member email delivery and unfinished editorial writer remain pending as below.

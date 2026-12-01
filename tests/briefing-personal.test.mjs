@@ -10,8 +10,8 @@ test('Sophie is not assigned a different bank or a topic she did not miss',()=>{
  const p=personaliseBriefing(b,{firstName:'Sophie',firms:['PwC'],missedTopics:['Accruals'],cvText:cv('sophie'),route:'big4'});assert.equal(p.firm,null);assert.equal(p.concept,null);assert.equal(p.route.line,'Audit context');
  assert.equal(personaliseBriefing(b,{firms:['J']}).firm,null);
 });
-test('story prioritises the three personal cards and drops generic summary before cutting interpretation',()=>{
+test('story restores news-first layout while member page retains personal cards and macro',()=>{
  const personal=personaliseBriefing(b,{firstName:'James',firms:['J.P. Morgan'],missedTopics:['EV / EBITDA valuation'],cvText:cv('james'),route:'ib'}),data={...freeBriefing(b),personal};
- const html=briefingMarkup(data,{story:true});assert(html.indexOf('personal-firm')<html.indexOf('personal-concept'));assert(html.indexOf('personal-concept')<html.indexOf('personal-cv'));assert(!html.includes('In 30 seconds'));assert(!html.includes('The big picture'));assert.match(html,/What this actually means/);assert.match(html,/A complete interpretation/);assert(!html.includes(b.followUp.a));
+ const html=briefingMarkup(data,{story:true});assert(!html.includes('personal-firm'));assert(!html.includes('James, your 2 minutes'));assert.match(html,/In 30 seconds/);assert.match(html,/The angle · what most people miss/);assert.match(html,/A complete interpretation/);assert(!html.includes(b.followUp.a));
  const member=briefingMarkup({...b,personal,member:true});assert.match(member,/The big picture · macro/);assert.match(member,/The broader economic context/);
 });

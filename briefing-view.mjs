@@ -3,8 +3,13 @@ export const bold=s=>esc(s).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>');
 export const routeKey=s=>/big.?four|big4|audit|account/i.test(s)?'big4':/consult/i.test(s)?'consulting':/market|trading/i.test(s)?'markets':/asset|investing|investment management|^am$/i.test(s)?'am':'ib';
 const routeNames={ib:'Investment banking',markets:'Markets',am:'Asset management',big4:'Big Four',consulting:'Consulting'};
 export function briefingMarkup(b,{route='',id='',story=false}={}){
- const key=b.personal?.route?.key||routeKey(route),date=new Date(b.date+'T12:00:00Z').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',timeZone:'Europe/London'});
+ const key=story?routeKey(route):(b.personal?.route?.key||routeKey(route)),date=new Date(b.date+'T12:00:00Z').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',timeZone:'Europe/London'});
  const heading=story?'h4':'h1';
+ // Restore the original news-first story; retain member-page personalisation.
+ if(story){
+ const intro=`<p class="briefing-kicker">${b.stale?'Latest briefing':'Today'} · ${esc(date)} · 2-minute read</p><${heading}>${esc(b.headline)}</${heading}>`;
+ return `${intro}<div class="briefing-benefits"><span>✓ The short read</span><span>✓ What it means</span><span>✓ For your interview</span></div><section class="briefing-summary"><h5>In 30 seconds</h5><ul>${b.summary3.map(s=>`<li>${bold(s)}</li>`).join('')}</ul></section><section class="briefing-angle"><h5>The angle · what most people miss</h5><p>${bold(b.takeaway.nuance)}</p></section><section class="briefing-route"><h5>For you · ${routeNames[key]}</h5><p>${bold(b.routeAngles[key])}</p></section><section class="briefing-pitch"><h5>Your 60-second interview answer</h5><p>${esc(b.pitchPreview)}</p><div class="briefing-blur" aria-hidden="true">Your supporting analysis and a clear closing thought go here.<br>The follow-up question and a considered response appear here.</div><p class="briefing-lock">🔒 Full answer + the follow-up they’ll ask · Members</p></section>${story?`<a class="briefing-sources-link" href="/briefing.html?${new URLSearchParams({route:key,from:'result',id})}">Sources and today’s briefing →</a>`:sourcesMarkup(b.sources)}`;
+ }
  const intro=`<p class="briefing-kicker">${b.personal?.greeting?esc(b.personal.greeting):`${b.stale?'Latest briefing':'Today'} · ${esc(date)} · 2-minute read`}</p><${heading}>${esc(b.headline)}</${heading}>`;
  const matches=['firm','concept','cv'].filter(k=>b.personal?.[k]),personal=matches.map(k=>{const p=b.personal[k];return `<section class="briefing-personal personal-${k}"><strong>${esc(p.label)}</strong><p>${bold(p.line)}</p>${k==='concept'&&b.member?`<a href="/tests.html?topic=${encodeURIComponent(p.topic||'')}">Practise this topic →</a>`:''}</section>`;}).join('');
  const macro=b.macro?`<section class="briefing-macro"><h5>The big picture · macro</h5><p>${bold(b.macro)}</p></section>`:'';
