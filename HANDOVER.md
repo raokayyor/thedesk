@@ -1,3 +1,9 @@
+# 1 Dec — ATS phone fit / final news removal / red rejected
+
+Reduced ATS statement margins, dial/status spacing and comment padding without removing evidence or risk copy. Release-JS/CSS fixture server8146 checked390x844 across James/Sophie/Hannah/Amelia/Priya:each scrollHeight==clientHeight704; practitioner bottom653/574/679/574/574 < card bottom755. Screenshots/data outputs/homepage-trim-01dec/ats-fit*. These are UI fixtures, not new scorer runs. Final-screen news reopening tile removed per user, story7 retained. Homepage rejected word red only per newer phone+desktop instruction. Desktop assessment brief work follows as separate batch.
+
+---
+
 # LIVE — result wording and optional help tile
 
 Production dpl_HTYtGtxxMffsiWMnFnr98oM2niqq READY SHA91771769f8c22da023ad1c218a6589fc8dcf170c and all five public aliases confirmed. Five live asset hashes verified: lib/free-journey, result-journey JS/CSS, result-free JS, result-final-design HTML. Includes CV-only verdict with skipped tests excluded, locked Applications expansion link, Missing/no evidence on your CV, ATS risk statements, named news heading, final Want1:1 personalised help tile replacing249bundle.32 local result tests pass. Test-only follow-up46dbfb2 pushed (no runtime changes). User can refresh saved result; no need rerun check. /one-to-one.html exists but user intends to redesign.
