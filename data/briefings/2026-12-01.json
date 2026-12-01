@@ -1,0 +1,122 @@
+{
+ "date": "2026-12-01",
+ "generatedAt": "2026-12-01T11:20:00Z",
+ "headline": "Rate rise looks likely as food prices climb; Vesuvius agrees takeover",
+ "roundup": [
+  {
+   "tag": "UK rates",
+   "text": "Bank Rate is **4%** after November's first rise since 2023. S&P Global says a hike at the **17 December** meeting is \"practically nailed on\".",
+   "sources": [
+    "https://cambridgecurrencies.com/next-bank-of-england-interest-rate-decision/",
+    "https://piqmarkets.com/story/uk-factory-pmi-hits-53-0-highest-since-may-survey-says"
+   ]
+  },
+  {
+   "tag": "UK prices",
+   "text": "Shop price inflation rose to **2.2%** in November, the highest since February 2024. Food prices climbed **3.3%** as Middle East costs reached grocery shelves.",
+   "sources": [
+    "https://www.bloomberg.com/news/articles/2026-12-01/food-sends-uk-shop-price-inflation-to-33-month-high-brc-says"
+   ]
+  },
+  {
+   "tag": "FTSE",
+   "text": "The **FTSE 100** and **FTSE 250** rose as miners extended their rally to a third session. On Monday the FTSE 250 fell **0.8%**, dragged by housebuilders after a sell-off in **Vistry**.",
+   "sources": [
+    "https://www.proactiveinvestors.com/companies/news/1102698/markets-live-ftse-100-rises-as-miners-extend-rally-1102698.html",
+    "https://www.share-talk.com/what-happened-overnight-tuesday-1st-december-2026/"
+   ]
+  },
+  {
+   "tag": "US overnight",
+   "text": "The **S&P 500** rose **0.65%** to **7,344.73** and the Nasdaq **1.45%** on Monday. The S&P still fell **3.1%** in November, its worst month since March.",
+   "sources": [
+    "https://www.fool.com/coverage/stock-market-today/2026/11/30/stock-market-today-nov-30-ai-stocks-rebound-but-s-and-p-500-and-nasdaq-post-worst-november-since-2008/",
+    "https://rockandturner.substack.com/p/mon-nov-30-2026-the-market-today"
+   ]
+  },
+  {
+   "tag": "Deal",
+   "text": "**RHI Magnesita** agreed to buy **Vesuvius** for **470p** cash plus **0.028** new RHIM shares, valuing it at about **£1.38bn**. J.P. Morgan Cazenove, Perella Weinberg and Rothschild & Co lead for Vesuvius.",
+   "sources": [
+    "https://www.tipranks.com/news/company-announcements/rhi-magnesita-agrees-recommended-offer-for-vesuvius",
+    "https://www.investments.halifax.co.uk/research-centre/news-centre/article/?id=36384518&type=rns"
+   ]
+  }
+ ],
+ "takeaway": {
+  "everyday": "Food is getting dearer again because of weaker harvests and higher transport costs. That keeps pressure on the Bank of England to raise rates, which means pricier mortgages and business loans.",
+  "nuance": "UK prices are rising, yet the FTSE 100 went up. Its biggest companies earn mostly abroad (miners, energy), while the more UK-focused FTSE 250 fell on housebuilders, which are sensitive to rates.",
+  "divisions": [
+   {
+    "division": "M&A",
+    "why": "Advisers on both sides of RHI Magnesita / Vesuvius earn fees when the deal completes."
+   },
+   {
+    "division": "ECM",
+    "why": "RHI Magnesita is issuing new shares to pay for part of Vesuvius."
+   },
+   {
+    "division": "DCM",
+    "why": "The cash part needs financing, at a time when borrowing is getting dearer."
+   },
+   {
+    "division": "Sales & Trading",
+    "why": "Rates desks are positioning for the 17 December decision."
+   }
+  ]
+ },
+ "deal": {
+  "name": "RHI Magnesita / Vesuvius",
+  "status": "announced",
+  "value": "c.£1,384m equity; c.£1,941m enterprise value",
+  "advisers": [
+   "J.P. Morgan Cazenove",
+   "Perella Weinberg",
+   "Rothschild & Co",
+   "Jefferies"
+  ],
+  "source": "https://www.tipranks.com/news/company-announcements/rhi-magnesita-agrees-recommended-offer-for-vesuvius"
+ },
+ "pitch": "One story I've been following is RHI Magnesita's agreed takeover of Vesuvius, announced yesterday. What interests me is the timing. The Bank of England has just started raising rates again because of energy-driven inflation, which makes debt-funded deals more expensive. Yet this deal still happened, at around 549p a share, a premium of about 47%. It also took over a year: RHI's first approach was 448p, and the board rejected several offers before agreeing. For me it shows two things. First, strategic buyers with a clear industrial logic will still pay up even when financing is dearer. Second, how a deal is paid for matters: part cash, part shares, so the buyer isn't relying only on borrowing. I'd expect more consolidation like this among UK mid-caps whose share prices look cheap next to their earnings.",
+ "followUp": {
+  "q": "Is about 8.9x EBITDA a fair price for Vesuvius?",
+  "a": "It only means something next to comparable industrial deals and the synergies RHI expects. The board rejected several lower offers and Cevian, the largest shareholder, backed this one, which suggests the people closest to the business saw it as fair value."
+ },
+ "routeAngles": {
+  "ib": "Vesuvius is a classic public M&A deal: a 47% premium, a year of rejected bids, and a cash-and-shares mix. Know who advised and why the board finally said yes.",
+  "markets": "A December hike looks priced in, so watch gilt yields and sterling on the 17th. The surprise would be the Bank holding, not raising.",
+  "am": "Rising food inflation and a likely rate rise favour exporters and miners over UK-focused shares. That's why the FTSE 100 and FTSE 250 moved differently.",
+  "big4": "Cash-and-share deals need careful due diligence and valuation work, and transaction services teams earn fees on both. Rising rates also squeeze clients' borrowing.",
+  "consulting": "Food retailers are being hit by weaker harvests and transport costs. A client question would be: how do you protect margin without losing shoppers before Christmas?"
+ },
+ "sources": [
+  {
+   "title": "FTSE 100 today: miners gain for third session (Investing.com)",
+   "url": "https://www.investing.com/news/stock-market-news/ftse-100-today-stocks-rise-as-miners-gain-for-third-straight-session-5057660"
+  },
+  {
+   "title": "Food sends UK shop price inflation to 33-month high (Bloomberg)",
+   "url": "https://www.bloomberg.com/news/articles/2026-12-01/food-sends-uk-shop-price-inflation-to-33-month-high-brc-says"
+  },
+  {
+   "title": "UK factory PMI hits 53.0 (PiQ)",
+   "url": "https://piqmarkets.com/story/uk-factory-pmi-hits-53-0-highest-since-may-survey-says"
+  },
+  {
+   "title": "Bank of England raised to 4%, next 17 December",
+   "url": "https://cambridgecurrencies.com/next-bank-of-england-interest-rate-decision/"
+  },
+  {
+   "title": "RHI Magnesita agrees recommended offer for Vesuvius (TipRanks)",
+   "url": "https://www.tipranks.com/news/company-announcements/rhi-magnesita-agrees-recommended-offer-for-vesuvius"
+  },
+  {
+   "title": "Recommended acquisition of Vesuvius plc (RNS via Halifax)",
+   "url": "https://www.investments.halifax.co.uk/research-centre/news-centre/article/?id=36384518&type=rns"
+  },
+  {
+   "title": "Stock market today, Nov 30 (Motley Fool)",
+   "url": "https://www.fool.com/coverage/stock-market-today/2026/11/30/stock-market-today-nov-30-ai-stocks-rebound-but-s-and-p-500-and-nasdaq-post-worst-november-since-2008/"
+  }
+ ]
+}
