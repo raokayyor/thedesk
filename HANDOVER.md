@@ -1,3 +1,13 @@
+# 1 Dec — answer visible immediately (user correction)
+
+User reports Applications hides answer and Thomas/Goldman unsupported. Fixed the independent display issue: freeJourneyEntry now includes the validated approved-script answer/parts/actual grade, rendered immediately with no typing, build tap, provider call or quota-consuming POST needed to VIEW. Optional Compare with my own answer switches to input and scores via existing owned/quota endpoint; comparison/Next checked in CUA390x844. Local screenshot outputs/automatic-answer-proof/answer-on-open.jpg. Unavailable firm scripts stay structure-only: do not relabel them as functioning generated answers.
+
+Goldman: user asked to generate a draft rather than approve scripts. Proposed two sourced IB lines (GS advises on acquisitions/financing; proposed interest in analysis/strategic choices/funding) and requested Thomas result link or actual work line. No Thomas CV found in files/open result. Chat draft has explicit employer/action/contribution gaps; no invented Thomas facts. Do NOT claim Thomas Goldman answer complete or publish a new approved script without his evidence/review. The new GS script has NOT been added. Existing Barclays/JPM scripts unchanged. User request to generate is not a claim that Thomas has Patel & Co experience.
+
+Phone initial answer visible; optional typed comparison and Next verified.37 builder/journey tests passed before final release checks. Publish this automatic-display correction separately; record exact production SHA/deployment after verification. Preserve unrelated untracked files and local-only old benchmark outputs.
+
+---
+
 # LIVE — 1 Dec structured Why-firm and interactive Assessment Day
 
 Implementation aab51bb4a1966210258c0a718f54b5d100e875b0 is READY on production dpl_C3HQ9kvhSNiLHdHbULbC6ua8a5bh, main alias https://thedesk.vercel.app. Verified20 public asset hashes against this commit, plus HTTP200 native Group Exercise HTML with no preview-access gate. Manifest docs/verification/structured-why-01dec/release.json. The legacy taster catch-all excludes group-exercise.html; public trial no longer loops. Existing access controls and bounded Harbour trial retained.
