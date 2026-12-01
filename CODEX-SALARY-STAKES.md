@@ -1,0 +1,40 @@
+## Salary line on the score screen + "What's at stake" box on the £89 screen
+
+Mock: design/salary-stakes-mock.html. One sourced graduate starting-salary range per route; wording changes by the student's programme (entry.programme). Base salary only. Never framed as a promise.
+
+### 1. Data — lib/salary-ranges.mjs (single source of truth, Rao-approved, dated)
+export const SALARY_RANGES = {
+  ib:         { range: '£48k–£69k', role: 'Analyst roles in London',              source: 'PrepLounge, UK investment banking salaries 2026' },
+  markets:    { range: '£49k–£71k', role: 'Trading analyst roles in London',      source: 'Payscale, early-career trading analyst, London 2026' },
+  am:         { range: '£30k–£50k', role: 'Asset and wealth management graduate schemes', source: 'Advertised UK graduate schemes 2026–27 (Bright Network, TARGETjobs)' },
+  big4:       { range: '£30k–£36k', role: 'Big Four graduate roles in London',    source: 'City AM, London graduate salaries 2026' },
+  consulting: { range: '£26k–£55k', role: 'Graduate consulting roles',            source: 'Hacking the Case Interview, UK consulting graduate schemes 2026', note: 'strategy firms at the top' },
+};
+export const SALARY_CHECKED = '2026-12-01';
+- Route "Not sure yet" / unknown → no salary line anywhere.
+- Keep the source string exactly; show it under every figure.
+
+### 2. Score screen (the black reveal, under the sub "We marked N lines…")
+- Thin divider (1px #34302a), then one line (13px, #a39b8d, figure in #f1ebe0 semibold), wording by programme:
+  - Graduate / Off-cycle / unknown: "{role} start at **{range}** base salary."
+  - Summer internship: "This internship is the usual route into {role-lowercase} starting at **{range}** base."
+  - Spring week / insight: "Spring weeks are often the first step towards {role-lowercase} starting at **{range}** base."
+  - Consulting adds ", strategy firms at the top" before the full stop.
+- Under it (10.5px, #7d766a): "{source} · base only, before bonus".
+- No label ("What's at stake" is NOT used on this screen).
+
+### 3. £89 screen ("Everything we found, fixed for you")
+- Directly under the H1, a box (1px #3a362f, radius 12px, padding 14px 16px), 3 columns `1fr auto 1fr`:
+  - Left: label "WHAT’S AT STAKE" (10px caps #8f887b) · **{range}** (serif 28px) · "starting base, {short role}" (11.5px #a39b8d). Short roles: ib "IB analyst, London", markets "trading analyst, London", am "AM graduate", big4 "Big Four graduate, London", consulting "graduate consultant".
+  - Middle: "vs" (12px #7d766a).
+  - Right: label "YOUR MEMBERSHIP" · **£89** (serif 28px, #9fd3b1) · "the whole recruiting year".
+- Under the box (10.5px #7d766a): "Salary: {source} · base only. Not a promise of an offer."
+- Trim the included list to 4 rows (Deep review · Interviews · Your firms · Tests, assessment centre, tracker); the rest goes into the existing "What else is included ↓".
+- Hide the app bottom nav (My Desk / Practise / CV / Community / More) on the free result for non-members.
+- No route salary → no box; screen as today.
+
+### 4. Check
+- James (IB, Summer Internship): score line "This internship is the usual route into analyst roles in London starting at £48k–£69k base." + source; £89 box "£48k–£69k vs £89".
+- Sophie (Big Four, graduate): "Big Four graduate roles in London start at £30k–£36k base salary."
+- Not sure yet: no line, no box.
+- No salary text anywhere says or implies they will earn it.
