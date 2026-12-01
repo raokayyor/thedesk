@@ -1,6 +1,6 @@
 ## Salary line on the score screen + "What's at stake" box on the £89 screen (London only)
 
-Mock: design/salary-stakes-mock.html. One sourced London graduate starting-salary figure per route. Wording changes by the student's programme (entry.programme). Base salary only. Never framed as a promise. London only — never show UK-wide or regional numbers.
+Mock: design/salary-stakes-mock.html. One sourced London graduate starting-salary figure per route. Base salary only. Never framed as a promise. London only — never show UK-wide or regional numbers.
 
 ### 1. Data — new file lib/salary-ranges.mjs (single source of truth)
 export const SALARY_RANGES = {
@@ -14,12 +14,11 @@ export const SALARY_CHECKED = '2026-12-01';
 - Map the student's route to a key. "Not sure yet" / unknown → no salary anywhere (no line, no box).
 
 ### 2. Score screen (the black reveal, under "We read your CV… We marked N lines…")
-- Thin divider (1px #34302a, margin-top 26px, padding-top 14px), then one line (13px, #a39b8d; the range in #f1ebe0 semibold). Wording by programme:
-  - Graduate / off-cycle / unknown: "{Role, capitalised} start at {range} base salary."
-  - Summer internship: "This internship is the usual route into {role}, starting at {range} base."
-  - Spring week / insight: "Spring weeks are often the first step towards {role}, starting at {range} base."
-- Under it (10.5px, #7d766a): "{source} · base only, before bonus".
-- No "What's at stake" label on this screen.
+- Thin divider (1px #34302a, margin-top 26px, padding-top 14px), then ONE short line, same for every programme:
+  "Starting salaries in London: {headline}"  — label 13px #a39b8d, figure #f1ebe0 semibold 15px.
+  e.g. "Starting salaries in London: ~£60k"
+- Under it (10.5px, #7d766a): "{source} · base only".
+- Nothing else. No programme-based sentences, no "What's at stake" label.
 
 ### 3. £89 screen ("Everything we found, fixed for you")
 - Directly under the H1, a box (1px #3a362f, radius 12px, padding 14px 16px), grid `1fr auto 1fr`, align centre:
@@ -33,8 +32,8 @@ export const SALARY_CHECKED = '2026-12-01';
 - "Get it all fixed · £89" button and "For the year. One payment, no auto-renewal." unchanged.
 
 ### 4. Check
-- James (IB, Summer Internship): score line "This internship is the usual route into first-year analyst roles at London banks, starting at £60k–£65k base." + "Canary Wharfian IB salary guide, May 2026 · base only, before bonus". £89 box: "~£60k · starting salary, IB analyst, London" vs "£89".
-- Sophie (Big Four, graduate): "Big Four graduate roles in London start at £30k–£36k base salary." £89 box "~£35k · typical starting salary, Big Four, London".
+- James (IB, Summer Internship): score line "Starting salaries in London: ~£60k" + "Canary Wharfian IB salary guide, May 2026 · base only". £89 box: "~£60k · starting salary, IB analyst, London" vs "£89".
+- Sophie (Big Four): "Starting salaries in London: ~£35k". £89 box "~£35k · typical starting salary, Big Four, London".
 - Not sure yet: no line, no box.
 - No text anywhere says or implies they will earn it. Sources visible under every figure.
 - Bottom nav hidden on the free result; fits 390×844 with the £89 button visible.
