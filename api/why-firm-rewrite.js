@@ -2,7 +2,7 @@ import {sameOrigin,ownedRecord,sql,hash,apiFailure} from '../lib/report-store.mj
 import {allow} from '../lib/accounts.mjs';
 import {structuredWhy} from '../lib/structured-why-firm.mjs';
 import {writeEditorialWhy,EDITORIAL_WHY_VERSION} from '../lib/why-firm-editorial.mjs';
-export const maxDuration=240;
+export const maxDuration=300;
 const running=new Map();
 export default async function handler(req,res){
  res.setHeader('Cache-Control','private, no-store');res.setHeader('Vary','Cookie');
