@@ -1,0 +1,1 @@
+import{readFileSync}from'node:fs';import{whyPilotGate}from'../lib/why-pilot-gate.mjs';if(!process.argv[2])throw Error('Provide a local independent pilot result JSON file. No records are uploaded.');const verdict=whyPilotGate(JSON.parse(readFileSync(process.argv[2],'utf8')));console.log(JSON.stringify(verdict,null,2));if(!verdict.approved)process.exitCode=1;
