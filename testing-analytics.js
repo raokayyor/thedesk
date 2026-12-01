@@ -1,5 +1,6 @@
 (()=>{
  if(window.DeskTesting)return;
+ if([navigator.doNotTrack,window.doNotTrack,navigator.msDoNotTrack].includes('1')){window.DeskTesting={start(){},stop(){},track(){}};return;}
  const key='desk-testing-session-v1',id=()=>Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,'0')).join('');
  let config,tickTimer,flushTimer;try{config=JSON.parse(sessionStorage.getItem(key)||'null');}catch{}
  window.DeskTesting={start(label=''){sessionStorage.setItem(key,JSON.stringify({id:id(),label:String(label).slice(0,40),started:Date.now()}));},stop(){flush(true);clearInterval(tickTimer);clearInterval(flushTimer);sessionStorage.removeItem(key);config=null;document.getElementById('deskTestingWidget')?.remove();},track(event,detail={}){if(config)queue.push({event,detail});}};

@@ -1,6 +1,6 @@
 // Keep the existing setup values and handlers, with simpler visible controls.
 (()=>{
- if(new URLSearchParams(location.search).get('taster')==='group')return;
+ if(new URLSearchParams(location.search).get('taster')==='group'||['trial','explore'].some(k=>new URLSearchParams(location.search).get(k)==='1'))return;
  const select=document.getElementById('discussionMode');if(!select)return;
  const choices=document.createElement('div');choices.className='group-mode-choices';choices.setAttribute('role','group');choices.setAttribute('aria-label','Choose how to practise');
  const modes=[['open','Open discussion','Explore the options and develop your recommendation.'],['debate','Assigned-position debate','Defend a position and respond to challenges.']];

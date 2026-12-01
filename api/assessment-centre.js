@@ -66,8 +66,7 @@ export default async function handler(req, res) {
     if (b.action === 'group-turn' || b.action === 'group-feedback') {
       if (!paid&&!taster) return upsell(res);
       if(taster&&b.scenario!=='harbour')return res.status(403).json({error:'Your free trial uses the preloaded Harbour & Co exercise.'});
-      if(taster&&b.action==='group-feedback'){await completeTaster(taster);return res.status(402).json({error:'Your three-minute taster is complete. See how you were scored with membership.',upgrade:true,tasterComplete:true});}
-      if(taster&&Date.now()-Number((await sql().query("UPDATE desk_free_tasters SET state=jsonb_set(state,'{roundStarted}',to_jsonb(COALESCE((state->>'roundStarted')::bigint,$3::bigint))) WHERE account_id=$1 AND tool=$2 RETURNING state->>'roundStarted' AS started",[taster.account.id,taster.ledgerTool||taster.tool,Date.now()]))[0].started)>180000){await completeTaster(taster);return res.status(402).json({error:'Your three-minute taster is complete.',upgrade:true,tasterComplete:true});}
+      if(taster&&b.action==='group-turn'&&Date.now()-Number((await sql().query("UPDATE desk_free_tasters SET state=jsonb_set(state,'{roundStarted}',to_jsonb(COALESCE((state->>'roundStarted')::bigint,$3::bigint))) WHERE account_id=$1 AND tool=$2 RETURNING state->>'roundStarted' AS started",[taster.account.id,taster.ledgerTool||taster.tool,Date.now()]))[0].started)>180000){return res.status(402).json({error:'Your three-minute discussion is complete. Open your assessor sheet.',tasterComplete:true});}
       const mode=b.mode==='debate'?'debate':'open';
       let sc = SCENARIOS[b.scenario]; if (!sc) return res.status(400).json({ error: 'Choose a scenario.' });
       const chair=['you','dominic','priya','sam'].includes(b.chair)?b.chair:'you';const updates=globalThis.DeskGroupUpdates.list(sc.id,b.newsCount);sc={...sc,chair,cast:roundCast(b.roundSeed,sc.options.length),extra:sc.extra+(updates.length?'\nFICTIONAL CASE UPDATES (newer facts supersede original values):\n'+updates.map((u,i)=>(i+1)+'. '+u.title+': '+u.text).join('\n')+'\nReassess the arguments and your recommendation using the revised facts.':'')};
@@ -83,10 +82,12 @@ export default async function handler(req, res) {
         const make=()=>tool(FAST,schema,'next_turns',turnPrompt(sc,transcript,Math.max(0,Math.min(3600,Number(b.elapsed)||0)),reason,mode,allocation),400,0.8,taster);const raw=taster?await tasterRun(taster,'turns',6,async()=>reason==='start'?{turns:openingTurns(chair,clean(b.candidateName,40)||'you',sc,allocation).slice(0,1).map(t=>({speaker:t.speaker||t.who,text:t.text.replace('20 minutes','three minutes')}))}:await make()):await make();
         return res.json({ turns: responseTurns(raw,transcript,chair,target).slice(0,taster?1:2).map(t=>({...t,...(challengeTarget?{addressedTo:challengeTarget}:{})})) });
       }
-      if (transcript.filter(x => x.who === 'you').length < 1) return res.status(400).json({ error: 'Say something in the discussion first, then ask for feedback.' });
+      if (!taster&&transcript.filter(x => x.who === 'you').length < 1) return res.status(400).json({ error: 'Say something in the discussion first, then ask for feedback.' });
       if (!await useQuota('ac-feedback:' + p, 10)) return res.status(429).json({ error: 'That’s 10 group exercises today. Try again tomorrow.' });
       const st = stats(transcript);
-      const fb = validFeedback(await tool(SMART, FEEDBACK_SCHEMA, 'submit_feedback', feedbackPrompt(sc, transcript, st, mode, allocation), 1800, 0.2), transcript);
+      const makeFeedback=async()=>transcript.some(t=>t.who==='you')?validFeedback(await tool(SMART, FEEDBACK_SCHEMA, 'submit_feedback', feedbackPrompt(sc, transcript, st, mode, allocation), 1800, 0.2,taster),transcript):validFeedback({overall:'Below',summary:'No contribution was recorded.',behaviours:[]},transcript);
+      const fb=taster?await tasterRun(taster,'feedback',1,makeFeedback):await makeFeedback();
+      if(taster){await completeTaster(taster);return res.json({stats:st,feedback:{...fb,behaviours:fb.behaviours.map(b=>({...b,strong:BEHAVIOURS.find(r=>r.key===b.key)?.strong||''}))}});}
       await saveItem(p, 'ac-group', { scenario: sc.id, mode, allocation, chair, updates, stats: st, feedback: fb, transcript }).catch(() => null);
       return res.json({ stats: st, feedback: fb });
     }

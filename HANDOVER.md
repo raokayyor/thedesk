@@ -1,3 +1,11 @@
+# 1 Dec — three-screen free tasters and latest result-story edits
+
+Free interview now direct question → typed/microphone answer → deterministic10point feedback,40wordgate,exact evidence quotes,shared teamworkquestion. No CV setup, camera or locked options; saved real CV teamwork evidence optional, fresh context generic. Existing member setup unchanged. Group taster Harbour essentials fit390x844,no readtimer; Priya/open mode,3minute timer starts inroom,option sheets,speak/type,4behaviour assessor sheet fromexisting six-behaviour framework,exact transcriptquotes/Nothingnoted. Removed old free-feedback402 gate; cached feedback completestrial onlyafter scoring; newgroupledger harbour-v2 avoids old abandoned/completedpartial runs. AIcasefacts unchanged, member20min engine retained.
+
+Shared per-documenthome-read cache deduplicatesGETdesk-home/home-summary; explicitPOST/login/purchase/save invalidation,nopolltimer. 50requestconcurrencytest→1networkrequest. Defensive optionalgroupselector +groupbypass prevents closestnullerror. DeskTesting fourtasterevents whitelisted withtoolenum only,nopersonaltext. Pre-existing analyticsv2 unfinishednotincluded.
+
+Lateststeering:larger labelled FromyourCV pinkextract; Today’s News toUnderstand heading; free news ForYou interpretation nowlockedplaceholder; application grey continuation+Expandhere insideanswerbox; removeScrollformoreprompt butretain scrolling; ATSbeforeTests. 37relevanttests pass,imports bundle. Localphone8149 completedbothflows(noCVgeneric,groupwithsyntheticAPIresponses). Productionverification pending. Unrelateddirtywork preserved.
+
 # 1 Dec — seminar label
 
 User requested removal of Free from live seminar. Both rendered title and no-JS fallback now Q&A · Investment Banking; host retains Kayyor Rao · Founder & MD and actual former-firm logos. Cache-busted homepage script. Previous cab7e94 full Barclays crib/SJT release verified READY with production aliases. LIVE: implementation873b7ef2f61c455642d3b503540c6f17d32540b7, production dpl_5D3mDymTPZPGxqi4QJ7aE4Pdv4gJ READY exactSHA/allfivepublicaliases. Served index.html and home-open-session.js matchHEAD after newline normalization. JSsyntax and mockedrender passed. Priorbranding/desktop/story/crib files11servedhashes match too; PDFunsupportedfirm403/noCV404/private-no-store verified.

@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en">
-<head>
+<head><script src="/desk-read-cache.js?v=20261201-once"></script>
 <link rel="canonical" href="https://www.thedeskfinance.co.uk/assessment-centre.html">
 <meta property="og:url" content="https://www.thedeskfinance.co.uk/assessment-centre.html">
 <meta charset="utf-8">
@@ -116,6 +116,7 @@ select{font:inherit;font-size:15px;padding:10px 12px;border:1px solid #c9c1b5;bo
   const keys = Object.keys(packs).sort((a, b) => bank.firms[a].label.localeCompare(bank.firms[b].label));
   $('firm').innerHTML = '<option value="">Choose a firm</option>' + keys.map(k => `<option value="${k}">${esc(bank.firms[k].label)}</option>`).join('');
   const trialHub=document.body.dataset.trialHub==='1';
+  if(trialHub){const hero=document.getElementById('hero'),title=hero.querySelector('h1'),primary=hero.querySelector('.hub-hero-actions a');primary.textContent='Try a free group exercise · 3 minutes →';primary.href='/group-exercise.html?taster=group&scenario=harbour';primary.id='startFreeExercise';title.after(primary);document.querySelector('.firmbar').hidden=true;document.getElementById('firmInfo').hidden=true;const change=document.createElement('button');change.type='button';change.className='btn ghost trial-change-firm';change.textContent='Barclays (free) · Change firm';change.onclick=()=>{const dialog=document.createElement('dialog');dialog.className='trial-firm-sheet';dialog.innerHTML='<button type="button" data-close>Close ×</button><h2>Choose a firm</h2><button type="button" data-free>Barclays · free</button><p>Members unlock preparation for every firm.</p>'+keys.filter(k=>k!=='barclays').map(k=>'<a href="/membership-start.html?return=%2Fassessment-centre.html">'+esc(bank.firms[k].label)+' · 🔒 Member</a>').join('');document.body.append(dialog);dialog.querySelector('[data-close]').onclick=()=>dialog.close();dialog.querySelector('[data-free]').onclick=()=>dialog.close();dialog.addEventListener('close',()=>dialog.remove());dialog.showModal();};hero.querySelector('h1').parentElement.append(change);}
   if(trialHub){$('firm').value='barclays';for(const option of $('firm').options){option.disabled=option.value!=='barclays';if(option.value&&option.value!=='barclays')option.textContent+=' · Member';}}
   function showFirm() {
     if(trialHub)$('firm').value='barclays';
