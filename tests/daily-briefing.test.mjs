@@ -16,8 +16,8 @@ test('non-announced deals cannot appear in the interview pitch',()=>{
  const b=fixture();b.deal.status='speculation';b.pitch='Target '+b.pitch;assert.throws(()=>validateBriefing(b,'2026-12-01'),/unannounced/);
 });
 test('free response and rendered HTML withhold full pitch and follow-up',()=>{
- const b=fixture(),free=freeBriefing(b),wire=JSON.stringify(free),html=briefingMarkup(free,{route:'Accounting / Audit',story:true,id:'abc'});
- assert(!wire.includes(b.pitch));assert(!wire.includes(b.followUp.q));assert(!wire.includes(b.followUp.a));assert(!html.includes('analysis analysis'));assert.match(html,/Cash-and-share deals need careful due diligence/);assert.match(html,/The interpretation in full/);assert.match(html,/Members/);assert.match(html,/briefing-blur/);
+ const b=fixture(),free=freeBriefing(b),wire=JSON.stringify(free),html=briefingMarkup(free,{route:'Accounting / Audit',id:'abc'});
+ assert(!wire.includes(b.pitch));assert(!wire.includes(b.followUp.q));assert(!wire.includes(b.followUp.a));assert(!html.includes('analysis analysis'));assert.doesNotMatch(html,/Cash-and-share deals need careful due diligence/);assert.match(html,/The interpretation in full/);assert.doesNotMatch(html,/Your 60-second interview answer|briefing-blur/);
 });
 test('members see full pitch, follow-up, divisions and sources',()=>{
  const b={...fixture(),member:true},html=briefingMarkup(b,{route:'markets'});assert(html.includes(b.pitch));assert(html.includes(b.followUp.q));assert.match(html,/Markets angle/);assert.match(html,/data-division/);

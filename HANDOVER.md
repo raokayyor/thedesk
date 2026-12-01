@@ -1,3 +1,13 @@
+# 1 Dec — What’s next replaces news: tracker + next live seminar
+
+Latest user brief supersedes strict hide-all-unverified deadlineonlystory: seventhWhat’snext combines up to3 chosenfirm trackerrows +route-matchednext30daysseminar; fallbackactualsectoropen-count (labelled markedopenintracker, notverifiedlivecount). Oldsnapshot rows remainunverified: Openintracker/Currentdatesnotverified orNotconfirmed; onlydeadlineConfirmed true can show a specificclosesdate/countdown. SourceCHECKED13Oct shown. Noinventeddates, no artificialrefresh. Trackercurrently66rows/0confirmedclosingdates. Ifnothinginrouteandnoseminar, keep6stories. No /api/briefing onassessment. Latestorderingretained:Lines,Applications,Competencies,Interview,ATS,Tests,What’snext.
+
+New GET/api/deadlines uses same loadProgrammes + shared live-sessions source, storedstagewhenpresent, max3firms; core pureselection tests. Resultprogress dynamically7onlywhenpayloadenabled, finalNextlabel See everythingwefound. Member-onlyseminarlink invokesfinal£89screen; public goes events#id. Eventtracking viewvariant/sessionid,trackerlink,seminarid/openflag through existingresult-eventwhitelist. FinaltickDeadline trackerfor yourfirms, no unverifiedalertpromise. Trackerlinkfilters chosenfirms acrosssectors, clearfilterbutton.
+
+Two approvedsessions added:PeterCheley12Dec19GMT AM andDarrenWeston18Dec19GMTMarkets; routefieldsallsourceentries. Newcards use PC/DW, no placeholderphotos. Homepagecompactlinks andeventsstaticnewcards use sharedschedule, publiceventsopeningallowed sofreebankingAMA linkdoesnotredirecttogatedpreview.
+
+Phone390x844 localactualtracker layout2/3rows+seminarfits: cardscroll/client682,livecta bottom662<foot768,mainCTA bottom828. AMselectsPeterinitials; Marketsafter4DecselectsDarreninunitcheck.53 relevanttests pass +imports bundle. Screenshots outputs/taster-simple/whats-next*. Thisbatch productionverification pending. Prior865b854 READY/allaliases/hash9files, livefreeinterviewfeedback andrealAIgroupassessorsheet tested. Applicationlock verifiedinsidewhy-parts at390,6tabs/noscrollhint beforethisseventhstorybatch. Unrelatedworkingchangespreserved.
+
 # 1 Dec — latest: six assessment stories; briefing stays outside
 
 User explicitly removed dailybriefing from free result/assessment: no seventhcard, no fetch/import/mount, no finalTodaytile, sixprogresscounts. Retained latestdirectordering CompetenciesbeforeInterview/ATSbeforeTests:Lines,Applications,Competencies,Interview,ATS,Tests. Desktopsidepanel sixitems. Memberbriefing untouched; publicbriefing headline+Whatthisactuallymeans only+weekdaymembershipCTA. Dailyemailhomepageclaimremainsoff.
