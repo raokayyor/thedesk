@@ -6,7 +6,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const gap=s=>esc(s).replace(/\[([^\]]+)\]/g,'<span class="gap">$1</span>');
 const placeholder=n=>'Your stronger wording and confirmed evidence appear here. '.repeat(3).slice(0,n||65);
 const top=(title,i)=>`<div class="card-top"><h3 class="card-title">${title}</h3><span>${i} of 6</span></div>`;
-const expandAnswer=()=>'<span class="why-expand-continuation"><span class="why-expand-placeholder" aria-hidden="true">Add your personal motivation, a conversation you have had, and the contribution you want to make in this role.</span><a href="#ask">🔒 Expand here</a></span>';
+const expandAnswer=()=>'<span class="why-expand-continuation"><span class="why-expand-placeholder" aria-hidden="true">Add your personal motivation, a conversation you have had, and the contribution you want to make in this role.</span><a href="#ask">🔒 Expanded in membership</a></span>';
 const partNames=['A specific firm fact','Why it matters to you','Proof from your CV',"What you’d bring"];
 const structure=firm=>`<div class="why-structure"><b>A strong answer has 4 parts</b>${partNames.map((n,i)=>`<p><span class="why-number part-${i}">${i+1}</span> ${i===0&&firm?'🔒 '+esc(firm)+"’s angle in your full review":n}</p>`).join('')}</div>`;
 const answerFramework=()=>'<p class="why-answer-framework">A question like this follows a framework: proof from your CV, facts about the firm, your motivation, and an understanding of your role in the business.</p>';
