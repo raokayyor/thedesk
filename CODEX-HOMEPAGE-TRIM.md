@@ -21,7 +21,7 @@ Goal: cut the phone homepage from ~4.7 screens to ~3.3. Two clear CTAs (hero + �
 - Keep the H2 "A whole recruiting year for less than one CV rewrite."
 - Main tier on phone:
   - `.member-phone-list`: add a 4th item `Up to 12 rechecks to track your progress` (same wording as the full list).
-  - Remove `details.member-included` ("See everything included").
+  - **Keep** `details.member-included` ("See everything included", collapsed by default) directly under the 4 ticks, so the full list is one tap away without adding length.
   - Keep "See a sample member report →".
   - Button text: `Start with my free assessment →` → `Start my free assessment →` (same href `/assessment-start.html`).
   - Remove `p.small` "Everything works on phone and laptop. The deepest interview review is on laptop."
