@@ -1,3 +1,13 @@
+# 1 Dec — desktop assessment context panels
+
+New assessment-desktop.js/CSS activate only >=1024px, add four-step rail and sticky context aside without replacing original sections/inputs/IDs/actions. Route/firm heading reads selected targets; all seven real stories listed. CV sketch swaps only after actual loaded status, not selected/pending consent.230px desktop drop zone uses same file input change/upload handler, no consent changes. All tests s3–s7 showStep3; reviewStep4. Breakpoint exit removes all added nodes and restores paste link order. Homepage Free8mins latest steering included. PartA already live grid retained with newer Check my CV free wording.
+
+CUA local UI verification:1440x900 and1280x800 CV button bottom763, panel700, no document overflow;1024x900 button763/panel730. Phone390x844 removes aside/rail/desktopclass and restores originalchildren order. Actual paste/consent,10question transitions,skip/back,Saveexit,resume/restart tested. Local upload fixture:before real consent checkbox click CVselected/noRead;afterclick CVloaded/Read andenabledContinue; API extraction mocked syntheticJames only, not new parser claim.19 existing upload/quiz/target/restart tests pass; stale restart assertion updated to current free-entry contract preserving noBarclays regression. Desktop header tagline follow-up not yet included.
+
+Phone fit is a standing requirement:before each story visual release, measure activecard scrollHeight==clientHeight and all meaningful child bottoms within card at390x844 across multiple CVs; include screenshot proof. Do not declare fit from CSS inspection alone. Previous ATS fit dfa1b26 deployment dpl_6a2WKoX6uFAADzh9Bht26yByEhih READY exactSHA; all five CV fixtures fit.
+
+---
+
 # 1 Dec — ATS phone fit / final news removal / red rejected
 
 Reduced ATS statement margins, dial/status spacing and comment padding without removing evidence or risk copy. Release-JS/CSS fixture server8146 checked390x844 across James/Sophie/Hannah/Amelia/Priya:each scrollHeight==clientHeight704; practitioner bottom653/574/679/574/574 < card bottom755. Screenshots/data outputs/homepage-trim-01dec/ats-fit*. These are UI fixtures, not new scorer runs. Final-screen news reopening tile removed per user, story7 retained. Homepage rejected word red only per newer phone+desktop instruction. Desktop assessment brief work follows as separate batch.
