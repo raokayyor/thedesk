@@ -1,3 +1,4 @@
+import {freeBarclaysCribWin} from '../lib/free-barclays-crib.mjs';
 import {freeDocumentPreview} from '../lib/document-preview.mjs';
 import {analysisFeedback} from '../lib/trial-analysis-feedback.mjs';
 import {trialFixedAnswer} from '../lib/trial-fixed-answer.mjs';
@@ -35,6 +36,7 @@ export default async function handler(req,res){
   if(!saved&&ctx.saved.completed_at&&['group','firm'].includes(tool))saved=trialWin(ctx,tool,{});
   const history=state.win?.history||[],best=tool==='interview'?history.map(x=>x.result).filter(x=>Number.isFinite(x.score)).sort((a,b)=>b.score-a.score)[0]:null;
   const runs=state.win?.count||(saved?1:0),remaining=Math.max(0,TRIAL_RUNS-runs);if(!remaining&&best)saved=best;
+  if(saved&&tool==='crib'&&!ctx.sample)saved=freeBarclaysCribWin(ctx);
   if(saved&&!ctx.sample&&!view.member)saved=freeDocumentPreview(saved,tool);
   if(req.method==='GET'){const items=['answers','story'].includes(tool)?await sql().query("SELECT tool,state FROM desk_free_tasters WHERE account_id=$1 AND completed_at IS NOT NULL ORDER BY completed_at DESC LIMIT 20",[ctx.account.id]):[];return res.json({...view,saved:saved||null,best:best||null,gaps:Object.fromEntries(Object.entries(state.gaps||{}).filter(([,f])=>f.sourceAssessment===ctx.row.id)),remaining,runs,items:items.map(x=>({tool:x.tool,result:x.state?.win?.result})).filter(x=>x.result)});}
   if(!remaining&&saved)return res.json({saved:true,win:saved,member:view.member,remaining:0,exhausted:true,sample:ctx.sample});
@@ -60,6 +62,7 @@ export default async function handler(req,res){
    }
    return result;
   });
+  if(tool==='crib'&&!ctx.sample)Object.assign(win,freeBarclaysCribWin(ctx));
   await completeTaster(ctx);const count=ctx.saved.state?.win?.count||runs,left=Math.max(0,TRIAL_RUNS-count),bestNow=tool==='interview'&&!left?ctx.saved.state.win.history.map(x=>x.result).sort((a,b)=>(b.score||0)-(a.score||0))[0]:win;return res.json({win:bestNow,member:view.member,remaining:left,runs:count,sample:ctx.sample});
  }catch(e){return tasterError(res,e);}
 }

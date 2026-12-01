@@ -258,3 +258,5 @@ body.check-journey .ask-swipe .journey-testimonial{margin:28px 0 0;padding:34px 
 .stories-open #proof .rail .swipe-card.story-card-active>*{flex-shrink:0}.stories-open #proof .animated-interview .answer-player{flex:0 0 auto;width:100%;height:auto;aspect-ratio:16/9;min-height:150px;max-height:none}.stories-open #proof .animated-interview .demo-source>p,.stories-open #proof .structured-application .why-parts,.stories-open #proof .structured-application .old-answer,.stories-open #proof .line.marked{display:block;max-height:none;overflow:visible;-webkit-line-clamp:unset}.stories-open #proof .competency-origin{white-space:normal;text-overflow:clip}
 
 .stories-open #proof .proof-foot{position:relative}.story-scroll-hint{z-index:5}
+
+.free-crib-tile{background:#edf4ef;color:#193c2a;border-color:#b8d0c0}.free-crib-tile small{display:block;font:400 13px/1.4 Figtree,Arial,sans-serif;margin-top:6px}.free-crib-tile:hover{background:#dfeee3}

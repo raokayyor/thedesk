@@ -1,3 +1,11 @@
+# 1 Dec — full free personal Barclays crib / clear SJT choices
+
+Explicit user authorization:their OWN CV, entire Barclays crib sheet free. Added deterministic six-section full sheet from framework-parsed CV spans + approved Barclays fact + clearly marked personalisation prompts. Full introduction/stories/coaching/whyBarclays/questions/gaps; no real content blurred. Other firms rejected in trial; firm/applicationdocument previews remainlocked. Saved legacy partialcrib upgraded onGET/POST without stale partialcache. New private/no-store owned /api/crib-pdf uses tasterContext ownership, refusesotherfirms and sample/noownCV; PDFonepage two-column. PDF skill used; threefixturePDFs pagecount1, renderedJamesvisuallyreviewed viaPoppler. Phoneownsheet sixsections0locked/nohorizontaloverflow; actualdownload throughfixtureAPI confirmed (mockowncontext,notproductionownershipclaim). Finalresult freecribtile added todiscoverit.
+
+SJT now explicit Choice1of2 MOSTeffective thenChoice2of2 LEASTeffective, firstpick visiblymarked/disabled duringsecondpick; underlyinggradingunchanged. Phonefixturechecked bothstages, exactlyone priorchoice disabled.19 relevantcrib/document/quota/topic tests pass +allAPIimportsbundle. Syntheticproof outputs/free-crib-proof. Latestcurrentproductionbranding/story release3c32b5b READY exactSHA; latestcrib/SJTbatchdeployment pending. Otherunfinishedanalytics/legacyphonework remainsunstaged.
+
+---
+
 # 1 Dec — shared brand, scrollable stories, reordered cards, membership rundown
 
 Shared brand-header CSS/JS on tracked root public pages and build metadata injection:Finance career coach tagline10.5phone/11.5desktop, same root link, dynamic loading brand supported. Homepage title updated, duplicate desktop hero pill hidden. Phone header measured390:brand right184 navleft222; loadingexit left293 vsbrandright184. Otherpublicheaders checked phone390 inclabout/howwescore/samplefullcycle/briefing. Desktop homepage hero CTA/card abovefold, grid retained. Header-only page changes selectively staged fromHEAD to preserve unrelated pending work and line endings.
