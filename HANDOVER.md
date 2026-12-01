@@ -1,3 +1,13 @@
+# 1 Dec — homepage trim, production release in progress
+
+Homepage-only batch: removed goldman prompt, every-round swipe and final CTA sections; moved approved pricing testimonial into people section; removed people sessions link; five phone membership ticks including applications and a real practitioner, daily-email tick withheld until scheduled delivery works. Rechecks/Community remain in collapsed details. Updated sample-report label and assessment CTA, removed phone pricing links and £99 single session; desktop three tiers retained from £249. Quiet explore link before footer. Desktop hero-copy span retained exactly per explicit instruction (therefore desktop-only explore-first remains). Removed obsolete round-strip listeners/references to prevent null errors. CSS cache version bumped.
+
+390x844 browser: 3079px document height including footer/safe bottom space, two visible assessment CTAs plus sticky bar, eight hero route chips, Cydney renders inside people, dropdown opens/closes. Five destination links return200; inline JS parses. Unfinished tracking/tool/older UI changes excluded from this homepage release. Deployment READY/SHA/hash verification pending.
+
+Email setup completed separately: Google Gmail activated; hello/support/rao aliases receive; DKIM/SPF configured. Restricted Resend sender key saved securely in Vercel Production+Preview; actual website practice-save mail received. Current email-enabled production deployment dpl_12JA9tmQhAhVmXezHA8cEZn7vP9r at SHA7482a6d. Scheduled members briefing/followups not enabled. Google subscription currently Business Plus trial: user should review plan before billing. Stripe new webhook registration remains pending; old endpoint preserved.
+
+---
+
 # LIVE canonical domain · 7482a6d
 
 Production dpl_5M9fLWrPavaBDH1YUhtnsEqaKtyh READY exact SHA7482a6d62e06b3a9745cc6f831a51b007d4fed36 + all five domain aliases confirmed.23 live asset/redirect/webhook checks passed (17 byte hashes, all four legacy hosts including repaired bare .co.uk, old webhook GET405, new unsignedPOST400). Dynamic tool canonical tags verified200; invalid-email form reaches400 rather than cross-origin403. Manifest docs/verification/domain-01dec/release.json.
