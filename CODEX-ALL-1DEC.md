@@ -264,3 +264,15 @@ Rules:
 Check:
 - James (Barclays + J.P. Morgan, missed EV/EBITDA, Patel & Co CV) sees all three cards on 1 Dec.
 - Sophie (PwC, missed Accruals) sees no firm or concept card, only the CV/route ones that match. Nothing forced.
+
+---
+# AMENDMENT 4 (Rao): the daily briefing EMAIL is for MEMBERS ONLY
+- **Free users:** no briefing emails. They only see today's briefing on the site (story 7 and the result tile). No opt-in for free users.
+- **Members:** one email each weekday, about 08:45 London, sent by a Vercel cron (`api/cron-briefing-email.js`, schedule `45 8 * * 1-5`, Europe/London) after the scheduled task has written `latest.json` (~08:17).
+  - Only send if `latest.json.date` is today and it passes the API validation. Otherwise send nothing that day.
+  - Content per member: `personaliseBriefing(briefing, member)` (greeting, firm, concept and CV cards when matched), then "What this actually means", "The big picture", "For you · {route}", the full 60-second pitch + follow-up, and a "Read on The Desk →" link.
+  - Subject = the strongest personal hook if one matched (e.g. "J.P. Morgan is in today's news"); otherwise the `headline`.
+  - Use `sendBatch()` from `lib/email.mjs` (Resend, 100 per request), with idempotency key `briefing-{date}-{batchNo}` so a retry never double-sends.
+  - Include a "Stop these emails" link (member preference `briefingEmail: false`, on by default) and a `List-Unsubscribe` header.
+  - Members who turn it off still see the briefing on My Desk.
+- Cost note for Rao: Resend Pro ($20/month, 50,000 emails) covers about 2,000 members at 22 emails a month each.
