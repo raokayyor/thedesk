@@ -165,3 +165,16 @@ console.log('strong-CV, route and PDF tests pass');
   assert.ok(!validateWhyFirm(j.answer.replace('small business clients', '42 small business clients'), 'barclays', all['pdf-james'], j.proofLine).ok, 'invented number rejected');
   assert.ok(!validateWhyFirm(j.answer + ' Barclays has a great reputation.', 'barclays', all['pdf-james'], j.proofLine).ok, 'extra sentence + banned phrase rejected');
   console.log('why-firm hard-rule tests pass'); }
+// Briefing personalisation: matches only real overlaps
+{ const { personaliseBriefing } = await import('../lib/briefing-personal.mjs'); const fs4 = await import('node:fs');
+  const B = { date: '2026-12-01', routeAngles: { ib: 'x', big4: 'y' },
+    firmMentions: [{ firm: 'J.P. Morgan', line: 'J.P. Morgan Cazenove advises Vesuvius.' }],
+    concepts: [{ topic: 'EV/EBITDA', keys: ['ev/ebitda', 'ev / ebitda valuation'], line: 'Vesuvius at 8.9x EBITDA.' }],
+    sectors: [{ sector: 'retail', keys: ['retail', 'sales assistant', 'customers'], line: 'Shop prices rising.' }, { sector: 'hospitality', keys: ['hospitality', 'restaurant'], line: 'Food costs.' }] };
+  const pj = fs4.readFileSync(new URL('./fixtures/pdf-james.txt', import.meta.url), 'utf8');
+  const j = personaliseBriefing(B, { firstName: 'James', route: 'ib', firms: ['Barclays', 'J.P. Morgan'], cvText: pj, missedTopics: ['EV / EBITDA valuation', 'Enterprise value vs equity value'] });
+  assert.equal(j.greeting, 'James, your 2 minutes for Tuesday'); assert.ok(j.firm && j.concept && j.cv && j.route, 'James matches all four');
+  assert.ok(/Patel & Co|Next/.test(j.cv.label), 'CV link names his employer');
+  const s = personaliseBriefing(B, { firstName: 'Sophie', route: 'big4', firms: ['PwC'], cvText: CVS.sophie, missedTopics: ['Accruals'] });
+  assert.ok(!s.firm && !s.concept, 'no forced matches for Sophie');
+  console.log('briefing personalisation tests pass', JSON.stringify(j.cv)); }

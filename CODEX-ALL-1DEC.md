@@ -238,3 +238,29 @@ Run James (IB, Barclays + J.P. Morgan) and Sophie (Big Four, PwC) through the li
   - Story 7 / free view order: headline → ticks → In 30 seconds → **The big picture · macro** → **What this actually means** → For you · {route} → locked interview answer.
   - To fit one screen in story 7, cut `summary3` to its 2nd and 3rd bullets (the macro box covers rates).
   - Member page: put the macro box right after the roundup.
+
+---
+# AMENDMENT 3 (Rao): make the briefing PERSONAL
+Use `lib/briefing-personal.mjs` (on `claude/assessment-test`, tested):
+`personaliseBriefing(briefing, { firstName, route, firms, cvText, missedTopics })` → `{ greeting, firm, concept, cv, route, matched[] }`. Each part is null unless it genuinely matches.
+- `firms` = the firms picked in the assessment
+- `cvText` = the saved CV text
+- `missedTopics` = the topic names from the test results ("Where you lost marks")
+
+The briefing file has three new daily fields for this (`firmMentions`, `concepts`, `sectors`); see SCHEMA.md on `daily-briefing`.
+
+**Show it at the top of story 7 and the member page, before the generic boxes, as up to 3 personal cards** (only the ones that matched):
+- **Greeting** replaces the kicker: "James, your 2 minutes for Tuesday".
+- **Firm card** (coral left border): `firm.label` in bold, e.g. "J.P. Morgan, one of your firms, is in today's news", then `firm.line`.
+- **Concept card** (amber left border): `concept.label`, e.g. "You lost a mark on EV / EBITDA valuation. Here it is in a real deal", then `concept.line`. Members get a "Practise this topic →" link into the test bank, filtered to that topic.
+- **CV card** (green left border): `cv.label`, e.g. "Your link: retail, like your work at Patel & Co Accountants", then `cv.line`.
+- "For you · {route}" stays as now (`route`).
+
+Rules:
+- Max 3 personal cards. Priority: firm, then concept, then CV.
+- To fit one screen in story 7, the personal cards push `summary3` out first, then the macro box (macro moves to the member page).
+- On the result tile, the subline becomes the strongest personal hook when one exists: "J.P. Morgan, one of your firms, advised on today's biggest deal →". Otherwise use the headline.
+
+Check:
+- James (Barclays + J.P. Morgan, missed EV/EBITDA, Patel & Co CV) sees all three cards on 1 Dec.
+- Sophie (PwC, missed Accruals) sees no firm or concept card, only the CV/route ones that match. Nothing forced.
