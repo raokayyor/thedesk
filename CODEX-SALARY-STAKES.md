@@ -8,7 +8,7 @@ export const SALARY_RANGES = {
   markets:    { headline: '£49k+', range: '£49k–£71k', role: 'Trading analyst roles in London', source: 'Payscale, early-career trading analyst, London 2026' },
   am:         { headline: '£36k+', range: '£36k–£50k', role: 'Asset and wealth management graduate schemes in London', source: 'Advertised London graduate schemes 2026–27 (St. James’s Place, Rathbones, Schroders/Cazenove)' },
   big4:       { headline: '£35k',  range: '£30k–£36k', role: 'Big Four graduate roles in London', source: 'City AM, London graduate salaries 2026', headlineLabel: 'typical London starting salary' },
-  consulting: { headline: '£50k',  range: '£49.5k–£52k', role: 'Graduate roles at strategy consulting firms', source: 'Whali / PrepLounge, UK graduate salaries 2026 (MBB)', headlineLabel: 'at strategy firms' },
+  consulting: { headline: '£50k',  range: '£49.5k–£52k', role: 'Graduate roles at London strategy consulting firms', source: 'Whali / PrepLounge, UK graduate salaries 2026 (MBB)', headlineLabel: 'at London strategy firms' },
 };
 export const SALARY_CHECKED = '2026-12-01';
 - Route "Not sure yet" / unknown → no salary line anywhere.
@@ -24,7 +24,7 @@ export const SALARY_CHECKED = '2026-12-01';
 - No label ("What's at stake" is NOT used on this screen).
 
 ### 2b. £89 box uses the single headline figure
-- Box left column shows `{headline}` (e.g. "£60k+") with label "starting salary" (or `headlineLabel` if set), not the range. Score-screen line keeps the range.
+- Box left column shows `{headline}` (e.g. "£60k+") with label "starting salary" (or `headlineLabel` if set), not the range. Score-screen line keeps the range. Every figure, role and label is London-only; do not show UK-wide or regional numbers.
 
 ### 3. £89 screen ("Everything we found, fixed for you")
 - Directly under the H1, a box (1px #3a362f, radius 12px, padding 14px 16px), 3 columns `1fr auto 1fr`:
