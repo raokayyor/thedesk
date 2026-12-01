@@ -1,3 +1,9 @@
+# 1 Dec — named news heading
+
+Story7 and final reopening tile now News bespoke to {firstName}, fallback you. Existing briefing content/data unchanged. Previous ATS statements, CV-only verdict, applications expansion and missing competency label included. Cache chain bumped; release syntax checked.
+
+---
+
 # 1 Dec — explicit ATS band statements
 
 ATS card now always shows risk statement beneath readiness band: LOW risks screened out before person reads CV; MEDIUM still risks screened out without improvement; HIGH in good shape, sharpen remaining details. Current existing checks unchanged; HIGH statement prepared for that band, not fabricated rating. Failed evidence remains visible. Previous CV-only verdict/application expand/missing CV evidence changes included. Production verification pending.
