@@ -1,3 +1,9 @@
+# 1 Dec — explicit ATS band statements
+
+ATS card now always shows risk statement beneath readiness band: LOW risks screened out before person reads CV; MEDIUM still risks screened out without improvement; HIGH in good shape, sharpen remaining details. Current existing checks unchanged; HIGH statement prepared for that band, not fabricated rating. Failed evidence remains visible. Previous CV-only verdict/application expand/missing CV evidence changes included. Production verification pending.
+
+---
+
 # 1 Dec — Applications expansion / missing competency label
 
 Added Let’s expand this answer 🔒 at end of application framework blurb, linking to final membership screen. Missing group now Missing · no evidence on your CV; red row copy No evidence on your CV. Cache-busted result import chain. Selectively staged copy changes only, preserving unfinished compact layout. CV-only verdict previous0018da5 remains included.
