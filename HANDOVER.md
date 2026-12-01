@@ -1,3 +1,9 @@
+# LIVE — homepage CTA and interview controls
+
+Production dpl_EHh9EzKCYAJj8PdUuZLuSpXuygqQ READY SHA aab9b552bc788d3d8cb90e070a292522c79285da, all public aliases verified; index/home CSS/free-try JS/trial CSS byte hashes match. Browser actual Amelia ready=1 sample starts guide closed; clicking opens; after question audio ends guide remains closed and Answer now fixed bottom12px (bottom832 on844 viewport). Recording answer replacement code verified by tests/source; physical camera/microphone not exercised. Live homepage Check my CV free label and quote8px gap confirmed. Screenshots outputs/homepage-trim-01dec/check-cv-free-live.jpg and interview-closed-live.jpg. All previous phone quote/desktop grid changes included.
+
+---
+
 # 1 Dec — homepage CTA wording
 
 User requested homepage assessment buttons read Check my CV free. Changed hero/phone/desktop/free tier/member tier labels to Check my CV free →; destinations unchanged. Previous production ea725da9ab5c96b27187fc5b3542c93a8b2ba5fa READY exactSHA/allaliases, five live asset hashes verified. Actual Amelia sample guide closed on entry and opens by click; floating action measured fixed bottom12px,52px high. No physical recording test performed. Screenshot outputs/homepage-trim-01dec/interview-closed-live.jpg. Homepage desktop local1024/1280/1440 no horizontal overflow; phone stylesheet rules below1024 unchanged except earlier approved quote gap.
