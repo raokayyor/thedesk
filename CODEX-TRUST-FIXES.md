@@ -13,6 +13,7 @@ Run all four checks first. All must pass:
 - **Fix:** show "{full name} · {academicsCheck(cvText, { route }).university}". For example, "Chloe Martin · University of Nottingham" and "Ibrahim Yusuf · City, University of London".
 - If `university` is empty, show the name only.
 - Use the same value anywhere else the university appears, including the £89 page header.
+- **One source only.** The "Sept" bug keeps coming back ("University of Leeds Sept is Russell Group…", Aarav). It means a second piece of code is still cutting the university name out of the CV itself. Search the site and API for any university or education parsing and delete it. Every place reads `academicsCheck(...).university`, which now strips every date format (unit test: 4 universities × 13 date tails). If you need just a name cleaned, call `cleanUniName(raw)` from the same file. Never write your own regex.
 
 ## 2. Lines screen: the example must match the count
 - **Now:** Ibrahim sees "1 of your lines would get you marked down" under "Societies & positions", but the example shown is his HSBC line, which is a polish suggestion and not the counted line.

@@ -434,3 +434,16 @@ console.log('strong-CV, route and PDF tests pass');
   if (a.competency !== 'teamwork') throw new Error('"worked in a team… to the committee" is teamwork, not leadership');
   console.log('ok - stacked headings (Aarav)');
 }
+
+// ---------- university name never keeps a date tail ("University of Leeds Sept", recurring; 2 Dec) ----------
+{
+  const { academicsCheck, cleanUniName } = await import('../lib/cv-fault-framework.mjs');
+  const tails = ['Sept 2025 – June 2028', ', Sept 2025 - June 2028', ' Sep. 2025 – Present', '(2025-2028)', 'Autumn 2025 – 2028', '09/2025 – 06/2028', '2025 – 2028', '| Expected 2028', ', September 2025 – present', 'Sept – June', "— Sept '25 – Jun '28", 'Oct 2024', 'Sept'];
+  for (const uni of ['University of Leeds', 'Imperial College London', 'City, University of London', 'Leeds University Business School']) for (const tail of tails) {
+    const t = `Aarav\nEDUCATION\n${uni} ${tail}\nBSc (Hons) Economics\nPredicted First\nEXPERIENCE\nTesco, Assistant, 2023-2025\n• Served customers`;
+    const got = academicsCheck(t).university;
+    if (got !== uni) throw new Error(`university name "${uni} ${tail}" → "${got}"`);
+  }
+  if (cleanUniName('Durham University') !== 'Durham University') throw new Error('plain name unchanged');
+  console.log('ok - university name has no date tail');
+}
