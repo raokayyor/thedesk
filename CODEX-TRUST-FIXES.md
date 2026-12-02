@@ -38,3 +38,10 @@ Rerun Chloe (Big Four) and Ibrahim (IB) through the live site:
 - Ibrahim's lines example is "Member, City Investment Society"
 - no filler text on "Your answer"
 - Chloe's quote cards still show Rao (Chris has no approved wording yet); the loading page shows Rao only
+
+## 5. Stacked headings (Aarav, 2 Dec): engine fix, nothing to build
+- **Bug:** a CV that puts the employer and the job title on separate lines ("PwC Virtual Insight Programme" / "Participant") had "Participant" scored as a CV line. It became the teaser and produced "What did you personally do as PwC Virtual Insight Programme?". The same bug made the competency answer read "I worked as a leeds university trading & investment society".
+- **Fixed in the engine** at the latest commit on `claude/assessment-test`. Deploy the framework from there with all four checks passing. Don't patch it in the UI.
+- **Check after deploy:** rerun `test/stress/s30-aarav-stacked.txt` (Aarav, Big Four):
+  - The lines example is a real bullet ("Completed modules on audit, consulting, and deals…"), never "Participant".
+  - The competency draft starts "At Leeds University Trading & Investment Society (LUTIS), I worked as an equity research analyst."
