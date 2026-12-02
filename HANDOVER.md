@@ -1742,3 +1742,4 @@ Production imports already completed ONCE: accounting77 new+1 merge; eight WSO f
 Research-only knowledge-export branch pushed cb88eb662b08db569f5d6864c6c76a2841e34660 (625 sources,520 YouTube captures indexed; notes only, no raw transcripts).
 Deployment: this batch about to push/deploy; verify READY exact Git SHA, served assets and production fixtures before calling live. Test receipts in ignored outputs/. No secrets or CV receipts committed.
 Deployment build gate initially caught tests/ excluded by .vercelignore; moved the integration gate to included test/ and reran successfully before redeploy.
+GitHub Node22 rejected --test-isolation=none (framework assertions passed); removed unsupported flag. Integration now runs normal node --test, passes locally, and must be verified in GitHub.

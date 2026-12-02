@@ -1,7 +1,8 @@
 import {spawnSync} from 'node:child_process';
-for(const args of [['test/cv-fault-framework.test.mjs'],['test/bank/run-bank.mjs','--ci'],['test/bank/run-heldout.mjs'],['--test','--test-isolation=none','test/free-framework-engine.test.mjs']]){
+for(const args of [['test/cv-fault-framework.test.mjs'],['test/bank/run-bank.mjs','--ci'],['test/bank/run-heldout.mjs'],['--test','test/free-framework-engine.test.mjs']]){
  const r=spawnSync(process.execPath,args,{encoding:'utf8'});process.stdout.write(r.stdout||'');process.stderr.write(r.stderr||'');
  if(r.error||r.status!==0)process.exit(r.status||1);
  if(args[0].includes('run-heldout')&&!/lines \d+\/\d+ \(100%\), competencies \d+\/\d+ \(100%\)/.test(r.stdout))throw Error('Held-out agreement must be 100%');
 }
+
 
