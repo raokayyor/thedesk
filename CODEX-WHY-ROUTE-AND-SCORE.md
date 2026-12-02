@@ -43,7 +43,7 @@ Then the answer, using `buildWhyRoute(cvText, route)` (unchanged API). It now al
   - ③ **Proof from your CV**
   - ④ What you'd bring
 - ③ stays the big, bold block: a "FROM YOUR CV" label and the sentence large, then "Your CV line: {proofLine}" small underneath.
-- Under the answer: "Scored {grade.score}/10 on our 6-point check" and the check list.
+- Under the answer: "Scored {grade.score}/10" and the check list. The score now hinges on the CV proof (a number AND a result = full marks), so a weak line shows e.g. 6/10 with the proof row unticked. That is intended.
 - Then the locked rows: "Why {Firm}? · built from your CV · Members" (as before).
 - "Not sure yet" route: `unavailable`. Show the 4-part structure only, plus the "pick a route" prompt.
 
@@ -65,4 +65,4 @@ Place it straight after "Why {sector}?". Same model: it drills into the SAME CV 
 
 ## 4. No other changes
 
-The new ① and ② lines are already in `lib/why-firm-answer.mjs`; nothing to copy. Run `node test/cv-fault-framework.test.mjs` and `node test/bank/run-bank.mjs --ci`. Both must pass before deploy.
+The new ① and ② lines are already in `lib/why-firm-answer.mjs`; nothing to copy. Run `node test/cv-fault-framework.test.mjs`, `node test/bank/run-bank.mjs --ci` and `node test/stress/run-stress.mjs --ci`. Both must pass before deploy.
