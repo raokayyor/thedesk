@@ -3,7 +3,7 @@ import {routeStoryMarkup,routeAnswerMarkup,cvQuestionMarkup} from './route-answe
 import {salaryStakesMarkup} from './salary-stakes.js?v=20261201-london';
 import {linesStoryMarkup} from './lines-story.js?v=20261202-framework';
 import {loadDeadlineStory,deadlinesMarkup} from './deadlines-story.js?v=20261201-confirmed';
-import {interviewStoryMarkup,mountInterviewStory} from './interview-story.js?v=20261201-cv-source';
+import {interviewStoryMarkup,mountInterviewStory} from './interview-story.js?v=20261202-ad';
 import {PRACTITIONERS,FIRM_LOGOS} from './data/home-practitioners.mjs';
 import {TESTIMONIALS} from './data/testimonials.mjs';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -42,7 +42,7 @@ export function journeyMarkup(e,id){
  const card1=linesStoryMarkup(e);
 
  const app=routeStoryMarkup(e); const cvCard=cvQuestionMarkup(e.cvQuestion,e.unlocked===true); const storyNames=['Lines','Your answer',...(cvCard?['CV question']:[]),'Competencies','ATS','Interview','Tests'];
- const interview=interviewStoryMarkup({...e,storyCount:6,storyPosition:4});
+ const interview=interviewStoryMarkup({...e,assessmentId:id,storyCount:6,storyPosition:4});
  const c=e.competencies;
  const competency=competencyStoryMarkup(e.competencyStory),atsCard=atsStoryMarkup(e.atsStory);
  const testStatus=n=>['No correct answers','Not there yet','Below the line','Borderline','Nearly there','Strong'][n]||'Not taken';
@@ -98,6 +98,7 @@ export async function renderFreeJourney(data,id){
  next.onclick=e=>{e.preventDefault();advance();};root.querySelector('[data-back]').onclick=()=>active>0?go(active-1):close();root.querySelector('.final-story-back').onclick=()=>go(cards.length-1);
  document.addEventListener('keydown',e=>{if(!document.body.classList.contains('stories-open')||e.target.closest('textarea,input,[contenteditable=true]'))return;if(e.key==='Escape'){e.preventDefault();close();}else if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();if(document.body.classList.contains('story-final')){if(e.key==='ArrowLeft')go(cards.length-1);}else if(e.key==='ArrowRight')advance();else go(Math.max(0,positionIndex()-1));}});
  root.querySelector('[data-membership]').onclick=()=>event('unlock_clicked','fix_all');
+ root.querySelectorAll('[data-interview-coach]').forEach(link=>link.onclick=()=>event('journey_interview_coach_clicked',link.dataset.format||'mixed'));
  root.querySelectorAll('[data-locked-firm]').forEach(link=>link.onclick=e=>{e.preventDefault();finish();});
  const draft=root.querySelector('[data-firm-answer]');let drafting=false;
  const rewrite=async own=>{if(!draft||drafting)return;drafting=true;const status=root.querySelector('.answer-status'),buttons=[...root.querySelectorAll('[data-rewrite],[data-build]')];buttons.forEach(b=>b.disabled=true);status.textContent='Writing your answer and reviewing it against the rubric…';try{const response=await fetch('/api/why-firm-rewrite',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({assessmentId:id,firm:data.entry.application.firm,answer:own}),signal:AbortSignal.timeout(225000)}),body=await response.json();if(!response.ok)throw Error(body.error||'Your answer could not be built. Try again.');if(body.unavailable){root.querySelector('[data-why-input]').hidden=true;root.querySelector('[data-why-result]').hidden=true;root.querySelector('[data-why-structure]').innerHTML=structure(data.entry.application.firm);root.querySelector('[data-why-structure]').hidden=false;status.textContent=body.error||'Your answer needs more evidence. You can continue to the next story.';return;}if(!body.draft?.grade)throw Error('Your answer could not be validated.');draft.innerHTML=structuredAnswerMarkup(body.draft,body.originalGrade);root.querySelector('.old-answer').textContent=own;root.querySelector('[data-before]').hidden=!own;root.querySelector('[data-own-grade]').textContent=body.originalGrade?body.originalGrade.score+'/10':'';root.querySelector('[data-new-grade]').textContent='';root.querySelector('[data-why-result]').hidden=false;root.querySelector('[data-why-input]').hidden=true;root.querySelector('[data-compare]').hidden=false;root.querySelector('[data-why-structure]').hidden=true;document.activeElement?.blur();status.textContent='';}catch(error){status.textContent=error.name==='TimeoutError'?'Please try again. Your check is saved.':error.message;root.querySelector('[data-why-input]').hidden=false;}finally{drafting=false;buttons.forEach(b=>b.disabled=false);}};
