@@ -1,8 +1,6 @@
 # Accounting interview bank: for practitioner sign-off
 
-34 questions written by The Desk (not copied from any site). Each needs a practitioner OK before students see it. Chris is ideal for the audit ones.
-
-For each: is the **answer** right and how you'd want it said? Edit freely.
+39 questions written by The Desk. Each needs a practitioner OK before students see it.
 
 ## Three statements
 
@@ -258,4 +256,47 @@ For each: is the **answer** right and how you'd want it said? Edit freely.
 **Answer:** Growth, how much of the profit turns into cash, how much capital it needs to grow, how predictable the earnings are, and the risk (debt, customer concentration). Value comes from future cash flows, not this year's profit.  
 **What they're testing:** Moving from accounting to valuation thinking.  
 **Common mistake:** Saying they should be worth the same.  
+☐ Approve  ☐ Edit: ________
+
+## Three statements
+
+**acc-35 · stretch · IB, Big Four, AM, Markets**  
+**Q:** If you could see two of the three statements, which two and why?  
+**Answer:** The income statement and the balance sheet, because you can rebuild most of the cash flow statement from them: net income and non-cash items from the income statement, and working capital, capital spending, debt and equity movements from the change between two balance sheets. You can't rebuild the balance sheet from the other two.  
+**What they're testing:** Whether you understand how the statements depend on each other.  
+**Common mistake:** Picking the cash flow statement again without thinking about what can be rebuilt.  
+☐ Approve  ☐ Edit: ________
+
+## Balance sheet
+
+**acc-36 · core · IB, Big Four, AM, Markets**  
+**Q:** What is the difference between enterprise value and equity value?  
+**Answer:** Equity value is what the shares are worth. Enterprise value is the value of the whole business to all its funders: equity value plus net debt (debt minus cash), plus things like preferred shares and minority interests. A takeover buyer effectively pays enterprise value because it takes on the debt.  
+**What they're testing:** A bridge from accounting into valuation.  
+**Common mistake:** Forgetting to subtract cash, or mixing up which one includes debt.  
+☐ Approve  ☐ Edit: ________
+
+**acc-37 · stretch · IB, Big Four, AM, Markets**  
+**Q:** Can a company have negative shareholders' equity? How?  
+**Answer:** Yes. Years of losses can wipe out equity, and so can large dividends or share buybacks funded by debt. It doesn't always mean distress: some well-known, profitable companies have negative equity because they've bought back so many shares. You check cash flow and debt service before judging.  
+**What they're testing:** Nuance: the same number can mean very different things.  
+**Common mistake:** Saying it always means the company is bust.  
+☐ Approve  ☐ Edit: ________
+
+## Working capital
+
+**acc-38 · core · Big Four, IB, AM**  
+**Q:** What is the difference between trade payables and accruals?  
+**Answer:** Both are amounts owed. Trade payables are for goods or services you've been invoiced for, e.g. stock from a supplier. Accruals are costs you've incurred but haven't been invoiced for yet, e.g. a month's electricity or staff bonuses earned but not paid. Both sit in current liabilities and in working capital.  
+**What they're testing:** Precision with basic terms.  
+**Common mistake:** Saying they are the same thing.  
+☐ Approve  ☐ Edit: ________
+
+## Ratios and analysis
+
+**acc-39 · stretch · IB, Big Four, AM, Markets**  
+**Q:** Project A has a higher IRR but a lower NPV than project B. Which do you choose?  
+**Answer:** Usually B, the higher NPV, if the projects are mutually exclusive and you can fund either, because NPV measures how much value is created in pounds. IRR can favour small or short projects with high percentage returns. The exception is when capital is tightly limited and you need the best return per pound.  
+**What they're testing:** Whether you know why NPV and IRR can disagree.  
+**Common mistake:** Picking the higher IRR automatically.  
 ☐ Approve  ☐ Edit: ________

@@ -493,5 +493,79 @@
    "AM",
    "Markets"
   ]
+ },
+ {
+  "id": "acc-35",
+  "topic": "Three statements",
+  "level": "stretch",
+  "question": "If you could see two of the three statements, which two and why?",
+  "answer": "The income statement and the balance sheet, because you can rebuild most of the cash flow statement from them: net income and non-cash items from the income statement, and working capital, capital spending, debt and equity movements from the change between two balance sheets. You can't rebuild the balance sheet from the other two.",
+  "testing": "Whether you understand how the statements depend on each other.",
+  "commonMistake": "Picking the cash flow statement again without thinking about what can be rebuilt.",
+  "divisions": [
+   "IB",
+   "Big Four",
+   "AM",
+   "Markets"
+  ]
+ },
+ {
+  "id": "acc-36",
+  "topic": "Balance sheet",
+  "level": "core",
+  "question": "What is the difference between enterprise value and equity value?",
+  "answer": "Equity value is what the shares are worth. Enterprise value is the value of the whole business to all its funders: equity value plus net debt (debt minus cash), plus things like preferred shares and minority interests. A takeover buyer effectively pays enterprise value because it takes on the debt.",
+  "testing": "A bridge from accounting into valuation.",
+  "commonMistake": "Forgetting to subtract cash, or mixing up which one includes debt.",
+  "divisions": [
+   "IB",
+   "Big Four",
+   "AM",
+   "Markets"
+  ]
+ },
+ {
+  "id": "acc-37",
+  "topic": "Balance sheet",
+  "level": "stretch",
+  "question": "Can a company have negative shareholders' equity? How?",
+  "answer": "Yes. Years of losses can wipe out equity, and so can large dividends or share buybacks funded by debt. It doesn't always mean distress: some well-known, profitable companies have negative equity because they've bought back so many shares. You check cash flow and debt service before judging.",
+  "testing": "Nuance: the same number can mean very different things.",
+  "commonMistake": "Saying it always means the company is bust.",
+  "divisions": [
+   "IB",
+   "Big Four",
+   "AM",
+   "Markets"
+  ]
+ },
+ {
+  "id": "acc-38",
+  "topic": "Working capital",
+  "level": "core",
+  "question": "What is the difference between trade payables and accruals?",
+  "answer": "Both are amounts owed. Trade payables are for goods or services you've been invoiced for, e.g. stock from a supplier. Accruals are costs you've incurred but haven't been invoiced for yet, e.g. a month's electricity or staff bonuses earned but not paid. Both sit in current liabilities and in working capital.",
+  "testing": "Precision with basic terms.",
+  "commonMistake": "Saying they are the same thing.",
+  "divisions": [
+   "Big Four",
+   "IB",
+   "AM"
+  ]
+ },
+ {
+  "id": "acc-39",
+  "topic": "Ratios and analysis",
+  "level": "stretch",
+  "question": "Project A has a higher IRR but a lower NPV than project B. Which do you choose?",
+  "answer": "Usually B, the higher NPV, if the projects are mutually exclusive and you can fund either, because NPV measures how much value is created in pounds. IRR can favour small or short projects with high percentage returns. The exception is when capital is tightly limited and you need the best return per pound.",
+  "testing": "Whether you know why NPV and IRR can disagree.",
+  "commonMistake": "Picking the higher IRR automatically.",
+  "divisions": [
+   "IB",
+   "Big Four",
+   "AM",
+   "Markets"
+  ]
  }
 ]
