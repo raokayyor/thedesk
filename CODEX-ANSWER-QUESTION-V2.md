@@ -4,6 +4,7 @@ Pull `claude/assessment-test` (latest). Match the mockup exactly: `design/answer
 - `node test/cv-fault-framework.test.mjs`
 - `node test/bank/run-bank.mjs --ci`
 - `node test/stress/run-stress.mjs --ci`
+- `node test/bank/run-heldout.mjs --ci` (must be 100%)
 
 
 ## 0. ONE visual rule for the whole free result (do this first)
