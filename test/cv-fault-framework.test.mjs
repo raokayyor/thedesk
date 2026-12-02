@@ -194,8 +194,8 @@ console.log('strong-CV, route and PDF tests pass');
   const st = (r, id) => r.rows.find(x => x.id === id).status;
   const priya = read('cv-priya-markets.txt'), tom = read('cv-tom-consulting.txt');
   const cp = cc(priya), ct = cc(tom);
-  assert.equal(st(cp, 'leadership'), 'shown', 'Priya: Head of Research + runs a competition = leadership');
-  assert.equal(st(cp, 'commercial'), 'shown', 'Priya: weekly market updates = commercial');
+  assert.equal(st(cp, 'leadership'), 'weak', 'Priya: Head of Research + runs a competition, no number or result = hinted, not proven (Rao: mark hard)');
+  assert.equal(st(cp, 'commercial'), 'weak', 'Priya: weekly market updates, no number or result = hinted');
   assert.equal(st(cp, 'communication'), 'shown', 'Priya: tutoring = communication');
   assert.equal(st(ct, 'leadership'), 'shown', 'Tom: captain / assistant manager = leadership');
   assert.equal(st(ct, 'commercial'), 'shown', 'Tom: cut waste by 15% = commercial');
@@ -320,7 +320,7 @@ console.log('strong-CV, route and PDF tests pass');
   for (let i = 0; i < 150; i++) { const t = render(makeCv(900000 + i * 7919)); const s = competencyStory(t), c = competencyCheck(t);
     if (s.rows.length !== 6 || s.rows.some(r => !r.line || /undefined|null/.test(r.line))) throw new Error('story row empty');
     if (s.counts.green !== c.shown) throw new Error('story disagrees with competencyCheck');
-    for (const r of s.rows) if (r.evidence && !t.includes(r.evidence.replace(/…$/, '').replace(/^Interests: /, '').split(' · ')[0])) throw new Error('evidence not from CV: ' + r.evidence);
+    for (const r of s.rows) { const src = r.source || r.evidence; if (src && !t.includes(src.replace(/…$/, '').replace(/^Interests: /, '').split(' · ')[0])) throw new Error('evidence not from CV: ' + src); }
     if (JSON.stringify(competencyStory(t)) !== JSON.stringify(s)) throw new Error('not deterministic'); }
   console.log('ok - competency story (150 CVs)');
 }

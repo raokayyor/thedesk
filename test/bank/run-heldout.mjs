@@ -10,3 +10,4 @@ for (const h of HELDOUT) {
   for (const c of ['leadership', 'teamwork', 'communication', 'commercial', 'analytical', 'drive']) { const want = h.comp.includes(c), got = shown.has(c); ct++; if (want === got) ca++; else out.push(`- COMP ${c}: want ${want ? 'shown' : 'not shown'}, got ${got ? 'shown (' + comp.rows.find(r => r.id === c).evidence + ')' : 'not shown'}`); }
 }
 console.log(`HELD-OUT: lines ${la}/${lt} (${(100 * la / lt).toFixed(0)}%), competencies ${ca}/${ct} (${(100 * ca / ct).toFixed(0)}%)\n` + out.join('\n'));
+if (process.argv.includes('--ci') && (la !== lt || ca !== ct)) process.exit(1);   // held-out must be 100% to deploy

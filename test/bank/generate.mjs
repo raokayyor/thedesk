@@ -1,5 +1,6 @@
 // The Desk · CV test bank generator. Deterministic (seeded): same seed → same CVs.
 // Each CV comes with labels derived from snippets.mjs (the "right answers").
+import { PROOF_RX } from '../../lib/cv-fault-framework.mjs';
 import { BULLETS, POSITIONS, JOBS, SKILLS, EDU, MODULES, INTERESTS } from './snippets.mjs';
 
 export function rng(seed) { let s = seed >>> 0 || 1; return () => (s = (s * 1664525 + 1013904223) >>> 0) / 4294967296; }
@@ -36,7 +37,9 @@ export function makeCv(seed, { quality, route } = {}) {
 export function labelsFor(cv) {
   const lines = [...cv.experience, ...cv.positions].flatMap(x => x.bullets.map(b => ({ text: b.t, tier: b.tier })));
   const comp = new Set();
-  for (const x of [...cv.experience, ...cv.positions]) { x.bullets.forEach(b => b.comp.forEach(c => comp.add(c))); if (LEAD_TITLE.test(x.role)) comp.add('leadership'); if (/\b(self-employed|freelance|founder)\b/i.test(x.role)) comp.add('drive'); (x.comp || []).forEach(c => comp.add(c)); }
+  // A competency is PROVEN only by a bullet with a number or a result (same bar as the framework). Titles alone don't count.
+  // ...or by any bullet under the same role, if another bullet in that role carries the proof (same rule as the framework).
+  for (const x of [...cv.experience, ...cv.positions]) { const roleProof = x.bullets.some(b => PROOF_RX.test(b.t) && !/^(shadowed|observed|attended)/i.test(b.t)); x.bullets.forEach(b => { if (PROOF_RX.test(b.t) || roleProof) b.comp.forEach(c => comp.add(c)); }); }
   return { lines, comp: [...comp].sort(), hurting: lines.filter(l => l.tier === 'hurting').length, sharpen: lines.filter(l => l.tier === 'sharpen').length };
 }
 

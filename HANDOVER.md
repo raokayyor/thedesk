@@ -1823,3 +1823,10 @@ LIVEverified621a8b8364aa8465ff09637a2641249ada98e139 READYdpl_F3upS3ELghATau6oJn
 2Dec Interviewbulletannotation: Questions and model answers built from your own CV. Copyonly,existingguide/modelanswercapabilitypreviouslyaudited;cacheversionrefreshed.Full17integration/frameworkgatepasses. Productionpending.
 2Dec finalscreenphotooverride: EverythingwefoundtopTeamphotoandPeoplebehindpreparationinsideextrasnowalwaysKayyorRaoownphoto,matchingRaobyline;nopractitionerrotationonfinalscreen.Otherroutepractitionerlogicunchanged.Full17integration/frameworkgatepass. PriorInterviewmodelanswerscopyLIVE5a1e33dREADYdpl_H9Mi8PeoJVK4bH3r8nWPpXPWz2b6/exactassets.
 LIVEfinalphoto:d313e3e00b9a08b465b3ee7635a19a78abbd0188 READYdpl_Arasuz6s4wCGTfZppnYmXQk3pys8;publicwwwprimaryresultjourneyexactmatchesfinalphotooverride. Interviewbulletmodelanswerscopyincluded. Full17integration/frameworkgatepassed. FinalscreenonlyRaophotos/bothbylinesRao;otherpractitionerselectionunchanged.
+
+2 Dec pending screening annotations: label now 2 · YOUR ONLINE TESTS; missing-keyword sentence ends are missing from your CV. UI-only; no scoring changes. Included with pending competencies-v4 batch; not deployed while stricter framework gate is unresolved.
+2 Dec additional screening annotation: heading Your AI screening (UI only), pending batch.
+2 Dec Home truths annotations: hide four requested questions (interests trigger questions, strong CV/interview pass, different first role trapping, rolling programme closing early). UI filter only, framework judgements untouched; 16 remain. Pending deployment.
+2 Dec Home truths order annotation: university question first; stable order retained for all remaining questions. Pending batch.
+2 Dec Home truths intro annotation: Kayyor Rao existing approved photo, 40px circular, alongside subtitle. Pending batch.
+2 Dec release: exact upstream strict competency patch through a6f2f7f; all four commands pass, heldout21/21 lines30/30 competencies,17 integration tests pass. Competencies v4 examples+title, all screening annotations,16 Home truths (university first, Rao intro photo). Previous Interview/answer user overrides preserved.
