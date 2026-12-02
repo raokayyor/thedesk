@@ -1,4 +1,4 @@
-import {renderFreeJourney} from './result-journey.js?v=20261202-membership-briefing-v17';
+import {renderFreeJourney} from './result-journey.js?v=20261202-trust-home8-v18';
 import {renderAssessmentEntry} from './result-entry.js?v=20261130-cache-cv-first';
 import {reallyAskingCard} from './why-firm-sheet.js';
 import {reallyAskingFor} from './data/question-coaching.mjs';

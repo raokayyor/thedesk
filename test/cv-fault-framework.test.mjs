@@ -380,3 +380,12 @@ console.log('strong-CV, route and PDF tests pass');
   const lp = loadingPeople('abc'); if (lp.length !== 3 || new Set(lp.map(p => p.key)).size !== 3) throw new Error('loading: 3 different people');
   console.log('ok - practitioners by route');
 }
+
+// ---------- the example line on the lines screen is always a counted line ----------
+{
+  const { runFramework } = await import('../lib/cv-fault-framework.mjs');
+  const { makeCv, render } = await import('./bank/generate.mjs');
+  for (let i = 0; i < 200; i++) { const cv = makeCv(110000 + i * 7919); const f = runFramework(render(cv), { route: cv.route });
+    if (f.markedCount > 0) { const all = f._all.find(x => x.text === f.teaserLine.text); if (all && all.polish) throw new Error('teaser is a polish line while counted lines exist: ' + f.teaserLine.text); } }
+  console.log('ok - teaser is a counted line');
+}
