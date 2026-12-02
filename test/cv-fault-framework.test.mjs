@@ -415,3 +415,22 @@ console.log('strong-CV, route and PDF tests pass');
   if (built < texts.length * 0.9) throw new Error(`only ${built}/${texts.length} CVs got a competency answer`);
   console.log('ok - competency answer', built + '/' + texts.length);
 }
+
+// ---------- stacked headings: employer and title on their own lines are never scored (Aarav, 2 Dec) ----------
+{
+  const fs = await import('fs');
+  const { runFramework, parseCv, roleLabel } = await import('../lib/cv-fault-framework.mjs');
+  const { buildCompetencyAnswer } = await import('../lib/competency-answer.mjs');
+  const t = fs.readFileSync(new URL('./stress/s30-aarav-stacked.txt', import.meta.url), 'utf8');
+  const r = runFramework(t, { route: 'big4' });
+  const scored = r._all.map(f => f.text);
+  for (const bad of ['Participant', 'PwC Virtual Insight Programme', 'Leeds University Trading & Investment Society (LUTIS)', 'Equity Research Analyst'])
+    if (scored.includes(bad)) throw new Error('heading scored as a CV line: ' + bad);
+  if (r.teaserLine.text === 'Participant') throw new Error('teaser must be a real bullet');
+  const roles = [...new Set(parseCv(t).lines.filter(l => l.role).map(l => roleLabel(l.role)))];
+  if (!roles.includes('Equity Research Analyst · Leeds University Trading & Investment Society (LUTIS)') || !roles.includes('Participant · PwC Virtual Insight Programme')) throw new Error('stacked roles: ' + roles.join(' / '));
+  const a = buildCompetencyAnswer(t, 'big4');
+  if (!/worked as an equity research analyst\./i.test(a.answer) || /as a leeds/i.test(a.answer)) throw new Error('scene wrong: ' + a.answer);
+  if (a.competency !== 'teamwork') throw new Error('"worked in a team… to the committee" is teamwork, not leadership');
+  console.log('ok - stacked headings (Aarav)');
+}
