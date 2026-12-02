@@ -12,7 +12,13 @@ Data: `buildCompetencyAnswer(cvText, route)` from `lib/competency-answer.mjs`. I
   - The answer as one paragraph in serif: `parts.scene`, `parts.action`, `parts.gap`, `parts.means`, `parts.close`, in that order, skipping any that are null.
     - Highlight `parts.action` (their own line) in yellow.
     - If `parts.gap` is present, show it in an **amber box inside the paragraph**, e.g. "[Add what changed because of you.]". It shows exactly what their story is missing.
-  - `note` underneath, small.
+  - Under the answer, small: "Built from your line: {proofLine}", with proofLine highlighted.
+  - **Status pill (amber, always a draft):** "Draft · not interview-ready", or "Draft · 1 gap to fill" when `parts.gap` is present. Never say "ready to use". The answer is deliberately thin.
+  - Right of the pill: "5 more to build".
+  - **Dark locked strip at the bottom of the card:** "🔒 Members: we expand this into a full answer you can defend, with the detail, the result and the follow-ups they'll ask."
+    - Only ship this line if members really get it. If they don't, tell me and we'll change the wording.
+  - The row for that competency keeps its colour, and its tag reads "Draft above".
+  - Don't show `note`; the pill replaces it.
 - **If `unavailable`:** hide the card.
 
 ## Two small fixes on the same page
@@ -21,6 +27,6 @@ Data: `buildCompetencyAnswer(cvText, route)` from `lib/competency-answer.mjs`. I
 
 ## Check after deploy
 Rerun these through the live site:
-- **Ibrahim (IB):** a complete communication answer built from his HSBC fraud-cheque line.
+- **Ibrahim (IB):** a communication draft (no gap), pill "Draft · not interview-ready", built from his HSBC fraud-cheque line.
 - **Chloe (Big Four):** an analytical answer from her PwC expense-claims line, with "[Add what changed because of you.]" in amber.
 - **Jack (Tesco):** an answer with the full "[Add the result…]" gap.
