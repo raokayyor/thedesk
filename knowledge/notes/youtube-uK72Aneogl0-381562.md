@@ -1,0 +1,25 @@
+# Mastering Investment Banking (IBD) Jargon for Interviews
+
+- URL: https://www.youtube.com/watch?v=uK72Aneogl0
+- Type: YouTube
+- Original access/capture/review date: 2026-11-05
+- Export audit: 2026-12-02
+- Status: Captured transcript; local topic scan; not practitioner-approved
+- Covers: Technical accounting; Valuation; Behavioural evidence
+
+## Notes
+
+- Creator/channel: Market Maker Podcast. English caption record: 32983 characters.
+- Local caption recovered; SHA-256 b4d8a9cdcaa1f8ee0ffc9fc544b22519eb772821075f6268a670401a5fc69425. Full text intentionally excluded.
+- Topic-level note: Accounting relationships and explaining financial concepts.
+- Topic-level note: Valuation methods, assumptions and their interpretation.
+- Topic-level note: Competency examples, personal responsibility and how an outcome is explained.
+- Archive topic notes are automated local-caption scans, not a fresh editorial endorsement or a complete argument-by-argument review. Do not treat video titles, guarantees or anecdotal employer claims as established fact.
+
+## Current code use
+
+- lib/source-guidance.mjs: captured transcript may be selected as private AI prompt context in interview draft/feedback and application help.
+
+## Wording and review caution
+
+These notes contain no full transcript or copied page. Source titles and URLs are provenance. Topic scans are not approved advice; raw-source runtime retrieval is distinct from the practitioner-approved point bank. See USAGE.md for student-visible wording risks.

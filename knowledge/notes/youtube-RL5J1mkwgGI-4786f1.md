@@ -1,0 +1,23 @@
+# What I Learnt From Working at Goldman Sachs in London (IMPORTANT Advice for Students & Graduates)
+
+- URL: https://www.youtube.com/watch?v=RL5J1mkwgGI
+- Type: YouTube
+- Original access/capture/review date: 2026-11-05
+- Export audit: 2026-12-02
+- Status: Captured transcript; local topic scan; not practitioner-approved
+- Covers: Career context
+
+## Notes
+
+- Creator/channel: AfzalHussein. English caption record: 7573 characters.
+- Local caption recovered; SHA-256 498a43a12860b65e230be58dda04193f6ac95c4f70b095180358b7368f9eb240. Full text intentionally excluded.
+- Topic-level note: Career experiences, pay or lifestyle commentary; not a hiring rubric or a salary guarantee.
+- Archive topic notes are automated local-caption scans, not a fresh editorial endorsement or a complete argument-by-argument review. Do not treat video titles, guarantees or anecdotal employer claims as established fact.
+
+## Current code use
+
+- lib/source-guidance.mjs: captured transcript may be selected as private AI prompt context in interview draft/feedback and application help.
+
+## Wording and review caution
+
+These notes contain no full transcript or copied page. Source titles and URLs are provenance. Topic scans are not approved advice; raw-source runtime retrieval is distinct from the practitioner-approved point bank. See USAGE.md for student-visible wording risks.

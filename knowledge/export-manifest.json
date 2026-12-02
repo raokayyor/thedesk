@@ -1,0 +1,3762 @@
+{
+  "codeCommit": "d554033d0c11098aedfa2fa81edaeec8dce87e84",
+  "exportedAt": "2026-12-02",
+  "sourceRecords": 625,
+  "productionTranscriptRecords": 520,
+  "localCaptionsRecovered": 520,
+  "localCaptionsMissing": 0,
+  "pendingExtractedPoints": 25,
+  "rawTranscriptsExported": 0,
+  "sourceFiles": [
+    {
+      "title": "Accenture — official firm reference",
+      "url": "https://www.accenture.com/en",
+      "type": "website",
+      "notes": "notes/accenture-official-firm-reference-deec0d.md"
+    },
+    {
+      "title": "Accounting interview guide",
+      "url": "https://www.wallstreetoasis.com/resources/interviews/accounting-interview-questions",
+      "type": "website",
+      "notes": "notes/accounting-interview-guide-3e152c.md"
+    },
+    {
+      "title": "Advertised London graduate schemes 2026–27 (St. James’s Place, Rathbones, Schroders/Cazenove)",
+      "url": "https://www.grb.uk.com/graduate-jobs/rathbones-group-graduate-wealth-manager-programme-london-37926/",
+      "type": "website",
+      "notes": "notes/advertised-london-graduate-schemes-2026-27-st-james-s-place-rathbones-schroders-cazen-038222.md"
+    },
+    {
+      "title": "Altria / Imperial Brands — announcement",
+      "url": "https://www.imperialbrandsplc.com/news/key-announcements/2026/response-to-possible-offer-for-imperial-brands",
+      "type": "website",
+      "notes": "notes/altria-imperial-brands-announcement-eb5327.md"
+    },
+    {
+      "title": "Altria / Imperial Brands — status",
+      "url": "https://investor.altria.com/press-releases/news-details/2026/Altria-Response-to-Media-Speculation-on-Possible-Offer-for-Imperial-Brands-plc/default.aspx",
+      "type": "website",
+      "notes": "notes/altria-imperial-brands-status-abb1fc.md"
+    },
+    {
+      "title": "ambs-2022 — assessment-centre research",
+      "url": "https://www.alliancembs.manchester.ac.uk/blogs/my-experience-of-assessment-centres/",
+      "type": "website",
+      "notes": "notes/ambs-2022-assessment-centre-research-ba1f33.md"
+    },
+    {
+      "title": "Asset management interview guide",
+      "url": "https://www.wallstreetoasis.com/resources/interviews/asset-management-interview-questions",
+      "type": "website",
+      "notes": "notes/asset-management-interview-guide-1f7d61.md"
+    },
+    {
+      "title": "Bain — official firm reference",
+      "url": "https://www.bain.com/",
+      "type": "website",
+      "notes": "notes/bain-official-firm-reference-3772f6.md"
+    },
+    {
+      "title": "Bank of America — official firm reference",
+      "url": "https://business.bofa.com/",
+      "type": "website",
+      "notes": "notes/bank-of-america-official-firm-reference-959987.md"
+    },
+    {
+      "title": "Bank of America / Merrill — firm pack",
+      "url": "https://careers.bankofamerica.com/en-us/students/application-process",
+      "type": "website",
+      "notes": "notes/bank-of-america-merrill-firm-pack-f897f4.md"
+    },
+    {
+      "title": "Barclays — firm pack",
+      "url": "https://search.jobs.barclays/graduates",
+      "type": "website",
+      "notes": "notes/barclays-firm-pack-70ee4d.md"
+    },
+    {
+      "title": "Barclays — official firm reference",
+      "url": "https://home.barclays/who-we-are/our-businesses/",
+      "type": "website",
+      "notes": "notes/barclays-official-firm-reference-b21917.md"
+    },
+    {
+      "title": "Barclays corporate banking role",
+      "url": "https://barclays.wd3.myworkdayjobs.com/en-US/Private/job/International-Corporate-Banking-Graduate-Programme-2027-London_JR-0000124235",
+      "type": "website",
+      "notes": "notes/barclays-corporate-banking-role-17e55d.md"
+    },
+    {
+      "title": "BCG — official firm reference",
+      "url": "https://www.bcg.com/",
+      "type": "website",
+      "notes": "notes/bcg-official-firm-reference-04017e.md"
+    },
+    {
+      "title": "Behavioural interview preparation",
+      "url": "https://www.wallstreetoasis.com/resources/interviews/behavioral-interview-questions",
+      "type": "website",
+      "notes": "notes/behavioural-interview-preparation-655993.md"
+    },
+    {
+      "title": "BlackRock — firm pack",
+      "url": "https://www.blackrock.com",
+      "type": "website",
+      "notes": "notes/blackrock-firm-pack-1bd6a8.md"
+    },
+    {
+      "title": "BlackRock — official firm reference",
+      "url": "https://www.blackrock.com/corporate/about-us",
+      "type": "website",
+      "notes": "notes/blackrock-official-firm-reference-dde9b1.md"
+    },
+    {
+      "title": "BNP Paribas — official firm reference",
+      "url": "https://cib.bnpparibas/",
+      "type": "website",
+      "notes": "notes/bnp-paribas-official-firm-reference-6ee683.md"
+    },
+    {
+      "title": "Canary Wharfian IB salary guide, May 2026",
+      "url": "https://www.canarywharfian.co.uk/investment-banking/634/investment-banking-salary-guide-2026-londoneurope",
+      "type": "website",
+      "notes": "notes/canary-wharfian-ib-salary-guide-may-2026-72f449.md"
+    },
+    {
+      "title": "Capital Group — official firm reference",
+      "url": "https://www.capitalgroup.com/",
+      "type": "website",
+      "notes": "notes/capital-group-official-firm-reference-2a0511.md"
+    },
+    {
+      "title": "Centerview Partners — official firm reference",
+      "url": "https://www.centerviewpartners.com/",
+      "type": "website",
+      "notes": "notes/centerview-partners-official-firm-reference-bd5b1d.md"
+    },
+    {
+      "title": "Citi — firm pack",
+      "url": "https://jobs.citi.com",
+      "type": "website",
+      "notes": "notes/citi-firm-pack-ca41ee.md"
+    },
+    {
+      "title": "Citi — official firm reference",
+      "url": "https://www.citigroup.com/citi/about/",
+      "type": "website",
+      "notes": "notes/citi-official-firm-reference-839294.md"
+    },
+    {
+      "title": "City AM, London graduate salaries 2026",
+      "url": "https://www.cityam.com/grant-thornton-takes-on-big-four-giants-with-new-40k-salary-for-london-grads/",
+      "type": "website",
+      "notes": "notes/city-am-london-graduate-salaries-2026-e64cb4.md"
+    },
+    {
+      "title": "Consulting case interview guide",
+      "url": "https://www.wallstreetoasis.com/resources/interviews/consulting-case-interview-questions",
+      "type": "website",
+      "notes": "notes/consulting-case-interview-guide-becaeb.md"
+    },
+    {
+      "title": "Deloitte — firm pack",
+      "url": "https://www.deloitte.com/uk/en/careers.html",
+      "type": "website",
+      "notes": "notes/deloitte-firm-pack-d60920.md"
+    },
+    {
+      "title": "Deloitte — official firm reference",
+      "url": "https://www.deloitte.com/",
+      "type": "website",
+      "notes": "notes/deloitte-official-firm-reference-578afe.md"
+    },
+    {
+      "title": "Deutsche Bank — firm pack",
+      "url": "https://careers.db.com/explore-the-bank/business-overview/investment-bank",
+      "type": "website",
+      "notes": "notes/deutsche-bank-firm-pack-368144.md"
+    },
+    {
+      "title": "Deutsche Bank — official firm reference",
+      "url": "https://www.db.com/what-we-do/",
+      "type": "website",
+      "notes": "notes/deutsche-bank-official-firm-reference-d00d59.md"
+    },
+    {
+      "title": "Deutsche Bank early careers",
+      "url": "https://karriere.db.com/students-graduates/your-application/",
+      "type": "website",
+      "notes": "notes/deutsche-bank-early-careers-c12fd9.md"
+    },
+    {
+      "title": "Evercore — firm pack",
+      "url": "https://www.evercore.com",
+      "type": "website",
+      "notes": "notes/evercore-firm-pack-176229.md"
+    },
+    {
+      "title": "Evercore — official firm reference",
+      "url": "https://www.evercore.com/",
+      "type": "website",
+      "notes": "notes/evercore-official-firm-reference-87006f.md"
+    },
+    {
+      "title": "EY — firm pack",
+      "url": "https://www.ey.com/en_uk/careers/students/application-process",
+      "type": "website",
+      "notes": "notes/ey-firm-pack-3d0191.md"
+    },
+    {
+      "title": "EY — official firm reference",
+      "url": "https://www.ey.com/en_gl/services",
+      "type": "website",
+      "notes": "notes/ey-official-firm-reference-5a9517.md"
+    },
+    {
+      "title": "Fidelity International — official firm reference",
+      "url": "https://retirement-international.fidelity.co.uk/about-us/",
+      "type": "website",
+      "notes": "notes/fidelity-international-official-firm-reference-0bffde.md"
+    },
+    {
+      "title": "FinancialCareers discussion — Why this firm",
+      "url": "https://www.reddit.com/r/FinancialCareers/comments/p3qqmr/how_to_give_a_good_answer_for_why_this_bank/",
+      "type": "website",
+      "notes": "notes/financialcareers-discussion-why-this-firm-7a28a2.md"
+    },
+    {
+      "title": "Goldman Sachs — firm pack",
+      "url": "https://www.goldmansachs.com/careers/students/prepare/",
+      "type": "website",
+      "notes": "notes/goldman-sachs-firm-pack-fd5271.md"
+    },
+    {
+      "title": "Goldman Sachs — official firm reference",
+      "url": "https://www.goldmansachs.com/what-we-do/investment-banking/mergers-and-acquisitions",
+      "type": "website",
+      "notes": "notes/goldman-sachs-official-firm-reference-b108d8.md"
+    },
+    {
+      "title": "Guggenheim — official firm reference",
+      "url": "https://www.guggenheimsecurities.com/",
+      "type": "website",
+      "notes": "notes/guggenheim-official-firm-reference-fd6445.md"
+    },
+    {
+      "title": "Hedge fund interview guide",
+      "url": "https://www.wallstreetoasis.com/resources/interviews/hedge-funds-interview-questions",
+      "type": "website",
+      "notes": "notes/hedge-fund-interview-guide-2062e4.md"
+    },
+    {
+      "title": "Houlihan Lokey — official firm reference",
+      "url": "https://hl.com/",
+      "type": "website",
+      "notes": "notes/houlihan-lokey-official-firm-reference-b6c873.md"
+    },
+    {
+      "title": "HSBC — firm pack",
+      "url": "https://www.hsbc.com/careers",
+      "type": "website",
+      "notes": "notes/hsbc-firm-pack-60cf83.md"
+    },
+    {
+      "title": "HSBC — official firm reference",
+      "url": "https://www.hsbc.com/who-we-are",
+      "type": "website",
+      "notes": "notes/hsbc-official-firm-reference-029c02.md"
+    },
+    {
+      "title": "IGotAnOffer — Why this firm",
+      "url": "https://igotanoffer.com/blogs/finance/why-goldman-why-morgan-stanley-why-jp-morgan-questions",
+      "type": "website",
+      "notes": "notes/igotanoffer-why-this-firm-9f7036.md"
+    },
+    {
+      "title": "Invesco — official firm reference",
+      "url": "https://www.invesco.com/corporate/en/home.html",
+      "type": "website",
+      "notes": "notes/invesco-official-firm-reference-14a49a.md"
+    },
+    {
+      "title": "Investment banking interview guide",
+      "url": "https://www.wallstreetoasis.com/resources/interviews/investment-banking-interview-questions-answers",
+      "type": "website",
+      "notes": "notes/investment-banking-interview-guide-d78091.md"
+    },
+    {
+      "title": "J.P. Morgan — firm pack",
+      "url": "https://www.jpmorganchase.com/careers/explore-opportunities/students-and-graduates",
+      "type": "website",
+      "notes": "notes/j-p-morgan-firm-pack-d2423a.md"
+    },
+    {
+      "title": "J.P. Morgan — official firm reference",
+      "url": "https://www.jpmorgan.com/about-us",
+      "type": "website",
+      "notes": "notes/j-p-morgan-official-firm-reference-f1c212.md"
+    },
+    {
+      "title": "Jefferies — official firm reference",
+      "url": "https://www.jefferies.com/",
+      "type": "website",
+      "notes": "notes/jefferies-official-firm-reference-997681.md"
+    },
+    {
+      "title": "jpm-historical — assessment-centre research",
+      "url": "https://www.efinancialcareers.com/news/2009/03/first-hand-finance-assessment-centre-jpmorgan",
+      "type": "website",
+      "notes": "notes/jpm-historical-assessment-centre-research-7af1b3.md"
+    },
+    {
+      "title": "Kearney — official firm reference",
+      "url": "https://www.kearney.com/",
+      "type": "website",
+      "notes": "notes/kearney-official-firm-reference-6f0159.md"
+    },
+    {
+      "title": "KPMG — firm pack",
+      "url": "https://kpmg.com/uk/en/home/careers.html",
+      "type": "website",
+      "notes": "notes/kpmg-firm-pack-c2564c.md"
+    },
+    {
+      "title": "KPMG — official firm reference",
+      "url": "https://kpmg.com/xx/en.html",
+      "type": "website",
+      "notes": "notes/kpmg-official-firm-reference-ee21f7.md"
+    },
+    {
+      "title": "L.E.K. Consulting — official firm reference",
+      "url": "https://www.lek.com/",
+      "type": "website",
+      "notes": "notes/l-e-k-consulting-official-firm-reference-5c7ac3.md"
+    },
+    {
+      "title": "Lazard — firm pack",
+      "url": "https://www.lazard.com",
+      "type": "website",
+      "notes": "notes/lazard-firm-pack-1f8253.md"
+    },
+    {
+      "title": "Lazard — official firm reference",
+      "url": "https://www.lazard.com/",
+      "type": "website",
+      "notes": "notes/lazard-official-firm-reference-858a1b.md"
+    },
+    {
+      "title": "M&G — official firm reference",
+      "url": "https://www.mandg.com/",
+      "type": "website",
+      "notes": "notes/m-g-official-firm-reference-2005ac.md"
+    },
+    {
+      "title": "Macquarie — official firm reference",
+      "url": "https://www.macquarie.com/au/en.html",
+      "type": "website",
+      "notes": "notes/macquarie-official-firm-reference-e3dc4d.md"
+    },
+    {
+      "title": "McKinsey — official firm reference",
+      "url": "https://www.mckinsey.com/",
+      "type": "website",
+      "notes": "notes/mckinsey-official-firm-reference-14a922.md"
+    },
+    {
+      "title": "Metro Bank strategic review — announcement",
+      "url": "https://www.metrobankonline.co.uk/globalassets/documents/investor_documents/2026/announcement-november-2026.pdf",
+      "type": "website",
+      "notes": "notes/metro-bank-strategic-review-announcement-c517d8.md"
+    },
+    {
+      "title": "Moelis — official firm reference",
+      "url": "https://www.moelis.com/",
+      "type": "website",
+      "notes": "notes/moelis-official-firm-reference-16747e.md"
+    },
+    {
+      "title": "Morgan Stanley — firm pack",
+      "url": "https://www.morganstanley.com/people-opportunities/students-graduates",
+      "type": "website",
+      "notes": "notes/morgan-stanley-firm-pack-6aaa4a.md"
+    },
+    {
+      "title": "Morgan Stanley — official firm reference",
+      "url": "https://www.morganstanley.com/about-us-governance/businesssegments",
+      "type": "website",
+      "notes": "notes/morgan-stanley-official-firm-reference-f7d000.md"
+    },
+    {
+      "title": "Nomura — official firm reference",
+      "url": "https://www.nomuraholdings.com/en/company/outline.html",
+      "type": "website",
+      "notes": "notes/nomura-official-firm-reference-d6a7db.md"
+    },
+    {
+      "title": "Nuveen / Schroders — announcement",
+      "url": "https://www.londonstockexchange.com/en/news/article/BR23/de-listing-and-cancellation-of-trading-of-shares/17817524",
+      "type": "website",
+      "notes": "notes/nuveen-schroders-announcement-214cf6.md"
+    },
+    {
+      "title": "Offer Tutoring — Why this firm",
+      "url": "https://offertutoring.com/blogs/ourjournal/how-to-answer-why-jp-morgan-in-2027-with-example",
+      "type": "website",
+      "notes": "notes/offer-tutoring-why-this-firm-a5de0f.md"
+    },
+    {
+      "title": "Oliver Wyman — official firm reference",
+      "url": "https://www.oliverwyman.com/index.html",
+      "type": "website",
+      "notes": "notes/oliver-wyman-official-firm-reference-d7307e.md"
+    },
+    {
+      "title": "Payscale, early-career trading analyst, London 2026",
+      "url": "",
+      "type": "website",
+      "notes": "notes/payscale-early-career-trading-analyst-london-2026-dcbbdf.md"
+    },
+    {
+      "title": "Perella Weinberg Partners — official firm reference",
+      "url": "https://pwpartners.com/",
+      "type": "website",
+      "notes": "notes/perella-weinberg-partners-official-firm-reference-ccca62.md"
+    },
+    {
+      "title": "PIMCO — official firm reference",
+      "url": "https://www.pimco.com/us/en/about-us",
+      "type": "website",
+      "notes": "notes/pimco-official-firm-reference-dd75d7.md"
+    },
+    {
+      "title": "Piper Sandler — official firm reference",
+      "url": "https://www.pipersandler.com/",
+      "type": "website",
+      "notes": "notes/piper-sandler-official-firm-reference-370094.md"
+    },
+    {
+      "title": "PJT Partners — official firm reference",
+      "url": "https://www.pjtpartners.com/",
+      "type": "website",
+      "notes": "notes/pjt-partners-official-firm-reference-5ed4e3.md"
+    },
+    {
+      "title": "PrepLounge / Whali, strategy consulting graduate salaries 2026",
+      "url": "https://www.preplounge.com/en/blog/consulting/salary/uk",
+      "type": "website",
+      "notes": "notes/preplounge-whali-strategy-consulting-graduate-salaries-2026-a04382.md"
+    },
+    {
+      "title": "Private equity interview guide",
+      "url": "https://www.wallstreetoasis.com/resources/interviews/private-equity-interview-questions",
+      "type": "website",
+      "notes": "notes/private-equity-interview-guide-508462.md"
+    },
+    {
+      "title": "Prologis / SEGRO — announcement",
+      "url": "https://ir.prologis.com/financials/sec-filings/content/0001104659-26-089980/tm2621154d2_ex2-1.htm",
+      "type": "website",
+      "notes": "notes/prologis-segro-announcement-48de0c.md"
+    },
+    {
+      "title": "Prologis / SEGRO — status",
+      "url": "https://ir.prologis.com/financials/sec-filings/content/0001193125-26-436160/pld-20260930.htm",
+      "type": "website",
+      "notes": "notes/prologis-segro-status-104478.md"
+    },
+    {
+      "title": "PwC — firm pack",
+      "url": "https://www.pwc.co.uk/careers/early-careers/applying/assessment-selection-process.html",
+      "type": "website",
+      "notes": "notes/pwc-firm-pack-8dd3e8.md"
+    },
+    {
+      "title": "PwC — official firm reference",
+      "url": "https://www.pwc.com/gx/en/services.html",
+      "type": "website",
+      "notes": "notes/pwc-official-firm-reference-14329c.md"
+    },
+    {
+      "title": "Raymond James — official firm reference",
+      "url": "https://www.raymondjames.com/corporations-and-institutions/investment-banking",
+      "type": "website",
+      "notes": "notes/raymond-james-official-firm-reference-542400.md"
+    },
+    {
+      "title": "RBC — official firm reference",
+      "url": "https://www.rbccm.com/en/expertise",
+      "type": "website",
+      "notes": "notes/rbc-official-firm-reference-34719e.md"
+    },
+    {
+      "title": "reddit-bat — assessment-centre research",
+      "url": "https://www.reddit.com/r/interviews/comments/1gxxltt/bat_assessment_centre_help/",
+      "type": "website",
+      "notes": "notes/reddit-bat-assessment-centre-research-996d22.md"
+    },
+    {
+      "title": "reddit-ey — assessment-centre research",
+      "url": "https://www.reddit.com/r/FinancialCareers/comments/v1t0xb/ey_experience_day_tomorrow_any_tips/",
+      "type": "website",
+      "notes": "notes/reddit-ey-assessment-centre-research-95ee56.md"
+    },
+    {
+      "title": "reddit-nab — assessment-centre research",
+      "url": "https://www.reddit.com/r/cscareerquestionsOCE/comments/1n07kvv/nabbanks_assessment_centre/",
+      "type": "website",
+      "notes": "notes/reddit-nab-assessment-centre-research-ad2036.md"
+    },
+    {
+      "title": "Roland Berger — official firm reference",
+      "url": "https://www.rolandberger.com/en/",
+      "type": "website",
+      "notes": "notes/roland-berger-official-firm-reference-e36aa8.md"
+    },
+    {
+      "title": "Rothschild & Co — firm pack",
+      "url": "https://www.rothschildandco.com",
+      "type": "website",
+      "notes": "notes/rothschild-co-firm-pack-39dee6.md"
+    },
+    {
+      "title": "Rothschild & Co — official firm reference",
+      "url": "https://www.rothschildandco.com/en/global-advisory/",
+      "type": "website",
+      "notes": "notes/rothschild-co-official-firm-reference-ea0535.md"
+    },
+    {
+      "title": "Schroders — official firm reference",
+      "url": "https://www.schroders.com/en/global/individual/",
+      "type": "website",
+      "notes": "notes/schroders-official-firm-reference-98a987.md"
+    },
+    {
+      "title": "Strategy& — official firm reference",
+      "url": "https://www.strategyand.pwc.com/gx/en.html",
+      "type": "website",
+      "notes": "notes/strategy-official-firm-reference-21f9eb.md"
+    },
+    {
+      "title": "UBS — firm pack",
+      "url": "https://www.ubs.com/global/en/careers.html",
+      "type": "website",
+      "notes": "notes/ubs-firm-pack-30f2ff.md"
+    },
+    {
+      "title": "UBS — official firm reference",
+      "url": "https://www.ubs.com/global/en/our-firm.html",
+      "type": "website",
+      "notes": "notes/ubs-official-firm-reference-f007dc.md"
+    },
+    {
+      "title": "Undergraduate resume template v7, 11pt",
+      "url": "",
+      "type": "website",
+      "notes": "notes/undergraduate-resume-template-v7-11pt-8897b8.md"
+    },
+    {
+      "title": "Vanguard — official firm reference",
+      "url": "https://corporate.vanguard.com/",
+      "type": "website",
+      "notes": "notes/vanguard-official-firm-reference-f97757.md"
+    },
+    {
+      "title": "Venture capital interview guide",
+      "url": "https://www.wallstreetoasis.com/resources/interviews/venture-capital-interview-questions",
+      "type": "website",
+      "notes": "notes/venture-capital-interview-guide-23858a.md"
+    },
+    {
+      "title": "Wall Street Mastermind — Why this firm",
+      "url": "https://wallstmastermind.com/why-our-bank-investment-banking-interview-answer/",
+      "type": "website",
+      "notes": "notes/wall-street-mastermind-why-this-firm-de6c36.md"
+    },
+    {
+      "title": "Wellington Management — official firm reference",
+      "url": "https://www.wellington.com/en",
+      "type": "website",
+      "notes": "notes/wellington-management-official-firm-reference-d5077c.md"
+    },
+    {
+      "title": "William Blair — official firm reference",
+      "url": "https://www.williamblair.com/",
+      "type": "website",
+      "notes": "notes/william-blair-official-firm-reference-242288.md"
+    },
+    {
+      "title": "Zurich / Beazley — announcement",
+      "url": "https://www.londonstockexchange.com/en/news/article/BEZ/scheme-of-arrangement-becomes-effective/17813823",
+      "type": "website",
+      "notes": "notes/zurich-beazley-announcement-70a542.md"
+    },
+    {
+      "title": "Zurich / Beazley — status",
+      "url": "https://www.zurich.com/media/news-releases/2026/2026-1002-01",
+      "type": "website",
+      "notes": "notes/zurich-beazley-status-8fe75f.md"
+    },
+    {
+      "title": "$15,000/month finance internship | Top 3 Tips | Interview Questions | D. E. Shaw & Co.",
+      "url": "https://www.youtube.com/watch?v=6lFqVd5GOnU",
+      "type": "YouTube",
+      "notes": "notes/youtube-6lFqVd5GOnU-0dc394.md"
+    },
+    {
+      "title": "10 ‘QUICK ANSWERS’ to ONLINE JOB INTERVIEW QUESTIONS! (How to PASS a VIRTUAL or ONLINE INTERVIEW!)",
+      "url": "https://www.youtube.com/watch?v=i7v-tUtk9KM",
+      "type": "YouTube",
+      "notes": "notes/youtube-i7v-tUtk9KM-cdfb67.md"
+    },
+    {
+      "title": "10 facts most people don't know about the City of London...",
+      "url": "https://www.youtube.com/watch?v=fuEbq-Dn1jk",
+      "type": "YouTube",
+      "notes": "notes/youtube-fuEbq-Dn1jk-819f87.md"
+    },
+    {
+      "title": "10 Private Equity Terms Explained In Basic English",
+      "url": "https://www.youtube.com/watch?v=TzKNJLKsdEA",
+      "type": "YouTube",
+      "notes": "notes/youtube-TzKNJLKsdEA-3a482a.md"
+    },
+    {
+      "title": "10 Reasons University Ranking Doesn't Matter For Getting Into Investment Banking (The TRUTH!)",
+      "url": "https://www.youtube.com/watch?v=paprYLKd7Kc",
+      "type": "YouTube",
+      "notes": "notes/youtube-paprYLKd7Kc-768116.md"
+    },
+    {
+      "title": "10 skills that pay off forever... #Shorts",
+      "url": "https://www.youtube.com/watch?v=eBU8Cxf4yJs",
+      "type": "YouTube",
+      "notes": "notes/youtube-eBU8Cxf4yJs-d028b4.md"
+    },
+    {
+      "title": "10 Things I Considered When Exploring Different Finance Careers",
+      "url": "https://www.youtube.com/watch?v=DAPA3_ydEMY",
+      "type": "YouTube",
+      "notes": "notes/youtube-DAPA3_ydEMY-f6b140.md"
+    },
+    {
+      "title": "10 Useful Resources For Breaking Into Banking",
+      "url": "https://www.youtube.com/watch?v=Db7IFJvDDlI",
+      "type": "YouTube",
+      "notes": "notes/youtube-Db7IFJvDDlI-f6005e.md"
+    },
+    {
+      "title": "10 Years of Life Lessons in 10 Minutes (for 20-30 Year Olds)",
+      "url": "https://www.youtube.com/watch?v=FJR7tq6blO0",
+      "type": "YouTube",
+      "notes": "notes/youtube-FJR7tq6blO0-bb835c.md"
+    },
+    {
+      "title": "11 simple productivity hacks that help me beat procrastination",
+      "url": "https://www.youtube.com/watch?v=1l71k1Iu6Cw",
+      "type": "YouTube",
+      "notes": "notes/youtube-1l71k1Iu6Cw-359487.md"
+    },
+    {
+      "title": "15K Subscribers Q&A Part 2 - All Things Entrepreneurship, My Upbringing and Banking",
+      "url": "https://www.youtube.com/watch?v=XB2XGDmZ3iM",
+      "type": "YouTube",
+      "notes": "notes/youtube-XB2XGDmZ3iM-1ecceb.md"
+    },
+    {
+      "title": "2 questions to ask yourself before leaving a job... #Shorts",
+      "url": "https://www.youtube.com/watch?v=Q--QiTqym8k",
+      "type": "YouTube",
+      "notes": "notes/youtube-Q--QiTqym8k-fdc471.md"
+    },
+    {
+      "title": "20 Money Lessons for MILLENNIALS & GEN-Z",
+      "url": "https://www.youtube.com/watch?v=fdabHaNnbko",
+      "type": "YouTube",
+      "notes": "notes/youtube-fdabHaNnbko-b5a880.md"
+    },
+    {
+      "title": "3 Statement Impact Framework + $10 Depreciation - Investment Banking Interview Qs",
+      "url": "https://www.youtube.com/watch?v=9DHi3Ef9S2k",
+      "type": "YouTube",
+      "notes": "notes/youtube-9DHi3Ef9S2k-f0d07d.md"
+    },
+    {
+      "title": "3 things to consider before leaving an employer... #Shorts",
+      "url": "https://www.youtube.com/watch?v=oXOhJBoWL1o",
+      "type": "YouTube",
+      "notes": "notes/youtube-oXOhJBoWL1o-52549e.md"
+    },
+    {
+      "title": "4 different ways to break into finance…",
+      "url": "https://www.youtube.com/watch?v=YUYNuMTlCZs",
+      "type": "YouTube",
+      "notes": "notes/youtube-YUYNuMTlCZs-840740.md"
+    },
+    {
+      "title": "5 financial habits to build before 30",
+      "url": "https://www.youtube.com/watch?v=pM-tAWGaiIA",
+      "type": "YouTube",
+      "notes": "notes/youtube-pM-tAWGaiIA-5c95c5.md"
+    },
+    {
+      "title": "5 Reasons Why Investment Banks Keep Saying No (And How to Fix It!)",
+      "url": "https://www.youtube.com/watch?v=al1mbr3Kwhk",
+      "type": "YouTube",
+      "notes": "notes/youtube-al1mbr3Kwhk-bf6a9a.md"
+    },
+    {
+      "title": "5 Things I Liked About Asset Management at Goldman Sachs",
+      "url": "https://www.youtube.com/watch?v=ilIkK1Q4JnI",
+      "type": "YouTube",
+      "notes": "notes/youtube-ilIkK1Q4JnI-e2f601.md"
+    },
+    {
+      "title": "5 ways to stand out in your next job interview #Shorts",
+      "url": "https://www.youtube.com/watch?v=iSd31407iaY",
+      "type": "YouTube",
+      "notes": "notes/youtube-iSd31407iaY-b8c45f.md"
+    },
+    {
+      "title": "7 great questions to ask in interviews...",
+      "url": "https://www.youtube.com/watch?v=ydYRpTvmcss",
+      "type": "YouTube",
+      "notes": "notes/youtube-ydYRpTvmcss-594bfe.md"
+    },
+    {
+      "title": "7 Investment Banking Recruiting Hacks Banks Don’t Want You To Know",
+      "url": "https://www.youtube.com/watch?v=amAbqci782E",
+      "type": "YouTube",
+      "notes": "notes/youtube-amAbqci782E-5151c5.md"
+    },
+    {
+      "title": "7 Lessons I learned Applying to 200+ Finance Internships",
+      "url": "https://www.youtube.com/watch?v=Fgl41lNuAxk",
+      "type": "YouTube",
+      "notes": "notes/youtube-Fgl41lNuAxk-edb3e2.md"
+    },
+    {
+      "title": "7 Must-Know Resume Tips From a Former J.P. Morgan Recruiting Captain",
+      "url": "https://www.youtube.com/watch?v=Cm4YSClxAI4",
+      "type": "YouTube",
+      "notes": "notes/youtube-Cm4YSClxAI4-47e728.md"
+    },
+    {
+      "title": "7 Reasons Why Banking Is Not For You",
+      "url": "https://www.youtube.com/watch?v=vklMjLekfB8",
+      "type": "YouTube",
+      "notes": "notes/youtube-vklMjLekfB8-aa9356.md"
+    },
+    {
+      "title": "8 Reasons Why Your Degree Course Doesn't Matter (The FACTS That Nobody Tells You!)",
+      "url": "https://www.youtube.com/watch?v=n9Ddp_XX-Ss",
+      "type": "YouTube",
+      "notes": "notes/youtube-n9Ddp_XX-Ss-43909c.md"
+    },
+    {
+      "title": "8 Skills Investment Banks Look for in Applications",
+      "url": "https://www.youtube.com/watch?v=B4YNI2fwHyE",
+      "type": "YouTube",
+      "notes": "notes/youtube-B4YNI2fwHyE-d1bd46.md"
+    },
+    {
+      "title": "8 Tips On Mentoring Someone",
+      "url": "https://www.youtube.com/watch?v=WIFAPYkdEsE",
+      "type": "YouTube",
+      "notes": "notes/youtube-WIFAPYkdEsE-83cc25.md"
+    },
+    {
+      "title": "80% of Investment Banking Interviews in 20 Minutes",
+      "url": "https://www.youtube.com/watch?v=b693pLgpKFE",
+      "type": "YouTube",
+      "notes": "notes/youtube-b693pLgpKFE-d7009e.md"
+    },
+    {
+      "title": "A Day in the Life Fasting (for Ramadan) at Goldman Sachs",
+      "url": "https://www.youtube.com/watch?v=nZsK6n0N2Vw",
+      "type": "YouTube",
+      "notes": "notes/youtube-nZsK6n0N2Vw-884462.md"
+    },
+    {
+      "title": "A Day in the Life of a Goldman Sachs Analyst (The HONEST Truth)",
+      "url": "https://www.youtube.com/watch?v=y4luue9VZag",
+      "type": "YouTube",
+      "notes": "notes/youtube-y4luue9VZag-58a288.md"
+    },
+    {
+      "title": "A day in the life of a Goldman Sachs analyst #Shorts",
+      "url": "https://www.youtube.com/watch?v=RZwivILiXpk",
+      "type": "YouTube",
+      "notes": "notes/youtube-RZwivILiXpk-f30db9.md"
+    },
+    {
+      "title": "A Day In The Life Of A Management Consultant (EXPLAINED!)",
+      "url": "https://www.youtube.com/watch?v=Z_ITiLOvWtE",
+      "type": "YouTube",
+      "notes": "notes/youtube-Z_ITiLOvWtE-0b24a9.md"
+    },
+    {
+      "title": "A Day in the Life of a Portfolio Manager",
+      "url": "https://www.youtube.com/watch?v=aiQMZvR0jT4",
+      "type": "YouTube",
+      "notes": "notes/youtube-aiQMZvR0jT4-b4d7a5.md"
+    },
+    {
+      "title": "A Day in the Life of a Technology Consultant + Informal Conversation",
+      "url": "https://www.youtube.com/watch?v=8C3igbnVK7Q",
+      "type": "YouTube",
+      "notes": "notes/youtube-8C3igbnVK7Q-59f203.md"
+    },
+    {
+      "title": "A Day in the Life of an Investment Bank Executive Assistant",
+      "url": "https://www.youtube.com/watch?v=HC94zINO0FY",
+      "type": "YouTube",
+      "notes": "notes/youtube-HC94zINO0FY-a7df73.md"
+    },
+    {
+      "title": "A Day in the Life of an Investment Banker (Analyst to Managing Director)",
+      "url": "https://www.youtube.com/watch?v=Aop1fJXplG8",
+      "type": "YouTube",
+      "notes": "notes/youtube-Aop1fJXplG8-0afb1c.md"
+    },
+    {
+      "title": "A Day in the Life of an Investment Banker...",
+      "url": "https://www.youtube.com/watch?v=tjmfBVgRapU",
+      "type": "YouTube",
+      "notes": "notes/youtube-tjmfBVgRapU-84098e.md"
+    },
+    {
+      "title": "A Day in the Life of an Investment Banking Associate + Informal Conversation",
+      "url": "https://www.youtube.com/watch?v=-QIZqBrmWfw",
+      "type": "YouTube",
+      "notes": "notes/youtube--QIZqBrmWfw-ddfdeb.md"
+    },
+    {
+      "title": "A day in the life working in the Square Mile...",
+      "url": "https://www.youtube.com/watch?v=mrC7P2_BmLg",
+      "type": "YouTube",
+      "notes": "notes/youtube-mrC7P2_BmLg-8502d2.md"
+    },
+    {
+      "title": "A Productive Day In Lockdown - Ft. BROKEN ARM",
+      "url": "https://www.youtube.com/watch?v=7Z5mtm2B89Q",
+      "type": "YouTube",
+      "notes": "notes/youtube-7Z5mtm2B89Q-a5fc64.md"
+    },
+    {
+      "title": "A-Level Subjects for Banking (The SIMPLE TRUTH!)",
+      "url": "https://www.youtube.com/watch?v=vGvwfL4Hooc",
+      "type": "YouTube",
+      "notes": "notes/youtube-vGvwfL4Hooc-a87591.md"
+    },
+    {
+      "title": "Ace your Goldman Sachs Video Interview | Hirevue Investment Banking",
+      "url": "https://www.youtube.com/watch?v=IEC-xwaFr2A",
+      "type": "YouTube",
+      "notes": "notes/youtube-IEC-xwaFr2A-f7f803.md"
+    },
+    {
+      "title": "Advice for New Investment Banking Analysts",
+      "url": "https://www.youtube.com/watch?v=nnF3R44tpqo",
+      "type": "YouTube",
+      "notes": "notes/youtube-nnF3R44tpqo-a063c1.md"
+    },
+    {
+      "title": "Advice to a 19 year old me...",
+      "url": "https://www.youtube.com/watch?v=fUTCEVBINsI",
+      "type": "YouTube",
+      "notes": "notes/youtube-fUTCEVBINsI-87a886.md"
+    },
+    {
+      "title": "Advice to a 20 year old me. The easiest path to a good life...",
+      "url": "https://www.youtube.com/watch?v=8TpZammJLeM",
+      "type": "YouTube",
+      "notes": "notes/youtube-8TpZammJLeM-4d860b.md"
+    },
+    {
+      "title": "Advice to a 21 year old me. Finance careers won't make you rich, but...",
+      "url": "https://www.youtube.com/watch?v=TO_5_W_T-XA",
+      "type": "YouTube",
+      "notes": "notes/youtube-TO_5_W_T-XA-558016.md"
+    },
+    {
+      "title": "Advice to a 21 year old me. How to move into the front office...",
+      "url": "https://www.youtube.com/watch?v=H4ov2WSGjaw",
+      "type": "YouTube",
+      "notes": "notes/youtube-H4ov2WSGjaw-35c3bb.md"
+    },
+    {
+      "title": "Advice to a 22 year old me. 7 tips to use in manager meetings...",
+      "url": "https://www.youtube.com/watch?v=-Q5Kz14mOcg",
+      "type": "YouTube",
+      "notes": "notes/youtube--Q5Kz14mOcg-3aec0e.md"
+    },
+    {
+      "title": "Advice to a 22 year old me. The 3 ways you can actually get rich...",
+      "url": "https://www.youtube.com/watch?v=d6Ko8MebYGY",
+      "type": "YouTube",
+      "notes": "notes/youtube-d6Ko8MebYGY-86770b.md"
+    },
+    {
+      "title": "Advice to a 22 year old me. What I wish I knew at your age...",
+      "url": "https://www.youtube.com/watch?v=WARFLngwwYo",
+      "type": "YouTube",
+      "notes": "notes/youtube-WARFLngwwYo-d86c0d.md"
+    },
+    {
+      "title": "Advice to a 24 year old me. Career regrets of Managing Directors...",
+      "url": "https://www.youtube.com/watch?v=PoDSb38J8rs",
+      "type": "YouTube",
+      "notes": "notes/youtube-PoDSb38J8rs-d82fbd.md"
+    },
+    {
+      "title": "Advice to a 25 year old me. Don't leave your job without watching this first...",
+      "url": "https://www.youtube.com/watch?v=6OsuE-5Fksk",
+      "type": "YouTube",
+      "notes": "notes/youtube-6OsuE-5Fksk-569ef9.md"
+    },
+    {
+      "title": "Advice to a 25 year old me. Your quarter-life crisis is coming...",
+      "url": "https://www.youtube.com/watch?v=Avtpj7YUc_U",
+      "type": "YouTube",
+      "notes": "notes/youtube-Avtpj7YUc_U-1c5054.md"
+    },
+    {
+      "title": "Advice to a 30 year old me. Your career won't go to plan, here's why...",
+      "url": "https://www.youtube.com/watch?v=fWlYHk3rgDQ",
+      "type": "YouTube",
+      "notes": "notes/youtube-fWlYHk3rgDQ-3f84bc.md"
+    },
+    {
+      "title": "Advice to an 18 year old me. Starting a business whilst working for a bank...",
+      "url": "https://www.youtube.com/watch?v=XvwFXL-gX5A",
+      "type": "YouTube",
+      "notes": "notes/youtube-XvwFXL-gX5A-4e01c4.md"
+    },
+    {
+      "title": "Advice to an 18 year old me. Technical careers will make you more money...",
+      "url": "https://www.youtube.com/watch?v=9LzvM7nP8Eg",
+      "type": "YouTube",
+      "notes": "notes/youtube-9LzvM7nP8Eg-5540d4.md"
+    },
+    {
+      "title": "Advice to an 18 year old me. Use these bullet points in your CV...",
+      "url": "https://www.youtube.com/watch?v=hyMnWnU5bHk",
+      "type": "YouTube",
+      "notes": "notes/youtube-hyMnWnU5bHk-0de426.md"
+    },
+    {
+      "title": "Advice To An 18 Year Old Me...",
+      "url": "https://www.youtube.com/watch?v=SroIFnfnuys",
+      "type": "YouTube",
+      "notes": "notes/youtube-SroIFnfnuys-19c0d2.md"
+    },
+    {
+      "title": "Afzal Hussein interview (part 1 of 3) - Climbing the Rungs Podcast",
+      "url": "https://www.youtube.com/watch?v=itOGzXonmIk",
+      "type": "YouTube",
+      "notes": "notes/youtube-itOGzXonmIk-ee31f4.md"
+    },
+    {
+      "title": "All Major Financial Markets Indices Explained in Basic English in 5 Minutes",
+      "url": "https://www.youtube.com/watch?v=YBw3iWeeZY8",
+      "type": "YouTube",
+      "notes": "notes/youtube-YBw3iWeeZY8-a20e14.md"
+    },
+    {
+      "title": "Alternative Routes Into Investment Banking",
+      "url": "https://www.youtube.com/watch?v=ldA6bC_obUk",
+      "type": "YouTube",
+      "notes": "notes/youtube-ldA6bC_obUk-ee2038.md"
+    },
+    {
+      "title": "Answering 40+ Questions on Internships, Investment Banking and More",
+      "url": "https://www.youtube.com/watch?v=rny_2nIJIx4",
+      "type": "YouTube",
+      "notes": "notes/youtube-rny_2nIJIx4-3caba1.md"
+    },
+    {
+      "title": "Answering Application & Interview Questions: Commercial Awareness",
+      "url": "https://www.youtube.com/watch?v=8aHT1x8hpwA",
+      "type": "YouTube",
+      "notes": "notes/youtube-8aHT1x8hpwA-fbd127.md"
+    },
+    {
+      "title": "Answering behavioral interview questions is shockingly uncomplicated",
+      "url": "https://www.youtube.com/watch?v=WdyiUe7_3cA",
+      "type": "YouTube",
+      "notes": "notes/youtube-WdyiUe7_3cA-de8605.md"
+    },
+    {
+      "title": "Answering Commercial Awareness Interview Questions",
+      "url": "https://www.youtube.com/watch?v=MoQMq1jzIQw",
+      "type": "YouTube",
+      "notes": "notes/youtube-MoQMq1jzIQw-26cecd.md"
+    },
+    {
+      "title": "Answering Your Instagram DMs (Banking & Finance Q&A)",
+      "url": "https://www.youtube.com/watch?v=JHZS2TWcUi8",
+      "type": "YouTube",
+      "notes": "notes/youtube-JHZS2TWcUi8-231018.md"
+    },
+    {
+      "title": "Answering your questions...",
+      "url": "https://www.youtube.com/watch?v=RGH5atjemuA",
+      "type": "YouTube",
+      "notes": "notes/youtube-RGH5atjemuA-7dd85d.md"
+    },
+    {
+      "title": "Applying to Goldman Sachs' Summer Internship",
+      "url": "https://www.youtube.com/watch?v=Ij4RAfIcm2Y",
+      "type": "YouTube",
+      "notes": "notes/youtube-Ij4RAfIcm2Y-cd92dc.md"
+    },
+    {
+      "title": "Arbitrage Explained in 2 Minutes in Basic English",
+      "url": "https://www.youtube.com/watch?v=6WBQ2jR5M-8",
+      "type": "YouTube",
+      "notes": "notes/youtube-6WBQ2jR5M-8-1b07ff.md"
+    },
+    {
+      "title": "Are you the right 'FIT' for an investment bank? 🤔",
+      "url": "https://www.youtube.com/watch?v=l89Q7f3kApw",
+      "type": "YouTube",
+      "notes": "notes/youtube-l89Q7f3kApw-90c814.md"
+    },
+    {
+      "title": "Ask me anything (AMA) YouTube Live",
+      "url": "https://www.youtube.com/watch?v=4cjB0bBvE7I",
+      "type": "YouTube",
+      "notes": "notes/youtube-4cjB0bBvE7I-cbe99c.md"
+    },
+    {
+      "title": "Assessment Centre Tips (CRUSH Your AC with EASE!)",
+      "url": "https://www.youtube.com/watch?v=_mWqvsCC9kM",
+      "type": "YouTube",
+      "notes": "notes/youtube-_mWqvsCC9kM-695e23.md"
+    },
+    {
+      "title": "Asset Management Careers: Sales vs Investment",
+      "url": "https://www.youtube.com/watch?v=5FxSBSMAK6E",
+      "type": "YouTube",
+      "notes": "notes/youtube-5FxSBSMAK6E-10669a.md"
+    },
+    {
+      "title": "Asset Management Explained in 2 Minutes in Basic English",
+      "url": "https://www.youtube.com/watch?v=t7y7pzQB5qc",
+      "type": "YouTube",
+      "notes": "notes/youtube-t7y7pzQB5qc-32e50a.md"
+    },
+    {
+      "title": "Asset Management Salary (Analyst to Managing Director)",
+      "url": "https://www.youtube.com/watch?v=t3vRW2HJU8Q",
+      "type": "YouTube",
+      "notes": "notes/youtube-t3vRW2HJU8Q-50e1b3.md"
+    },
+    {
+      "title": "Asset Management Sales Exit Opportunities",
+      "url": "https://www.youtube.com/watch?v=dZlY5vq0hww",
+      "type": "YouTube",
+      "notes": "notes/youtube-dZlY5vq0hww-592985.md"
+    },
+    {
+      "title": "Asset Management vs Investment Banking (Key Differences)",
+      "url": "https://www.youtube.com/watch?v=3tgg31Reidg",
+      "type": "YouTube",
+      "notes": "notes/youtube-3tgg31Reidg-8ce45b.md"
+    },
+    {
+      "title": "Asset Management vs Management Consulting (Key Differences)",
+      "url": "https://www.youtube.com/watch?v=FbMIzMG25tc",
+      "type": "YouTube",
+      "notes": "notes/youtube-FbMIzMG25tc-6f4ac1.md"
+    },
+    {
+      "title": "Asset Management vs Private Banking",
+      "url": "https://www.youtube.com/watch?v=Y1njsAcnhuU",
+      "type": "YouTube",
+      "notes": "notes/youtube-Y1njsAcnhuU-d2b897.md"
+    },
+    {
+      "title": "Banking on Chaos - How Investment Banks Profit from Wars",
+      "url": "https://www.youtube.com/watch?v=wdOU2l_noSo",
+      "type": "YouTube",
+      "notes": "notes/youtube-wdOU2l_noSo-b5da8d.md"
+    },
+    {
+      "title": "BCG Cover Letter: Keys for Standing Out and Red Flags to Avoid",
+      "url": "https://www.youtube.com/watch?v=2KzWLcVfxxc",
+      "type": "YouTube",
+      "notes": "notes/youtube-2KzWLcVfxxc-e2dced.md"
+    },
+    {
+      "title": "Become A Great Mentee - Advice and tips",
+      "url": "https://www.youtube.com/watch?v=273_TVnfLi0",
+      "type": "YouTube",
+      "notes": "notes/youtube-273_TVnfLi0-118cfd.md"
+    },
+    {
+      "title": "BEHAVIOURAL Interview Questions & Answers! (The STAR Technique for Behavioral Interview Questions!)",
+      "url": "https://www.youtube.com/watch?v=2uM7gYuOvr4",
+      "type": "YouTube",
+      "notes": "notes/youtube-2uM7gYuOvr4-a910ec.md"
+    },
+    {
+      "title": "Best to Worst Type of Experience for Your CV (Résumé)",
+      "url": "https://www.youtube.com/watch?v=FUlJlpjBdms",
+      "type": "YouTube",
+      "notes": "notes/youtube-FUlJlpjBdms-d74457.md"
+    },
+    {
+      "title": "BlackRock: The Company that Owns the World",
+      "url": "https://www.youtube.com/watch?v=8eFVqGCsvkA",
+      "type": "YouTube",
+      "notes": "notes/youtube-8eFVqGCsvkA-9d637a.md"
+    },
+    {
+      "title": "Buy-Side vs Sell-Side - The Main Differences Between Them (ALL Students & Graduates MUST Know!)",
+      "url": "https://www.youtube.com/watch?v=hxvTXuh7vLE",
+      "type": "YouTube",
+      "notes": "notes/youtube-hxvTXuh7vLE-9604e3.md"
+    },
+    {
+      "title": "Buy-side vs sell-side of financial markets explained #Shorts",
+      "url": "https://www.youtube.com/watch?v=OK2koJHx5Uo",
+      "type": "YouTube",
+      "notes": "notes/youtube-OK2koJHx5Uo-5a444c.md"
+    },
+    {
+      "title": "Can You Get Into Investment Banking With A 2.2 Degree? (I.E. BELOW 60% AVERAGE GRADE)",
+      "url": "https://www.youtube.com/watch?v=EJzIQyye-wY",
+      "type": "YouTube",
+      "notes": "notes/youtube-EJzIQyye-wY-b23775.md"
+    },
+    {
+      "title": "Career Conversation with Q&A - My Background, Internships, Career, Banking and Entrepreneurship",
+      "url": "https://www.youtube.com/watch?v=R2D7z1GTL2U",
+      "type": "YouTube",
+      "notes": "notes/youtube-R2D7z1GTL2U-e370b5.md"
+    },
+    {
+      "title": "Career YouTubers you should be following...",
+      "url": "https://www.youtube.com/watch?v=uGYdQFJYqJw",
+      "type": "YouTube",
+      "notes": "notes/youtube-uGYdQFJYqJw-e74a1e.md"
+    },
+    {
+      "title": "Careers in Asset Management - Investment Roles",
+      "url": "https://www.youtube.com/watch?v=23MP2XPDq_0",
+      "type": "YouTube",
+      "notes": "notes/youtube-23MP2XPDq_0-37584b.md"
+    },
+    {
+      "title": "Careers in Asset Management (EXPLAINED!)",
+      "url": "https://www.youtube.com/watch?v=UzQGx-COmz4",
+      "type": "YouTube",
+      "notes": "notes/youtube-UzQGx-COmz4-29788d.md"
+    },
+    {
+      "title": "Careers in Asset Management: Sales",
+      "url": "https://www.youtube.com/watch?v=GwtolJSAE7M",
+      "type": "YouTube",
+      "notes": "notes/youtube-GwtolJSAE7M-10ba1c.md"
+    },
+    {
+      "title": "CFA 25% pass rate! | Goldman Sachs to buy European asset manager for €1.6BN",
+      "url": "https://www.youtube.com/watch?v=U3FsL4zvXZw",
+      "type": "YouTube",
+      "notes": "notes/youtube-U3FsL4zvXZw-06c7db.md"
+    },
+    {
+      "title": "CFA Practical Skills Modules - Everything You Need To Know",
+      "url": "https://www.youtube.com/watch?v=y0BmUyCRJ_o",
+      "type": "YouTube",
+      "notes": "notes/youtube-y0BmUyCRJ_o-2285f7.md"
+    },
+    {
+      "title": "CFA vs Masters (Which Is Better For Getting Into Banking?)",
+      "url": "https://www.youtube.com/watch?v=cHu4YroEJEc",
+      "type": "YouTube",
+      "notes": "notes/youtube-cHu4YroEJEc-b881a0.md"
+    },
+    {
+      "title": "CFA vs Masters Degree (which is best?) #Shorts",
+      "url": "https://www.youtube.com/watch?v=Z0U6ZhGasoE",
+      "type": "YouTube",
+      "notes": "notes/youtube-Z0U6ZhGasoE-12805b.md"
+    },
+    {
+      "title": "CFA vs Masters vs Experience (Which Is Best For Getting Into Banking)",
+      "url": "https://www.youtube.com/watch?v=qswi_oWCSiY",
+      "type": "YouTube",
+      "notes": "notes/youtube-qswi_oWCSiY-40ef5c.md"
+    },
+    {
+      "title": "Citigroup’s INTERESTING OFFER for investment banking analysts... Sun, sea or salary?",
+      "url": "https://www.youtube.com/watch?v=PcsbYBIsVqc",
+      "type": "YouTube",
+      "notes": "notes/youtube-PcsbYBIsVqc-2126d3.md"
+    },
+    {
+      "title": "Collateralised Debt Obligations (CDOs) Explained in 2 Minutes in Basic English",
+      "url": "https://www.youtube.com/watch?v=3EmTHyBzu_U",
+      "type": "YouTube",
+      "notes": "notes/youtube-3EmTHyBzu_U-d84acd.md"
+    },
+    {
+      "title": "Commercial Banking Interview Questions",
+      "url": "https://www.youtube.com/watch?v=L0MXwYANmyU",
+      "type": "YouTube",
+      "notes": "notes/youtube-L0MXwYANmyU-c5b874.md"
+    },
+    {
+      "title": "Commodities Explained in 2 Minutes in Basic English",
+      "url": "https://www.youtube.com/watch?v=JC7VWve_kNQ",
+      "type": "YouTube",
+      "notes": "notes/youtube-JC7VWve_kNQ-cc0932.md"
+    },
+    {
+      "title": "Compliance at an Investment Bank (A Day in the Life + Interview)",
+      "url": "https://www.youtube.com/watch?v=94O725eWuXs",
+      "type": "YouTube",
+      "notes": "notes/youtube-94O725eWuXs-650cbc.md"
+    },
+    {
+      "title": "Corporate Finance Advisory (A Day in the Life)",
+      "url": "https://www.youtube.com/watch?v=8TNJHGN87go",
+      "type": "YouTube",
+      "notes": "notes/youtube-8TNJHGN87go-7f53f5.md"
+    },
+    {
+      "title": "Crashing Investment Banking Recruiting Events",
+      "url": "https://www.youtube.com/watch?v=LjliKhPLxHk",
+      "type": "YouTube",
+      "notes": "notes/youtube-LjliKhPLxHk-774f86.md"
+    },
+    {
+      "title": "Creating the Perfect Investment Banking CV/Résumé - FREE PREMIUM ACCESS",
+      "url": "https://www.youtube.com/watch?v=zOpmNitep1k",
+      "type": "YouTube",
+      "notes": "notes/youtube-zOpmNitep1k-3a554f.md"
+    },
+    {
+      "title": "Credit Default Swaps Explained in 2 Minutes in Basic English",
+      "url": "https://www.youtube.com/watch?v=fvVqpZU8DJI",
+      "type": "YouTube",
+      "notes": "notes/youtube-fvVqpZU8DJI-ca5194.md"
+    },
+    {
+      "title": "Cryptocurrency and Bitcoin Jargon Explained for Dummies (20 KEY WORDS!)",
+      "url": "https://www.youtube.com/watch?v=TWBbk7k72NE",
+      "type": "YouTube",
+      "notes": "notes/youtube-TWBbk7k72NE-eab574.md"
+    },
+    {
+      "title": "Derivatives Explained in 2 Minutes in Basic English",
+      "url": "https://www.youtube.com/watch?v=B0jeGk5GJX0",
+      "type": "YouTube",
+      "notes": "notes/youtube-B0jeGk5GJX0-1a6f58.md"
+    },
+    {
+      "title": "Developing Commercial Awareness - Tips from a Corporate Lawyer",
+      "url": "https://www.youtube.com/watch?v=Z6FV2HwrIZk",
+      "type": "YouTube",
+      "notes": "notes/youtube-Z6FV2HwrIZk-6633d0.md"
+    },
+    {
+      "title": "Developing Commercial Awareness for Banking & Finance | The Internship Game #4",
+      "url": "https://www.youtube.com/watch?v=wFmHPPEbmLY",
+      "type": "YouTube",
+      "notes": "notes/youtube-wFmHPPEbmLY-bf53ad.md"
+    },
+    {
+      "title": "Diversification Explained in 3 Minutes in Basic English",
+      "url": "https://www.youtube.com/watch?v=e7VJftyFaAE",
+      "type": "YouTube",
+      "notes": "notes/youtube-e7VJftyFaAE-6163ed.md"
+    },
+    {
+      "title": "Do Investment Banks Keep Rejecting You? Here's Why...",
+      "url": "https://www.youtube.com/watch?v=JZO8HUHAicM",
+      "type": "YouTube",
+      "notes": "notes/youtube-JZO8HUHAicM-0299e8.md"
+    },
+    {
+      "title": "Do Investment Banks Trade Cryptocurrencies? #Shorts #Ad #LearnCrypto #CoinbaseEarn",
+      "url": "https://www.youtube.com/watch?v=LN4JBP3aJeQ",
+      "type": "YouTube",
+      "notes": "notes/youtube-LN4JBP3aJeQ-4d7a0a.md"
+    },
+    {
+      "title": "Don’t Take a HireVue One Way Interview Until You See This",
+      "url": "https://www.youtube.com/watch?v=rT8FK3TO6VU",
+      "type": "YouTube",
+      "notes": "notes/youtube-rT8FK3TO6VU-f08520.md"
+    },
+    {
+      "title": "Elon Musk screws investment banks for venture capital instead...",
+      "url": "https://www.youtube.com/watch?v=j3M2RWTH2is",
+      "type": "YouTube",
+      "notes": "notes/youtube-j3M2RWTH2is-de54ff.md"
+    },
+    {
+      "title": "Everything you need to know about asset management",
+      "url": "https://www.youtube.com/watch?v=OxgwnMMRa5g",
+      "type": "YouTube",
+      "notes": "notes/youtube-OxgwnMMRa5g-fd74f6.md"
+    },
+    {
+      "title": "Everything You Need To Know About Your Summer Internship!",
+      "url": "https://www.youtube.com/watch?v=CrWWYXfp23U",
+      "type": "YouTube",
+      "notes": "notes/youtube-CrWWYXfp23U-801f83.md"
+    },
+    {
+      "title": "Ex-Goldman Sachs REACTS to 'Industry' (New Investment Banking Series)",
+      "url": "https://www.youtube.com/watch?v=lbKbv2X7W-U",
+      "type": "YouTube",
+      "notes": "notes/youtube-lbKbv2X7W-U-5a0bae.md"
+    },
+    {
+      "title": "Ex-Goldman Sachs REACTS to 'Industry' Ep.2 (New Investment Banking Series)",
+      "url": "https://www.youtube.com/watch?v=NVwO7YMds6U",
+      "type": "YouTube",
+      "notes": "notes/youtube-NVwO7YMds6U-bd3fc2.md"
+    },
+    {
+      "title": "Ex-Goldman Sachs REACTS to 'Industry' Ep.3 (New Investment Banking Series)",
+      "url": "https://www.youtube.com/watch?v=2XinqplCUOA",
+      "type": "YouTube",
+      "notes": "notes/youtube-2XinqplCUOA-e88a08.md"
+    },
+    {
+      "title": "Ex-Goldman Sachs REACTS to 'INDUSTRY' Ep.4 (New Investment Banking Series)",
+      "url": "https://www.youtube.com/watch?v=NoZc4wDuETs",
+      "type": "YouTube",
+      "notes": "notes/youtube-NoZc4wDuETs-b88aaa.md"
+    },
+    {
+      "title": "Ex-Goldman Sachs REACTS to 'Industry' Ep.5 (New Investment Banking Series)",
+      "url": "https://www.youtube.com/watch?v=P5XYJwGmCMY",
+      "type": "YouTube",
+      "notes": "notes/youtube-P5XYJwGmCMY-81256f.md"
+    },
+    {
+      "title": "Ex-Goldman Sachs REACTS to 'Industry' Ep.6 (Investment Banking Series)",
+      "url": "https://www.youtube.com/watch?v=BLcZUA1njoY",
+      "type": "YouTube",
+      "notes": "notes/youtube-BLcZUA1njoY-11121a.md"
+    },
+    {
+      "title": "Ex-Goldman Sachs REACTS to 'Industry' Ep.7 (Investment Banking Series)",
+      "url": "https://www.youtube.com/watch?v=TTeVt2zLeRM",
+      "type": "YouTube",
+      "notes": "notes/youtube-TTeVt2zLeRM-9dd2f1.md"
+    },
+    {
+      "title": "Ex-Goldman Sachs REACTS to 'Industry' Ep.8 (New Investment Banking Series)",
+      "url": "https://www.youtube.com/watch?v=o2MxlRM5sNY",
+      "type": "YouTube",
+      "notes": "notes/youtube-o2MxlRM5sNY-d4a1db.md"
+    },
+    {
+      "title": "Ex-Goldman Sachs REACTS to 'Industry' S2E1 (part 2) Investment Banking Series",
+      "url": "https://www.youtube.com/watch?v=9U3QqvwKtaw",
+      "type": "YouTube",
+      "notes": "notes/youtube-9U3QqvwKtaw-712fe8.md"
+    },
+    {
+      "title": "Ex-Goldman Sachs REACTS to 'Industry' S2E1 Investment Banking Series",
+      "url": "https://www.youtube.com/watch?v=NhxZop5PMlc",
+      "type": "YouTube",
+      "notes": "notes/youtube-NhxZop5PMlc-19e0ff.md"
+    },
+    {
+      "title": "Ex-Goldman Sachs REACTS to 'Industry' S2E2 (Investment Banking Series)",
+      "url": "https://www.youtube.com/watch?v=7ha_fpJdv18",
+      "type": "YouTube",
+      "notes": "notes/youtube-7ha_fpJdv18-3e95e2.md"
+    },
+    {
+      "title": "Ex-Goldman Sachs REACTS to 'Industry' S2E3 (Investment Banking Series)",
+      "url": "https://www.youtube.com/watch?v=aUjCqrb-U0g",
+      "type": "YouTube",
+      "notes": "notes/youtube-aUjCqrb-U0g-ff5a60.md"
+    },
+    {
+      "title": "Ex-Goldman Sachs Reacts to GS Working Conditions Survey",
+      "url": "https://www.youtube.com/watch?v=ljeriSROOE0",
+      "type": "YouTube",
+      "notes": "notes/youtube-ljeriSROOE0-9e821e.md"
+    },
+    {
+      "title": "Ex-Goldman Sachs: Everything You Need to Break Into Investment Banks in 2026",
+      "url": "https://www.youtube.com/watch?v=VFDdvT4w7Sg",
+      "type": "YouTube",
+      "notes": "notes/youtube-VFDdvT4w7Sg-336725.md"
+    },
+    {
+      "title": "Ex-Goldman Sachs: Fix Your CV Once → Get Interviews Everywhere You Apply",
+      "url": "https://www.youtube.com/watch?v=7IPZ0HoQ5oQ",
+      "type": "YouTube",
+      "notes": "notes/youtube-7IPZ0HoQ5oQ-dfc109.md"
+    },
+    {
+      "title": "Ex-Goldman Sachs: How to Network with Professionals on LinkedIn as a Student",
+      "url": "https://www.youtube.com/watch?v=hdPfwgXpZ6w",
+      "type": "YouTube",
+      "notes": "notes/youtube-hdPfwgXpZ6w-4ce596.md"
+    },
+    {
+      "title": "Ex-Goldman Sachs: Investment Bankers Are Actually Being Replaced By AI",
+      "url": "https://www.youtube.com/watch?v=70IkwOuRHdw",
+      "type": "YouTube",
+      "notes": "notes/youtube-70IkwOuRHdw-ae6741.md"
+    },
+    {
+      "title": "Ex-Goldman Sachs: Investment Banking Explained – The Complete Beginner's Guide",
+      "url": "https://www.youtube.com/watch?v=F_rsOnNye-I",
+      "type": "YouTube",
+      "notes": "notes/youtube-F_rsOnNye-I-fbfd3b.md"
+    },
+    {
+      "title": "Ex-Goldman Sachs: The #1 Skill in the Age of AI for Investment Banking Candidates",
+      "url": "https://www.youtube.com/watch?v=VoLSPzYbYso",
+      "type": "YouTube",
+      "notes": "notes/youtube-VoLSPzYbYso-94e3fc.md"
+    },
+    {
+      "title": "Ex-Goldman Sachs: The Cover Letter Structure LSE / Oxbridge Students Use",
+      "url": "https://www.youtube.com/watch?v=aT8AO08hXn0",
+      "type": "YouTube",
+      "notes": "notes/youtube-aT8AO08hXn0-bf48ef.md"
+    },
+    {
+      "title": "Ex-Goldman Sachs: The Investment Banking CV That Gets Interviews",
+      "url": "https://www.youtube.com/watch?v=rUdA7VaF7Cg",
+      "type": "YouTube",
+      "notes": "notes/youtube-rUdA7VaF7Cg-41b73d.md"
+    },
+    {
+      "title": "Ex-Goldman Sachs: The Investment Banking Industry – A Beginner's Guide (Part 2)",
+      "url": "https://www.youtube.com/watch?v=uf4awZVmwdg",
+      "type": "YouTube",
+      "notes": "notes/youtube-uf4awZVmwdg-02e674.md"
+    },
+    {
+      "title": "Ex-Goldman Sachs: This is How Candidates Land Offers at Goldman Sachs & J.P. Morgan in 2026",
+      "url": "https://www.youtube.com/watch?v=BvYRMRBgn-c",
+      "type": "YouTube",
+      "notes": "notes/youtube-BvYRMRBgn-c-7a12b2.md"
+    },
+    {
+      "title": "Exactly how to answer \"Tell me about yourself\" in Investment Banking interviews (ex-Blackstone MD)",
+      "url": "https://www.youtube.com/watch?v=aHZ-4fBHHkQ",
+      "type": "YouTube",
+      "notes": "notes/youtube-aHZ-4fBHHkQ-2089e7.md"
+    },
+    {
+      "title": "Finance & Banking Weekly: Morgan Stanley's Fake Job Title, Goldman CEO Salary Up But Profits Down...",
+      "url": "https://www.youtube.com/watch?v=fPeuTqBhaLY",
+      "type": "YouTube",
+      "notes": "notes/youtube-fPeuTqBhaLY-1518bc.md"
+    },
+    {
+      "title": "Finance & Banking Weekly: Sluggish Deal-Flow, Job Cuts and 2024 Macro Outlook...",
+      "url": "https://www.youtube.com/watch?v=kDnnwwYBL_Y",
+      "type": "YouTube",
+      "notes": "notes/youtube-kDnnwwYBL_Y-ddda59.md"
+    },
+    {
+      "title": "Finance Focus: Deutsche Banks' Banker Hiring Spree & Asset Management Industry's Assets Rise",
+      "url": "https://www.youtube.com/watch?v=uawLjMQa-m0",
+      "type": "YouTube",
+      "notes": "notes/youtube-uawLjMQa-m0-70c3b6.md"
+    },
+    {
+      "title": "Finance Focus: Goldman Sachs Explores Unique Referral Strategy & AI Has Moved to the FO",
+      "url": "https://www.youtube.com/watch?v=JTWXdQ0Fhg0",
+      "type": "YouTube",
+      "notes": "notes/youtube-JTWXdQ0Fhg0-d38fa9.md"
+    },
+    {
+      "title": "Finance Focus: Investment Banking Revenues Are Up, Morgan Stanley Joins Goldman Sachs, MBA Trends...",
+      "url": "https://www.youtube.com/watch?v=P6dkvgslAUg",
+      "type": "YouTube",
+      "notes": "notes/youtube-P6dkvgslAUg-882b9b.md"
+    },
+    {
+      "title": "Finance Focus: JPMorgan Banking Revenue Jumps 30% & How Generative AI Will Change Finance Jobs",
+      "url": "https://www.youtube.com/watch?v=IB7FMLQJpkw",
+      "type": "YouTube",
+      "notes": "notes/youtube-IB7FMLQJpkw-7aeb16.md"
+    },
+    {
+      "title": "FINANCE Interview Questions & Answers!",
+      "url": "https://www.youtube.com/watch?v=lQSVdohbQbc",
+      "type": "YouTube",
+      "notes": "notes/youtube-lQSVdohbQbc-0af14d.md"
+    },
+    {
+      "title": "FINANCE MANAGER Interview Questions And Answers (How To Become A Finance Manager!)",
+      "url": "https://www.youtube.com/watch?v=dGRP1YH_tHc",
+      "type": "YouTube",
+      "notes": "notes/youtube-dGRP1YH_tHc-db8f52.md"
+    },
+    {
+      "title": "Financial Adviser Summer Intern Interview",
+      "url": "https://www.youtube.com/watch?v=fWjU5FtpF5A",
+      "type": "YouTube",
+      "notes": "notes/youtube-fWjU5FtpF5A-43f9f6.md"
+    },
+    {
+      "title": "Financial models used in investment banking…",
+      "url": "https://www.youtube.com/watch?v=gw44tdQZleg",
+      "type": "YouTube",
+      "notes": "notes/youtube-gw44tdQZleg-4932d4.md"
+    },
+    {
+      "title": "Financial Risk Explained in 3 Minutes in Basic English",
+      "url": "https://www.youtube.com/watch?v=VECU2RPqdvY",
+      "type": "YouTube",
+      "notes": "notes/youtube-VECU2RPqdvY-99516d.md"
+    },
+    {
+      "title": "Financial Trading Explained in 2 Minutes in Basic English",
+      "url": "https://www.youtube.com/watch?v=ZxYyTza5R_M",
+      "type": "YouTube",
+      "notes": "notes/youtube-ZxYyTza5R_M-484ed3.md"
+    },
+    {
+      "title": "First year investment bank salaries (front office and back office) #Shorts",
+      "url": "https://www.youtube.com/watch?v=9vrmsH6hNRE",
+      "type": "YouTube",
+      "notes": "notes/youtube-9vrmsH6hNRE-838916.md"
+    },
+    {
+      "title": "From COUNCIL ESTATE to GOLDMAN SACHS",
+      "url": "https://www.youtube.com/watch?v=b47jZcpHywE",
+      "type": "YouTube",
+      "notes": "notes/youtube-b47jZcpHywE-0db5ba.md"
+    },
+    {
+      "title": "From internship to full-time role in 3 simple steps...",
+      "url": "https://www.youtube.com/watch?v=c6qvLUndq2g",
+      "type": "YouTube",
+      "notes": "notes/youtube-c6qvLUndq2g-04c2e7.md"
+    },
+    {
+      "title": "From Investment Banking to Starting a Startup",
+      "url": "https://www.youtube.com/watch?v=fDlRsvSD9gM",
+      "type": "YouTube",
+      "notes": "notes/youtube-fDlRsvSD9gM-f65673.md"
+    },
+    {
+      "title": "From Non-Target To Goldman Sachs Front Office (My EXACT Process!)",
+      "url": "https://www.youtube.com/watch?v=YwLai4jqp0c",
+      "type": "YouTube",
+      "notes": "notes/youtube-YwLai4jqp0c-8eaf0e.md"
+    },
+    {
+      "title": "From Physics at Imperial to Securing a Role on the Trading Floor",
+      "url": "https://www.youtube.com/watch?v=eUsLCqbw1bY",
+      "type": "YouTube",
+      "notes": "notes/youtube-eUsLCqbw1bY-6e410a.md"
+    },
+    {
+      "title": "Gap Year vs Working (AFTER UNIVERSITY)",
+      "url": "https://www.youtube.com/watch?v=9XIuIzVW1iQ",
+      "type": "YouTube",
+      "notes": "notes/youtube-9XIuIzVW1iQ-bba357.md"
+    },
+    {
+      "title": "Get To Know Me! (15k Subscribers Q&A)",
+      "url": "https://www.youtube.com/watch?v=BEkN1OJMXk0",
+      "type": "YouTube",
+      "notes": "notes/youtube-BEkN1OJMXk0-cb3d67.md"
+    },
+    {
+      "title": "Getting a Top Score in a HireVue Interview",
+      "url": "https://www.youtube.com/watch?v=96ZbWOcWQ0o",
+      "type": "YouTube",
+      "notes": "notes/youtube-96ZbWOcWQ0o-7aba3e.md"
+    },
+    {
+      "title": "Goldman Sachs Asset Management Acquires NN Investment Partners for $1.9BN",
+      "url": "https://www.youtube.com/watch?v=GTtPK5bA0IE",
+      "type": "YouTube",
+      "notes": "notes/youtube-GTtPK5bA0IE-1ec662.md"
+    },
+    {
+      "title": "Goldman Sachs Cover Letter Structure Explained... #investmentbanking #finance #goldmansachs",
+      "url": "https://www.youtube.com/watch?v=zTz0Q7o5Y4A",
+      "type": "YouTube",
+      "notes": "notes/youtube-zTz0Q7o5Y4A-0e8dc1.md"
+    },
+    {
+      "title": "Goldman Sachs Front Office Trading Apprenticeship - Everything You Need to Know...",
+      "url": "https://www.youtube.com/watch?v=jy0afVHSHwA",
+      "type": "YouTube",
+      "notes": "notes/youtube-jy0afVHSHwA-d4de44.md"
+    },
+    {
+      "title": "Goldman Sachs increase analyst pay to $110k, $125k and $150k",
+      "url": "https://www.youtube.com/watch?v=j0w3Vlybr2o",
+      "type": "YouTube",
+      "notes": "notes/youtube-j0w3Vlybr2o-e02548.md"
+    },
+    {
+      "title": "Goldman Sachs increase analyst pay to $110k, $125k and $150k!",
+      "url": "https://www.youtube.com/watch?v=IMxEWc8-CaU",
+      "type": "YouTube",
+      "notes": "notes/youtube-IMxEWc8-CaU-56be1f.md"
+    },
+    {
+      "title": "Goldman Sachs Is Dying...",
+      "url": "https://www.youtube.com/watch?v=028OYxAQS7c",
+      "type": "YouTube",
+      "notes": "notes/youtube-028OYxAQS7c-1e5d06.md"
+    },
+    {
+      "title": "Goldman Sachs Is Trying To Become Blackstone...",
+      "url": "https://www.youtube.com/watch?v=ziPB845R_Iw",
+      "type": "YouTube",
+      "notes": "notes/youtube-ziPB845R_Iw-8354d0.md"
+    },
+    {
+      "title": "Goldman Sachs Lift Bonus Cap & Another Overworked Banker Dead",
+      "url": "https://www.youtube.com/watch?v=BSbf0-LYATQ",
+      "type": "YouTube",
+      "notes": "notes/youtube-BSbf0-LYATQ-d2aa26.md"
+    },
+    {
+      "title": "Goldman Sachs to buy European Asset Manager for €1.6BN #Shorts",
+      "url": "https://www.youtube.com/watch?v=zmYWv24rCAk",
+      "type": "YouTube",
+      "notes": "notes/youtube-zmYWv24rCAk-62f442.md"
+    },
+    {
+      "title": "Goldman Sachs Trader Academy (for FEMALE STUDENTS)",
+      "url": "https://www.youtube.com/watch?v=gAeK_gWElio",
+      "type": "YouTube",
+      "notes": "notes/youtube-gAeK_gWElio-18fe0f.md"
+    },
+    {
+      "title": "Goldman Sachs Working Conditions Survey: True or False? #Shorts",
+      "url": "https://www.youtube.com/watch?v=d_F7vc2RF98",
+      "type": "YouTube",
+      "notes": "notes/youtube-d_F7vc2RF98-d68843.md"
+    },
+    {
+      "title": "Goldman Sachs’ CEOs $35m Payday... #Shorts",
+      "url": "https://www.youtube.com/watch?v=qDNRks_ynao",
+      "type": "YouTube",
+      "notes": "notes/youtube-qDNRks_ynao-ebd654.md"
+    },
+    {
+      "title": "Guide to Investment Banking Hirevue Interviews | ACTUAL Questions I Received & Strategy",
+      "url": "https://www.youtube.com/watch?v=S1s2TcYGcsM",
+      "type": "YouTube",
+      "notes": "notes/youtube-S1s2TcYGcsM-b95d3b.md"
+    },
+    {
+      "title": "Happy New Year! What Next?",
+      "url": "https://www.youtube.com/watch?v=90IlmfJr9ig",
+      "type": "YouTube",
+      "notes": "notes/youtube-90IlmfJr9ig-f9d8d6.md"
+    },
+    {
+      "title": "Hardest Investment Banking Technical Questions",
+      "url": "https://www.youtube.com/watch?v=lsF9AFIa3zU",
+      "type": "YouTube",
+      "notes": "notes/youtube-lsF9AFIa3zU-050637.md"
+    },
+    {
+      "title": "Hedge fund interns are making $__________ per week!",
+      "url": "https://www.youtube.com/watch?v=EfmAYP4dxNQ",
+      "type": "YouTube",
+      "notes": "notes/youtube-EfmAYP4dxNQ-e1bb6a.md"
+    },
+    {
+      "title": "Hedge Funds Explained in 2 Minutes in Basic English",
+      "url": "https://www.youtube.com/watch?v=EF_K2ZepV1E",
+      "type": "YouTube",
+      "notes": "notes/youtube-EF_K2ZepV1E-f87c5a.md"
+    },
+    {
+      "title": "Hedge Funds vs Asset Management - Are they different?",
+      "url": "https://www.youtube.com/watch?v=cJkoNZ1dtWE",
+      "type": "YouTube",
+      "notes": "notes/youtube-cJkoNZ1dtWE-ace212.md"
+    },
+    {
+      "title": "Here's Why You Should Start Your Career in Banking & Finance (MUST Watch for Students & Graduates!)",
+      "url": "https://www.youtube.com/watch?v=Ibf210USPwQ",
+      "type": "YouTube",
+      "notes": "notes/youtube-Ibf210USPwQ-091cd8.md"
+    },
+    {
+      "title": "Here's why your CV / Résumé is failing you...",
+      "url": "https://www.youtube.com/watch?v=b0ynhko1sNQ",
+      "type": "YouTube",
+      "notes": "notes/youtube-b0ynhko1sNQ-8d2fd5.md"
+    },
+    {
+      "title": "Hidden Advantages Top Universities Will Give You (For FREE!)",
+      "url": "https://www.youtube.com/watch?v=AE8wMc0Ok-A",
+      "type": "YouTube",
+      "notes": "notes/youtube-AE8wMc0Ok-A-564612.md"
+    },
+    {
+      "title": "Highest Paying Graduate Jobs (UK)",
+      "url": "https://www.youtube.com/watch?v=25e6LEMiMHs",
+      "type": "YouTube",
+      "notes": "notes/youtube-25e6LEMiMHs-cc0a1a.md"
+    },
+    {
+      "title": "HireVue Interview Preparation",
+      "url": "https://www.youtube.com/watch?v=E2mrM2VDN8w",
+      "type": "YouTube",
+      "notes": "notes/youtube-E2mrM2VDN8w-0c0202.md"
+    },
+    {
+      "title": "HIREVUE INTERVIEW QUESTIONS & ANSWERS for 2023! (How to PREPARE for a HIREVUE Job Interview!)",
+      "url": "https://www.youtube.com/watch?v=9KtYjWIt8DU",
+      "type": "YouTube",
+      "notes": "notes/youtube-9KtYjWIt8DU-17c22a.md"
+    },
+    {
+      "title": "HIREVUE Interview Questions, Tips and Answers! How to PASS a HireVue Interview!",
+      "url": "https://www.youtube.com/watch?v=ycG5_uccoNk",
+      "type": "YouTube",
+      "notes": "notes/youtube-ycG5_uccoNk-7a6a5b.md"
+    },
+    {
+      "title": "HireVue Video Interview: 5 MISTAKES You Need to AVOID",
+      "url": "https://www.youtube.com/watch?v=J2VnJOw5Cd0",
+      "type": "YouTube",
+      "notes": "notes/youtube-J2VnJOw5Cd0-732b32.md"
+    },
+    {
+      "title": "How an intern got his ideas to power Tesla cars",
+      "url": "https://www.youtube.com/watch?v=uqQSuU3rzUI",
+      "type": "YouTube",
+      "notes": "notes/youtube-uqQSuU3rzUI-81cdb9.md"
+    },
+    {
+      "title": "How Bonuses are Determined at Investment Banks (EXPLAINED)",
+      "url": "https://www.youtube.com/watch?v=uYd4wrcxnL4",
+      "type": "YouTube",
+      "notes": "notes/youtube-uYd4wrcxnL4-c10dc7.md"
+    },
+    {
+      "title": "How Can I Prepare for my Investment Banking Internship? Tips from a Real Intern",
+      "url": "https://www.youtube.com/watch?v=brkG7M4Z1Oc",
+      "type": "YouTube",
+      "notes": "notes/youtube-brkG7M4Z1Oc-35d367.md"
+    },
+    {
+      "title": "How can you stand out as a new graduate in banking or consulting careers?",
+      "url": "https://www.youtube.com/watch?v=WE31ZlRMCHE",
+      "type": "YouTube",
+      "notes": "notes/youtube-WE31ZlRMCHE-a384db.md"
+    },
+    {
+      "title": "How CFA Exams Are Changing (Important COVID Update)",
+      "url": "https://www.youtube.com/watch?v=7T0awCsBNoc",
+      "type": "YouTube",
+      "notes": "notes/youtube-7T0awCsBNoc-e84e41.md"
+    },
+    {
+      "title": "How does commercial awareness come up in interviews?",
+      "url": "https://www.youtube.com/watch?v=AeH8gIlQ9ns",
+      "type": "YouTube",
+      "notes": "notes/youtube-AeH8gIlQ9ns-d75198.md"
+    },
+    {
+      "title": "How easy is it to buy crypto? #Shorts #Ad #LearnCrypto #CoinbaseEarn",
+      "url": "https://www.youtube.com/watch?v=dCtlXa2tJ9E",
+      "type": "YouTube",
+      "notes": "notes/youtube-dCtlXa2tJ9E-9fdd10.md"
+    },
+    {
+      "title": "How Hedge Funds Make Money (Fee Structure Explained)",
+      "url": "https://www.youtube.com/watch?v=4amIGk2aMjA",
+      "type": "YouTube",
+      "notes": "notes/youtube-4amIGk2aMjA-3b3685.md"
+    },
+    {
+      "title": "How I found the right people to further my career",
+      "url": "https://www.youtube.com/watch?v=OOXWZ9qsP3Y",
+      "type": "YouTube",
+      "notes": "notes/youtube-OOXWZ9qsP3Y-b0f66c.md"
+    },
+    {
+      "title": "How I Got 10K Subscribers FAST in 2019!",
+      "url": "https://www.youtube.com/watch?v=_TSMPrT7MKQ",
+      "type": "YouTube",
+      "notes": "notes/youtube-_TSMPrT7MKQ-aa3fa6.md"
+    },
+    {
+      "title": "How I Got an Internship at Goldman Sachs in London (And HOW YOU CAN as Well!)",
+      "url": "https://www.youtube.com/watch?v=GJ4p4RvLoTk",
+      "type": "YouTube",
+      "notes": "notes/youtube-GJ4p4RvLoTk-78b408.md"
+    },
+    {
+      "title": "How I Got Into Asset Management From A Non Target University",
+      "url": "https://www.youtube.com/watch?v=nDsRc1trzog",
+      "type": "YouTube",
+      "notes": "notes/youtube-nDsRc1trzog-8b5b77.md"
+    },
+    {
+      "title": "How I got into Goldman Sachs after messing up my grades",
+      "url": "https://www.youtube.com/watch?v=b-DiZNvc644",
+      "type": "YouTube",
+      "notes": "notes/youtube-b-DiZNvc644-ab69a8.md"
+    },
+    {
+      "title": "How I Landed Multiple Finance Internships!",
+      "url": "https://www.youtube.com/watch?v=zC5Bp4WW_wg",
+      "type": "YouTube",
+      "notes": "notes/youtube-zC5Bp4WW_wg-b12372.md"
+    },
+    {
+      "title": "How I Mastered Investment Banking Technicals: Study Plan (400 Questions, Red Book, WSO)",
+      "url": "https://www.youtube.com/watch?v=anfWq107rb4",
+      "type": "YouTube",
+      "notes": "notes/youtube-anfWq107rb4-d5cfff.md"
+    },
+    {
+      "title": "How I Read A Book A Week - Tips on staying consistent",
+      "url": "https://www.youtube.com/watch?v=8wFhBWTvCcs",
+      "type": "YouTube",
+      "notes": "notes/youtube-8wFhBWTvCcs-649f36.md"
+    },
+    {
+      "title": "How I Spent My Goldman Sachs Internship Salary",
+      "url": "https://www.youtube.com/watch?v=OlfCJAnqfr4",
+      "type": "YouTube",
+      "notes": "notes/youtube-OlfCJAnqfr4-5d9a40.md"
+    },
+    {
+      "title": "How I would position myself if I was graduating in a recession",
+      "url": "https://www.youtube.com/watch?v=dSetFVwQLWs",
+      "type": "YouTube",
+      "notes": "notes/youtube-dSetFVwQLWs-0f858f.md"
+    },
+    {
+      "title": "How Investment Bank Employees Are Ranked Each Year (EXPLAINED!)",
+      "url": "https://www.youtube.com/watch?v=TkCIcTP4zTE",
+      "type": "YouTube",
+      "notes": "notes/youtube-TkCIcTP4zTE-d6032f.md"
+    },
+    {
+      "title": "How investment banks helped Elon Musk buy Twitter...",
+      "url": "https://www.youtube.com/watch?v=p-v5Z3P_D5M",
+      "type": "YouTube",
+      "notes": "notes/youtube-p-v5Z3P_D5M-0be97e.md"
+    },
+    {
+      "title": "How Many Tennis Balls Fit In A Boeing 747? Brainteaser Interview Question",
+      "url": "https://www.youtube.com/watch?v=R4XTtgGpPHY",
+      "type": "YouTube",
+      "notes": "notes/youtube-R4XTtgGpPHY-ca71de.md"
+    },
+    {
+      "title": "How Much Do 1st Year Investment Banking Analysts Earn?",
+      "url": "https://www.youtube.com/watch?v=8eTsiifxTKo",
+      "type": "YouTube",
+      "notes": "notes/youtube-8eTsiifxTKo-9eee4f.md"
+    },
+    {
+      "title": "How Much Does The CFA Cost? (CFA Expenses Explained)",
+      "url": "https://www.youtube.com/watch?v=iIFVoEtXEEQ",
+      "type": "YouTube",
+      "notes": "notes/youtube-iIFVoEtXEEQ-5c6c28.md"
+    },
+    {
+      "title": "How much money do you need to retire early?",
+      "url": "https://www.youtube.com/watch?v=NvtnVRlL7yk",
+      "type": "YouTube",
+      "notes": "notes/youtube-NvtnVRlL7yk-53c8e6.md"
+    },
+    {
+      "title": "How to Ace Introduce Yourself / Tell me About Yourself in Interviews",
+      "url": "https://www.youtube.com/watch?v=mtxPUkCojWI",
+      "type": "YouTube",
+      "notes": "notes/youtube-mtxPUkCojWI-3ee4e2.md"
+    },
+    {
+      "title": "How to Ace Your HireVue Interview (The Prep Guide I Wish I Had)",
+      "url": "https://www.youtube.com/watch?v=Y4AW0H8v-w8",
+      "type": "YouTube",
+      "notes": "notes/youtube-Y4AW0H8v-w8-ed5e27.md"
+    },
+    {
+      "title": "How to answer \"Why do you want to work for this company?\"",
+      "url": "https://www.youtube.com/watch?v=9gXp7ik9WsU",
+      "type": "YouTube",
+      "notes": "notes/youtube-9gXp7ik9WsU-05a6bf.md"
+    },
+    {
+      "title": "How to Answer \"Why Do You Want to Work in Asset Management?\" in Interviews",
+      "url": "https://www.youtube.com/watch?v=md6pc8II4a4",
+      "type": "YouTube",
+      "notes": "notes/youtube-md6pc8II4a4-0f99ee.md"
+    },
+    {
+      "title": "How to Answer 18 J.P.Morgan HireVue Interview Questions",
+      "url": "https://www.youtube.com/watch?v=mRTQFNiMijI",
+      "type": "YouTube",
+      "notes": "notes/youtube-mRTQFNiMijI-63d511.md"
+    },
+    {
+      "title": "How to Answer Behavioral Interview Questions Sample Answers",
+      "url": "https://www.youtube.com/watch?v=IV30jAw7dxA",
+      "type": "YouTube",
+      "notes": "notes/youtube-IV30jAw7dxA-289082.md"
+    },
+    {
+      "title": "How to Answer Commercial Awareness Questions - Investment Banking",
+      "url": "https://www.youtube.com/watch?v=Ub1PNPi4jrI",
+      "type": "YouTube",
+      "notes": "notes/youtube-Ub1PNPi4jrI-6ab3b8.md"
+    },
+    {
+      "title": "How to Answer Competency Interview Questions for an Investment Banking Interview",
+      "url": "https://www.youtube.com/watch?v=CNzK7inOBmk",
+      "type": "YouTube",
+      "notes": "notes/youtube-CNzK7inOBmk-1e0e2f.md"
+    },
+    {
+      "title": "How to Answer Goldman Sachs' HireVue Interview Questions",
+      "url": "https://www.youtube.com/watch?v=Xc0-jEYMXu0",
+      "type": "YouTube",
+      "notes": "notes/youtube-Xc0-jEYMXu0-6d2a96.md"
+    },
+    {
+      "title": "How to Answer Technical Questions for an Investment Banking Internship",
+      "url": "https://www.youtube.com/watch?v=kLbokp6OsG8",
+      "type": "YouTube",
+      "notes": "notes/youtube-kLbokp6OsG8-4653f8.md"
+    },
+    {
+      "title": "How to Answer The Top 5 Hardest Behavioral Questions | Barclays Investment Banking Mock Interview",
+      "url": "https://www.youtube.com/watch?v=rAtfb--Anfk",
+      "type": "YouTube",
+      "notes": "notes/youtube-rAtfb--Anfk-097278.md"
+    },
+    {
+      "title": "How To Ask For A Raise (Career Conversations)",
+      "url": "https://www.youtube.com/watch?v=MQPOeqcXZNU",
+      "type": "YouTube",
+      "notes": "notes/youtube-MQPOeqcXZNU-c76681.md"
+    },
+    {
+      "title": "How to Ask for a Salary Raise: Expert Negotiation Techniques",
+      "url": "https://www.youtube.com/watch?v=p9eZCLcE1qA",
+      "type": "YouTube",
+      "notes": "notes/youtube-p9eZCLcE1qA-ab3204.md"
+    },
+    {
+      "title": "How to Beat HireVue Interviews (And Get the Job!)",
+      "url": "https://www.youtube.com/watch?v=W3g5KS-Du9c",
+      "type": "YouTube",
+      "notes": "notes/youtube-W3g5KS-Du9c-8f37b0.md"
+    },
+    {
+      "title": "How to break into asset management. EXACTLY how I did it...",
+      "url": "https://www.youtube.com/watch?v=p1Szx-M0MXM",
+      "type": "YouTube",
+      "notes": "notes/youtube-p1Szx-M0MXM-caeadd.md"
+    },
+    {
+      "title": "How to Break into Investment Banking Even if Late",
+      "url": "https://www.youtube.com/watch?v=_1anOeWslzE",
+      "type": "YouTube",
+      "notes": "notes/youtube-_1anOeWslzE-b05e3c.md"
+    },
+    {
+      "title": "How to convert your banking summer internship into a full-time offer...",
+      "url": "https://www.youtube.com/watch?v=RJ0jYZ_12VU",
+      "type": "YouTube",
+      "notes": "notes/youtube-RJ0jYZ_12VU-e7476c.md"
+    },
+    {
+      "title": "How to Convert Your Investment Banking Spring Week Into a Summer Internship (Tips You NEED TO KNOW)",
+      "url": "https://www.youtube.com/watch?v=wUjjkr6H4-8",
+      "type": "YouTube",
+      "notes": "notes/youtube-wUjjkr6H4-8-7085b9.md"
+    },
+    {
+      "title": "How To Create A Resume",
+      "url": "https://www.youtube.com/watch?v=PwNqIm3yP90",
+      "type": "YouTube",
+      "notes": "notes/youtube-PwNqIm3yP90-6e10b3.md"
+    },
+    {
+      "title": "How to decide on internship/graduate offers from investment banks?",
+      "url": "https://www.youtube.com/watch?v=pp83yYHe-Q8",
+      "type": "YouTube",
+      "notes": "notes/youtube-pp83yYHe-Q8-4d9f3f.md"
+    },
+    {
+      "title": "How to Dress for Your Interview (IMPORTANT Do's & Don't's)",
+      "url": "https://www.youtube.com/watch?v=VUX9gYjfCz8",
+      "type": "YouTube",
+      "notes": "notes/youtube-VUX9gYjfCz8-62172a.md"
+    },
+    {
+      "title": "How To Easily Answer Brainteaser Interview Questions (NEVER WORRY AGAIN!)",
+      "url": "https://www.youtube.com/watch?v=V-iSKKxOjAg",
+      "type": "YouTube",
+      "notes": "notes/youtube-V-iSKKxOjAg-60ef0c.md"
+    },
+    {
+      "title": "How to Find the Right Mentor (8 Tips)",
+      "url": "https://www.youtube.com/watch?v=5-kl00rZmdY",
+      "type": "YouTube",
+      "notes": "notes/youtube-5-kl00rZmdY-472873.md"
+    },
+    {
+      "title": "How to get a job at an investment bank...",
+      "url": "https://www.youtube.com/watch?v=78YL01uhCeI",
+      "type": "YouTube",
+      "notes": "notes/youtube-78YL01uhCeI-263940.md"
+    },
+    {
+      "title": "How to Get a Job at Facebook and Google.",
+      "url": "https://www.youtube.com/watch?v=8Cz0KI4v3G0",
+      "type": "YouTube",
+      "notes": "notes/youtube-8Cz0KI4v3G0-b1fd70.md"
+    },
+    {
+      "title": "How to get an internship at Goldman Sachs pt.1 #Shorts",
+      "url": "https://www.youtube.com/watch?v=VUQmb9OChkE",
+      "type": "YouTube",
+      "notes": "notes/youtube-VUQmb9OChkE-c69102.md"
+    },
+    {
+      "title": "How to get an internship at Goldman Sachs pt.2 #Shorts",
+      "url": "https://www.youtube.com/watch?v=I4Rxd4D29iI",
+      "type": "YouTube",
+      "notes": "notes/youtube-I4Rxd4D29iI-de56ab.md"
+    },
+    {
+      "title": "How to get an internship at university (investment banking, consulting, finance, etc.)",
+      "url": "https://www.youtube.com/watch?v=V8Ta8Nq3pmE",
+      "type": "YouTube",
+      "notes": "notes/youtube-V8Ta8Nq3pmE-1ca32a.md"
+    },
+    {
+      "title": "How To Get Finance Internships This Summer!",
+      "url": "https://www.youtube.com/watch?v=B4M_OtD3eWM",
+      "type": "YouTube",
+      "notes": "notes/youtube-B4M_OtD3eWM-b3fadc.md"
+    },
+    {
+      "title": "How to get PROMOTED FASTER at Work (10 actionable tips!)",
+      "url": "https://www.youtube.com/watch?v=1r1ukluermo",
+      "type": "YouTube",
+      "notes": "notes/youtube-1r1ukluermo-b4aa5b.md"
+    },
+    {
+      "title": "How to Grow Your Brand on LinkedIn",
+      "url": "https://www.youtube.com/watch?v=l-RMLtOhvwE",
+      "type": "YouTube",
+      "notes": "notes/youtube-l-RMLtOhvwE-7bbbf6.md"
+    },
+    {
+      "title": "How to Land Investment Banking & Finance Offers in 2025 with No Experience or Prestigious Degree",
+      "url": "https://www.youtube.com/watch?v=_5LotiPiAtw",
+      "type": "YouTube",
+      "notes": "notes/youtube-_5LotiPiAtw-cc842f.md"
+    },
+    {
+      "title": "how to learn commercial awareness (podcast) 📈💵",
+      "url": "https://www.youtube.com/watch?v=M9TAC2ciPwU",
+      "type": "YouTube",
+      "notes": "notes/youtube-M9TAC2ciPwU-0da080.md"
+    },
+    {
+      "title": "How to Make 2024 The GREATEST Year of Your Life",
+      "url": "https://www.youtube.com/watch?v=vrXsOpMrkAo",
+      "type": "YouTube",
+      "notes": "notes/youtube-vrXsOpMrkAo-7609f6.md"
+    },
+    {
+      "title": "How to Manage Your Manager at Work",
+      "url": "https://www.youtube.com/watch?v=kz3zHxlBOZc",
+      "type": "YouTube",
+      "notes": "notes/youtube-kz3zHxlBOZc-c5ac82.md"
+    },
+    {
+      "title": "How to manage your time as an analyst at an investment bank...",
+      "url": "https://www.youtube.com/watch?v=e6_ifRKaf_w",
+      "type": "YouTube",
+      "notes": "notes/youtube-e6_ifRKaf_w-37b78c.md"
+    },
+    {
+      "title": "How to Master the JP Morgan HireVue Interview",
+      "url": "https://www.youtube.com/watch?v=vwS9w6P-Y2Y",
+      "type": "YouTube",
+      "notes": "notes/youtube-vwS9w6P-Y2Y-e928bb.md"
+    },
+    {
+      "title": "How to Move from Back Office to Front Office + GIVEAWAY WORTH OVER £1,350!",
+      "url": "https://www.youtube.com/watch?v=UQRZcati5BY",
+      "type": "YouTube",
+      "notes": "notes/youtube-UQRZcati5BY-f8cb0c.md"
+    },
+    {
+      "title": "How to Network for an Investment Banking Internship",
+      "url": "https://www.youtube.com/watch?v=_jxO2DKLDPk",
+      "type": "YouTube",
+      "notes": "notes/youtube-_jxO2DKLDPk-98c84a.md"
+    },
+    {
+      "title": "How to Network Like a Pro in Investment Banking | The Coffee Chat Podcast: Ep. 29",
+      "url": "https://www.youtube.com/watch?v=ORP55n_gmLM",
+      "type": "YouTube",
+      "notes": "notes/youtube-ORP55n_gmLM-c45ab6.md"
+    },
+    {
+      "title": "How to Outperform on Your Internship (10 TIPS!)",
+      "url": "https://www.youtube.com/watch?v=O7FI6ODafTk",
+      "type": "YouTube",
+      "notes": "notes/youtube-O7FI6ODafTk-22439b.md"
+    },
+    {
+      "title": "How to Pass 100% of Online Interviews in 10 EASY Steps",
+      "url": "https://www.youtube.com/watch?v=ojmqNYXVJ58",
+      "type": "YouTube",
+      "notes": "notes/youtube-ojmqNYXVJ58-2ede19.md"
+    },
+    {
+      "title": "How to Pass J.P.Morgan HireVue Interviews in 2023",
+      "url": "https://www.youtube.com/watch?v=3M-Rm8ywAh8",
+      "type": "YouTube",
+      "notes": "notes/youtube-3M-Rm8ywAh8-97b2b1.md"
+    },
+    {
+      "title": "How To Pass Psychometric Tests for an Investment Banking Internship",
+      "url": "https://www.youtube.com/watch?v=Itu6cTmgJrY",
+      "type": "YouTube",
+      "notes": "notes/youtube-Itu6cTmgJrY-aaee9c.md"
+    },
+    {
+      "title": "How to Prepare for Your Investment Banking Spring Week (Tips You NEED TO KNOW)",
+      "url": "https://www.youtube.com/watch?v=nTJK8I4p1h8",
+      "type": "YouTube",
+      "notes": "notes/youtube-nTJK8I4p1h8-c23733.md"
+    },
+    {
+      "title": "How to properly structure your CV / Résumé #Shorts",
+      "url": "https://www.youtube.com/watch?v=E4vD_EDz0hE",
+      "type": "YouTube",
+      "notes": "notes/youtube-E4vD_EDz0hE-cb90a5.md"
+    },
+    {
+      "title": "How to save money on your mortgage...",
+      "url": "https://www.youtube.com/watch?v=Y8fBcA-N5HM",
+      "type": "YouTube",
+      "notes": "notes/youtube-Y8fBcA-N5HM-62ad43.md"
+    },
+    {
+      "title": "How To Secure £50,000 A Year Finance Roles As A Student",
+      "url": "https://www.youtube.com/watch?v=WtdSsDTx-vY",
+      "type": "YouTube",
+      "notes": "notes/youtube-WtdSsDTx-vY-380e81.md"
+    },
+    {
+      "title": "How to Secure Work Experience as a First Year Uni Student (Banking, Consulting, Etc.)",
+      "url": "https://www.youtube.com/watch?v=tO0TvfA4HSc",
+      "type": "YouTube",
+      "notes": "notes/youtube-tO0TvfA4HSc-a3a684.md"
+    },
+    {
+      "title": "How to smash your summer internship - week 3 of 10",
+      "url": "https://www.youtube.com/watch?v=0GigdTXaWiU",
+      "type": "YouTube",
+      "notes": "notes/youtube-0GigdTXaWiU-39f674.md"
+    },
+    {
+      "title": "How to smash your summer internship: week 1 of 10",
+      "url": "https://www.youtube.com/watch?v=1mD-z6ZxnJ8",
+      "type": "YouTube",
+      "notes": "notes/youtube-1mD-z6ZxnJ8-6d8722.md"
+    },
+    {
+      "title": "How to smash your summer internship: week 2 of 10",
+      "url": "https://www.youtube.com/watch?v=Q0cyQkmnSCE",
+      "type": "YouTube",
+      "notes": "notes/youtube-Q0cyQkmnSCE-14ea73.md"
+    },
+    {
+      "title": "How to smash your summer internship: week 4 of 10",
+      "url": "https://www.youtube.com/watch?v=liCPXQLYX70",
+      "type": "YouTube",
+      "notes": "notes/youtube-liCPXQLYX70-6fadaa.md"
+    },
+    {
+      "title": "How to smash your summer internship: week 5 of 10",
+      "url": "https://www.youtube.com/watch?v=HeWuuv2Gw18",
+      "type": "YouTube",
+      "notes": "notes/youtube-HeWuuv2Gw18-00afa3.md"
+    },
+    {
+      "title": "How to smash your summer internship: week 6 of 10",
+      "url": "https://www.youtube.com/watch?v=RyLA6lPn1mI",
+      "type": "YouTube",
+      "notes": "notes/youtube-RyLA6lPn1mI-eb7f9b.md"
+    },
+    {
+      "title": "How to Stand Out in Partner and Final Round Interviews (EXPLAINED!)",
+      "url": "https://www.youtube.com/watch?v=8E7k82EnDWU",
+      "type": "YouTube",
+      "notes": "notes/youtube-8E7k82EnDWU-d32e62.md"
+    },
+    {
+      "title": "How To Stay Productive As An Analyst",
+      "url": "https://www.youtube.com/watch?v=Rdl-y4HLXEY",
+      "type": "YouTube",
+      "notes": "notes/youtube-Rdl-y4HLXEY-0c9ca0.md"
+    },
+    {
+      "title": "How to structure your cover letter #Shorts",
+      "url": "https://www.youtube.com/watch?v=PoUFu9P_0q8",
+      "type": "YouTube",
+      "notes": "notes/youtube-PoUFu9P_0q8-a3bfe2.md"
+    },
+    {
+      "title": "How to Succeed on Your Investment Bank Internship (Post-Pandemic)",
+      "url": "https://www.youtube.com/watch?v=sx0tRYBVPBc",
+      "type": "YouTube",
+      "notes": "notes/youtube-sx0tRYBVPBc-3a6f11.md"
+    },
+    {
+      "title": "How to Take Notes at Work - A Guide for Students & Professionals",
+      "url": "https://www.youtube.com/watch?v=sQ41Ia0dQRI",
+      "type": "YouTube",
+      "notes": "notes/youtube-sQ41Ia0dQRI-131ac9.md"
+    },
+    {
+      "title": "How to Tell if Your Interview is Going Well (10 SIGNS!)",
+      "url": "https://www.youtube.com/watch?v=wmAyyqrfIvA",
+      "type": "YouTube",
+      "notes": "notes/youtube-wmAyyqrfIvA-035623.md"
+    },
+    {
+      "title": "How to Use Chat GPT to Ace Investment Banking Interviews",
+      "url": "https://www.youtube.com/watch?v=uF4fU2aNAis",
+      "type": "YouTube",
+      "notes": "notes/youtube-uF4fU2aNAis-b4965a.md"
+    },
+    {
+      "title": "How to Write a Cover Letter That Actually Gets Read | Indeed",
+      "url": "https://www.youtube.com/watch?v=U2Lfe5SLPSc",
+      "type": "YouTube",
+      "notes": "notes/youtube-U2Lfe5SLPSc-fdd7c6.md"
+    },
+    {
+      "title": "How to Write a Cover Letter That Sounds Like YOU (and Gets Noticed)",
+      "url": "https://www.youtube.com/watch?v=3etzKSdtvxE",
+      "type": "YouTube",
+      "notes": "notes/youtube-3etzKSdtvxE-4b8aad.md"
+    },
+    {
+      "title": "How to Write a Cover Letter That Stands Out (3 TOP TIPS!)",
+      "url": "https://www.youtube.com/watch?v=-nsbNEnMqGw",
+      "type": "YouTube",
+      "notes": "notes/youtube--nsbNEnMqGw-a45834.md"
+    },
+    {
+      "title": "How to write a CV for Investment Banking and Consulting",
+      "url": "https://www.youtube.com/watch?v=pNz45VdqpcU",
+      "type": "YouTube",
+      "notes": "notes/youtube-pNz45VdqpcU-f5685d.md"
+    },
+    {
+      "title": "How to Write an Amazing CV/Resumé (10 Tips That WILL Get You OFFERS!)",
+      "url": "https://www.youtube.com/watch?v=yepdQYMJntA",
+      "type": "YouTube",
+      "notes": "notes/youtube-yepdQYMJntA-b4b330.md"
+    },
+    {
+      "title": "How To Write an Investment Banking Cover Letter - Why Division?",
+      "url": "https://www.youtube.com/watch?v=KgkaVPgqXos",
+      "type": "YouTube",
+      "notes": "notes/youtube-KgkaVPgqXos-0d7fa4.md"
+    },
+    {
+      "title": "How To Write an Investment Banking Cover Letter - Why You?",
+      "url": "https://www.youtube.com/watch?v=XeEYrc3VUOw",
+      "type": "YouTube",
+      "notes": "notes/youtube-XeEYrc3VUOw-303de8.md"
+    },
+    {
+      "title": "How Useful Is The CFA For Getting Into Banking? (The TRUTH!)",
+      "url": "https://www.youtube.com/watch?v=hpySGV1mW_A",
+      "type": "YouTube",
+      "notes": "notes/youtube-hpySGV1mW_A-9c6c11.md"
+    },
+    {
+      "title": "How Wall Street Really Prices IPOs – Goldman Sachs / Space X (Case Study)",
+      "url": "https://www.youtube.com/watch?v=gqSM4ArTFQE",
+      "type": "YouTube",
+      "notes": "notes/youtube-gqSM4ArTFQE-7ec70b.md"
+    },
+    {
+      "title": "I Signed A Book Deal!",
+      "url": "https://www.youtube.com/watch?v=0F6GcHLbQ8I",
+      "type": "YouTube",
+      "notes": "notes/youtube-0F6GcHLbQ8I-e038ef.md"
+    },
+    {
+      "title": "I Wish Everyone Knew This About Trust Funds",
+      "url": "https://www.youtube.com/watch?v=YiR0rOt3ccc",
+      "type": "YouTube",
+      "notes": "notes/youtube-YiR0rOt3ccc-c95acd.md"
+    },
+    {
+      "title": "IMC Explained (Investment Management Certificate)",
+      "url": "https://www.youtube.com/watch?v=X1AIcj4dhgk",
+      "type": "YouTube",
+      "notes": "notes/youtube-X1AIcj4dhgk-6a205e.md"
+    },
+    {
+      "title": "Imperial College Physics to Management Consulting",
+      "url": "https://www.youtube.com/watch?v=IrG-1sqxQaU",
+      "type": "YouTube",
+      "notes": "notes/youtube-IrG-1sqxQaU-25c63e.md"
+    },
+    {
+      "title": "In Conversation with a Bloomberg Sales & Analytics Intern and UCL Economics Student",
+      "url": "https://www.youtube.com/watch?v=AxOfw5cqobA",
+      "type": "YouTube",
+      "notes": "notes/youtube-AxOfw5cqobA-c8a33e.md"
+    },
+    {
+      "title": "In Conversation with a J.P. Morgan Analyst and Prior School-Leaver",
+      "url": "https://www.youtube.com/watch?v=Bo_lJ5LpMu4",
+      "type": "YouTube",
+      "notes": "notes/youtube-Bo_lJ5LpMu4-7b790c.md"
+    },
+    {
+      "title": "Industry Star Myha'la Herrold (aka Harper Stern) Interview with Afzal Hussein",
+      "url": "https://www.youtube.com/watch?v=fqPiODCSKls",
+      "type": "YouTube",
+      "notes": "notes/youtube-fqPiODCSKls-7dc5a5.md"
+    },
+    {
+      "title": "Initial Public Offerings (IPOs) Explained in 2 Minutes in Basic English",
+      "url": "https://www.youtube.com/watch?v=r88kKRQAjqM",
+      "type": "YouTube",
+      "notes": "notes/youtube-r88kKRQAjqM-c42a29.md"
+    },
+    {
+      "title": "INTERN INTERVIEW QUESTIONS & ANSWERS! (How to PASS an INTERNSHIP Interview in 2023!)",
+      "url": "https://www.youtube.com/watch?v=ip62ZXi6c4g",
+      "type": "YouTube",
+      "notes": "notes/youtube-ip62ZXi6c4g-4c98fa.md"
+    },
+    {
+      "title": "INTERNSHIP INTERVIEW QUESTIONS AND ANSWERS - 20 Examples to Help You Prepare for Your Interview",
+      "url": "https://www.youtube.com/watch?v=AVw5votPBK0",
+      "type": "YouTube",
+      "notes": "notes/youtube-AVw5votPBK0-4e6ba2.md"
+    },
+    {
+      "title": "Interview Success Secrets: How I Prepare for Job Interviews",
+      "url": "https://www.youtube.com/watch?v=Rl0kpzAvAQU",
+      "type": "YouTube",
+      "notes": "notes/youtube-Rl0kpzAvAQU-055225.md"
+    },
+    {
+      "title": "Investment Bank Applications + GIVEAWAY WORTH OVER £1,000!",
+      "url": "https://www.youtube.com/watch?v=vFy77bREgew",
+      "type": "YouTube",
+      "notes": "notes/youtube-vFy77bREgew-6925a5.md"
+    },
+    {
+      "title": "Investment bank applications are open. Don't waste time!",
+      "url": "https://www.youtube.com/watch?v=FI6S2c3kvmE",
+      "type": "YouTube",
+      "notes": "notes/youtube-FI6S2c3kvmE-10629b.md"
+    },
+    {
+      "title": "Investment Bank Applications Are Open. Here's What You'll Need...",
+      "url": "https://www.youtube.com/watch?v=k_A0XBOsShA",
+      "type": "YouTube",
+      "notes": "notes/youtube-k_A0XBOsShA-96acb4.md"
+    },
+    {
+      "title": "Investment bank internship applications are open. Don't waste time!",
+      "url": "https://www.youtube.com/watch?v=ZLnewrpa-MM",
+      "type": "YouTube",
+      "notes": "notes/youtube-ZLnewrpa-MM-30f6ae.md"
+    },
+    {
+      "title": "Investment Bank Internship QUESTIONS Worth Asking",
+      "url": "https://www.youtube.com/watch?v=8Xy7PM0g918",
+      "type": "YouTube",
+      "notes": "notes/youtube-8Xy7PM0g918-871e0d.md"
+    },
+    {
+      "title": "Investment bank managing director salaries #Shorts",
+      "url": "https://www.youtube.com/watch?v=SrCy3vhLDic",
+      "type": "YouTube",
+      "notes": "notes/youtube-SrCy3vhLDic-c892ec.md"
+    },
+    {
+      "title": "Investment Bank Post-Pandemic Benefit Packages - Bank by Bank...",
+      "url": "https://www.youtube.com/watch?v=kQ1Awx2dFeQ",
+      "type": "YouTube",
+      "notes": "notes/youtube-kQ1Awx2dFeQ-cac5ce.md"
+    },
+    {
+      "title": "Investment bank salary components (all 6 explained)...",
+      "url": "https://www.youtube.com/watch?v=7P8wPSJtOIE",
+      "type": "YouTube",
+      "notes": "notes/youtube-7P8wPSJtOIE-0c9f72.md"
+    },
+    {
+      "title": "Investment Banking - Finance Technicals Mock Interview",
+      "url": "https://www.youtube.com/watch?v=LQm69Z4-O6A",
+      "type": "YouTube",
+      "notes": "notes/youtube-LQm69Z4-O6A-ea94a7.md"
+    },
+    {
+      "title": "Investment Banking “Fit” Questions: Quick Prep",
+      "url": "https://www.youtube.com/watch?v=yVWr0frbtd8",
+      "type": "YouTube",
+      "notes": "notes/youtube-yVWr0frbtd8-16bd66.md"
+    },
+    {
+      "title": "Investment Banking | How to Secure a Spring Week Internship",
+      "url": "https://www.youtube.com/watch?v=9pHeNRFdVWw",
+      "type": "YouTube",
+      "notes": "notes/youtube-9pHeNRFdVWw-0a24a8.md"
+    },
+    {
+      "title": "Investment Banking Analyst Mock Interview at J.P. Morgan",
+      "url": "https://www.youtube.com/watch?v=w-5epSO2c3s",
+      "type": "YouTube",
+      "notes": "notes/youtube-w-5epSO2c3s-27b70a.md"
+    },
+    {
+      "title": "Investment Banking Application Advice For New Students",
+      "url": "https://www.youtube.com/watch?v=AFVcLVl-IbA",
+      "type": "YouTube",
+      "notes": "notes/youtube-AFVcLVl-IbA-645831.md"
+    },
+    {
+      "title": "Investment Banking Bonuses (& How They're ACTUALLY Determined)",
+      "url": "https://www.youtube.com/watch?v=USNYfASNVLQ",
+      "type": "YouTube",
+      "notes": "notes/youtube-USNYfASNVLQ-f69d92.md"
+    },
+    {
+      "title": "Investment Banking Career Tips - Networking",
+      "url": "https://www.youtube.com/watch?v=to21vLWzsXc",
+      "type": "YouTube",
+      "notes": "notes/youtube-to21vLWzsXc-aca0ae.md"
+    },
+    {
+      "title": "Investment Banking Careers: London vs New York",
+      "url": "https://www.youtube.com/watch?v=HSNzWL-xttw",
+      "type": "YouTube",
+      "notes": "notes/youtube-HSNzWL-xttw-023465.md"
+    },
+    {
+      "title": "Investment Banking Coffee Chats & Networking Tips (Ex-Jefferies)",
+      "url": "https://www.youtube.com/watch?v=J1pWJnKu13E",
+      "type": "YouTube",
+      "notes": "notes/youtube-J1pWJnKu13E-fd0565.md"
+    },
+    {
+      "title": "Investment Banking Cover Letter FREE COURSE (SKILLSHARE) by Afzal Hussein",
+      "url": "https://www.youtube.com/watch?v=MBJCUY5Aw9w",
+      "type": "YouTube",
+      "notes": "notes/youtube-MBJCUY5Aw9w-6b7a99.md"
+    },
+    {
+      "title": "Investment Banking Cover Letter Tutorial (with FREE Word template)",
+      "url": "https://www.youtube.com/watch?v=DyXjYmTmIe8",
+      "type": "YouTube",
+      "notes": "notes/youtube-DyXjYmTmIe8-470542.md"
+    },
+    {
+      "title": "Investment Banking Divisions Explained - FREE PREMIUM COURSE",
+      "url": "https://www.youtube.com/watch?v=OXMT1xNX2o4",
+      "type": "YouTube",
+      "notes": "notes/youtube-OXMT1xNX2o4-2b793e.md"
+    },
+    {
+      "title": "Investment Banking Explained (Industry vs Product Groups)",
+      "url": "https://www.youtube.com/watch?v=7QXZLHZqMjE",
+      "type": "YouTube",
+      "notes": "notes/youtube-7QXZLHZqMjE-7ec258.md"
+    },
+    {
+      "title": "Investment Banking Explained (M&A, ECM, DCM, Leveraged Finance and Restructuring)",
+      "url": "https://www.youtube.com/watch?v=kLABF0EKnxY",
+      "type": "YouTube",
+      "notes": "notes/youtube-kLABF0EKnxY-d94260.md"
+    },
+    {
+      "title": "Investment Banking Explained in 2 Minutes in Basic English",
+      "url": "https://www.youtube.com/watch?v=YHAR4ggU_S4",
+      "type": "YouTube",
+      "notes": "notes/youtube-YHAR4ggU_S4-ba990b.md"
+    },
+    {
+      "title": "Investment Banking Front Office & Back Office (KEY DIFFERENCES You NEED to Know!)",
+      "url": "https://www.youtube.com/watch?v=KLGlzR9a1sg",
+      "type": "YouTube",
+      "notes": "notes/youtube-KLGlzR9a1sg-7062c3.md"
+    },
+    {
+      "title": "Investment Banking Front Office & Back Office (KEY DIFFERENCES You NEED to Know!) #Shorts",
+      "url": "https://www.youtube.com/watch?v=z6JbPP9GbCA",
+      "type": "YouTube",
+      "notes": "notes/youtube-z6JbPP9GbCA-2acc10.md"
+    },
+    {
+      "title": "Investment Banking Internship Tips: How to Get a Return Offer",
+      "url": "https://www.youtube.com/watch?v=dYKQ0jHa-Qo",
+      "type": "YouTube",
+      "notes": "notes/youtube-dYKQ0jHa-Qo-d780f6.md"
+    },
+    {
+      "title": "Investment Banking Interview Questions and Answers for 2026 - Valuation Methodologies ✅",
+      "url": "https://www.youtube.com/watch?v=ox0Yp0CKwes",
+      "type": "YouTube",
+      "notes": "notes/youtube-ox0Yp0CKwes-f3555f.md"
+    },
+    {
+      "title": "Investment Banking MANAGING DIRECTOR Salary (FULLY EXPLAINED!)",
+      "url": "https://www.youtube.com/watch?v=0LRmecrhk2I",
+      "type": "YouTube",
+      "notes": "notes/youtube-0LRmecrhk2I-b33cbc.md"
+    },
+    {
+      "title": "Investment Banking Mock Interview, VP Round at Morgan Stanley",
+      "url": "https://www.youtube.com/watch?v=DonbPkrIG74",
+      "type": "YouTube",
+      "notes": "notes/youtube-DonbPkrIG74-f2cca0.md"
+    },
+    {
+      "title": "Investment Banking Mock Interview: Fit Questions (with ex-Blackstone MD)",
+      "url": "https://www.youtube.com/watch?v=tjGz4v8k52E",
+      "type": "YouTube",
+      "notes": "notes/youtube-tjGz4v8k52E-a3035d.md"
+    },
+    {
+      "title": "Investment Banking Networking Guide using Linkedin",
+      "url": "https://www.youtube.com/watch?v=FfDR0bL4Vls",
+      "type": "YouTube",
+      "notes": "notes/youtube-FfDR0bL4Vls-f69222.md"
+    },
+    {
+      "title": "Investment Banking Per Hour Pay & Salary Explained (THE TRUTH EXPOSED!)",
+      "url": "https://www.youtube.com/watch?v=JV9soTTmq0g",
+      "type": "YouTube",
+      "notes": "notes/youtube-JV9soTTmq0g-7cdafa.md"
+    },
+    {
+      "title": "Investment Banking Salaries (Analyst to Managing Director)",
+      "url": "https://www.youtube.com/watch?v=fSODpwUaHh8",
+      "type": "YouTube",
+      "notes": "notes/youtube-fSODpwUaHh8-c49694.md"
+    },
+    {
+      "title": "Investment Banking Salaries 2022 (ACTUAL Total Compensation Explained!)",
+      "url": "https://www.youtube.com/watch?v=afiEo-3lr60",
+      "type": "YouTube",
+      "notes": "notes/youtube-afiEo-3lr60-dadcb2.md"
+    },
+    {
+      "title": "Investment Banking Salary (The ACTUAL First Year Analyst SALARY Explained!)",
+      "url": "https://www.youtube.com/watch?v=ZX6dz61s-po",
+      "type": "YouTube",
+      "notes": "notes/youtube-ZX6dz61s-po-488ba6.md"
+    },
+    {
+      "title": "Investment Banking Series 'INDUSTRY' is Intense!",
+      "url": "https://www.youtube.com/watch?v=Utg4Yk1hCx0",
+      "type": "YouTube",
+      "notes": "notes/youtube-Utg4Yk1hCx0-456608.md"
+    },
+    {
+      "title": "Investment Banking Situational Questions: STAR Interview 2025 Guide",
+      "url": "https://www.youtube.com/watch?v=ICNFErDK0SQ",
+      "type": "YouTube",
+      "notes": "notes/youtube-ICNFErDK0SQ-4beecf.md"
+    },
+    {
+      "title": "Investment Banking Video Interview Tips from a Real Intern: What to Expect",
+      "url": "https://www.youtube.com/watch?v=xEvdVnUwSvw",
+      "type": "YouTube",
+      "notes": "notes/youtube-xEvdVnUwSvw-0115ab.md"
+    },
+    {
+      "title": "Investment Banking vs Asset Management",
+      "url": "https://www.youtube.com/watch?v=X28TzGUmaQA",
+      "type": "YouTube",
+      "notes": "notes/youtube-X28TzGUmaQA-808818.md"
+    },
+    {
+      "title": "Investment banking vs hedge funds",
+      "url": "https://www.youtube.com/watch?v=nPi-8ji6KNc",
+      "type": "YouTube",
+      "notes": "notes/youtube-nPi-8ji6KNc-39eb50.md"
+    },
+    {
+      "title": "Investment banking vs private equity",
+      "url": "https://www.youtube.com/watch?v=rxn5HMHGsIM",
+      "type": "YouTube",
+      "notes": "notes/youtube-rxn5HMHGsIM-4a4f62.md"
+    },
+    {
+      "title": "Investment Banking vs Private Equity",
+      "url": "https://www.youtube.com/watch?v=xXy4Z4TIoqY",
+      "type": "YouTube",
+      "notes": "notes/youtube-xXy4Z4TIoqY-2e3c32.md"
+    },
+    {
+      "title": "Investment Banking vs Software Engineering - which career will make you rich by 30? @Paysend",
+      "url": "https://www.youtube.com/watch?v=J7BIHbaSd84",
+      "type": "YouTube",
+      "notes": "notes/youtube-J7BIHbaSd84-8a135d.md"
+    },
+    {
+      "title": "Investment Banking, Finance and Consulting Careers Advice for Students and Graduates (Afzal Hussein)",
+      "url": "https://www.youtube.com/watch?v=ofBjEJncGN0",
+      "type": "YouTube",
+      "notes": "notes/youtube-ofBjEJncGN0-59ecd0.md"
+    },
+    {
+      "title": "Investment Banks vs Startups (Which to Join?)",
+      "url": "https://www.youtube.com/watch?v=6dCqHBj91G0",
+      "type": "YouTube",
+      "notes": "notes/youtube-6dCqHBj91G0-f819e0.md"
+    },
+    {
+      "title": "Investment Banks vs Tech Companies vs Consulting Firms - Employee Review Comparisons",
+      "url": "https://www.youtube.com/watch?v=BKn9nAWrnps",
+      "type": "YouTube",
+      "notes": "notes/youtube-BKn9nAWrnps-ffc969.md"
+    },
+    {
+      "title": "Is a career in investment banking still attractive?",
+      "url": "https://www.youtube.com/watch?v=MVDLYOf-ZEY",
+      "type": "YouTube",
+      "notes": "notes/youtube-MVDLYOf-ZEY-e68b08.md"
+    },
+    {
+      "title": "Is CFA better than MBA for finance careers?",
+      "url": "https://www.youtube.com/watch?v=Ymdu-QoFqI8",
+      "type": "YouTube",
+      "notes": "notes/youtube-Ymdu-QoFqI8-60d1c4.md"
+    },
+    {
+      "title": "Is crypto for me? A beginner's guide to buying and selling cryptocurrencies...",
+      "url": "https://www.youtube.com/watch?v=EJJOW63JkSA",
+      "type": "YouTube",
+      "notes": "notes/youtube-EJJOW63JkSA-7a664b.md"
+    },
+    {
+      "title": "Is Netflix Good For You? How to manage binge-watching",
+      "url": "https://www.youtube.com/watch?v=ymImL_yv-Q8",
+      "type": "YouTube",
+      "notes": "notes/youtube-ymImL_yv-Q8-a3a8b4.md"
+    },
+    {
+      "title": "J.P. Morgan INVESTMENT BANKING apprenticeship! (School Leavers)",
+      "url": "https://www.youtube.com/watch?v=M6OqeT2Enx4",
+      "type": "YouTube",
+      "notes": "notes/youtube-M6OqeT2Enx4-55f444.md"
+    },
+    {
+      "title": "Knowing When to Leave Your Company",
+      "url": "https://www.youtube.com/watch?v=Od4k2pwyrSE",
+      "type": "YouTube",
+      "notes": "notes/youtube-Od4k2pwyrSE-bd9abd.md"
+    },
+    {
+      "title": "Law Firm Interview Questions | Tell Me About Yourself (How to Answer!)",
+      "url": "https://www.youtube.com/watch?v=liEKU_KKT3M",
+      "type": "YouTube",
+      "notes": "notes/youtube-liEKU_KKT3M-08560e.md"
+    },
+    {
+      "title": "Leverage Explained in 2 Minutes in Basic English",
+      "url": "https://www.youtube.com/watch?v=yf8vnFY63lY",
+      "type": "YouTube",
+      "notes": "notes/youtube-yf8vnFY63lY-962562.md"
+    },
+    {
+      "title": "Leveraged Buyout Explained In Basic English #PrivateEquity #Investing #Finance",
+      "url": "https://www.youtube.com/watch?v=cAV3BAEZj2U",
+      "type": "YouTube",
+      "notes": "notes/youtube-cAV3BAEZj2U-6d0c07.md"
+    },
+    {
+      "title": "LinkedIn Networking Strategies for Students & Graduates",
+      "url": "https://www.youtube.com/watch?v=AnDkN0Hofto",
+      "type": "YouTube",
+      "notes": "notes/youtube-AnDkN0Hofto-8b42b1.md"
+    },
+    {
+      "title": "Mastering Investment Banking (IBD) Jargon for Interviews",
+      "url": "https://www.youtube.com/watch?v=uK72Aneogl0",
+      "type": "YouTube",
+      "notes": "notes/youtube-uK72Aneogl0-381562.md"
+    },
+    {
+      "title": "Mergers & Acquisitions (M&A) Explained in 2 Minutes in Basic English",
+      "url": "https://www.youtube.com/watch?v=sPHgTBfbkxQ",
+      "type": "YouTube",
+      "notes": "notes/youtube-sPHgTBfbkxQ-e00aea.md"
+    },
+    {
+      "title": "MUST-KNOW Finance Interview Question & Answers",
+      "url": "https://www.youtube.com/watch?v=hZALF58_qsY",
+      "type": "YouTube",
+      "notes": "notes/youtube-hZALF58_qsY-90f792.md"
+    },
+    {
+      "title": "My Goldman Sachs Cover Letter: Review & Breakdown",
+      "url": "https://www.youtube.com/watch?v=Xg9CPsujLMg",
+      "type": "YouTube",
+      "notes": "notes/youtube-Xg9CPsujLMg-01b419.md"
+    },
+    {
+      "title": "My Successful Investment Banking Cover Letter + Free Template",
+      "url": "https://www.youtube.com/watch?v=nyMPM5HqKx8",
+      "type": "YouTube",
+      "notes": "notes/youtube-nyMPM5HqKx8-78cf96.md"
+    },
+    {
+      "title": "Networking Made Easy (15 SIMPLE TIPS to Becoming a Networking PRO!)",
+      "url": "https://www.youtube.com/watch?v=WVGuVJ1Svrg",
+      "type": "YouTube",
+      "notes": "notes/youtube-WVGuVJ1Svrg-e6f059.md"
+    },
+    {
+      "title": "Networking on LinkedIn (MADE EASY!)",
+      "url": "https://www.youtube.com/watch?v=ljyeP81389M",
+      "type": "YouTube",
+      "notes": "notes/youtube-ljyeP81389M-6ab29a.md"
+    },
+    {
+      "title": "Never do this on your summer internship!",
+      "url": "https://www.youtube.com/watch?v=affr8UcdHok",
+      "type": "YouTube",
+      "notes": "notes/youtube-affr8UcdHok-04c668.md"
+    },
+    {
+      "title": "Never Miss a Cost of Equity Question During Your Investment Banking Interview Again",
+      "url": "https://www.youtube.com/watch?v=rbJTjhcfDHs",
+      "type": "YouTube",
+      "notes": "notes/youtube-rbJTjhcfDHs-bb51ee.md"
+    },
+    {
+      "title": "ONLINE INTERVIEW QUESTIONS & ANSWERS! (How to PASS an ONLINE VIRTUAL ZOOM OR SKYPE JOB INTERVIEW!)",
+      "url": "https://www.youtube.com/watch?v=cDWiMN4jN_4",
+      "type": "YouTube",
+      "notes": "notes/youtube-cDWiMN4jN_4-6e228c.md"
+    },
+    {
+      "title": "ONLINE INTERVIEW QUESTIONS & ANSWERS! (Use this SCRIPT to PASS your ONLINE JOB INTERVIEW!)",
+      "url": "https://www.youtube.com/watch?v=wLeIM6E00QU",
+      "type": "YouTube",
+      "notes": "notes/youtube-wLeIM6E00QU-b3be3f.md"
+    },
+    {
+      "title": "Pass the BlackRock Interview 2025 | BlackRock Hirevue Video Interview",
+      "url": "https://www.youtube.com/watch?v=Wq2vyF4RxzI",
+      "type": "YouTube",
+      "notes": "notes/youtube-Wq2vyF4RxzI-5a33a2.md"
+    },
+    {
+      "title": "Pass the HSBC Interview 2025 | HSBC Hirevue Video Interview",
+      "url": "https://www.youtube.com/watch?v=cfaeKGm5zL4",
+      "type": "YouTube",
+      "notes": "notes/youtube-cfaeKGm5zL4-fea7e7.md"
+    },
+    {
+      "title": "Pass the UBS Interview 2025 | UBS Hirevue Video Interview",
+      "url": "https://www.youtube.com/watch?v=J9a9peHq8gI",
+      "type": "YouTube",
+      "notes": "notes/youtube-J9a9peHq8gI-3cba7c.md"
+    },
+    {
+      "title": "Powerful Bullet Points for Your CV/Resumè",
+      "url": "https://www.youtube.com/watch?v=mQvtdBV2E-w",
+      "type": "YouTube",
+      "notes": "notes/youtube-mQvtdBV2E-w-6ed13b.md"
+    },
+    {
+      "title": "PRE-RECORDED VIDEO INTERVIEWS! (How to PASS an ON-DEMAND VIDEO INTERVIEW!)",
+      "url": "https://www.youtube.com/watch?v=IWtzQFam-Ys",
+      "type": "YouTube",
+      "notes": "notes/youtube-IWtzQFam-Ys-fe8eb2.md"
+    },
+    {
+      "title": "Preparing for Your 'Virtual Internship'",
+      "url": "https://www.youtube.com/watch?v=ahOF8b4hsyU",
+      "type": "YouTube",
+      "notes": "notes/youtube-ahOF8b4hsyU-fab92a.md"
+    },
+    {
+      "title": "Private Banking vs Private Wealth Management",
+      "url": "https://www.youtube.com/watch?v=uP0lRl9Lblg",
+      "type": "YouTube",
+      "notes": "notes/youtube-uP0lRl9Lblg-d11cc8.md"
+    },
+    {
+      "title": "Private equity companies eye up Hollywood and streaming services…",
+      "url": "https://www.youtube.com/watch?v=q1sNq40t0pI",
+      "type": "YouTube",
+      "notes": "notes/youtube-q1sNq40t0pI-d25db1.md"
+    },
+    {
+      "title": "Private Equity Explained in 2 Minutes in Basic English",
+      "url": "https://www.youtube.com/watch?v=B6ZMT_V3lXU",
+      "type": "YouTube",
+      "notes": "notes/youtube-B6ZMT_V3lXU-24627c.md"
+    },
+    {
+      "title": "Private Equity vs Hedge Funds vs Venture Capital... How to tell them apart.",
+      "url": "https://www.youtube.com/watch?v=w830AMVcrrk",
+      "type": "YouTube",
+      "notes": "notes/youtube-w830AMVcrrk-37a7b0.md"
+    },
+    {
+      "title": "Private Equity vs Mutual Fund Investing",
+      "url": "https://www.youtube.com/watch?v=gRgZ0Kw79yg",
+      "type": "YouTube",
+      "notes": "notes/youtube-gRgZ0Kw79yg-39e934.md"
+    },
+    {
+      "title": "Private Markets Explained in 2 Minutes in Basic English",
+      "url": "https://www.youtube.com/watch?v=YyJY-yQ-3l4",
+      "type": "YouTube",
+      "notes": "notes/youtube-YyJY-yQ-3l4-2591a1.md"
+    },
+    {
+      "title": "Pros & Cons of Working for an Investment Bank",
+      "url": "https://www.youtube.com/watch?v=tZpYXcE1nG0",
+      "type": "YouTube",
+      "notes": "notes/youtube-tZpYXcE1nG0-48f5f1.md"
+    },
+    {
+      "title": "Questions Young People Need To Ask Themselves...",
+      "url": "https://www.youtube.com/watch?v=7v5Xqc1Gfco",
+      "type": "YouTube",
+      "notes": "notes/youtube-7v5Xqc1Gfco-b45c48.md"
+    },
+    {
+      "title": "Ramadan - A Simple Explanation",
+      "url": "https://www.youtube.com/watch?v=w8bYWvmX81E",
+      "type": "YouTube",
+      "notes": "notes/youtube-w8bYWvmX81E-c71feb.md"
+    },
+    {
+      "title": "Ranking alternative paths to asset management careers...",
+      "url": "https://www.youtube.com/watch?v=3PEhlE8msRE",
+      "type": "YouTube",
+      "notes": "notes/youtube-3PEhlE8msRE-017e32.md"
+    },
+    {
+      "title": "Reacting to \"The Ex Banker on Cocaine Binges & £600k Bonuses\" by VICE",
+      "url": "https://www.youtube.com/watch?v=BlBW-m0lOc8",
+      "type": "YouTube",
+      "notes": "notes/youtube-BlBW-m0lOc8-199922.md"
+    },
+    {
+      "title": "Reacting to cringe investment banking marketing video",
+      "url": "https://www.youtube.com/watch?v=c_1SbglTGWU",
+      "type": "YouTube",
+      "notes": "notes/youtube-c_1SbglTGWU-530d5a.md"
+    },
+    {
+      "title": "Reacting to Goldman Sachs YouTuber complaints article...",
+      "url": "https://www.youtube.com/watch?v=7VRJpB1JJyE",
+      "type": "YouTube",
+      "notes": "notes/youtube-7VRJpB1JJyE-3f231b.md"
+    },
+    {
+      "title": "Risk Advisory at a Bulge Bracket and Boutique Investment Firm",
+      "url": "https://www.youtube.com/watch?v=P_3E-XvF4xM",
+      "type": "YouTube",
+      "notes": "notes/youtube-P_3E-XvF4xM-ebef44.md"
+    },
+    {
+      "title": "S.T.A.R technique for answering interview questions #Shorts",
+      "url": "https://www.youtube.com/watch?v=QnYfaGinwpY",
+      "type": "YouTube",
+      "notes": "notes/youtube-QnYfaGinwpY-7b48f1.md"
+    },
+    {
+      "title": "Sales & Trading at an Investment Bank",
+      "url": "https://www.youtube.com/watch?v=GmsW9B-H00E",
+      "type": "YouTube",
+      "notes": "notes/youtube-GmsW9B-H00E-02a0c4.md"
+    },
+    {
+      "title": "Sales & Trading in an Investment Bank (Part 1 - BANKING ROLES EXPLAINED)",
+      "url": "https://www.youtube.com/watch?v=NyZ3uS7QyxM",
+      "type": "YouTube",
+      "notes": "notes/youtube-NyZ3uS7QyxM-174122.md"
+    },
+    {
+      "title": "Sales-Trading, Structuring and Quant in an Investment Bank (Part 2 - BANKING ROLES EXPLAINED)",
+      "url": "https://www.youtube.com/watch?v=cXkhPCrXjqU",
+      "type": "YouTube",
+      "notes": "notes/youtube-cXkhPCrXjqU-0fa815.md"
+    },
+    {
+      "title": "School Leaver to Executive at EY",
+      "url": "https://www.youtube.com/watch?v=sHYiiThU5zU",
+      "type": "YouTube",
+      "notes": "notes/youtube-sHYiiThU5zU-c349ab.md"
+    },
+    {
+      "title": "School Leaver, LSE Teacher, Forbes 30 Under 30 and Startup Founder",
+      "url": "https://www.youtube.com/watch?v=V7v4zU6kF90",
+      "type": "YouTube",
+      "notes": "notes/youtube-V7v4zU6kF90-039677.md"
+    },
+    {
+      "title": "Should you do the CFA or the FRM for a career in finance?",
+      "url": "https://www.youtube.com/watch?v=DM5yIpK7PUI",
+      "type": "YouTube",
+      "notes": "notes/youtube-DM5yIpK7PUI-784ff2.md"
+    },
+    {
+      "title": "Should You Quit Banking to do a Masters?",
+      "url": "https://www.youtube.com/watch?v=OA1__1pYCOQ",
+      "type": "YouTube",
+      "notes": "notes/youtube-OA1__1pYCOQ-f4cbeb.md"
+    },
+    {
+      "title": "Should You Work for an Investment Bank?",
+      "url": "https://www.youtube.com/watch?v=vmiOr4BfLLQ",
+      "type": "YouTube",
+      "notes": "notes/youtube-vmiOr4BfLLQ-7f77ed.md"
+    },
+    {
+      "title": "Silicon Valley Bank Run Explained in 4 Minutes in Basic English",
+      "url": "https://www.youtube.com/watch?v=YclCyy9449o",
+      "type": "YouTube",
+      "notes": "notes/youtube-YclCyy9449o-a1a596.md"
+    },
+    {
+      "title": "Single, Shrewd, Workaholic - Answering Your Assumptions",
+      "url": "https://www.youtube.com/watch?v=B2ms-XIekUk",
+      "type": "YouTube",
+      "notes": "notes/youtube-B2ms-XIekUk-d10f3d.md"
+    },
+    {
+      "title": "So you want to work at Goldman Sachs?",
+      "url": "https://www.youtube.com/watch?v=On5-uvNJ2tQ",
+      "type": "YouTube",
+      "notes": "notes/youtube-On5-uvNJ2tQ-1e188c.md"
+    },
+    {
+      "title": "Spring Weeks Are Coming... Unless...",
+      "url": "https://www.youtube.com/watch?v=Ke0SCBNiPBI",
+      "type": "YouTube",
+      "notes": "notes/youtube-Ke0SCBNiPBI-c95fc8.md"
+    },
+    {
+      "title": "Stand Out On LinkedIn! (10 TOP TIPS!)",
+      "url": "https://www.youtube.com/watch?v=yztJHzrF-5k",
+      "type": "YouTube",
+      "notes": "notes/youtube-yztJHzrF-5k-ae86a7.md"
+    },
+    {
+      "title": "STAR INTERVIEW QUESTIONS & ANSWERS! (The STAR TECHNIQUE for Behavioural Interview Questions!)",
+      "url": "https://www.youtube.com/watch?v=uQEuo7woEEk",
+      "type": "YouTube",
+      "notes": "notes/youtube-uQEuo7woEEk-a5ea4e.md"
+    },
+    {
+      "title": "STAR Technique for Answering Interview Questions",
+      "url": "https://www.youtube.com/watch?v=AygjgyVToCw",
+      "type": "YouTube",
+      "notes": "notes/youtube-AygjgyVToCw-75a0db.md"
+    },
+    {
+      "title": "Strengths And Weaknesses Interview Answer",
+      "url": "https://www.youtube.com/watch?v=3HqRJI5IZGU",
+      "type": "YouTube",
+      "notes": "notes/youtube-3HqRJI5IZGU-10b446.md"
+    },
+    {
+      "title": "Struggling to get an internship? Do the following...",
+      "url": "https://www.youtube.com/watch?v=z_equdfEGEQ",
+      "type": "YouTube",
+      "notes": "notes/youtube-z_equdfEGEQ-3a3351.md"
+    },
+    {
+      "title": "Study & work with me with chilled music (lockdown power hour)",
+      "url": "https://www.youtube.com/watch?v=f1UoiaEcZyk",
+      "type": "YouTube",
+      "notes": "notes/youtube-f1UoiaEcZyk-af2d02.md"
+    },
+    {
+      "title": "Study & Work with Me with Relaxing Music (Lockdown Power Hour)",
+      "url": "https://www.youtube.com/watch?v=v2hHGTkF9Yw",
+      "type": "YouTube",
+      "notes": "notes/youtube-v2hHGTkF9Yw-3390b2.md"
+    },
+    {
+      "title": "Study and/or work with me with relaxing music (lockdown power hour)",
+      "url": "https://www.youtube.com/watch?v=uC5UVO0nzrI",
+      "type": "YouTube",
+      "notes": "notes/youtube-uC5UVO0nzrI-0b4f89.md"
+    },
+    {
+      "title": "Technical skills you need for Investment Banking",
+      "url": "https://www.youtube.com/watch?v=fstdm-6ADZs",
+      "type": "YouTube",
+      "notes": "notes/youtube-fstdm-6ADZs-b3331d.md"
+    },
+    {
+      "title": "Tell me about a recent M&A deal - Investment Banking Interviews",
+      "url": "https://www.youtube.com/watch?v=cfNgkpFHvRA",
+      "type": "YouTube",
+      "notes": "notes/youtube-cfNgkpFHvRA-eca36d.md"
+    },
+    {
+      "title": "The 3 Investment Banks Offering FRONT OFFICE Apprenticeships...",
+      "url": "https://www.youtube.com/watch?v=hTctyW-ddA8",
+      "type": "YouTube",
+      "notes": "notes/youtube-hTctyW-ddA8-45d74d.md"
+    },
+    {
+      "title": "The 4 Sentence Cover Letter That Gets You The Job Interview",
+      "url": "https://www.youtube.com/watch?v=ZfmVSFg_zSI",
+      "type": "YouTube",
+      "notes": "notes/youtube-ZfmVSFg_zSI-3cdec1.md"
+    },
+    {
+      "title": "The 4 Steps to Acing Investment Banking Behavioral Interviews",
+      "url": "https://www.youtube.com/watch?v=pbYZhFrYhzI",
+      "type": "YouTube",
+      "notes": "notes/youtube-pbYZhFrYhzI-a636e4.md"
+    },
+    {
+      "title": "The Bank of England Just Cut Interest Rates – Here's What It Means for You",
+      "url": "https://www.youtube.com/watch?v=wNDfp8_RE8I",
+      "type": "YouTube",
+      "notes": "notes/youtube-wNDfp8_RE8I-f264bc.md"
+    },
+    {
+      "title": "The Beginner's Guide to Hedge Fund Investing: 7 Common Strategies You Need to Know",
+      "url": "https://www.youtube.com/watch?v=pXxUazKMm4E",
+      "type": "YouTube",
+      "notes": "notes/youtube-pXxUazKMm4E-1f9608.md"
+    },
+    {
+      "title": "The beginners guide to asset management...",
+      "url": "https://www.youtube.com/watch?v=xCQTHSHhP_Q",
+      "type": "YouTube",
+      "notes": "notes/youtube-xCQTHSHhP_Q-85070f.md"
+    },
+    {
+      "title": "The Best 'Tell Me About Yourself' Interview Response (A MUST Watch for Interviewees!)",
+      "url": "https://www.youtube.com/watch?v=gUR2RJS6xrw",
+      "type": "YouTube",
+      "notes": "notes/youtube-gUR2RJS6xrw-d18459.md"
+    },
+    {
+      "title": "The Dark Side of Investment Banking...",
+      "url": "https://www.youtube.com/watch?v=_SA3PooyKJE",
+      "type": "YouTube",
+      "notes": "notes/youtube-_SA3PooyKJE-9035da.md"
+    },
+    {
+      "title": "The different types of asset management firms you need to know of before applying...",
+      "url": "https://www.youtube.com/watch?v=ThHVqJ5234k",
+      "type": "YouTube",
+      "notes": "notes/youtube-ThHVqJ5234k-c1274f.md"
+    },
+    {
+      "title": "The easiest investment bank internships to secure + £1,200 GIVEAWAY!",
+      "url": "https://www.youtube.com/watch?v=59DZ5ITSDfY",
+      "type": "YouTube",
+      "notes": "notes/youtube-59DZ5ITSDfY-7c49f3.md"
+    },
+    {
+      "title": "The Global Financial Crisis Explained in 2 Minutes in Basic English",
+      "url": "https://www.youtube.com/watch?v=6w6ObZ70XKY",
+      "type": "YouTube",
+      "notes": "notes/youtube-6w6ObZ70XKY-fa2cc8.md"
+    },
+    {
+      "title": "The hidden benefits of working from the office (especially for analysts and graduates!)",
+      "url": "https://www.youtube.com/watch?v=slLyVVPt1jw",
+      "type": "YouTube",
+      "notes": "notes/youtube-slLyVVPt1jw-c5fdf9.md"
+    },
+    {
+      "title": "The Hierarchy Within An Investment Bank (EXPLAINED!)",
+      "url": "https://www.youtube.com/watch?v=rIuvt983BCc",
+      "type": "YouTube",
+      "notes": "notes/youtube-rIuvt983BCc-ef6dc9.md"
+    },
+    {
+      "title": "The Investment Banking Analyst: Cash Rich, Asset Poor",
+      "url": "https://www.youtube.com/watch?v=QZGXWye0-Qw",
+      "type": "YouTube",
+      "notes": "notes/youtube-QZGXWye0-Qw-8059dd.md"
+    },
+    {
+      "title": "The Merchant Banking Division in an Investment Bank",
+      "url": "https://www.youtube.com/watch?v=KFTcvPAXHmY",
+      "type": "YouTube",
+      "notes": "notes/youtube-KFTcvPAXHmY-848499.md"
+    },
+    {
+      "title": "The Only Book You Need to Break Into Investment Banks",
+      "url": "https://www.youtube.com/watch?v=uK8gVgaASpw",
+      "type": "YouTube",
+      "notes": "notes/youtube-uK8gVgaASpw-fc06a9.md"
+    },
+    {
+      "title": "The only video you need for Coffee Chats / Networking (Investment Banking)",
+      "url": "https://www.youtube.com/watch?v=jKjMKwTPfCQ",
+      "type": "YouTube",
+      "notes": "notes/youtube-jKjMKwTPfCQ-c21abb.md"
+    },
+    {
+      "title": "The STAR Technique For Answering Interview Questions #Shorts",
+      "url": "https://www.youtube.com/watch?v=HXTuCpH_Nls",
+      "type": "YouTube",
+      "notes": "notes/youtube-HXTuCpH_Nls-9b4ac5.md"
+    },
+    {
+      "title": "The Suits I Wore at Goldman Sachs...",
+      "url": "https://www.youtube.com/watch?v=E869ow3hiaU",
+      "type": "YouTube",
+      "notes": "notes/youtube-E869ow3hiaU-520b16.md"
+    },
+    {
+      "title": "The Ultimate Guide to Excelling in Your Investment Banking Internship",
+      "url": "https://www.youtube.com/watch?v=EB-kSZEP6Z4",
+      "type": "YouTube",
+      "notes": "notes/youtube-EB-kSZEP6Z4-72a9cd.md"
+    },
+    {
+      "title": "The ULTIMATE Investment Banking Recruiting Masterclass (6+ Hour Free Course)",
+      "url": "https://www.youtube.com/watch?v=wsXT7oe0YYM",
+      "type": "YouTube",
+      "notes": "notes/youtube-wsXT7oe0YYM-4e64b9.md"
+    },
+    {
+      "title": "These are my goals for 2022...",
+      "url": "https://www.youtube.com/watch?v=nwspMgB95XM",
+      "type": "YouTube",
+      "notes": "notes/youtube-nwspMgB95XM-a3586f.md"
+    },
+    {
+      "title": "This Cover Letter Formula Actually Gets Interviews",
+      "url": "https://www.youtube.com/watch?v=4PK-qQSknxk",
+      "type": "YouTube",
+      "notes": "notes/youtube-4PK-qQSknxk-0d37dc.md"
+    },
+    {
+      "title": "This Cover Letter got me into Goldman Sachs [Investment Banking Tips + Template]",
+      "url": "https://www.youtube.com/watch?v=9OVzvcl_PSI",
+      "type": "YouTube",
+      "notes": "notes/youtube-9OVzvcl_PSI-eda249.md"
+    },
+    {
+      "title": "This is How Hedge Funds Started... A Brief History",
+      "url": "https://www.youtube.com/watch?v=0MAilJrqAuI",
+      "type": "YouTube",
+      "notes": "notes/youtube-0MAilJrqAuI-1785c2.md"
+    },
+    {
+      "title": "This is how investment banks make millions...",
+      "url": "https://www.youtube.com/watch?v=S6kWuMmkrKs",
+      "type": "YouTube",
+      "notes": "notes/youtube-S6kWuMmkrKs-cb3a93.md"
+    },
+    {
+      "title": "This Is How Junior Professionals Get Trapped In Jobs They Hate",
+      "url": "https://www.youtube.com/watch?v=wy8h6GfL4KE",
+      "type": "YouTube",
+      "notes": "notes/youtube-wy8h6GfL4KE-cd0c60.md"
+    },
+    {
+      "title": "This is How Networking Really Works in 12 Minutes",
+      "url": "https://www.youtube.com/watch?v=ljJp3q_7F6c",
+      "type": "YouTube",
+      "notes": "notes/youtube-ljJp3q_7F6c-c80370.md"
+    },
+    {
+      "title": "THIS is How You Answer Behavioral Interview Questions | Job Interview Tips",
+      "url": "https://www.youtube.com/watch?v=TT-n6Xo5XX4",
+      "type": "YouTube",
+      "notes": "notes/youtube-TT-n6Xo5XX4-90ffed.md"
+    },
+    {
+      "title": "This Resume got me into Goldman Sachs [Investment Banking Tips + Template]",
+      "url": "https://www.youtube.com/watch?v=FOxozSt-Pdk",
+      "type": "YouTube",
+      "notes": "notes/youtube-FOxozSt-Pdk-57a48a.md"
+    },
+    {
+      "title": "Top 10 Investment Banking Interview Questions (and Answers)",
+      "url": "https://www.youtube.com/watch?v=Se1n2a2a76Y",
+      "type": "YouTube",
+      "notes": "notes/youtube-Se1n2a2a76Y-e811f2.md"
+    },
+    {
+      "title": "TOP 10 VIRTUAL JOB INTERVIEW TIPS! (How to PASS an Online Zoom, Skype, or HireVue Job Interview!)",
+      "url": "https://www.youtube.com/watch?v=PpbhaVjV2QI",
+      "type": "YouTube",
+      "notes": "notes/youtube-PpbhaVjV2QI-7ed747.md"
+    },
+    {
+      "title": "Top Tips for Writing a Good Cover Letter | with Julia Hilton, Oxford University Careers Adviser",
+      "url": "https://www.youtube.com/watch?v=tuOoBPcBjpE",
+      "type": "YouTube",
+      "notes": "notes/youtube-tuOoBPcBjpE-a7ebd3.md"
+    },
+    {
+      "title": "TOXIC Manager Red Flags at Work... 🚩🚩🚩🚩🚩",
+      "url": "https://www.youtube.com/watch?v=85heQ8dNxsE",
+      "type": "YouTube",
+      "notes": "notes/youtube-85heQ8dNxsE-f757ce.md"
+    },
+    {
+      "title": "Travelling For Work Is Overrated. Here's Why...",
+      "url": "https://www.youtube.com/watch?v=1QAPLCS-c5M",
+      "type": "YouTube",
+      "notes": "notes/youtube-1QAPLCS-c5M-33533a.md"
+    },
+    {
+      "title": "Two most common Analyst roles in Asset Management",
+      "url": "https://www.youtube.com/watch?v=wsJnNmHpe58",
+      "type": "YouTube",
+      "notes": "notes/youtube-wsJnNmHpe58-20e009.md"
+    },
+    {
+      "title": "Types Of Questions To Ask In Interviews",
+      "url": "https://www.youtube.com/watch?v=sGDhb7TODJc",
+      "type": "YouTube",
+      "notes": "notes/youtube-sGDhb7TODJc-5eefaa.md"
+    },
+    {
+      "title": "Venture Capital Explained in 2 Minutes in Basic English",
+      "url": "https://www.youtube.com/watch?v=JdrYoiQNB-c",
+      "type": "YouTube",
+      "notes": "notes/youtube-JdrYoiQNB-c-9e5d42.md"
+    },
+    {
+      "title": "VIDEO Interview Questions & Answers! (VIDEO INTERVIEW TIPS!)",
+      "url": "https://www.youtube.com/watch?v=CwFDm2KiKpI",
+      "type": "YouTube",
+      "notes": "notes/youtube-CwFDm2KiKpI-0b2a9f.md"
+    },
+    {
+      "title": "VIDEO INTERVIEWS! (How to PASS an ONLINE VIDEO INTERVIEW Questions Answers & TOP TIPS for SUCCESS!)",
+      "url": "https://www.youtube.com/watch?v=jQdjrFCOReM",
+      "type": "YouTube",
+      "notes": "notes/youtube-jQdjrFCOReM-c84c33.md"
+    },
+    {
+      "title": "VIRTUAL ONLINE Interview Questions & Answers! (Hirevue, Skype, & Zoom ONLINE Interview TIPS!",
+      "url": "https://www.youtube.com/watch?v=V0QPgZBO-Pg",
+      "type": "YouTube",
+      "notes": "notes/youtube-V0QPgZBO-Pg-755cf3.md"
+    },
+    {
+      "title": "Walk Me Through An LBO - Investment Banking Interview Question",
+      "url": "https://www.youtube.com/watch?v=zKEKNZy-4cs",
+      "type": "YouTube",
+      "notes": "notes/youtube-zKEKNZy-4cs-da8eb2.md"
+    },
+    {
+      "title": "We grew up in the council estates (spoken word) by Afzal Hussein",
+      "url": "https://www.youtube.com/watch?v=-aHup-TTiXE",
+      "type": "YouTube",
+      "notes": "notes/youtube--aHup-TTiXE-42029e.md"
+    },
+    {
+      "title": "what a GOOD CV and COVER LETTER looks like for INVESTMENT BANKING",
+      "url": "https://www.youtube.com/watch?v=iJtL4mFUEuk",
+      "type": "YouTube",
+      "notes": "notes/youtube-iJtL4mFUEuk-a0d7e1.md"
+    },
+    {
+      "title": "What Do Portfolio Managers Do? (Hedge Funds & Asset Management)",
+      "url": "https://www.youtube.com/watch?v=0p-bBv_jQ9g",
+      "type": "YouTube",
+      "notes": "notes/youtube-0p-bBv_jQ9g-a6d9e9.md"
+    },
+    {
+      "title": "What Does A Head of Investments Business Manager ACTUALLY Do?",
+      "url": "https://www.youtube.com/watch?v=F1_M_r6alIk",
+      "type": "YouTube",
+      "notes": "notes/youtube-F1_M_r6alIk-9f572a.md"
+    },
+    {
+      "title": "What Does A Leveraged Finance, Senior Credit Risk Manager ACTUALLY Do?",
+      "url": "https://www.youtube.com/watch?v=Ne54frF3ulU",
+      "type": "YouTube",
+      "notes": "notes/youtube-Ne54frF3ulU-72d743.md"
+    },
+    {
+      "title": "What Does An Equity Research Analyst ACTUALLY Do?",
+      "url": "https://www.youtube.com/watch?v=e6yZ1T54Rqs",
+      "type": "YouTube",
+      "notes": "notes/youtube-e6yZ1T54Rqs-6b3e7d.md"
+    },
+    {
+      "title": "What Does An Investment Banking Compliance Officer ACTUALLY Do?",
+      "url": "https://www.youtube.com/watch?v=aBEM5RalvLE",
+      "type": "YouTube",
+      "notes": "notes/youtube-aBEM5RalvLE-fdd162.md"
+    },
+    {
+      "title": "What Goldman Sachs Look for When Hiring",
+      "url": "https://www.youtube.com/watch?v=MgNBgcgoan4",
+      "type": "YouTube",
+      "notes": "notes/youtube-MgNBgcgoan4-bd5dd9.md"
+    },
+    {
+      "title": "What I Learnt From Working at Goldman Sachs in London (IMPORTANT Advice for Students & Graduates)",
+      "url": "https://www.youtube.com/watch?v=RL5J1mkwgGI",
+      "type": "YouTube",
+      "notes": "notes/youtube-RL5J1mkwgGI-4786f1.md"
+    },
+    {
+      "title": "What is a CV (Curriculum Vitae) / Résumé? #Shorts",
+      "url": "https://www.youtube.com/watch?v=TWEoq0tTIgk",
+      "type": "YouTube",
+      "notes": "notes/youtube-TWEoq0tTIgk-e9d4d4.md"
+    },
+    {
+      "title": "What is a Hedge Fund?",
+      "url": "https://www.youtube.com/watch?v=xmKDGFT3j8w",
+      "type": "YouTube",
+      "notes": "notes/youtube-xmKDGFT3j8w-ae5e27.md"
+    },
+    {
+      "title": "What is a Hedge Fund? #Shorts",
+      "url": "https://www.youtube.com/watch?v=K3GrxXdK0Gs",
+      "type": "YouTube",
+      "notes": "notes/youtube-K3GrxXdK0Gs-d6addb.md"
+    },
+    {
+      "title": "What is a Pension Fund?",
+      "url": "https://www.youtube.com/watch?v=wFhPUWCwLko",
+      "type": "YouTube",
+      "notes": "notes/youtube-wFhPUWCwLko-bc9417.md"
+    },
+    {
+      "title": "What is an Assessment Centre? (EVERYTHING You Need To Know!)",
+      "url": "https://www.youtube.com/watch?v=8q7DKSHeGpc",
+      "type": "YouTube",
+      "notes": "notes/youtube-8q7DKSHeGpc-74566b.md"
+    },
+    {
+      "title": "What is an asset class in finance?",
+      "url": "https://www.youtube.com/watch?v=uMhCxUpIgTc",
+      "type": "YouTube",
+      "notes": "notes/youtube-uMhCxUpIgTc-a4a4c3.md"
+    },
+    {
+      "title": "What is an Investment Bank?",
+      "url": "https://www.youtube.com/watch?v=EOZvPVf-IoQ",
+      "type": "YouTube",
+      "notes": "notes/youtube-EOZvPVf-IoQ-cebd64.md"
+    },
+    {
+      "title": "What is Asset Management?",
+      "url": "https://www.youtube.com/watch?v=ImaQ_MC73hk",
+      "type": "YouTube",
+      "notes": "notes/youtube-ImaQ_MC73hk-f53c35.md"
+    },
+    {
+      "title": "What is asset management? #Shorts",
+      "url": "https://www.youtube.com/watch?v=rAnVI4ECaEs",
+      "type": "YouTube",
+      "notes": "notes/youtube-rAnVI4ECaEs-c2c5db.md"
+    },
+    {
+      "title": "What Is Asset Management? #Shorts",
+      "url": "https://www.youtube.com/watch?v=XyujubYg8Jo",
+      "type": "YouTube",
+      "notes": "notes/youtube-XyujubYg8Jo-e074bf.md"
+    },
+    {
+      "title": "What is Asset Management? Roles, Benefits and Opportunities Explained",
+      "url": "https://www.youtube.com/watch?v=VE64HGoFiYs",
+      "type": "YouTube",
+      "notes": "notes/youtube-VE64HGoFiYs-f1e2a6.md"
+    },
+    {
+      "title": "What is Commercial Awareness?",
+      "url": "https://www.youtube.com/watch?v=a6LQ_d4_-oQ",
+      "type": "YouTube",
+      "notes": "notes/youtube-a6LQ_d4_-oQ-62c7c2.md"
+    },
+    {
+      "title": "What is crypto? #Shorts #Ad #LearnCrypto #CoinbaseEarn",
+      "url": "https://www.youtube.com/watch?v=mosKrBCykj8",
+      "type": "YouTube",
+      "notes": "notes/youtube-mosKrBCykj8-7dc3a9.md"
+    },
+    {
+      "title": "What is ESG Investing And Why Do You Need To Know About It?",
+      "url": "https://www.youtube.com/watch?v=vQhVUl1SSVM",
+      "type": "YouTube",
+      "notes": "notes/youtube-vQhVUl1SSVM-83794c.md"
+    },
+    {
+      "title": "What is going on with GameStop's stock price? An explanation for non-finance people.",
+      "url": "https://www.youtube.com/watch?v=vAaXzhyEzQo",
+      "type": "YouTube",
+      "notes": "notes/youtube-vAaXzhyEzQo-4235de.md"
+    },
+    {
+      "title": "What is Private Equity?",
+      "url": "https://www.youtube.com/watch?v=_pCTj0m-lzk",
+      "type": "YouTube",
+      "notes": "notes/youtube-_pCTj0m-lzk-912481.md"
+    },
+    {
+      "title": "What is private equity? #Shorts",
+      "url": "https://www.youtube.com/watch?v=xRenLtF0Lio",
+      "type": "YouTube",
+      "notes": "notes/youtube-xRenLtF0Lio-0fbc23.md"
+    },
+    {
+      "title": "What is short-selling in finance and investing?",
+      "url": "https://www.youtube.com/watch?v=2a3fMKlsEUg",
+      "type": "YouTube",
+      "notes": "notes/youtube-2a3fMKlsEUg-958479.md"
+    },
+    {
+      "title": "What is the back office of an investment bank? #Shorts",
+      "url": "https://www.youtube.com/watch?v=5l8rNAy-MLI",
+      "type": "YouTube",
+      "notes": "notes/youtube-5l8rNAy-MLI-266243.md"
+    },
+    {
+      "title": "What is the CFA? (EVERYTHING YOU NEED TO KNOW!)",
+      "url": "https://www.youtube.com/watch?v=B_s5iRpyCAs",
+      "type": "YouTube",
+      "notes": "notes/youtube-B_s5iRpyCAs-da9b6c.md"
+    },
+    {
+      "title": "What is the CFA? #Shorts",
+      "url": "https://www.youtube.com/watch?v=um_rVtYXQW8",
+      "type": "YouTube",
+      "notes": "notes/youtube-um_rVtYXQW8-3d93e2.md"
+    },
+    {
+      "title": "What is the FRM and how does it differ from the CFA?",
+      "url": "https://www.youtube.com/watch?v=3NUvbe0PGyo",
+      "type": "YouTube",
+      "notes": "notes/youtube-3NUvbe0PGyo-0b55f5.md"
+    },
+    {
+      "title": "What is the front office of an investment bank? #Shorts",
+      "url": "https://www.youtube.com/watch?v=5wnOdLjzuAc",
+      "type": "YouTube",
+      "notes": "notes/youtube-5wnOdLjzuAc-43dd26.md"
+    },
+    {
+      "title": "What No One Teaches You About Finance Cover Letters",
+      "url": "https://www.youtube.com/watch?v=tdHIigABH5E",
+      "type": "YouTube",
+      "notes": "notes/youtube-tdHIigABH5E-a4a6bf.md"
+    },
+    {
+      "title": "What NOT to do on Your Investment Bank Internship (POST-PANDEMIC)",
+      "url": "https://www.youtube.com/watch?v=KymcILL84Sg",
+      "type": "YouTube",
+      "notes": "notes/youtube-KymcILL84Sg-989d41.md"
+    },
+    {
+      "title": "What Order Should You Study the Different Investment Banking Technical Topics In?",
+      "url": "https://www.youtube.com/watch?v=PgFqEeHrF6Y",
+      "type": "YouTube",
+      "notes": "notes/youtube-PgFqEeHrF6Y-4a72c0.md"
+    },
+    {
+      "title": "What To Do If You Don't Have An Internship Offer Yet",
+      "url": "https://www.youtube.com/watch?v=0oFjRLvzcfY",
+      "type": "YouTube",
+      "notes": "notes/youtube-0oFjRLvzcfY-7f6051.md"
+    },
+    {
+      "title": "What to do if you don't like your job",
+      "url": "https://www.youtube.com/watch?v=VL4VMvX25y0",
+      "type": "YouTube",
+      "notes": "notes/youtube-VL4VMvX25y0-ade5e3.md"
+    },
+    {
+      "title": "what you're getting WRONG in HIREVUE investment banking interviews",
+      "url": "https://www.youtube.com/watch?v=8ovwP7UM2s8",
+      "type": "YouTube",
+      "notes": "notes/youtube-8ovwP7UM2s8-cde812.md"
+    },
+    {
+      "title": "When should you consider leaving your company? #Shorts",
+      "url": "https://www.youtube.com/watch?v=pXs-GAJoYyw",
+      "type": "YouTube",
+      "notes": "notes/youtube-pXs-GAJoYyw-f7d6c7.md"
+    },
+    {
+      "title": "When To Do CFA vs When To Do Masters (For Banking And Finance Careers)",
+      "url": "https://www.youtube.com/watch?v=FIGU-g6Adb8",
+      "type": "YouTube",
+      "notes": "notes/youtube-FIGU-g6Adb8-86de1c.md"
+    },
+    {
+      "title": "Where do people go after leaving Goldman Sachs?",
+      "url": "https://www.youtube.com/watch?v=3HG_G1m3CZU",
+      "type": "YouTube",
+      "notes": "notes/youtube-3HG_G1m3CZU-23ad29.md"
+    },
+    {
+      "title": "Why 'Grabbing Coffees' (Catch-ups) at Work Are Important!",
+      "url": "https://www.youtube.com/watch?v=KWRknUweClI",
+      "type": "YouTube",
+      "notes": "notes/youtube-KWRknUweClI-d9bdd3.md"
+    },
+    {
+      "title": "Why Candidates Fail HireVue Interviews",
+      "url": "https://www.youtube.com/watch?v=U_de_CsxCLE",
+      "type": "YouTube",
+      "notes": "notes/youtube-U_de_CsxCLE-9556e5.md"
+    },
+    {
+      "title": "Why do billionaires borrow money when they can pay with cash?",
+      "url": "https://www.youtube.com/watch?v=zzWinBONDic",
+      "type": "YouTube",
+      "notes": "notes/youtube-zzWinBONDic-9398cc.md"
+    },
+    {
+      "title": "Why Do People Leave Investment Banks? (Reasons EXPLAINED)",
+      "url": "https://www.youtube.com/watch?v=yr9ykxngy1k",
+      "type": "YouTube",
+      "notes": "notes/youtube-yr9ykxngy1k-c397d0.md"
+    },
+    {
+      "title": "Why do people leave investment banks? #Shorts",
+      "url": "https://www.youtube.com/watch?v=be9olV4Eb_Y",
+      "type": "YouTube",
+      "notes": "notes/youtube-be9olV4Eb_Y-827dbb.md"
+    },
+    {
+      "title": "Why do you want to work in asset management?",
+      "url": "https://www.youtube.com/watch?v=vfVHkzQDNAo",
+      "type": "YouTube",
+      "notes": "notes/youtube-vfVHkzQDNAo-0d52b2.md"
+    },
+    {
+      "title": "Why I got bored of asset management...",
+      "url": "https://www.youtube.com/watch?v=gtb-etS1SbY",
+      "type": "YouTube",
+      "notes": "notes/youtube-gtb-etS1SbY-628275.md"
+    },
+    {
+      "title": "Why I started this YouTube channel + unboxing 100k plaque!",
+      "url": "https://www.youtube.com/watch?v=11Xzz1Qd9yk",
+      "type": "YouTube",
+      "notes": "notes/youtube-11Xzz1Qd9yk-b431eb.md"
+    },
+    {
+      "title": "Why I wish I started investing earlier...",
+      "url": "https://www.youtube.com/watch?v=R9o7Do95MkI",
+      "type": "YouTube",
+      "notes": "notes/youtube-R9o7Do95MkI-36f72e.md"
+    },
+    {
+      "title": "WHY Investment Banking? (With Practical Examples)",
+      "url": "https://www.youtube.com/watch?v=bp9WFrcerAA",
+      "type": "YouTube",
+      "notes": "notes/youtube-bp9WFrcerAA-76185d.md"
+    },
+    {
+      "title": "Why it's important to think and plan ahead for your career... #Shorts",
+      "url": "https://www.youtube.com/watch?v=2L2YyFurr_k",
+      "type": "YouTube",
+      "notes": "notes/youtube-2L2YyFurr_k-b28ae0.md"
+    },
+    {
+      "title": "Why Mentors Matter (5 Reasons)",
+      "url": "https://www.youtube.com/watch?v=-N_0fQhLdEE",
+      "type": "YouTube",
+      "notes": "notes/youtube--N_0fQhLdEE-714726.md"
+    },
+    {
+      "title": "Why not to start your career at an investment bank... #Shorts",
+      "url": "https://www.youtube.com/watch?v=ssccU6kJXq8",
+      "type": "YouTube",
+      "notes": "notes/youtube-ssccU6kJXq8-52f95a.md"
+    },
+    {
+      "title": "Why Not To Start Your Career At An Investment Bank... #Shorts",
+      "url": "https://www.youtube.com/watch?v=GB8G4_bRq9c",
+      "type": "YouTube",
+      "notes": "notes/youtube-GB8G4_bRq9c-94341c.md"
+    },
+    {
+      "title": "Why Spring Weeks are So Important (First Year Students MUST SEE!)",
+      "url": "https://www.youtube.com/watch?v=wiLy7LphI8Y",
+      "type": "YouTube",
+      "notes": "notes/youtube-wiLy7LphI8Y-fa52d7.md"
+    },
+    {
+      "title": "Why you can't get into asset management (painful truths)...",
+      "url": "https://www.youtube.com/watch?v=UoRhmeazDGU",
+      "type": "YouTube",
+      "notes": "notes/youtube-UoRhmeazDGU-8177f1.md"
+    },
+    {
+      "title": "Why you can't get into banking (painful truths)...",
+      "url": "https://www.youtube.com/watch?v=aXajl_4l-os",
+      "type": "YouTube",
+      "notes": "notes/youtube-aXajl_4l-os-207e3a.md"
+    },
+    {
+      "title": "Why you can't get into banking (painful truths)... #Shorts",
+      "url": "https://www.youtube.com/watch?v=O1tSMGwE9wI",
+      "type": "YouTube",
+      "notes": "notes/youtube-O1tSMGwE9wI-3f6d76.md"
+    },
+    {
+      "title": "Why you keep failing interviews (easy fixes)...",
+      "url": "https://www.youtube.com/watch?v=nYxMRh-r1DQ",
+      "type": "YouTube",
+      "notes": "notes/youtube-nYxMRh-r1DQ-5f53aa.md"
+    },
+    {
+      "title": "Why you need a 3-5 year career plan #Shorts",
+      "url": "https://www.youtube.com/watch?v=sllozJ8OMjc",
+      "type": "YouTube",
+      "notes": "notes/youtube-sllozJ8OMjc-16b5e6.md"
+    },
+    {
+      "title": "Why you should spend 1-2 years at your first company #Shorts",
+      "url": "https://www.youtube.com/watch?v=3B2g-IccR0k",
+      "type": "YouTube",
+      "notes": "notes/youtube-3B2g-IccR0k-c9d3d8.md"
+    },
+    {
+      "title": "Why you should start your career at an investment bank... #Shorts",
+      "url": "https://www.youtube.com/watch?v=RbFjQlu7hW0",
+      "type": "YouTube",
+      "notes": "notes/youtube-RbFjQlu7hW0-9d4208.md"
+    },
+    {
+      "title": "Why You'll Never Become A Managing Director In High Finance",
+      "url": "https://www.youtube.com/watch?v=CaPLbTmFwpc",
+      "type": "YouTube",
+      "notes": "notes/youtube-CaPLbTmFwpc-854eae.md"
+    },
+    {
+      "title": "Why You'll Never Survive The Brutal Competition In High Finance",
+      "url": "https://www.youtube.com/watch?v=Zvm0HpWbcWc",
+      "type": "YouTube",
+      "notes": "notes/youtube-Zvm0HpWbcWc-ef56af.md"
+    },
+    {
+      "title": "Why Your Cover Letter Gets Rejected (5 MISTAKES TO AVOID)",
+      "url": "https://www.youtube.com/watch?v=xudcyY06PiI",
+      "type": "YouTube",
+      "notes": "notes/youtube-xudcyY06PiI-60aa3b.md"
+    },
+    {
+      "title": "Why Your CV & Cover Letter Isn’t Getting Interviews (Even After ‘Fixing’ It)",
+      "url": "https://www.youtube.com/watch?v=PCzGnwtlLTI",
+      "type": "YouTube",
+      "notes": "notes/youtube-PCzGnwtlLTI-71f3bb.md"
+    },
+    {
+      "title": "Will Artificial Intelligence (AI) Replace Investment Bank Jobs?",
+      "url": "https://www.youtube.com/watch?v=zV68voKSp9Y",
+      "type": "YouTube",
+      "notes": "notes/youtube-zV68voKSp9Y-a83171.md"
+    },
+    {
+      "title": "Will the CFA get you into banking? #Shorts",
+      "url": "https://www.youtube.com/watch?v=0jxselHPmrk",
+      "type": "YouTube",
+      "notes": "notes/youtube-0jxselHPmrk-50fda6.md"
+    },
+    {
+      "title": "Working from Home Productivity Tips",
+      "url": "https://www.youtube.com/watch?v=mzl8qG-V1jo",
+      "type": "YouTube",
+      "notes": "notes/youtube-mzl8qG-V1jo-c8060f.md"
+    },
+    {
+      "title": "Write an Amazing Cover Letter: 3 Golden Rules (Template included)",
+      "url": "https://www.youtube.com/watch?v=NUhDP30IRKk",
+      "type": "YouTube",
+      "notes": "notes/youtube-NUhDP30IRKk-247f8c.md"
+    },
+    {
+      "title": "You'll Regret Not Doing This One Simple Trick!",
+      "url": "https://www.youtube.com/watch?v=srOBQDIIBfM",
+      "type": "YouTube",
+      "notes": "notes/youtube-srOBQDIIBfM-1ed9d5.md"
+    },
+    {
+      "title": "You've Been Thinking About Finance Careers All Wrong",
+      "url": "https://www.youtube.com/watch?v=5RLfyw5L3Yg",
+      "type": "YouTube",
+      "notes": "notes/youtube-5RLfyw5L3Yg-86d798.md"
+    },
+    {
+      "title": "Your degree is a massive waste of time, here's why...",
+      "url": "https://www.youtube.com/watch?v=lgFL2ZrWwww",
+      "type": "YouTube",
+      "notes": "notes/youtube-lgFL2ZrWwww-209a06.md"
+    },
+    {
+      "title": "Your first 2 years at work... #Shorts",
+      "url": "https://www.youtube.com/watch?v=SbkuEm7O28Y",
+      "type": "YouTube",
+      "notes": "notes/youtube-SbkuEm7O28Y-f5cf9b.md"
+    },
+    {
+      "title": "Your Problem Is That You Think Everyone In Banking Is Rich",
+      "url": "https://www.youtube.com/watch?v=VEgv4uqgZc8",
+      "type": "YouTube",
+      "notes": "notes/youtube-VEgv4uqgZc8-a3232c.md"
+    },
+    {
+      "title": "youtube-tems — assessment-centre research",
+      "url": "https://www.youtube.com/watch?v=rKi76yWyGgw",
+      "type": "YouTube",
+      "notes": "notes/youtube-rKi76yWyGgw-264ce6.md"
+    },
+    {
+      "title": "ZOOM INTERVIEW TIPS! (How to PASS a ZOOM Interview) ONLINE Interview Tips and Sample ANSWERS!",
+      "url": "https://www.youtube.com/watch?v=7sDhn4P90mQ",
+      "type": "YouTube",
+      "notes": "notes/youtube-7sDhn4P90mQ-e32ca3.md"
+    },
+    {
+      "title": "ZOOM, HIREVUE & SKYPE Interview Questions & Answers! (How to PASS an ONLINE VIRTUAL Job Interview!)",
+      "url": "https://www.youtube.com/watch?v=WxNCXVzoiRc",
+      "type": "YouTube",
+      "notes": "notes/youtube-WxNCXVzoiRc-67008a.md"
+    }
+  ]
+}
