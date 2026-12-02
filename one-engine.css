@@ -35,3 +35,5 @@
 .check-journey .proof-foot,.check-journey .story-header,.check-journey .final-story-controls,.check-journey [data-back],.check-journey [data-next],.check-journey .story-tab,.check-journey .story-close,.check-journey .final-story-back,.check-journey a[href="#proof"]{touch-action:manipulation;-webkit-user-select:none;user-select:none}
 .stories-open #proof .rail,.stories-open #proof .rail .swipe-card.story-card-active{touch-action:pan-y pinch-zoom}
 .stories-open #proof .framework-dark.tests-story .tests-story-heading{color:#f6f2ea}.framework-dark.tests-story .tests-story-subline{color:#b7afa1}.framework-dark.tests-story .test-result-tile{background:#f6f2ea;color:#1d1b18}.framework-dark.tests-story .tests-story-stakes{color:#e9e3d7}.framework-dark.tests-story .test-library{background:#27231e;color:#e9e3d7}.framework-dark.tests-story .test-library p,.framework-dark.tests-story .test-library strong{color:#e9e3d7}
+
+.question-facts>strong{color:#9fd3b1}.question-gap-label{font:700 12.5px/1.4 Figtree,sans-serif;color:#ff8a80;margin:12px 0 6px}
