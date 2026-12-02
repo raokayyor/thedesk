@@ -110,7 +110,7 @@ The function returns `{ kicker, title, ats, tests, locked }`.
 - **Dark page.** Kicker `kicker`, then `title` ("Two machines decide if a person ever sees it.") in large serif.
 - **"1 · SCREENING SOFTWARE":** `ats.line` in serif, with the number in red. Then the word pills from `ats.words`: hit = green "✓ term", and every missing word blurred (none shown free).
 - **ATS upsell row** (no free fix on this screen): "See every missing word, and where on your CV it belongs · 🔒 Members".
-- **"2 · ONLINE TESTS":** `tests.line` in serif, with the score in red. If skipped, the line is "You skipped the tests." and the main button becomes "Take the tests →".
+- **"2 · ONLINE TESTS":** two simple score tiles side by side, "NUMERICAL {tests.numerical.correct}/5" and "COMMERCIAL {tests.commercial.correct}/5", in large serif. Under them, `tests.sub` in red. If skipped: show `tests.line` ("You skipped the tests.") instead of the tiles, and the main button becomes "Take the tests →".
 - **Tests upsell row** (no worked example on this screen): "1,000+ practice questions, timed, with worked answers · 🔒 Members". Use the real number from the question bank if it's higher, but never claim more than members get.
 
 
