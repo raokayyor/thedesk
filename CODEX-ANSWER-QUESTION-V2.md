@@ -14,6 +14,20 @@ Pull `claude/assessment-test` (latest). Match the mockup exactly: `design/answer
 - **What's next and the £89 screen are the only fully light pages.** They're the relief at the end of the journey.
 - The mockups for Your answer and CV question are now dark too: `design/answer-question-v2.png`. Remove all the old light-page styles from those screens.
 
+
+## 0b. The journey: 8 screens (was 10)
+
+1. **Score** (dark)
+2. **Lines** (dark, the E2 lines story)
+3. **Your answer** (dark)
+4. **CV question** (dark). Add a button at the bottom: "Practise this question · 🔒 Members", which goes to the members' interview coach with `ask` and `followUps` loaded.
+5. **Competencies** (dark)
+6. **Before a person reads it** (dark): ATS and tests merged, see section 6.
+7. **Your home truths** (dark), see section 10.
+8. **What's next** (LIGHT): deadlines first, then the live seminar, then the £89.
+
+Remove the separate "Interviews from your CV" video screen (section 9 is withdrawn), the separate ATS screen and the separate Tests screen. The progress bar has 8 steps.
+
 ## 1. Score: six parts, now including academics and tests
 
 - Call `overallScore(cvText, { route, tests: { numerical, commercial } })`. `numerical` and `commercial` are the number correct out of 5. Pass `{ skipped: true }` if the tests were skipped.
@@ -85,40 +99,25 @@ Same layout as the E2 lines story: the count, one opened up, the rest locked. Da
 - **Rao's note** (`note`), under the locked row: a dark card with Rao's photo (the same as on the ATS page), "Rao · 20 years in banking" in bold, then `note.text` in quotes. Show it on every competencies page.
 - **All six proven** (`open` is null): show `big` and the dots only, plus "Members: practise telling each one out loud →".
 
-## 6. ATS page (mockup `design/ats-tests-v3-mock.html`, screen 1; screenshot `design/ats-tests-v3.png`)
+## 6. "Before a person reads it": ATS and tests on ONE screen (mockup `design/screening-merged-mock.html`, screenshot `design/screening-merged.png`)
 
-Same dark layout as competencies. Data: `atsStory(cvText, { route })` → `{ big, words, open, locked }`. Remove the gauge and the blurred keyword table.
-
-- **Header:** kicker "BEFORE A PERSON READS IT, SOFTWARE DOES". Then `big.n` very large, "of {big.of}" muted, and `big.text` in serif.
-- **Word pills from `words`:**
-  - `hit: true` → green outline, "✓ {term}".
-  - `open: true` → red outline, bold, clear.
-  - Other missing words → blurred.
-- **Light card (if `open`):**
-  - red kicker "MISSING · {open.term}", then `open.problem` in serif
-  - divider, then green "YOUR FIX, FREE"
-  - if `open.line`: "Your line already shows this work:", `open.line` in an italic quote with a yellow left rule, then "Say it in their words: use **{term}** in that line." Highlight the term.
-  - if `open.line` is null: show `open.fix` as it is. It warns them not to add the word without the experience.
-- **Locked:** `locked` + "🔒 Members".
-
-## 7. Tests page (mockup screens 2 and 3)
-
-Data: `testsStory(bank, answers)` from `lib/tests-story.mjs`.
+Data: `screeningStory(atsStory(cv, { route }), testsStory(bank, answers))` from `lib/tests-story.mjs`.
 - `bank` = `questionsForRoute(route)`.
-- `answers` = `{ numerical: [5 chosen option indexes], commercial: [5] }`, or `{ skipped: true }`.
+- `answers` = the student's answers, or `{ skipped: true }`. Pass the same answers to `overallScore`.
 
-The mark shown must equal `overallScore(...).parts.tests`, so pass the same answers to both.
+The function returns `{ kicker, title, ats, tests, locked }`.
 
-- **Header:** kicker "ONLINE TESTS: THE FIRST FILTER". Then `big.n` very large, "of 20" muted, `big.text` in serif, and `sub` underneath.
-- **Taken:** a light card.
-  - Red kicker `open.label`, then `open.question` in serif.
-  - Two option rows: their answer (`open.options[open.yours]`, red, "your answer") and the right one (`open.options[open.answer]`, green, ✓).
-  - Then green "THE WORKING, FREE", `open.working` lines in a monospace box, and "The trap: {open.trap}" in red.
-- **Skipped:** the same card.
-  - Kicker `open.label` ("Try one · 60 seconds") and all 4 options.
-  - Tapping one reveals the right answer, the working and the trap in place.
-  - The main button becomes "Take the tests →", which goes to the test step.
-- **Locked:** `locked` + "🔒 Members".
+- **Dark page.** Kicker `kicker`, then `title` ("Two machines decide if a person ever sees it.") in large serif.
+- **"1 · SCREENING SOFTWARE":** `ats.line` in serif, with the number in red. Then the word pills from `ats.words`: hit = green "✓ term", open = red outline, other missing words blurred.
+- **Light card with the ATS fix** (if `ats.open`):
+  - green "YOUR FIX, FREE"
+  - if `ats.open.line`: "Your line already shows this work:", the line (first 12 words + "…") in an italic quote with a yellow rule, then "Use **{term}** in that line."
+  - otherwise: `ats.open.fix`
+- **"2 · ONLINE TESTS":** `tests.line` in serif, with the score in red.
+- **Light card with the test fix** (if `tests.open`):
+  - **Taken:** red kicker "YOU GOT THIS WRONG · {topic}", the question in serif, two option boxes side by side (their answer in red "· yours", the right answer in green ✓), the working in a monospace box, and "The trap: {trap}".
+  - **Skipped:** kicker "TRY ONE · 60 SECONDS" with all 4 options. Tapping one reveals the working and the trap. The main button becomes "Take the tests →".
+- **One locked row:** `locked` + "🔒 Members".
 
 ## 8. Bug: postcode line deletes the student's email (live)
 
@@ -128,20 +127,7 @@ In `lib/cv-data-minimisation.mjs`, a line containing a postcode is dropped entir
 - **Add a test:** `minimiseCv("Leeds, LS2 9JT | 07700 900123 | james.patel@student.leeds.ac.uk")` must still contain the email, and must not contain the postcode or the phone number.
 
 
-## 9. "Interviews from your CV" (the video screen): simplify to an advert (mockup `design/interview-ad-mock.html`, screenshot `design/interview-ad.png`)
-
-Remove everything on this screen except the demo video. That means removing the CV quote, the question, the live transcript text, "The generic answer 3/10", the locked "A strong answer does 3 things" box, "3 → 8+/10", the quote and the members line.
-
-- **Dark page.** Kicker "INTERVIEW PRACTICE", then "They'll grill you on your CV. Practise before they do." in large serif.
-- **The existing demo video,** unchanged.
-- **Three ticked lines:**
-  - "Questions built from your own CV"
-  - "Answer out loud, on camera, against the clock"
-  - "Get scored, and told exactly what to fix"
-- **One yellow button:** "Practise your interview · 🔒 Members". It goes to the members' interview coach.
-- **Only keep a ticked line if the members' interview coach really does it** (CV-based questions, camera, timer, scoring). Remove any line it doesn't do, and tell me.
-- Nothing on this screen is specific to their CV. The CV question screen before it does the personal part.
-
+## 9. (Withdrawn) The "Interviews from your CV" video screen is removed. Its practice button now sits on the CV question screen (see 0b).
 
 ## 10. NEW screen: "Your home truths" (the last dark screen, just before What's next)
 
@@ -162,6 +148,14 @@ Mockup `design/home-truths-mock.html` (screenshot `design/home-truths.png`). Dat
 
   If any isn't true today, tell me rather than shipping it.
 - The progress bar becomes 9 steps.
+
+## 11. What's next: deadlines must match the student
+
+What's next was showing other firms' deadlines.
+- Show deadlines only for the student's chosen route and programme (spring week, internship or graduate).
+- Match their target firms by exact firm id, not partial name.
+- Sort by soonest open or close date, and only show dates that haven't passed.
+- If no deadline matches, show "No deadlines for your targets right now. See the full tracker →". Never show unrelated firms.
 
 ## Check after deploy
 
