@@ -1,6 +1,8 @@
 # Codex: "Why {sector}?" page + framework overall score (2 Dec)
 
-Pull branch `claude/assessment-test`. Do NOT edit `lib/cv-fault-framework.mjs` or `lib/why-firm-answer.mjs` logic. If anything looks wrong, flag it back.
+Pull branch `claude/assessment-test`.
+
+**Mockup:** `design/why-route-cv-question-mock.html` (screenshot `design/why-route-cv-question.png`). Match it: dark question card, ③ as the big bold yellow block, amber gap rows, yellow highlight on anything taken from the CV. Do NOT edit `lib/cv-fault-framework.mjs` or `lib/why-firm-answer.mjs` logic. If anything looks wrong, flag it back.
 
 ## 1. Overall score: keep the number, from the framework only
 
