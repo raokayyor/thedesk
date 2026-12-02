@@ -1,14 +1,16 @@
 import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';
 import {runFramework,competencyCheck,atsCheck,overallScore} from '../lib/cv-fault-framework.mjs';
 import {freeJourneyEntry} from '../lib/free-journey.mjs';import {journeyMarkup} from '../result-journey.js';
+import {questionsForRoute} from '../lib/question-banks.mjs';
 import {approvedAccountingQuestions} from '../lib/accounting-interviews.mjs';
 test('server graded tests feed only the framework score',()=>{
  const cv=fs.readFileSync('test/fixtures/pdf-james.txt','utf8');
- const input={cvText:cv,profile:{targetSector:'Accounting / Audit'},quiz:{numericalCorrect:2,commercialCorrect:3}};
+ const bank=questionsForRoute('Accounting / Audit');const answers=Object.fromEntries([['numerical',2],['commercial',3]].map(([k,n])=>[k,bank[k].map((q,i)=>i<n?q.answer:(q.answer+1)%4)]));
+ const input={cvText:cv,profile:{targetSector:'Accounting / Audit'},quiz:{numericalCorrect:2,commercialCorrect:3},answers};
  const e=freeJourneyEntry({input});
  assert.equal(e.score,overallScore(cv,{route:input.profile.targetSector,tests:{numerical:2,commercial:3}}).score);
- assert.equal(e.scoreParts.tests,10);assert.equal(e.scorePartsMax.tests,20);assert.equal(e.scoreTests.skipped,false);
- const skipped=freeJourneyEntry({input:{...input,quiz:{skipped:true}}});assert.equal(skipped.scoreParts.tests,0);assert.equal(skipped.scoreTests.skipped,true);
+ assert.equal(e.testsStory.big.n,10);assert.equal(e.scoreParts.tests,10);assert.equal(e.scorePartsMax.tests,20);assert.equal(e.scoreTests.skipped,false);
+ const skipped=freeJourneyEntry({input:{...input,quiz:{skipped:true},answers:{skipped:true}}});assert.equal(skipped.scoreParts.tests,0);assert.equal(skipped.scoreTests.skipped,true);
 });
 const fixtures=[['pdf-james','Investment Banking / IBD',6,2,'LOW',0],['cv-priya-markets','Sales & Trading / Markets',3,5,'MEDIUM',4],['cv-tom-consulting','Consulting / Advisory',1,1,'MEDIUM',6],['pdf-sophie','Accounting / Audit',0,1,'HIGH',6]];
 for(const [id,route,h,s,ats,comp]of fixtures)test(id+' free wire is the exact framework and ignores poisoned AI judgements',()=>{
