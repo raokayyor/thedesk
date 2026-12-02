@@ -46,6 +46,8 @@ export const FORMATS = {
   dots: { exp: 'Work Experience', pos: 'Leadership and Activities', edu: 'Education', skills: 'Skills', int: 'Interests', bullet: '• ' },
   plain: { exp: 'Professional Experience', pos: 'Extracurricular Activities', edu: 'Education', skills: 'Technical Skills', int: 'Interests and Hobbies', bullet: '' },
   titlecase: { exp: 'Employment History', pos: 'Positions of Responsibility', edu: 'Education and Qualifications', skills: 'Key Skills', int: 'Hobbies', bullet: '* ' },
+  numbered: { exp: 'EXPERIENCE', pos: 'POSITIONS OF RESPONSIBILITY', edu: 'EDUCATION', skills: 'SKILLS', int: 'INTERESTS', bullet: '#. ' },
+  tabbed: { exp: 'Experience', pos: 'Positions', edu: 'Education', skills: 'Skills', int: 'Interests', bullet: '\t* ' },
 };
 export function render(cv, fmt = 'standard') {
   const f = FORMATS[fmt];
@@ -53,9 +55,10 @@ export function render(cv, fmt = 'standard') {
   const out = [cv.name.toUpperCase(), `London | ${cv.name.toLowerCase().replace(/\s+/g, '.')}@student.ac.uk`, f.edu, cv.edu];
   if (cv.modules) out.push(cv.modules);
   out.push(f.exp);
-  for (const x of cv.experience) { out.push(role(x)); x.bullets.forEach(b => out.push(f.bullet + b.t)); }
+  const bul = (b, i) => (f.bullet === '#. ' ? `${i + 1}. ` : f.bullet) + b.t;
+  for (const x of cv.experience) { out.push(role(x)); x.bullets.forEach((b, i) => out.push(bul(b, i))); }
   out.push(f.pos);
-  for (const x of cv.positions) { out.push(role(x)); x.bullets.forEach(b => out.push(f.bullet + b.t)); }
+  for (const x of cv.positions) { out.push(role(x)); x.bullets.forEach((b, i) => out.push(bul(b, i))); }
   out.push(f.skills, cv.skills, f.int, cv.interests);
   return out.join('\n');
 }

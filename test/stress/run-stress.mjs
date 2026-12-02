@@ -6,15 +6,18 @@ import { cvQuestion } from '../../lib/cv-questions.mjs';
 const dir = (await import('node:url')).fileURLToPath(new URL('.', import.meta.url));
 const ROUTES = ['ib', 'markets', 'am', 'big4', 'consulting'];
 const quiet = process.argv.includes('--ci'); const problems = [];
-const reformat = t => t.replace(/^\s*[-•*]\s+/gm, '• ').replace(/\t/g, '');               // same CV, different bullets
+// same CV, every common bullet style (incl. numbered, none, tabs, Windows line endings)
+const B = /^[ \t]*(?:[-•*·▪]|\d+[.)])[ \t]+/gm;
+const STYLES = { dot: t => t.replace(B, '• '), star: t => t.replace(B, '* '), tabStar: t => t.replace(B, '\t* '), indent: t => t.replace(B, '    - '),
+  none: t => t.replace(B, ''), numbered: t => { let n = 0; return t.replace(B, () => `${++n}. `); }, crlf: t => t.replace(/\n/g, '\r\n') };
 for (const f of fs.readdirSync(dir).filter(x => x.endsWith('.txt')).sort()) {
   const t = fs.readFileSync(dir + f, 'utf8');
   const fw = runFramework(t, { route: 'ib' }), comp = competencyCheck(t);
   if (!quiet) console.log(`\n================ ${f}  | hurting ${fw.hurtingCount} sharpen ${fw.sharpenCount} | comps ${comp.shown}/6`);
   for (const r of ROUTES) {
     const s = overallScore(t, { route: r }), w = buildWhyRoute(t, r), q = cvQuestion(t, r);
-    const s2 = overallScore(reformat(t), { route: r });
-    if (s.score !== s2.score) problems.push(`${f} ${r}: score changes with bullet style ${s.score}→${s2.score}`);
+    for (const [k, fn] of Object.entries(STYLES)) { const s2 = overallScore(fn(t), { route: r });
+      if (s.score !== s2.score) problems.push(`${f} ${r}: score changes with bullet style "${k}" ${s.score}→${s2.score}`); }
     if (!w.unavailable && !q.unavailable && w.proofLine !== q.proofLine) problems.push(`${f} ${r}: question line ≠ why proof`);
     if (!q.unavailable && !t.toLowerCase().replace(/\bi (also )?/g, "").includes(q.line.toLowerCase().replace(/\bi (also )?/g, ""))) problems.push(`${f} ${r}: question line not on CV`);
     if (/undefined|null|At ,|At a ,/.test((w.answer || '') + q.question)) problems.push(`${f} ${r}: broken text`);
@@ -27,3 +30,4 @@ for (const f of fs.readdirSync(dir).filter(x => x.endsWith('.txt')).sort()) {
   }
 }
 console.log(problems.length ? 'PROBLEMS:\n' + problems.join('\n') : 'ok - stress CVs consistent');
+if (problems.length) process.exit(1);   // fail the build, never just print
