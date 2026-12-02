@@ -60,6 +60,7 @@ Same layout as the E2 lines story: the count, one opened up, the rest locked. Da
   - a dashed divider, then a green kicker "YOUR FIX, FREE" and `open.fix`
   - highlight every string in `open.highlight` (names from their CV) with a yellow marker
 - **Locked row** (if `locked`): "{locked}" with the number or name in yellow, plus "🔒 Members".
+- **Rao's note** (`note`), under the locked row: a dark card with Rao's photo (the same as on the ATS page), "Rao · 20 years in banking" in bold, then `note.text` in quotes. Show it on every competencies page.
 - **All six proven** (`open` is null): show `big` and the dots only, plus "Members: practise telling each one out loud →".
 
 ## 6. ATS page (mockup `design/ats-tests-v3-mock.html`, screen 1; screenshot `design/ats-tests-v3.png`)
