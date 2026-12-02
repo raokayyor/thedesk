@@ -45,7 +45,7 @@ Data: `cvQuestion(cvText, route)`. New fields: `ask`, `context`, `chips`, `gaps`
   - Show `context.role` in bold, then each of `context.lines`.
   - The line with `hit: true` is ringed in red (slightly rotated, rounded), with a red "THEY'LL ASK" tag. The other lines are faded.
 - **The question:** "WHAT THEY'LL SAY", then `ask` in quotes, large serif. Underline "you". Then `followUp` in italics, prefixed "Then:".
-- **If `chips` has items:** "HAVE THESE READY, FROM YOUR CV".
+- **If `chips` has items:** "THE FACTS THEY'LL PUSH YOU ON, FROM YOUR CV". Each number chip already includes what it counts, e.g. "120 potential buyers".
   - Show `chips` as yellow chips.
   - Add a dark chip "your part, not the team's".
   - If a `points[]` item has a label starting "Back it up", add a dark chip "backup: {text}".
