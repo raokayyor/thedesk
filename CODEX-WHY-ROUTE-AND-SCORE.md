@@ -18,11 +18,10 @@ Keep the overall /100, but take it from the framework, not the AI.
   - "Competencies {parts.competencies}/25"
   - "ATS {parts.ats}/25"
 - Under the experience bar, show `experience.line`, e.g. "You have relevant experience. Make every line on it count."
-- Industry experience rewards WHERE the experience came from:
-  - a top-firm internship (Goldman, J.P. Morgan, the Big Four, MBB and so on): 25
-  - another finance or professional-services firm (e.g. Patel & Co Accountants): 12
-  - a spring week at a top firm: 11
-  - retail or hospitality only: 0
+- Industry experience rewards WHERE the experience came from AND whether it fits the route:
+  - A top-firm internship is worth 25 for its own route, about 15 for a neighbouring route and about 10 for an unrelated one. For example, a KPMG audit internship applying to IB scores 10, and Goldman applying to KPMG scores 10.
+  - A Big Four M&A, deals or transaction internship counts as advisory, so it scores in full for IB.
+  - When `experience.offRoute` is true, show `experience.line` in amber: "Good experience, but it isn't what investment banking screeners look for first. Your answers need to explain the switch."
 - We mark hard on purpose. The scale is capped at 88. Don't round up or add a floor.
 
 Expected live:
@@ -30,11 +29,12 @@ Expected live:
 | CV | Route | Score |
 |---|---|---|
 | James | Big Four | 27 |
-| Priya | Markets | 52 |
+| Priya | Markets | 46 |
 | Tom | Consulting | 58 |
-| Sophie | IB | 77 |
+| Sophie | Big Four | 76 |
+| Sophie | IB | 70 |
 
-The same CV with only the employer changed scores Goldman 77, Patel & Co 65, Next 55.
+The same CV with only the employer changed: applying to IB, Goldman 77 vs KPMG audit 63. Applying to the Big Four, KPMG 76 vs Goldman 64.
 
 ## 2. "Why {sector}?" step: reframe the page
 

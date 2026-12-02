@@ -244,7 +244,7 @@ console.log('strong-CV, route and PDF tests pass');
   const { overallScore } = await import('../lib/cv-fault-framework.mjs');
   const fsx = await import('node:fs');
   const sc = (f, r) => overallScore(fsx.readFileSync(new URL('./fixtures/' + f, import.meta.url), 'utf8'), { route: r });
-  const j = sc('pdf-james.txt', 'big4'), p = sc('cv-priya-markets.txt', 'markets'), t = sc('cv-tom-consulting.txt', 'consulting'), so = sc('pdf-sophie.txt', 'ib');
+  const j = sc('pdf-james.txt', 'big4'), p = sc('cv-priya-markets.txt', 'markets'), t = sc('cv-tom-consulting.txt', 'consulting'), so = sc('pdf-sophie.txt', 'big4');
   if (!(j.score < p.score && p.score < t.score && t.score <= so.score)) throw new Error(`overall order wrong ${j.score} ${p.score} ${t.score} ${so.score}`);
   if (j.score > 44 || so.score < 75) throw new Error('overall bands wrong');
   if (so.score > 88) throw new Error('cap');
@@ -277,9 +277,24 @@ console.log('strong-CV, route and PDF tests pass');
   const { overallScore, experienceCheck } = await import('../lib/cv-fault-framework.mjs');
   const fsx = await import('node:fs');
   const t = fsx.readFileSync(new URL('./stress/s05-very-strong.txt', import.meta.url), 'utf8').replace(/Spring Week, Lazard[\s\S]*?(?=POSITIONS)/, '');
-  const sc = b => overallScore(t.replace('Summer Analyst, Goldman Sachs, M&A', b), { route: 'ib' }).score;
-  const gs = sc('Summer Analyst, Goldman Sachs, M&A'), pc = sc('Summer Intern, Patel & Co Accountants'), nx = sc('Sales Assistant, Next');
-  if (!(gs - pc >= 8 && pc - nx >= 8)) throw new Error(`experience not rewarded enough: GS ${gs} Patel ${pc} Next ${nx}`);
+  const sc = (b, r) => overallScore(t.replace('Summer Analyst, Goldman Sachs, M&A', b), { route: r }).score;
+  const gs = sc('Summer Analyst, Goldman Sachs, M&A', 'ib'), pc = sc('Summer Intern, Patel & Co Accountants', 'ib'), nx = sc('Sales Assistant, Next', 'ib');
+  if (!(gs - pc >= 15 && pc > nx)) throw new Error(`IB: GS ${gs} Patel ${pc} Next ${nx}`);
+  const pcB = sc('Summer Intern, Patel & Co Accountants', 'big4'), nxB = sc('Sales Assistant, Next', 'big4');
+  if (!(pcB - nxB >= 8)) throw new Error(`Big Four: Patel ${pcB} Next ${nxB}`);
   if (experienceCheck('EXPERIENCE\nPresident, Investment Society, 2024\n- Ran events').points !== 0) throw new Error('societies must not count as industry experience');
   console.log('ok - industry experience', gs, pc, nx);
+}
+
+// ---------- experience fits the route: Big Four marked down for IB, Goldman marked down for Big Four ----------
+{
+  const { overallScore } = await import('../lib/cv-fault-framework.mjs');
+  const fsx = await import('node:fs');
+  const t = fsx.readFileSync(new URL('./stress/s05-very-strong.txt', import.meta.url), 'utf8').replace(/Spring Week, Lazard[\s\S]*?(?=POSITIONS)/, '');
+  const sc = (b, r) => overallScore(t.replace('Summer Analyst, Goldman Sachs, M&A', b), { route: r }).score;
+  const gs = 'Summer Analyst, Goldman Sachs, M&A', kp = 'Audit Intern, KPMG';
+  if (!(sc(gs, 'ib') - sc(kp, 'ib') >= 10)) throw new Error('KPMG audit should be marked down for IB');
+  if (!(sc(kp, 'big4') - sc(gs, 'big4') >= 10)) throw new Error('Goldman should be marked down for Big Four');
+  if (!(sc('M&A Intern, Deloitte', 'ib') >= sc(kp, 'ib') + 10)) throw new Error('Big Four deals role should count as advisory for IB');
+  console.log('ok - experience fits route', sc(gs, 'ib'), sc(kp, 'ib'), '|', sc(kp, 'big4'), sc(gs, 'big4'));
 }
