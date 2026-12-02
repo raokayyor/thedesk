@@ -143,14 +143,7 @@ What's next was showing other firms' deadlines.
 
 ## 12. Rao's tweaks (2 Dec, 11:51): do all of these
 
-**A. Practitioner by route.** Use `practitionerFor(route, assessmentId)` from `lib/practitioners.mjs` for every practitioner card in the free result. It returns `{ key, name, role }`.
-- IB or Markets: alternates between Kayyor Rao, Neil Robertson, Darren Weston and Peter Cheley. It's stable per student, so it never flips on reload.
-- Consulting: Chris Sharkey. Big Four: Chris Sharkey. Asset management: Peter Cheley. Not sure yet: Kayyor Rao.
-- **Quotes:** use only the approved quotes we already have for that person. Never write new words or attribute a quote to someone who didn't say it.
-  - The competencies note ("Of all the competencies, teamwork and leadership matter most…") is Rao's own words. Show it attributed to Rao, even when the route practitioner is someone else.
-  - If a practitioner has no approved quote yet, use Rao for that card and tell me who needs quotes.
-
-**B. Loading page.** Use `loadingPeople(assessmentId)`: 3 different people, shown one after another (e.g. Rao, then Neil, then Chris), each with one of their existing approved quotes. The start rotates per assessment.
+**A + B. Practitioners and loading page.** These are replaced by section 4 of CODEX-TRUST-FIXES.md. Quoted cards use `quotedPractitionerFor`, which is Rao only until the others' wording is approved. The loading page shows Rao only.
 
 **C. Score screen.** Remove the small text under the bars (academics line, experience line and so on). Keep only the tests line, and only when the tests were skipped: "You skipped the tests, so they score 0. Banks test you on these in the first round."
 

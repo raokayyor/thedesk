@@ -24,19 +24,17 @@ Run all four checks first. All must pass:
 - Never show generated placeholder text, blurred or not, that pretends to be part of the student's answer.
 
 ## 4. Practitioner by route
-- **Now:** Chloe (Big Four) sees Kayyor Rao on every card: AI screening, interview and competencies.
-- **Fix:** use `practitionerFor(route, assessmentId)` from `lib/practitioners.mjs` for every practitioner card.
-  - IB or Markets: Rao, Neil Robertson, Darren Weston or Peter Cheley, stable per student.
-  - Consulting and Big Four: Chris Sharkey.
-  - Asset management: Peter Cheley.
-  - Not sure yet: Rao.
-- **Quotes:** only approved quotes from that person. Never attribute words to someone who didn't say them.
-  - Rao's competencies note stays attributed to Rao.
-  - If a practitioner has no approved quote yet, use Rao for that card and tell me who needs quotes.
+- **Now:** route selection already works. Only Rao has approved quote wording in the code.
+- **Rule:** any card that shows a **quote** uses `quotedPractitionerFor(route, assessmentId)` from `lib/practitioners.mjs`. It returns Rao for everyone until Chris, Peter, Neil and Darren have approved wording (`APPROVED_QUOTES` in the same file; I add people there once Rao signs off their words).
+  - Don't add a quote for anyone else, and don't take one from elsewhere on the site.
+  - The result includes `fallback: true` and `routedTo` (e.g. `chris`), so you can log who still needs quotes.
+- `practitionerFor` still routes by name, but use it only where no quote is shown.
+- **Loading page:** `loadingPeople(assessmentId)` now returns only people with approved quotes, which means just Rao for now. Show one card, not three repeats.
+- Rao's competencies note always stays attributed to Rao.
 
 ## Check after deploy
 Rerun Chloe (Big Four) and Ibrahim (IB) through the live site:
 - the header shows the university name only
 - Ibrahim's lines example is "Member, City Investment Society"
 - no filler text on "Your answer"
-- Chloe sees Chris Sharkey on her practitioner cards
+- Chloe's quote cards still show Rao (Chris has no approved wording yet); the loading page shows Rao only
