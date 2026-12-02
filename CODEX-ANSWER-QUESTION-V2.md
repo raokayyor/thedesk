@@ -109,15 +109,10 @@ The function returns `{ kicker, title, ats, tests, locked }`.
 
 - **Dark page.** Kicker `kicker`, then `title` ("Two machines decide if a person ever sees it.") in large serif.
 - **"1 · SCREENING SOFTWARE":** `ats.line` in serif, with the number in red. Then the word pills from `ats.words`: hit = green "✓ term", open = red outline, other missing words blurred.
-- **Light card with the ATS fix** (if `ats.open`):
-  - green "YOUR FIX, FREE"
-  - if `ats.open.line`: "Your line already shows this work:", the line (first 12 words + "…") in an italic quote with a yellow rule, then "Use **{term}** in that line."
-  - otherwise: `ats.open.fix`
-- **"2 · ONLINE TESTS":** `tests.line` in serif, with the score in red.
-- **Light card with the test fix** (if `tests.open`):
-  - **Taken:** red kicker "YOU GOT THIS WRONG · {topic}", the question in serif, two option boxes side by side (their answer in red "· yours", the right answer in green ✓), the working in a monospace box, and "The trap: {trap}".
-  - **Skipped:** kicker "TRY ONE · 60 SECONDS" with all 4 options. Tapping one reveals the working and the trap. The main button becomes "Take the tests →".
-- **One locked row:** `locked` + "🔒 Members".
+- **ATS upsell row** (no free fix on this screen): "See every missing word, and where on your CV it belongs · 🔒 Members".
+- **"2 · ONLINE TESTS":** `tests.line` in serif, with the score in red. If skipped, the line is "You skipped the tests." and the main button becomes "Take the tests →".
+- **Tests upsell row** (no worked example on this screen): "1,000+ practice questions, timed, with worked answers · 🔒 Members". Use the real number from the question bank if it's higher, but never claim more than members get.
+
 
 ## 8. Bug: postcode line deletes the student's email (live)
 
