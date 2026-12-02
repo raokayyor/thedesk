@@ -428,7 +428,7 @@ console.log('strong-CV, route and PDF tests pass');
     if (scored.includes(bad)) throw new Error('heading scored as a CV line: ' + bad);
   if (r.teaserLine.text === 'Participant') throw new Error('teaser must be a real bullet');
   const roles = [...new Set(parseCv(t).lines.filter(l => l.role).map(l => roleLabel(l.role)))];
-  if (!roles.includes('Equity Research Analyst · Leeds University Trading & Investment Society (LUTIS)') || !roles.includes('Participant · PwC Virtual Insight Programme')) throw new Error('stacked roles: ' + roles.join(' / '));
+  if (!roles.includes('Equity Research Analyst · Leeds University Trading & Investment Society') || !roles.includes('Participant · PwC Virtual Insight Programme')) throw new Error('stacked roles: ' + roles.join(' / '));
   const a = buildCompetencyAnswer(t, 'big4');
   if (!/worked as an equity research analyst\./i.test(a.answer) || /as a leeds/i.test(a.answer)) throw new Error('scene wrong: ' + a.answer);
   if (a.competency !== 'teamwork') throw new Error('"worked in a team… to the committee" is teamwork, not leadership');
@@ -446,4 +446,21 @@ console.log('strong-CV, route and PDF tests pass');
   }
   if (cleanUniName('Durham University') !== 'Durham University') throw new Error('plain name unchanged');
   console.log('ok - university name has no date tail');
+}
+
+// ---------- 2 Dec batch: boutique M&A internship counts; virtual counts barely; title in brackets is a heading ----------
+{
+  const fs = await import('fs');
+  const { experienceCheck, runFramework } = await import('../lib/cv-fault-framework.mjs');
+  const { buildCompetencyAnswer } = await import('../lib/competency-answer.mjs');
+  const rd = f => fs.readFileSync(new URL('./stress/' + f, import.meta.url), 'utf8');
+  const ol = experienceCheck(rd('s32-oliver-ucl-boutique.txt'), { route: 'ib' });
+  if (ol.points < 10) throw new Error('M&A summer analyst at a boutique must count for IB: ' + ol.points);
+  const me = experienceCheck(rd('s33-megan-exeter-accounting.txt'), { route: 'big4' });
+  if (me.roles.find(r => /Deloitte/.test(r.role)).points > 3) throw new Error('virtual experience counts barely');
+  const mr = runFramework(rd('s33-megan-exeter-accounting.txt'), { route: 'big4' });
+  if (mr._all.some(f => /^Admin Assistant/.test(f.text))) throw new Error('"Admin Assistant (family friend\'s firm)" is a heading');
+  if (/Excel/.test(runFramework(rd('s32-oliver-ucl-boutique.txt'), { route: 'ib' }).teaserLine.text)) throw new Error('Excel proven by a DCF elsewhere: not an empty claim');
+  if (!/I was Head of Research\./.test(buildCompetencyAnswer(rd('s32-oliver-ucl-boutique.txt'), 'ib').answer)) throw new Error('society position reads "I was Head of Research"');
+  console.log('ok - 2 Dec batch (Oliver, Megan)');
 }
