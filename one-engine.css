@@ -37,3 +37,5 @@
 .stories-open #proof .framework-dark.tests-story .tests-story-heading{color:#f6f2ea}.framework-dark.tests-story .tests-story-subline{color:#b7afa1}.framework-dark.tests-story .test-result-tile{background:#f6f2ea;color:#1d1b18}.framework-dark.tests-story .tests-story-stakes{color:#e9e3d7}.framework-dark.tests-story .test-library{background:#27231e;color:#e9e3d7}.framework-dark.tests-story .test-library p,.framework-dark.tests-story .test-library strong{color:#e9e3d7}
 
 .question-facts>strong{color:#9fd3b1}.question-gap-label{font:700 12.5px/1.4 Figtree,sans-serif;color:#ff8a80;margin:12px 0 6px}
+
+.question-missing{font:400 12.5px/1.5 Figtree,sans-serif;color:#ffb4ab;margin:6px 0}.question-missing>strong,.question-missing>b{color:#ff8a80}
