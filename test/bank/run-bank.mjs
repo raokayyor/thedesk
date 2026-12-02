@@ -4,7 +4,7 @@
 import fs from 'node:fs';
 import { makeCv, render, FORMATS } from './generate.mjs';
 import { UPGRADES } from './snippets.mjs';
-import { runFramework, competencyCheck, atsCheck } from '../../lib/cv-fault-framework.mjs';
+import { runFramework, competencyCheck, atsCheck, overallScore } from '../../lib/cv-fault-framework.mjs';
 
 const CI = process.argv.includes('--ci');
 const ROUTES = ['ib', 'markets', 'am', 'big4', 'consulting'], QUAL = ['weak', 'mid', 'strong'];
@@ -60,6 +60,7 @@ for (let i = 0; i < 400; i++) {
     const problems = [];
     if (a.fw.hurtingCount > base.fw.hurtingCount) problems.push('more hurting lines');
     if (a.ats.score < base.ats.score - 5) problems.push(`ATS ${base.ats.score}→${a.ats.score}`);
+    if (overallScore(better, cv.route).score < overallScore(render(cv), cv.route).score - 2) problems.push('overall score went down');
     if (a.comp.shown < base.comp.shown) problems.push(`competencies ${base.comp.shown}→${a.comp.shown}`);
     if (a.tierOf.get(UPGRADES[b.t]) === 'hurting') problems.push('rewritten line still hurting');
     if (problems.length) { metaFails++; if (metaFailEx.length < 10) metaFailEx.push(`seed ${cv.seed}: "${b.t}" → "${UPGRADES[b.t]}": ${problems.join(', ')}`); }
@@ -69,6 +70,9 @@ for (let i = 0; i < 400; i++) {
 // ---------- 3. Ordering: weak < mid < strong on average ----------
 const avg = q => { const xs = gold.filter(c => c.quality === q).map(c => analyse(render(c), c.route)); return { hurt: xs.reduce((n, a) => n + a.fw.hurtingCount, 0) / xs.length, ats: xs.reduce((n, a) => n + a.ats.score, 0) / xs.length, comp: xs.reduce((n, a) => n + a.comp.shown, 0) / xs.length }; };
 const ord = { weak: avg('weak'), mid: avg('mid'), strong: avg('strong') };
+const ovr = q => { const xs = gold.filter(c => c.quality === q).map(c => overallScore(render(c), c.route).score); return xs.reduce((a, b) => a + b, 0) / xs.length; };
+if (!(ovr('weak') < ovr('mid') && ovr('mid') < ovr('strong'))) hard.push('ordering: overall score not weak < mid < strong');
+console.log('overall avg', Math.round(ovr('weak')), Math.round(ovr('mid')), Math.round(ovr('strong')));
 if (!(ord.weak.hurt > ord.mid.hurt && ord.mid.hurt > ord.strong.hurt)) hard.push('ordering: hurting lines not weak > mid > strong');
 if (!(ord.weak.ats < ord.mid.ats && ord.mid.ats < ord.strong.ats)) hard.push('ordering: ATS not weak < mid < strong');
 if (!(ord.weak.comp < ord.mid.comp && ord.mid.comp < ord.strong.comp)) hard.push('ordering: competencies not weak < mid < strong');

@@ -238,3 +238,16 @@ console.log('strong-CV, route and PDF tests pass');
   assert.ok(buildWhyRoute('X', 'Not sure yet').unavailable, 'no route → no answer');
   console.log(`ok - why-route answers (${n} CVs)`);
 }
+
+// ---------- overall score (framework-only) ----------
+{
+  const { overallScore } = await import('../lib/cv-fault-framework.mjs');
+  const fsx = await import('node:fs');
+  const sc = (f, r) => overallScore(fsx.readFileSync(new URL('./fixtures/' + f, import.meta.url), 'utf8'), { route: r });
+  const j = sc('pdf-james.txt', 'big4'), p = sc('cv-priya-markets.txt', 'markets'), t = sc('cv-tom-consulting.txt', 'consulting'), so = sc('pdf-sophie.txt', 'ib');
+  if (!(j.score < p.score && p.score < t.score && t.score <= so.score)) throw new Error(`overall order wrong ${j.score} ${p.score} ${t.score} ${so.score}`);
+  if (j.score > 44 || so.score < 75) throw new Error('overall bands wrong');
+  if (so.score > 88) throw new Error('cap');
+  if (JSON.stringify(sc('pdf-james.txt', 'big4')) !== JSON.stringify(j)) throw new Error('not deterministic');
+  console.log('ok - overall score', j.score, p.score, t.score, so.score);
+}
