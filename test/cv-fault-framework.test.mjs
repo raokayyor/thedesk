@@ -225,3 +225,16 @@ console.log('strong-CV, route and PDF tests pass');
   for (const x of [james, priya, tom, sophie]) assert.equal(x.fw.markedCount, x.fw.hurtingCount + x.fw.sharpenCount);
   console.log('ok - cross-CV consistency');
 }
+
+// ---- "Why {route}?" — every student gets a full, valid answer ----
+{
+  const { buildWhyRoute, validateWhyFirm } = await import('../lib/why-firm-answer.mjs');
+  const { makeCv, render } = await import('./bank/generate.mjs');
+  const fs4 = await import('node:fs');
+  let n = 0;
+  for (let i = 0; i < 200; i++) { const cv = makeCv(5000 + i * 7919); const x = buildWhyRoute(render(cv), cv.route); assert.ok(!x.unavailable, `route answer for seed ${cv.seed}: ${x.errors}`); assert.ok(validateWhyFirm(x.answer, 'route:' + cv.route, render(cv), x.proofLine).ok); n++; }
+  const pr = buildWhyRoute(fs4.readFileSync(new URL('./fixtures/cv-priya-markets.txt', import.meta.url), 'utf8'), 'Markets');
+  assert.equal(pr.question, 'Why markets?'); assert.ok(/Trading Society/.test(pr.answer), 'Priya: proof is the markets-relevant line, not the barista job');
+  assert.ok(buildWhyRoute('X', 'Not sure yet').unavailable, 'no route → no answer');
+  console.log(`ok - why-route answers (${n} CVs)`);
+}
