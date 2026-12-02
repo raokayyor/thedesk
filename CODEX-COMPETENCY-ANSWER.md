@@ -5,6 +5,7 @@ Pull `claude/assessment-test` (latest). Keep Rao's current competencies page des
 ## The card: "Here's one, built from your CV"
 Data: `buildCompetencyAnswer(cvText, route)` from `lib/competency-answer.mjs`. It returns `{ competency, label, question, answer, parts: { scene, action, gap, means, close }, proofLine, complete, note }`, or `{ unavailable: true }`.
 
+- **Main case:** across 334 test CVs, 98% get a draft and 91% of those show a gap bracket. Design and test for the gap version first (mock: `design/competency-answer-mock.png`, phone A).
 - Put it **after the missing / weak / evidenced counts and before the rows**.
 - **Light card on the dark page:**
   - Kicker: "HERE'S ONE, BUILT FROM YOUR CV · {label}".
@@ -27,6 +28,7 @@ Data: `buildCompetencyAnswer(cvText, route)` from `lib/competency-answer.mjs`. I
 
 ## Check after deploy
 Rerun these through the live site:
-- **Ibrahim (IB):** a communication draft (no gap), pill "Draft · not interview-ready", built from his HSBC fraud-cheque line.
 - **Chloe (Big Four):** an analytical answer from her PwC expense-claims line, with "[Add what changed because of you.]" in amber.
 - **Jack (Tesco):** an answer with the full "[Add the result…]" gap.
+
+- **Ibrahim (IB), the less common case with no gap:** a communication draft (no gap), pill "Draft · not interview-ready", built from his HSBC fraud-cheque line.
