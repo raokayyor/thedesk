@@ -1778,3 +1778,4 @@ Interview story now an advert with existing illustrated player, three capabiliti
 
 Latest user addition: Asset Management capitalised in route question; Firm guides and Bespoke answers from your CV for your firms underneath the fixes/membership row. Full gate passes. Cache versions refreshed.
 Blurred answer continuation strengthened: transparent text, 7px shadow plus 5px blur and reduced opacity; inline yellow highlighter retained. Full gate passes.
+Final story order update: Interviews now directly after Tests; navigation labels and rendered card order changed together. Full release gate passes.
