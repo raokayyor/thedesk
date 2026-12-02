@@ -85,3 +85,22 @@
 #ask .tally .row strong,#ask .membership-extra .feature strong{font:700 14px/1.35 Figtree,sans-serif}#ask .tally .row .fix,#ask .membership-extra .feature p{font:400 12.5px/1.45 Figtree,sans-serif;margin:5px 0 0}.story-final #ask .final-purchase .btn{background:#ed9858;color:#21170f;border-color:#ed9858}.story-final #ask .final-purchase .btn:hover{background:#e28b48;border-color:#e28b48}
 #reveal .score-components small.off-route{display:block;font:700 15px/1.4 Figtree,sans-serif;color:#f1c273;margin-top:7px}.screening-story .screening-skipped{font-size:16px;line-height:1.35}
 .competency-answer-card{background:#f6f2ea;color:#211d17;border-radius:14px;padding:16px;margin:0 0 18px}.competency-answer-card .competency-answer-kicker{font:700 10px/1.4 Figtree,sans-serif;color:#786b53;letter-spacing:.08em;margin:0 0 10px}.competency-answer-card h4{font:600 23px/1.15 'EB Garamond',serif;margin:0 0 10px}.competency-draft-label{display:inline-block;background:#fff0c3;border:1px solid #d9ad47;color:#74500a;padding:4px 8px;border-radius:5px;font:700 11px/1.3 Figtree,sans-serif;margin:0 0 12px}.competency-answer-card .competency-answer-prose{font:400 19px/1.35 'EB Garamond',Georgia,serif;margin:0}.competency-answer-prose mark{background:#f7dc68;color:#211d17;font-weight:600;padding:0 2px}.competency-answer-gap{background:#fbe8b4;color:#80530d;box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:2px 4px;font-weight:600}.competency-answer-note{font:400 11px/1.4 Figtree,sans-serif;color:#796d59;margin:12px 0}.competency-answer-members{display:block;border-top:1px solid #dbd0bc;padding-top:10px;color:#51401a;font:700 12px/1.4 Figtree,sans-serif;text-decoration:none}.competency-build-cta{display:block;margin-top:12px;background:#f6dc62;color:#21170f;border-radius:9px;padding:12px;text-align:center;font:700 14px/1.3 Figtree,sans-serif;text-decoration:none}
+.answer-v2 .answer-continuation{display:inline;background:linear-gradient(transparent 8%,#f6d860 8%,#f6d860 92%,transparent 92%);box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:0 2px}.answer-v2 .answer-continuation>.answer-preview-word{display:inline-block;width:var(--preview-word-width);height:.45em;vertical-align:baseline;background:#958e7e;color:transparent;filter:blur(3.5px);opacity:.65;text-shadow:none;user-select:none;border-radius:1px}
+
+/* Current result trust brief: compact, honest member affordances. */
+.competency-answer-source{font:400 12px/1.45 Figtree,sans-serif;margin:12px 0}.competency-answer-source mark{background:#f6d860;color:#16140f}.competency-more{float:right;font:500 11px/1.4 Figtree,sans-serif;color:#817a6e}.competency-answer-members{display:block;background:#27241e;color:#f6f2ea;padding:12px;border-radius:7px}.competency-build-message .framework-locked{margin-top:12px}.competency-draft-label{display:inline-block;border:1px solid #c69a3c;border-radius:20px;padding:3px 8px;background:#fff1cf;color:#805615}
+body.check-journey.stories-open.story-final #ask{padding-bottom:calc(160px + env(safe-area-inset-bottom));scroll-padding-bottom:160px}
+@media(min-width:768px){
+ body.check-journey{background:#14130f}
+ body.check-journey.stories-open #proof,body.check-journey.stories-open.story-final #ask{width:680px;left:50%;right:auto;max-width:680px;transform:translateX(-50%);box-shadow:0 0 0 100vmax #14130f}
+ body.check-journey.stories-open #proof .rail .swipe-card{padding:28px 40px}
+ body.check-journey.stories-open #proof .proof-foot{padding-left:40px;padding-right:40px}
+ body.check-journey.stories-open.story-final #ask{padding-left:40px;padding-right:40px}
+ body.check-journey.story-final #ask .final-purchase{width:680px;max-width:680px;padding-left:40px;padding-right:40px}
+ body.check-journey.stories-open .competency-defend,body.check-journey.stories-open .competency-row-detail p,body.check-journey.stories-open .screening-sub,body.check-journey.stories-open .competency-build-message p{font-size:16px;line-height:1.5}
+ body.check-journey.stories-open .competency-answer-prose,body.check-journey.stories-open .answer-v2 .answer-prose{font-size:22px;line-height:1.5}
+ body.check-journey.stories-open #ask .row .fix,body.check-journey.stories-open #ask .feature p{font-size:16px;line-height:1.5}
+ body.check-journey.stories-open #ask .row strong,body.check-journey.stories-open #ask .feature strong{font-size:17px}
+}
+
+@media(min-width:768px){body.check-journey.stories-open.story-final #ask{left:calc((100vw - 680px)/2);transform:none}}

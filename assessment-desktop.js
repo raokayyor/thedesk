@@ -4,9 +4,9 @@
  if(!wrap)return;
  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  let panel,rail,observer,events,dropCopy,frame,methodsMarker,methods;
- const stories=()=>{const state=window.deskAssessmentTargets||{},firm=state.firms?.[0];return [
+ const stories=()=>{const state=window.deskAssessmentTargets||{},route={ib:'investment banking',big4:'the Big Four',markets:'markets',am:'asset management',pe:'private equity',cb:'corporate banking',insurance:'insurance',consulting:'consulting'}[state.route]||'your route';return [
  ['Your lines','The CV line most likely to get you rejected, and why'],
- [firm?'Why '+firm+'?':'Why this firm?',firm?'A stronger answer, built from your own CV':"Pick a firm and we'll build the answer from your CV"],
+ ['Why '+route+'?','Built from your own CV'],
  ['Competencies',"Which of six you've proven, hidden or are missing"],
  ['Interview','The answer most students give, and what scores higher'],
  ['CV screening','How your CV reads to an automated screen: weak, OK or strong'],

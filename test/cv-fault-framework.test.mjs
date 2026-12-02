@@ -377,7 +377,11 @@ console.log('strong-CV, route and PDF tests pass');
   if (practitionerFor('Consulting / Advisory', 'x').key !== 'chris' || practitionerFor('Accounting / Audit', 'x').key !== 'chris') throw new Error('consulting/Big Four = Chris');
   if (practitionerFor('Asset Management / Investing', 'x').key !== 'peter' || practitionerFor('Not sure yet', 'x').key !== 'rao') throw new Error('AM = Peter, unsure = Rao');
   if (practitionerFor('Investment Banking / IBD', 'abc').key !== practitionerFor('Investment Banking / IBD', 'abc').key) throw new Error('must be stable per student');
-  const lp = loadingPeople('abc'); if (lp.length !== 3 || new Set(lp.map(p => p.key)).size !== 3) throw new Error('loading: 3 different people');
+  // loading page: 3 different people once 3+ have approved quotes; until then only approved people (now: Rao alone)
+  const { quotedPractitionerFor } = await import('../lib/practitioners.mjs');
+  for (let i = 0; i < 200; i++) for (const r of ['Investment Banking / IBD', 'Consulting / Advisory', 'Accounting / Audit', 'Asset Management / Investing', 'Markets / Trading'])
+    if (quotedPractitionerFor(r, 'id' + i).key !== 'rao') throw new Error('quoted cards must fall back to Rao until others approve wording');
+  const lpq = loadingPeople('z'); if (lpq.length !== 1 || lpq[0].key !== 'rao') throw new Error('loading quotes: Rao only for now');
   console.log('ok - practitioners by route');
 }
 
@@ -410,4 +414,36 @@ console.log('strong-CV, route and PDF tests pass');
     if (JSON.stringify(buildCompetencyAnswer(t, r)) !== JSON.stringify(a)) throw new Error('not deterministic'); }
   if (built < texts.length * 0.9) throw new Error(`only ${built}/${texts.length} CVs got a competency answer`);
   console.log('ok - competency answer', built + '/' + texts.length);
+}
+
+// ---------- stacked headings: employer and title on their own lines are never scored (Aarav, 2 Dec) ----------
+{
+  const fs = await import('fs');
+  const { runFramework, parseCv, roleLabel } = await import('../lib/cv-fault-framework.mjs');
+  const { buildCompetencyAnswer } = await import('../lib/competency-answer.mjs');
+  const t = fs.readFileSync(new URL('./stress/s30-aarav-stacked.txt', import.meta.url), 'utf8');
+  const r = runFramework(t, { route: 'big4' });
+  const scored = r._all.map(f => f.text);
+  for (const bad of ['Participant', 'PwC Virtual Insight Programme', 'Leeds University Trading & Investment Society (LUTIS)', 'Equity Research Analyst'])
+    if (scored.includes(bad)) throw new Error('heading scored as a CV line: ' + bad);
+  if (r.teaserLine.text === 'Participant') throw new Error('teaser must be a real bullet');
+  const roles = [...new Set(parseCv(t).lines.filter(l => l.role).map(l => roleLabel(l.role)))];
+  if (!roles.includes('Equity Research Analyst · Leeds University Trading & Investment Society (LUTIS)') || !roles.includes('Participant · PwC Virtual Insight Programme')) throw new Error('stacked roles: ' + roles.join(' / '));
+  const a = buildCompetencyAnswer(t, 'big4');
+  if (!/worked as an equity research analyst\./i.test(a.answer) || /as a leeds/i.test(a.answer)) throw new Error('scene wrong: ' + a.answer);
+  if (a.competency !== 'teamwork') throw new Error('"worked in a team… to the committee" is teamwork, not leadership');
+  console.log('ok - stacked headings (Aarav)');
+}
+
+// ---------- university name never keeps a date tail ("University of Leeds Sept", recurring; 2 Dec) ----------
+{
+  const { academicsCheck, cleanUniName } = await import('../lib/cv-fault-framework.mjs');
+  const tails = ['Sept 2025 – June 2028', ', Sept 2025 - June 2028', ' Sep. 2025 – Present', '(2025-2028)', 'Autumn 2025 – 2028', '09/2025 – 06/2028', '2025 – 2028', '| Expected 2028', ', September 2025 – present', 'Sept – June', "— Sept '25 – Jun '28", 'Oct 2024', 'Sept'];
+  for (const uni of ['University of Leeds', 'Imperial College London', 'City, University of London', 'Leeds University Business School']) for (const tail of tails) {
+    const t = `Aarav\nEDUCATION\n${uni} ${tail}\nBSc (Hons) Economics\nPredicted First\nEXPERIENCE\nTesco, Assistant, 2023-2025\n• Served customers`;
+    const got = academicsCheck(t).university;
+    if (got !== uni) throw new Error(`university name "${uni} ${tail}" → "${got}"`);
+  }
+  if (cleanUniName('Durham University') !== 'Durham University') throw new Error('plain name unchanged');
+  console.log('ok - university name has no date tail');
 }

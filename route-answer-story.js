@@ -1,8 +1,10 @@
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const names=['What the work really is','Why it matters to you','Proof from your CV','What you’d bring'];
+// Decorative locked-preview texture, never invented candidate answer text.
+const continuationPreview=()=>'<span class="answer-continuation" aria-hidden="true">'+Array.from({length:52},(_,i)=>'<span class="answer-preview-word" style="--preview-word-width:'+([1.4,2.8,1.9,3.2,2.1,1.7,3.5,2.3][i%8])+'em"></span>').join(' ')+'</span>';
 export function routeAnswerMarkup(a){
  const proof=esc(a.parts.proof),answer=esc(a.answer).replace(proof,'<mark class="answer-cv-proof">'+proof+'</mark>');
- return `<section class="answer-generic"><small>WHAT MOST STUDENTS SAY</small><p>${esc(a.generic)}</p><b>✕ Forgotten before you've finished. None of it is about you.</b></section><section class="answer-wow"><div class="answer-caption"><b>WHAT YOU CAN SAY</b><strong>BUILT FROM YOUR CV</strong></div><p class="answer-prose">${answer}</p><a class="answer-full-lock" href="#ask" data-locked-firm>🔒 Members get the full answer</a><span class="answer-proof-tag">${a.verdictTone==='warn'?'Your proof — we need this working harder.':'↑ the line only you can say: your '+esc(a.proofSource||'experience')+(a.proofSource?' internship/job':'')}</span></section>`;
+ return `<section class="answer-generic"><small>WHAT MOST STUDENTS SAY</small><p>${esc(a.generic)}</p><b>✕ Forgotten before you've finished. None of it is about you.</b></section><section class="answer-wow"><div class="answer-caption"><b>WHAT YOU CAN SAY</b><strong>BUILT FROM YOUR CV</strong></div><p class="answer-prose">${answer} ${continuationPreview()}</p><a class="answer-full-lock" href="#ask" data-locked-firm>🔒 Members get the full answer</a><span class="answer-proof-tag">${a.verdictTone==='warn'?'Your proof — we need this working harder.':'↑ the line only you can say: your '+esc(a.proofSource||'experience')+(a.proofSource?' internship/job':'')}</span></section>`;
 }
 export function routeStoryMarkup(e){
  const a=e.application,ok=a&&!a.unavailable&&a.answer;
