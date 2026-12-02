@@ -67,3 +67,5 @@
 .stories-open #proof .screening-story .screening-compact-pills{display:flex;flex-wrap:wrap;align-items:center;gap:8px 6px;margin:12px 0 0;padding:0}.stories-open #proof .screening-story .screening-compact-pills>span{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:24px;margin:0!important;padding:3px 8px;font:500 11px/1.2 Figtree,sans-serif;white-space:nowrap;vertical-align:middle}
 
 .screening-story .screening-practitioner{margin:12px 0 0;padding:10px;gap:9px;flex:none}.screening-story .screening-practitioner img{width:30px;height:30px}.screening-story .screening-practitioner b{font-size:11px}.screening-story .screening-practitioner p{font:400 12px/1.35 Figtree,sans-serif;margin:4px 0 0}
+
+.home-truths-item>summary{cursor:pointer;list-style:none}.home-truths-item>summary::-webkit-details-marker{display:none}.home-truths-item>summary::after{content:"+";font:600 15px Figtree,sans-serif;color:#a39a8a;flex:none}.home-truths-item[open]>summary::after{content:"−"}.home-truths-item>summary:focus-visible{outline:2px solid #f6d860;outline-offset:4px}

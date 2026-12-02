@@ -1,5 +1,5 @@
 import {routePractitioner,practitionerPortrait} from './practitioner-display.js?v=20261202-routes';
-import {homeTruthsMarkup} from './home-truths-story.js?v=20261202-before-interview';
+import {homeTruthsMarkup} from './home-truths-story.js?v=20261202-accordion';
 import {competencyStoryMarkup,screeningStoryMarkup} from './framework-story-cards.js?v=20261202-annotation-order';
 import {routeStoryMarkup,routeAnswerMarkup,cvQuestionMarkup} from './route-answer-story.js?v=20261202-restore-cv-comp';
 import {salaryStakesMarkup} from './salary-stakes.js?v=20261201-london';
@@ -70,7 +70,7 @@ export async function renderFreeJourney(data,id){
  await new Promise((resolve,reject)=>{if(document.querySelector('[data-journey-css]'))return resolve();const l=document.createElement('link');l.rel='stylesheet';l.href='/result-journey.css?v=20261201-free-crib';l.dataset.journeyCss='';l.onload=resolve;l.onerror=()=>reject(Error('The result layout could not load. Refresh to try again.'));document.head.append(l);});
  await new Promise((resolve,reject)=>{if(document.querySelector('[data-lines-e2-css]'))return resolve();const css=document.createElement('link');css.rel='stylesheet';css.href='/lines-story.css?v=20261201-e2';css.dataset.linesE2Css='';css.onload=resolve;css.onerror=()=>reject(Error('The Lines layout could not load. Refresh to try again.'));document.head.append(css);});
  await new Promise((resolve,reject)=>{if(document.querySelector('[data-salary-css]'))return resolve();const l=document.createElement('link');l.rel='stylesheet';l.href='/salary-stakes.css?v=20261201-london';l.dataset.salaryCss='';l.onload=resolve;l.onerror=()=>reject(Error('The result style could not load. Refresh to try again.'));document.head.append(l);});
- await new Promise((resolve,reject)=>{const l=document.createElement('link');l.rel='stylesheet';l.href='/one-engine.css?v=20261202-screening-quote';l.onload=resolve;l.onerror=reject;document.head.append(l);});
+ await new Promise((resolve,reject)=>{const l=document.createElement('link');l.rel='stylesheet';l.href='/one-engine.css?v=20261202-accordion';l.onload=resolve;l.onerror=reject;document.head.append(l);});
  if(matchMedia('(max-width:1023px)').matches&&!document.querySelector('script[src="/desk-nav.js"]')){const nav=document.createElement('script');nav.src='/desk-nav.js';document.head.append(nav);}document.body.classList.add('check-journey','free-result-stakes');const root=document.getElementById('resultContent');root.innerHTML=journeyMarkup(data.entry,id);root.hidden=false;document.getElementById('resultStatus').hidden=true;document.getElementById('mobileUnlock').hidden=true;
  try{localStorage.setItem('desk-free-result-id',id);localStorage.setItem('desk-pending-result',JSON.stringify({id,savedAt:Date.now(),viewed:true}));}catch{}
  if(!document.querySelector('[data-briefing-css]')){const css=document.createElement('link');css.rel='stylesheet';css.href='/briefing.css';css.dataset.briefingCss='';document.head.append(css);}
