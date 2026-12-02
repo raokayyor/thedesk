@@ -389,3 +389,25 @@ console.log('strong-CV, route and PDF tests pass');
     if (f.markedCount > 0) { const all = f._all.find(x => x.text === f.teaserLine.text); if (all && all.polish) throw new Error('teaser is a polish line while counted lines exist: ' + f.teaserLine.text); } }
   console.log('ok - teaser is a counted line');
 }
+
+// ---------- one free built competency answer: from the CV only, grammatical, deterministic ----------
+{
+  const { buildCompetencyAnswer } = await import('../lib/competency-answer.mjs');
+  const { normaliseCvText } = await import('../lib/cv-fault-framework.mjs');
+  const { makeCv, render } = await import('./bank/generate.mjs');
+  const fsx = await import('node:fs');
+  const IRREG = /^I (ran|led|built|wrote|made|took|set|won|sold|taught|kept|grew|cut|held|sent|spent|met|gave|got|[a-z]+ed)\b/;
+  const texts = [];
+  for (let i = 0; i < 300; i++) { const cv = makeCv(910000 + i * 7919); texts.push([render(cv), cv.route]); }
+  for (const d of ['stress', 'fixtures']) for (const f of fsx.readdirSync(new URL('./' + d + '/', import.meta.url)).filter(x => x.endsWith('.txt'))) texts.push([fsx.readFileSync(new URL('./' + d + '/' + f, import.meta.url), 'utf8'), 'ib']);
+  let built = 0;
+  for (const [t, r] of texts) { const a = buildCompetencyAnswer(t, r); if (a.unavailable) continue; built++;
+    const core = a.parts.action.replace(/^(At|In) [^,]+, /, ''); const act = /^I /.test(core) ? core : 'I ' + core.charAt(0).toLowerCase() + core.slice(1);
+    if (!IRREG.test(act)) throw new Error('competency answer action is not "I + past tense": ' + a.parts.action);
+    for (const n of (a.answer.match(/\d[\d,.]*/g) || []).map(x => x.replace(/[.,]+$/, ''))) if (!t.includes(n)) throw new Error(`number ${n} not on the CV`);
+    if (!t.includes(a.proofLine) && !normaliseCvText(t).includes(a.proofLine)) throw new Error('proof line not on the CV: ' + a.proofLine);
+    if (/undefined|null/.test(a.answer)) throw new Error('broken answer');
+    if (JSON.stringify(buildCompetencyAnswer(t, r)) !== JSON.stringify(a)) throw new Error('not deterministic'); }
+  if (built < texts.length * 0.9) throw new Error(`only ${built}/${texts.length} CVs got a competency answer`);
+  console.log('ok - competency answer', built + '/' + texts.length);
+}
