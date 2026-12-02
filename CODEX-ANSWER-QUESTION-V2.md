@@ -61,3 +61,38 @@ Same layout as the E2 lines story: the count, one opened up, the rest locked. Da
   - highlight every string in `open.highlight` (names from their CV) with a yellow marker
 - **Locked row** (if `locked`): "{locked}" with the number or name in yellow, plus "🔒 Members".
 - **All six proven** (`open` is null): show `big` and the dots only, plus "Members: practise telling each one out loud →".
+
+## 6. ATS page (mockup `design/ats-tests-v3-mock.html`, screen 1; screenshot `design/ats-tests-v3.png`)
+
+Same dark layout as competencies. Data: `atsStory(cvText, { route })` → `{ big, words, open, locked }`. Remove the gauge and the blurred keyword table.
+
+- **Header:** kicker "BEFORE A PERSON READS IT, SOFTWARE DOES". Then `big.n` very large, "of {big.of}" muted, and `big.text` in serif.
+- **Word pills from `words`:**
+  - `hit: true` → green outline, "✓ {term}".
+  - `open: true` → red outline, bold, clear.
+  - Other missing words → blurred.
+- **Light card (if `open`):**
+  - red kicker "MISSING · {open.term}", then `open.problem` in serif
+  - divider, then green "YOUR FIX, FREE"
+  - if `open.line`: "Your line already shows this work:", `open.line` in an italic quote with a yellow left rule, then "Say it in their words: use **{term}** in that line." Highlight the term.
+  - if `open.line` is null: show `open.fix` as it is. It warns them not to add the word without the experience.
+- **Locked:** `locked` + "🔒 Members".
+
+## 7. Tests page (mockup screens 2 and 3)
+
+Data: `testsStory(bank, answers)` from `lib/tests-story.mjs`.
+- `bank` = `questionsForRoute(route)`.
+- `answers` = `{ numerical: [5 chosen option indexes], commercial: [5] }`, or `{ skipped: true }`.
+
+The mark shown must equal `overallScore(...).parts.tests`, so pass the same answers to both.
+
+- **Header:** kicker "ONLINE TESTS: THE FIRST FILTER". Then `big.n` very large, "of 20" muted, `big.text` in serif, and `sub` underneath.
+- **Taken:** a light card.
+  - Red kicker `open.label`, then `open.question` in serif.
+  - Two option rows: their answer (`open.options[open.yours]`, red, "your answer") and the right one (`open.options[open.answer]`, green, ✓).
+  - Then green "THE WORKING, FREE", `open.working` lines in a monospace box, and "The trap: {open.trap}" in red.
+- **Skipped:** the same card.
+  - Kicker `open.label` ("Try one · 60 seconds") and all 4 options.
+  - Tapping one reveals the right answer, the working and the trap in place.
+  - The main button becomes "Take the tests →", which goes to the test step.
+- **Locked:** `locked` + "🔒 Members".

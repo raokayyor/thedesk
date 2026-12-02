@@ -324,3 +324,21 @@ console.log('strong-CV, route and PDF tests pass');
     if (JSON.stringify(competencyStory(t)) !== JSON.stringify(s)) throw new Error('not deterministic'); }
   console.log('ok - competency story (150 CVs)');
 }
+
+// ---------- ATS + tests stories ----------
+{
+  const { atsStory, atsCheck } = await import('../lib/cv-fault-framework.mjs');
+  const { testsStory } = await import('../lib/tests-story.mjs');
+  const { makeCv, render } = await import('./bank/generate.mjs');
+  for (let i = 0; i < 150; i++) { const cv = makeCv(700000 + i * 7919); const t = render(cv); const s = atsStory(t, { route: cv.route }), a = atsCheck(t, { route: cv.route });
+    if (s.big.n !== a.missingTerms.length) throw new Error('ats story count disagrees');
+    if (s.open?.line && !t.includes(s.open.line)) throw new Error('ats fix line not on CV');
+    if (s.open && !a.missingTerms.includes(s.open.term)) throw new Error('ats suggests a term that is not missing');
+    if (JSON.stringify(atsStory(t, { route: cv.route })) !== JSON.stringify(s)) throw new Error('ats story not deterministic'); }
+  const q = (a, t) => ({ question: 'Q', options: ['a', 'b', 'c', 'd'], answer: a, working: ['w'], trap: 'x', topic: t, timeSec: 60 });
+  const bank = { numerical: [0, 1, 2, 3, 0].map((a, i) => q(a, 'N' + i)), commercial: [1, 1, 1, 1, 1].map((a, i) => q(a, 'C' + i)) };
+  const sk = testsStory(bank, { skipped: true }); if (!sk.skipped || sk.big.n !== 0 || !sk.open) throw new Error('skipped tests story');
+  const t7 = testsStory(bank, { numerical: [0, 1, 2, 0, 0], commercial: [1, 1, 1, 0, 0] });
+  if (t7.correct !== 7 || t7.big.n !== 14 || t7.open.topic !== 'N3' || t7.open.yours !== 0) throw new Error('tests story marking wrong');
+  console.log('ok - ats + tests stories');
+}
