@@ -14,12 +14,25 @@ Pull `claude/assessment-test` (latest). Match the mockup exactly: `design/answer
 - **What's next and the £89 screen are the only fully light pages.** They're the relief at the end of the journey.
 - The mockups for Your answer and CV question are now dark too: `design/answer-question-v2.png`. Remove all the old light-page styles from those screens.
 
-## 1. Score: tests now count for 20 marks
+## 1. Score: six parts, now including academics and tests
 
-- Call `overallScore(cvText, { route, tests: { numerical, commercial } })`. `numerical` and `commercial` are the number of correct answers out of 5 each. If the student skipped the tests, pass `tests: { skipped: true }`.
-- `parts` now has five parts, each out of 20: `experience`, `lines`, `competencies`, `ats`, `tests`. Show five bars, with "Tests {parts.tests}/20" added.
-- Under the tests bar, show `tests.line`. When the tests were skipped, it says "You skipped the tests, so they score 0. Banks test you on these in the first round." Show that in amber.
-- Remove any separate test scoring that isn't from `overallScore`.
+- Call `overallScore(cvText, { route, tests: { numerical, commercial } })`. `numerical` and `commercial` are the number correct out of 5. Pass `{ skipped: true }` if the tests were skipped.
+- `parts` has six parts, with maxima in `partsMax`:
+
+  | Part | Out of |
+  |---|---|
+  | `academics` | 20 |
+  | `experience` | 20 |
+  | `lines` | 15 |
+  | `competencies` | 15 |
+  | `ats` | 15 |
+  | `tests` | 15 |
+
+  Show six bars in that order, each labelled with its own maximum, e.g. "Academics {parts.academics}/20".
+- Under the academics bar, show `academics.line`. Show it in amber when `academics.grade` is '22', 'third' or 'none', or `academics.tier` is 'C'.
+- Under the experience bar, show `experience.line`. Under the tests bar, show `tests.line` (amber when skipped).
+- Remove any other scoring that isn't from `overallScore`.
+- The university and degree come only from the CV text. Never use the profile dropdown to change the score.
 
 ## 2. "Your answer" page (mockup screens 1 and 3)
 
