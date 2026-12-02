@@ -6,25 +6,35 @@ Pull branch `claude/assessment-test`.
 
 ## 1. Overall score: keep the number, from the framework only
 
-The answer to your question: **keep the overall /100**, but take it from the new framework function, not the AI.
+Keep the overall /100, but take it from the framework, not the AI.
 
 - `import { overallScore } from './lib/cv-fault-framework.mjs'`
-- `overallScore(cvText, { route })` returns `{ score, outOf: 100, verdict: { band, headline }, parts: { lines, competencies, ats }, partsMax }`.
-- Show `score` on the score screen, with `verdict.band` and `verdict.headline` under it.
-- Delete the AI-generated overall score completely: don't read it, show it or blend it.
-- The AI may still write prose only.
-- Optional, under the score: three thin bars, "Your lines {parts.lines}/40 · Competencies {parts.competencies}/30 · ATS {parts.ats}/30".
-- We mark hard on purpose. The scale is capped at 88, and only strong CVs reach 75+. Don't round up or add any floor.
+- `overallScore(cvText, { route })` returns `{ score, outOf: 100, verdict: { band, headline }, parts: { experience, lines, competencies, ats }, partsMax: { experience: 25, lines: 25, competencies: 25, ats: 25 }, experience }`.
+- Show `score` big on the score screen, with `verdict.band` and `verdict.headline` under it.
+- Delete the AI-generated overall score completely: don't read it, show it or blend it. The AI may still write prose only.
+- Under the score, four thin bars:
+  - "Industry experience {parts.experience}/25"
+  - "Your lines {parts.lines}/25"
+  - "Competencies {parts.competencies}/25"
+  - "ATS {parts.ats}/25"
+- Under the experience bar, show `experience.line`, e.g. "You have relevant experience. Make every line on it count."
+- Industry experience rewards WHERE the experience came from:
+  - a top-firm internship (Goldman, J.P. Morgan, the Big Four, MBB and so on): 25
+  - another finance or professional-services firm (e.g. Patel & Co Accountants): 12
+  - a spring week at a top firm: 11
+  - retail or hospitality only: 0
+- We mark hard on purpose. The scale is capped at 88. Don't round up or add a floor.
 
 Expected live:
 
 | CV | Route | Score |
 |---|---|---|
-| James | Big Four | 20 |
-| Priya | Markets | 53 |
-| Tom | Consulting | 76 |
-| Sophie | IB | 85 |
-| Hannah | AM | 38 |
+| James | Big Four | 27 |
+| Priya | Markets | 52 |
+| Tom | Consulting | 58 |
+| Sophie | IB | 77 |
+
+The same CV with only the employer changed scores Goldman 77, Patel & Co 65, Next 55.
 
 ## 2. "Why {sector}?" step: reframe the page
 

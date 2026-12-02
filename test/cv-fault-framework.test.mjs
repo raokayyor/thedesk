@@ -271,3 +271,15 @@ console.log('strong-CV, route and PDF tests pass');
   }
   console.log('ok - cv questions consistent with why-route (' + n + ' CVs)');
 }
+
+// ---------- industry experience: same CV, only the employer changes → Tier A > Tier B > none ----------
+{
+  const { overallScore, experienceCheck } = await import('../lib/cv-fault-framework.mjs');
+  const fsx = await import('node:fs');
+  const t = fsx.readFileSync(new URL('./stress/s05-very-strong.txt', import.meta.url), 'utf8').replace(/Spring Week, Lazard[\s\S]*?(?=POSITIONS)/, '');
+  const sc = b => overallScore(t.replace('Summer Analyst, Goldman Sachs, M&A', b), { route: 'ib' }).score;
+  const gs = sc('Summer Analyst, Goldman Sachs, M&A'), pc = sc('Summer Intern, Patel & Co Accountants'), nx = sc('Sales Assistant, Next');
+  if (!(gs - pc >= 8 && pc - nx >= 8)) throw new Error(`experience not rewarded enough: GS ${gs} Patel ${pc} Next ${nx}`);
+  if (experienceCheck('EXPERIENCE\nPresident, Investment Society, 2024\n- Ran events').points !== 0) throw new Error('societies must not count as industry experience');
+  console.log('ok - industry experience', gs, pc, nx);
+}
