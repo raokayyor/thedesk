@@ -1,3 +1,5 @@
 *.pdf -text
 *.zip -text
 test/fixtures/pdf-*.txt whitespace=-blank-at-eol
+test/fixtures/*.txt text eol=lf
+test/stress/*.txt text eol=lf

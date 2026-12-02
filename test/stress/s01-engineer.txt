@@ -1,0 +1,14 @@
+Aisha Rahman
+aisha.r@imperial.ac.uk
+EDUCATION
+Imperial College London, MEng Mechanical Engineering, 2021 - 2025, Predicted First
+WORK HISTORY
+Engineering Intern | Rolls-Royce | Derby | Jun 2024 - Sep 2024
+• Built a Python tool that cut test-data processing time from 3 days to 4 hours
+• Analysed vibration data from 60 engine tests and flagged 2 faulty sensors
+• Presented results to a panel of 6 senior engineers
+LEADERSHIP
+Treasurer, Imperial Robotics Society, 2023 - 2024
+• Managed a £15,000 budget and secured £8,000 of new sponsorship
+SKILLS
+Python, MATLAB, Excel, SQL
