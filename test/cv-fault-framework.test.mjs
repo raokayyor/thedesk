@@ -243,7 +243,7 @@ console.log('strong-CV, route and PDF tests pass');
 {
   const { overallScore } = await import('../lib/cv-fault-framework.mjs');
   const fsx = await import('node:fs');
-  const sc = (f, r) => overallScore(fsx.readFileSync(new URL('./fixtures/' + f, import.meta.url), 'utf8'), { route: r });
+  const sc = (f, r) => overallScore(fsx.readFileSync(new URL('./fixtures/' + f, import.meta.url), 'utf8'), { route: r, tests: { numerical: 4, commercial: 4 } });
   const j = sc('pdf-james.txt', 'big4'), p = sc('cv-priya-markets.txt', 'markets'), t = sc('cv-tom-consulting.txt', 'consulting'), so = sc('pdf-sophie.txt', 'big4');
   if (!(j.score < p.score && p.score < t.score && t.score <= so.score)) throw new Error(`overall order wrong ${j.score} ${p.score} ${t.score} ${so.score}`);
   if (j.score > 44 || so.score < 75) throw new Error('overall bands wrong');
@@ -297,4 +297,18 @@ console.log('strong-CV, route and PDF tests pass');
   if (!(sc(kp, 'big4') - sc(gs, 'big4') >= 10)) throw new Error('Goldman should be marked down for Big Four');
   if (!(sc('M&A Intern, Deloitte', 'ib') >= sc(kp, 'ib') + 10)) throw new Error('Big Four deals role should count as advisory for IB');
   console.log('ok - experience fits route', sc(gs, 'ib'), sc(kp, 'ib'), '|', sc(kp, 'big4'), sc(gs, 'big4'));
+}
+
+// ---------- tests count for 20 marks ----------
+{
+  const { overallScore } = await import('../lib/cv-fault-framework.mjs');
+  const fsx = await import('node:fs');
+  const t = fsx.readFileSync(new URL('./fixtures/pdf-sophie.txt', import.meta.url), 'utf8');
+  const sc = x => overallScore(t, { route: 'Big Four', tests: x });
+  const skip = sc(null), low = sc({ numerical: 1, commercial: 1 }), full = sc({ numerical: 5, commercial: 5 });
+  if (skip.parts.tests !== 0 || !skip.tests.skipped) throw new Error('skipped tests must score 0');
+  if (full.parts.tests !== 20 || low.parts.tests !== 4) throw new Error('tests marks wrong');
+  if (!(skip.score < low.score && low.score < full.score)) throw new Error('better tests must score higher');
+  if (sc({ numerical: 9, commercial: 1 }).parts.tests !== 0) throw new Error('invalid test counts must not score');
+  console.log('ok - tests worth 20 marks', skip.score, low.score, full.score);
 }
