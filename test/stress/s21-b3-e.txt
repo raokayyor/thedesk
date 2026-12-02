@@ -1,0 +1,7 @@
+Arjun Patel — arjun.patel@imperial.ac.uk
+EDUCATION: Imperial College London, MEng Computing, 2022–2026, predicted First
+EXPERIENCE:
+Software Engineering Intern, Bloomberg, London (Jun–Sep 2025): built an internal tool in Python that cut the time to reconcile trade data from 2 hours to 10 minutes; used daily by a team of 30
+Teaching Assistant, Imperial Department of Computing (2024–2025): ran weekly labs for 60 first-year students
+LEADERSHIP: President, Imperial Algorithmic Trading Society (2024–2025): grew membership from 150 to 420 and ran a trading competition sponsored by Optiver
+SKILLS: Python, C++, SQL, pandas
