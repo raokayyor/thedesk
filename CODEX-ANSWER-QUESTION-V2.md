@@ -106,3 +106,14 @@ The mark shown must equal `overallScore(...).parts.tests`, so pass the same answ
   - Tapping one reveals the right answer, the working and the trap in place.
   - The main button becomes "Take the tests →", which goes to the test step.
 - **Locked:** `locked` + "🔒 Members".
+
+## 8. Bug: postcode line deletes the student's email (live)
+
+In `lib/cv-data-minimisation.mjs`, a line containing a postcode is dropped entirely. That removes the email, and the ATS check then wrongly says "No readable email address at the top".
+
+- **Fix:** remove only the postcode token, e.g. `line.replace(/\b[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}\b/gi, '')`, instead of filtering the line out. Keep the phone, address and date-of-birth removal as they are.
+- **Add a test:** `minimiseCv("Leeds, LS2 9JT | 07700 900123 | james.patel@student.leeds.ac.uk")` must still contain the email, and must not contain the postcode or the phone number.
+
+## Check after deploy
+
+Run James, Priya, Tom and Sophie through the live site. Every screen must match the mockups, and the scores must equal `overallScore(...)` with the same test answers.
