@@ -70,11 +70,11 @@ Expected live:
 
 | CV | Route | Score |
 |---|---|---|
-| James | Big Four | 27 |
+| James | Big Four | 25 |
 | Priya | Markets | 46 |
 | Tom | Consulting | 58 |
 | Sophie | Big Four | 76 |
-| Sophie | IB | 70 |
+| Sophie | IB | 69 |
 
 The same CV with only the employer changed: applying to IB, Goldman 77 vs KPMG audit 63. Applying to the Big Four, KPMG 76 vs Goldman 64.
 
