@@ -47,8 +47,8 @@ Data: `cvQuestion(cvText, route)`. New fields: `ask`, `context`, `chips`, `gaps`
 - **The question:** "WHAT THEY'LL ASK, THEN THE FOLLOW-UPS", then `ask` in quotes, large serif, with "you" underlined.
 - **Two follow-ups:** the 2 items in `followUps`, each on its own line in quotes, prefixed "↳".
 - **"HOW TO ANSWER IT, FROM YOUR CV":**
-  - If `chips` has items: "Your facts:", then `chips` in bold yellow, separated by " · ". Each number chip already includes what it counts.
-  - If `gaps` has items: the red-bordered box, one row per gap. Bold the first two words in red. Keep it visible.
+  - If `chips` has items: "✓ Your line already gives them:", then `chips` in bold yellow, separated by " · ". Each number chip already includes what it counts.
+  - If `gaps` has items: "✗ Your line is missing:", then the red-bordered box, one row per gap (each starts "A number." / "A result."). Bold the first two words in red. Keep it visible.
   - Then the answer plan: render `plan` (4 steps) **blurred**, with a yellow overlay button "🔒 Your answer plan · Members". The plan is real and built from their line; members see it unblurred.
 - **Locked row:** "{locked.count} more lines they'll stop at · 🔒 Members". Blur the role names after it.
 
