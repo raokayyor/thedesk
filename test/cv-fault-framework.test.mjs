@@ -368,3 +368,15 @@ console.log('strong-CV, route and PDF tests pass');
     if (JSON.stringify(homeTruths(t, { route: cv.route })) !== JSON.stringify(h)) throw new Error('home truths not deterministic'); }
   console.log('ok - home truths (100 CVs)');
 }
+
+// ---------- practitioners by route ----------
+{
+  const { practitionerFor, loadingPeople } = await import('../lib/practitioners.mjs');
+  const seen = new Set(); for (let i = 0; i < 200; i++) seen.add(practitionerFor('Investment Banking / IBD', 'id' + i).key);
+  if ([...seen].sort().join() !== 'darren,neil,peter,rao') throw new Error('IB should rotate Rao, Neil, Darren, Peter');
+  if (practitionerFor('Consulting / Advisory', 'x').key !== 'chris' || practitionerFor('Accounting / Audit', 'x').key !== 'chris') throw new Error('consulting/Big Four = Chris');
+  if (practitionerFor('Asset Management / Investing', 'x').key !== 'peter' || practitionerFor('Not sure yet', 'x').key !== 'rao') throw new Error('AM = Peter, unsure = Rao');
+  if (practitionerFor('Investment Banking / IBD', 'abc').key !== practitionerFor('Investment Banking / IBD', 'abc').key) throw new Error('must be stable per student');
+  const lp = loadingPeople('abc'); if (lp.length !== 3 || new Set(lp.map(p => p.key)).size !== 3) throw new Error('loading: 3 different people');
+  console.log('ok - practitioners by route');
+}
