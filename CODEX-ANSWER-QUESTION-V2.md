@@ -45,3 +45,20 @@ Data: `cvQuestion(cvText, route)`. New fields: `ask`, `context`, `chips`, `gaps`
 
 ## 4. Also fix
 - Score screen: "We marked 1 lines" → "We marked 1 line" (singular and plural).
+
+## 5. Competencies page (mockup `design/competencies-v2-mock.html`, screenshot `design/competencies-v2.png`)
+
+Data: `competencyStory(cvText)` from `lib/cv-fault-framework.mjs`. It returns `{ rows[6], counts: { green, amber, red }, headline, sub }`. The rows are already sorted red, then amber, then green. Remove the current "Make it work harder" rows and the blurred evidence.
+
+- **Dark header:**
+  - Kicker "THE SIX THINGS EVERY INTERVIEWER TESTS".
+  - Then `{firstName}, {headline}` in large serif, lowercasing the headline's first letter after the name.
+  - A 6-segment bar coloured by row light (red, amber or green), then `sub`, e.g. "4 of 6 proven on your CV".
+- **One row per competency:** a coloured dot, `label` in bold, and `tag` on the right (MISSING / HINTED / PROVEN, coloured).
+  - **Green:** `evidence` only, small, grey, italic. Nothing else.
+  - **Amber:** `evidence` (small italic, if present), then `line` underneath.
+  - **Red:** `line`. Split it at "Right now": the question part goes in serif, and "Right now you have no example to give." goes in small bold red.
+- **One CTA box at the bottom:**
+  - If `counts.green` < 6: "How to prove the other {6 - counts.green}, using what's already on your CV · 🔒 Members".
+  - If `counts.green` is 0: "How to prove all 6…".
+  - Don't show fixes in the free version.

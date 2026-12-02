@@ -312,3 +312,15 @@ console.log('strong-CV, route and PDF tests pass');
   if (sc({ numerical: 9, commercial: 1 }).parts.tests !== 0) throw new Error('invalid test counts must not score');
   console.log('ok - tests worth 20 marks', skip.score, low.score, full.score);
 }
+
+// ---------- competency story: every row says something, from the CV ----------
+{
+  const { competencyStory, competencyCheck } = await import('../lib/cv-fault-framework.mjs');
+  const { makeCv, render } = await import('./bank/generate.mjs');
+  for (let i = 0; i < 150; i++) { const t = render(makeCv(900000 + i * 7919)); const s = competencyStory(t), c = competencyCheck(t);
+    if (s.rows.length !== 6 || s.rows.some(r => !r.line || /undefined|null/.test(r.line))) throw new Error('story row empty');
+    if (s.counts.green !== c.shown) throw new Error('story disagrees with competencyCheck');
+    for (const r of s.rows) if (r.evidence && !t.includes(r.evidence.replace(/…$/, '').replace(/^Interests: /, '').split(' · ')[0])) throw new Error('evidence not from CV: ' + r.evidence);
+    if (JSON.stringify(competencyStory(t)) !== JSON.stringify(s)) throw new Error('not deterministic'); }
+  console.log('ok - competency story (150 CVs)');
+}
