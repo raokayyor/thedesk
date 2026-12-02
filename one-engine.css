@@ -26,3 +26,5 @@
 .answer-v2 .answer-continuation{display:inline;filter:none;margin:0;background:linear-gradient(transparent 8%,#f6d860 8%,#f6d860 92%,transparent 92%);box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:0 2px}.answer-v2 .answer-continuation>span{filter:none;color:transparent;text-shadow:0 0 4.5px #8a8273;user-select:none}
 
 .story-final #ask .final-help-tile{background:#fff!important;border-color:#d8d0c1;color:#1d1b18}.story-final #ask .final-help-tile strong{color:#1d1b18}.story-final #ask .final-help-tile small,.story-final #ask .ask-team figcaption{color:#6d665a}
+
+.competency-v3 .framework-count.competency-partial>strong{color:#f6d860}.competency-v3 .framework-count.competency-zero>strong{color:#e0594b}.competency-v3 .framework-count.competency-complete>strong{color:#9fd3b1}
