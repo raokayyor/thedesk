@@ -152,6 +152,32 @@ What's next was showing other firms' deadlines.
 - Sort by soonest open or close date, and only show dates that haven't passed.
 - If no deadline matches, show "No deadlines for your targets right now. See the full tracker →". Never show unrelated firms.
 
+
+## 12. Rao's tweaks (2 Dec, 11:51): do all of these
+
+**A. Practitioner by route.** Use `practitionerFor(route, assessmentId)` from `lib/practitioners.mjs` for every practitioner card in the free result. It returns `{ key, name, role }`.
+- IB or Markets: alternates between Kayyor Rao, Neil Robertson, Darren Weston and Peter Cheley. It's stable per student, so it never flips on reload.
+- Consulting: Chris Sharkey. Big Four: Chris Sharkey. Asset management: Peter Cheley. Not sure yet: Kayyor Rao.
+- **Quotes:** use only the approved quotes we already have for that person. Never write new words or attribute a quote to someone who didn't say it.
+  - The competencies note ("Of all the competencies, teamwork and leadership matter most…") is Rao's own words. Show it attributed to Rao, even when the route practitioner is someone else.
+  - If a practitioner has no approved quote yet, use Rao for that card and tell me who needs quotes.
+
+**B. Loading page.** Use `loadingPeople(assessmentId)`: 3 different people, shown one after another (e.g. Rao, then Neil, then Chris), each with one of their existing approved quotes. The start rotates per assessment.
+
+**C. Score screen.** Remove the small text under the bars (academics line, experience line and so on). Keep only the tests line, and only when the tests were skipped: "You skipped the tests, so they score 0. Banks test you on these in the first round."
+
+**D. Lines screen.**
+- "{FIRSTNAME}, YOUR CV REVIEW" in **bold white**, larger, not small grey.
+- Replace "The other N lines are graded and rewritten with your input in membership." with the standard locked row: "The other {N} lines, graded and rewritten with you · 🔒 Members" (the same yellow Members badge used everywhere).
+
+**E. CV question screen.**
+- Keep: the header, the CV excerpt with **only the ringed line**, the question and the two follow-ups.
+- Remove: the other faded lines, the "Screener red flag" label, the whole "How to answer it" block (the missing-number and missing-result box and the answer plan) and the "N more lines they'll stop at" row.
+- In their place, one locked row: "Get your lines flagged and your answer plan · 🔒 Members".
+- **The answer plan must never show unblurred in the free result.** It's currently visible on live.
+
+**F. Your answer screen.** Remove the extra filler text after the answer ("Your fuller answer connects this experience…"). Show only the four-sentence answer.
+
 ## Check after deploy
 
 Run James, Priya, Tom and Sophie through the live site. Every screen must match the mockups, and the scores must equal `overallScore(...)` with the same test answers.
