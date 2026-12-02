@@ -182,28 +182,29 @@ What's next was showing other firms' deadlines.
 **G. Competencies are marked harder (framework change, no UI change).** Green now needs proof: the line shows what they did AND a number or a result, either in that line or in another bullet under the same role. A title alone ("President", "Captain") or an action with no number or result is yellow. The competencies screen, score and home truths already read `competencyCheck` and `competencyStory`, so just deploy the latest framework.
 
 
-## 13. "Everything we found" (the £89 page) as a finance document (mockup `design/offer-doc-mock.html`, screenshot `design/offer-doc.png`)
+## 13. "Everything we found" (the £89 page): charcoal and coral, stakes = their application (mockup `design/offer-coral-mock.html`, screenshot `design/offer-coral.png`)
 
-Rao: the current page and the card version look too much like AI. Make it read like a statement from a bank: cream paper (`#faf7f0`), black serif type, hard ruled lines, square corners, **no cards, no icons, no shadows, no pill buttons**.
+Keep the current layout. Change the colours and replace the salary box.
 
-- **Masthead:** "The Desk" on the left in serif, "YOUR FULL REVIEW" on the right in small caps, over a thick black rule.
-- **Title:** "Everything we found, fixed for you." in large serif, then a small grey line: "Prepared for {full name} · {academicsCheck(cv).university} · {route}". Use the university only, never the whole education line.
-- **"WHAT'S AT STAKE"** (small caps, thin black rule under it). Two statement lines with dotted leaders:
-  - "Typical starting salary" (sub-line: "{route}, London · base only") → "~£{salary}"
-  - "Your membership" (sub-line: "The whole recruiting year") → "£89"
-- **"WHAT WE FIX"**, one line each, with their own result on the right in red:
-  - "Your CV lines, rewritten with your facts" → "{hurtingCount + sharpenCount} weak"
-  - "Your six competency examples" → "{counts.green} of 6 ready"
-  - "Interview questions from your CV" → "Not practised"
-  - "Missing screening words" → "{missing} missing"
-  - "Tests, assessment centre, deadlines" → "Included" (black, not red)
-- **Total:** a double rule, then "ONE PAYMENT, THE WHOLE YEAR" with **£89** in large serif on the right. Under it, the fine print: no auto-renewal, the salary source, "Not a promise of an offer."
-- **Button:** a square black block, "Get it all fixed · £89", with "For the year. One payment, no auto-renewal." underneath.
-- **Testimonial:** italic serif quote with the name underneath. No box.
-- Keep the 1:1 link, "Not ready yet? Try the tools free" and "What else is included" as plain underlined text links below.
+- **Colours:**
+  - Page background `#f6f3ee`, text `#1c1c1c`, muted text `#66625c`, rules `#dcd6cc`.
+  - Accent coral `#e8603c` for the stakes numbers, the £89, the → arrows, "I'm now at J.P. Morgan" and the button.
+  - Button: coral with white text.
+  - Testimonial box `#eee8df`.
+- **Remove the salary "What's at stake ~£35k vs £89" box from this page.**
+- **Replace it with a charcoal box (`#1c1c1c`):** coral kicker "WHAT'S AT STAKE", then "Your application." in serif. Then four rows, each with the label on the left and their number in coral serif on the right:
+  - "Weak lines on your CV" → `hurtingCount + sharpenCount`
+  - "Competency examples ready" → "{competencyStory.counts.green} of 6"
+  - "Screening words missing" → `atsStory.big.n`
+  - "Interview answers practised" → "None"
+
+  Finish with "All fixed, for the whole recruiting year" and a large coral **£89**.
+- The four benefit rows, the button, the fine print, the testimonial, the 1:1 link, "Try the tools free" and "What else is included" stay as they are, restyled in these colours.
+- Salary can stay as one small line on the score screen only.
 
 **Also fix:**
-- Deadlines: a Big Four student sees "No deadlines for your targets right now", and the tracker says "Checked 13 Oct". Refresh the data. For a route with no target firms, show that route's soonest open deadlines.
+- **Header:** show only the university, `academicsCheck(cv).university`, not the whole education line.
+- **Deadlines:** a Big Four student sees "No deadlines for your targets right now", and the tracker says "Checked 13 Oct". Refresh the data. For a route with no target firms, show that route's soonest open deadlines.
 
 ## Check after deploy
 
