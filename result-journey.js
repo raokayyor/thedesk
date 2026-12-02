@@ -1,6 +1,6 @@
 import {routePractitioner,practitionerPortrait} from './practitioner-display.js?v=20261202-routes';
-import {homeTruthsMarkup} from './home-truths-story.js?v=20261202-competency-v4-release';
-import {competencyStoryMarkup,screeningStoryMarkup} from './framework-story-cards.js?v=20261202-competency-v4-release';
+import {homeTruthsMarkup} from './home-truths-story.js?v=20261202-competency-v7';
+import {competencyStoryMarkup,screeningStoryMarkup} from './framework-story-cards.js?v=20261202-competency-v7';
 import {routeStoryMarkup,routeAnswerMarkup,cvQuestionMarkup} from './route-answer-story.js?v=20261202-restore-cv-comp';
 import {salaryStakesMarkup} from './salary-stakes.js?v=20261201-london';
 import {linesStoryMarkup} from './lines-story.js?v=20261202-note-position';
@@ -70,7 +70,7 @@ export async function renderFreeJourney(data,id){
  await new Promise((resolve,reject)=>{if(document.querySelector('[data-journey-css]'))return resolve();const l=document.createElement('link');l.rel='stylesheet';l.href='/result-journey.css?v=20261201-free-crib';l.dataset.journeyCss='';l.onload=resolve;l.onerror=()=>reject(Error('The result layout could not load. Refresh to try again.'));document.head.append(l);});
  await new Promise((resolve,reject)=>{if(document.querySelector('[data-lines-e2-css]'))return resolve();const css=document.createElement('link');css.rel='stylesheet';css.href='/lines-story.css?v=20261201-e2';css.dataset.linesE2Css='';css.onload=resolve;css.onerror=()=>reject(Error('The Lines layout could not load. Refresh to try again.'));document.head.append(css);});
  await new Promise((resolve,reject)=>{if(document.querySelector('[data-salary-css]'))return resolve();const l=document.createElement('link');l.rel='stylesheet';l.href='/salary-stakes.css?v=20261201-london';l.dataset.salaryCss='';l.onload=resolve;l.onerror=()=>reject(Error('The result style could not load. Refresh to try again.'));document.head.append(l);});
- await new Promise((resolve,reject)=>{const l=document.createElement('link');l.rel='stylesheet';l.href='/one-engine.css?v=20261202-competency-v4-release';l.onload=resolve;l.onerror=reject;document.head.append(l);});
+ await new Promise((resolve,reject)=>{const l=document.createElement('link');l.rel='stylesheet';l.href='/one-engine.css?v=20261202-competency-v7';l.onload=resolve;l.onerror=reject;document.head.append(l);});
  if(matchMedia('(max-width:1023px)').matches&&!document.querySelector('script[src="/desk-nav.js"]')){const nav=document.createElement('script');nav.src='/desk-nav.js';document.head.append(nav);}document.body.classList.add('check-journey','free-result-stakes');const root=document.getElementById('resultContent');root.innerHTML=journeyMarkup(data.entry,id);root.hidden=false;document.getElementById('resultStatus').hidden=true;document.getElementById('mobileUnlock').hidden=true;
  try{localStorage.setItem('desk-free-result-id',id);localStorage.setItem('desk-pending-result',JSON.stringify({id,savedAt:Date.now(),viewed:true}));}catch{}
  if(!document.querySelector('[data-briefing-css]')){const css=document.createElement('link');css.rel='stylesheet';css.href='/briefing.css';css.dataset.briefingCss='';document.head.append(css);}
@@ -96,6 +96,7 @@ export async function renderFreeJourney(data,id){
  next.onclick=e=>{e.preventDefault();advance();};root.querySelector('[data-back]').onclick=()=>active>0?go(active-1):close();root.querySelector('.final-story-back').onclick=()=>go(cards.length-1);
  document.addEventListener('keydown',e=>{if(!document.body.classList.contains('stories-open')||e.target.closest('textarea,input,[contenteditable=true]'))return;if(e.key==='Escape'){e.preventDefault();close();}else if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();if(document.body.classList.contains('story-final')){if(e.key==='ArrowLeft')go(cards.length-1);}else if(e.key==='ArrowRight')advance();else go(Math.max(0,positionIndex()-1));}});
  root.querySelector('[data-membership]').onclick=()=>event('unlock_clicked','fix_all');
+ root.querySelectorAll('[data-competency-buy]').forEach(link=>{link.href=root.querySelector('[data-membership]').href;link.onclick=()=>event('unlock_clicked','competency_six_answers');});
  root.querySelectorAll('[data-interview-coach]').forEach(link=>link.onclick=()=>event('journey_interview_coach_clicked',link.dataset.format||'mixed'));
  root.querySelectorAll('[data-locked-firm]').forEach(link=>link.onclick=e=>{e.preventDefault();finish();});
  const draft=root.querySelector('[data-firm-answer]');let drafting=false;
