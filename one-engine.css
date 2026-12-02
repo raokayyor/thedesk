@@ -28,3 +28,5 @@
 .story-final #ask .final-help-tile{background:#fff!important;border-color:#d8d0c1;color:#1d1b18}.story-final #ask .final-help-tile strong{color:#1d1b18}.story-final #ask .final-help-tile small,.story-final #ask .ask-team figcaption{color:#6d665a}
 
 .competency-v3 .framework-count.competency-partial>strong{color:#f6d860}.competency-v3 .framework-count.competency-zero>strong{color:#e0594b}.competency-v3 .framework-count.competency-complete>strong{color:#9fd3b1}
+
+.competency-green-note{font:400 12px/1.4 Figtree,sans-serif;color:#cfc6b6;border-left:2px solid #31a368;padding-left:10px;margin:-6px 0 16px}.competency-green-note>strong{color:#9fd3b1}
