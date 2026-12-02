@@ -1,7 +1,7 @@
 import {PEOPLE,practitionerFor,loadingPeople} from './lib/practitioners.mjs';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const PHOTOS={rao:'/assets/kayyor-rao.jpg',chris:'/assets/people/chris-sharkey.jpg'};
-export const APPROVED_PRACTITIONER_QUOTES={rao:{interview:'Practising out loud with a guided answer, then listening back to your own voice, can help you prepare for HireVue.',loading:'Don’t just send 400 AI-written applications. Build one you can defend.'}};
+export const APPROVED_PRACTITIONER_QUOTES={rao:{screening:'This stuff is a lay-up. Practise the tests and optimise your CV and application.',interview:'Practising out loud with a guided answer, then listening back to your own voice, can help you prepare for HireVue.',loading:'Don’t just send 400 AI-written applications. Build one you can defend.'}};
 export function routePractitioner(route,id){return practitionerFor(route,id);}
 export function quotePractitioner(person,kind){const key=APPROVED_PRACTITIONER_QUOTES[person?.key]?.[kind]?person.key:'rao';return {key,...PEOPLE[key],quote:APPROVED_PRACTITIONER_QUOTES[key][kind]};}
 export function practitionerPortrait(person){return PHOTOS[person?.key]?'<img src="'+PHOTOS[person.key]+'" alt="'+esc(person.name)+'">':'<span class="practitioner-initials" aria-label="'+esc(person.name)+'">'+esc(person.name.split(/\s+/).map(x=>x[0]).join('').slice(0,2))+'</span>';}
