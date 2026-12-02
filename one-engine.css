@@ -47,3 +47,4 @@
 .answer-v2 .answer-continuation{display:inline;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 
 .answer-member-benefits{padding-left:18px;color:#d5cebf;font:600 13px/1.5 Figtree,sans-serif;margin:10px 0}
+.answer-v2 .answer-continuation>span{filter:blur(5px);color:transparent;text-shadow:0 0 7px #928b7c;opacity:.65;user-select:none}
