@@ -1,0 +1,40 @@
+{
+ "source": {
+  "type": "Article or guide",
+  "name": "Wall Street Oasis: Asset management interview questions (free guide)",
+  "url": "https://www.wallstreetoasis.com/resources/interviews/asset-management-interview-questions",
+  "date": "2026-12-02"
+ },
+ "batch": "wso-am-2026-12-02",
+ "note": "The Desk's interpretation in our own words. Transferable points only (no US-specific, firm-quirk or outdated content). Source is staff-only.",
+ "points": [
+  {
+   "kind": "interviewer_looks_for",
+   "statement": "Asset management interviews mix technicals with \"philosophy\" questions: your investing style, how you manage risk, and where you think markets are heading.",
+   "detail": "There's no single right answer; they want a consistent, reasoned view.",
+   "division": "Asset Management",
+   "stage": "First round"
+  },
+  {
+   "kind": "answer_technique",
+   "statement": "Decide your investment philosophy before the interview (e.g. value vs growth, time horizon) and have one holding or idea that shows it in practice.",
+   "detail": "",
+   "division": "Asset Management",
+   "stage": "First round"
+  },
+  {
+   "kind": "answer_technique",
+   "statement": "For \"is a 1.5% market move big?\", put it in context: compare it with normal daily moves and current volatility before answering.",
+   "detail": "",
+   "division": "",
+   "stage": "First round"
+  },
+  {
+   "kind": "interviewer_looks_for",
+   "statement": "Be ready for \"good business with weak management, or weak business with good management?\" They want your reasoning, so pick one and defend it.",
+   "detail": "",
+   "division": "",
+   "stage": "First round"
+  }
+ ]
+}

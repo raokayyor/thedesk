@@ -1,0 +1,54 @@
+{
+ "source": {
+  "type": "Article or guide",
+  "name": "Wall Street Oasis: Hedge fund interview questions (free guide)",
+  "url": "https://www.wallstreetoasis.com/resources/interviews/hedge-funds-interview-questions",
+  "date": "2026-12-02"
+ },
+ "batch": "wso-hf-2026-12-02",
+ "note": "The Desk's interpretation in our own words. Transferable points only (no US-specific, firm-quirk or outdated content). Source is staff-only.",
+ "points": [
+  {
+   "kind": "answer_technique",
+   "statement": "Have one long idea and one short idea ready. Being able to explain why a stock should fall sets you apart from most candidates.",
+   "detail": "",
+   "division": "Markets",
+   "stage": "First round"
+  },
+  {
+   "kind": "answer_technique",
+   "statement": "Structure a stock pitch: why the industry is attractive, why this company, what the market is missing, the catalyst, the valuation, and the main risk.",
+   "detail": "Back each step with at least one number you can defend.",
+   "division": "",
+   "stage": "First round"
+  },
+  {
+   "kind": "interviewer_looks_for",
+   "statement": "Expect questions on recent moves in rates, credit spreads and markets. They want a view you can support, not a news summary.",
+   "detail": "",
+   "division": "Markets",
+   "stage": "First round"
+  },
+  {
+   "kind": "answer_technique",
+   "statement": "For \"what feedback did you get\", give specific strengths, then a real area to improve and what you have done about it.",
+   "detail": "A generic \"everyone liked me\" answer scores badly.",
+   "division": "",
+   "stage": "First round"
+  },
+  {
+   "kind": "red_flag",
+   "statement": "Don't say money is your main motivation. Name something else that drives you and prove it with a story.",
+   "detail": "",
+   "division": "Markets",
+   "stage": "First round"
+  },
+  {
+   "kind": "interviewer_looks_for",
+   "statement": "Investment roles test credit basics too: what makes a borrower creditworthy, and who gets paid first if a company fails.",
+   "detail": "",
+   "division": "",
+   "stage": "First round"
+  }
+ ]
+}

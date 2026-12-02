@@ -1,0 +1,68 @@
+{
+ "source": {
+  "type": "Article or guide",
+  "name": "Wall Street Oasis: Private equity interview questions (free guide)",
+  "url": "https://www.wallstreetoasis.com/resources/interviews/private-equity-interview-questions",
+  "date": "2026-12-02"
+ },
+ "batch": "wso-pe-2026-12-02",
+ "note": "The Desk's interpretation in our own words. Transferable points only (no US-specific, firm-quirk or outdated content). Source is staff-only.",
+ "points": [
+  {
+   "kind": "interviewer_looks_for",
+   "statement": "PE interviews focus on three things: the deals on your CV in detail, LBO logic, and working through a paper LBO or case study.",
+   "detail": "Know every deal you list well enough to answer granular follow-ups.",
+   "division": "Private Equity",
+   "stage": "First round"
+  },
+  {
+   "kind": "answer_technique",
+   "statement": "In a PE case study, judge the business before the numbers: growth, margins, customer and product concentration, and whether it can carry more debt.",
+   "detail": "A short memo with pros, cons and a clear recommendation beats a long summary of the pack.",
+   "division": "Private Equity",
+   "stage": "Assessment centre / superday"
+  },
+  {
+   "kind": "interviewer_looks_for",
+   "statement": "A good buyout target usually has steady cash flow, room to cut costs or grow, a strong market position, and a believable way for the investor to exit.",
+   "detail": "",
+   "division": "Private Equity",
+   "stage": "First round"
+  },
+  {
+   "kind": "answer_technique",
+   "statement": "For \"tell me about a mistake\", pick a real but survivable one, own it plainly, and spend most of the answer on what you changed afterwards.",
+   "detail": "Honest self-reflection is something investors actively look for.",
+   "division": "",
+   "stage": "First round"
+  },
+  {
+   "kind": "answer_technique",
+   "statement": "For \"what would others say about you\", give a few believable positives with a light touch. Too modest and too glowing both land badly.",
+   "detail": "",
+   "division": "Private Equity",
+   "stage": "First round"
+  },
+  {
+   "kind": "answer_technique",
+   "statement": "For \"convince someone senior\" questions, explain your reasoning and how you handled their objections, not just the outcome.",
+   "detail": "",
+   "division": "",
+   "stage": "First round"
+  },
+  {
+   "kind": "answer_technique",
+   "statement": "For \"why our firm\", know its size, sectors, recent deals and the people likely to interview you, and link them to what you want.",
+   "detail": "",
+   "division": "Private Equity",
+   "stage": "First round"
+  },
+  {
+   "kind": "red_flag",
+   "statement": "Saying you're keen on very different careers (e.g. PE and audit) in the same breath makes you look unfocused. Mention similar firms only.",
+   "detail": "",
+   "division": "Private Equity",
+   "stage": "First round"
+  }
+ ]
+}
