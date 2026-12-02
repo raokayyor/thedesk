@@ -36,21 +36,23 @@ Data: `buildWhyRoute(cvText, route)`. Remove the four coloured boxes and the che
   - When `verdictTone` is 'good': "Why {target firm}? · built from CV · 🔒 Members", one row per target firm.
   - When 'warn': "Fix the line, then this answer goes to 10/10 · 🔒 Members".
 
-## 3. "CV question" page (mockup screens 2 and 4)
+## 3. "CV question" page, simplified (mockup `design/cv-question-v3-mock.html`, screenshot `design/cv-question-v3.png`)
 
-Data: `cvQuestion(cvText, route)`. New fields: `ask`, `context`, `chips`, `gaps`.
+Rao wants this screen simple: their line, the question, and a practice advert. Data: `cvQuestion(cvText, route)` (`ask`, `context`). Don't show `followUps`, `chips`, `gaps` or `plan` on this screen. They stay in the data for members' practice.
 
 - **Dark header:** kicker "THE INTERVIEWER HAS YOUR CV IN FRONT OF THEM", then "They'll stop at this line." in large serif.
-- **CV excerpt:** a white "paper" card.
-  - Show `context.role` in bold, then each of `context.lines`.
-  - The line with `hit: true` is ringed in red (slightly rotated, rounded), with a red "THEY'LL ASK" tag. The other lines are faded.
-- **The question:** "WHAT THEY'LL ASK, THEN THE FOLLOW-UPS", then `ask` in quotes, large serif, with "you" underlined.
-- **Two follow-ups:** the 2 items in `followUps`, each on its own line in quotes, prefixed "↳".
-- **"HOW TO ANSWER IT, FROM YOUR CV":**
-  - If `chips` has items: "✓ Your line already gives them:", then `chips` in bold yellow, separated by " · ". Each number chip already includes what it counts.
-  - If `gaps` has items: "✗ Your line is missing:", then the red-bordered box, one row per gap (each starts "A number." / "A result."). Bold the first two words in red. Keep it visible.
-  - Then the answer plan: render `plan` (4 steps) **blurred**, with a yellow overlay button "🔒 Your answer plan · Members". The plan is real and built from their line; members see it unblurred.
-- **Locked row:** "{locked.count} more lines they'll stop at · 🔒 Members". Blur the role names after it.
+- **CV excerpt:** a white "paper" card with `context.role` in bold, then `context.lines`.
+  - The line with `hit: true` is ringed in red, with a red "THEY'LL ASK" tag.
+  - Other lines are faded. Show at most 2 other lines.
+- **The question:** "WHAT THEY'LL ASK", then `ask` in quotes, large serif, with "you" underlined.
+- **Practice advert:** a light card.
+  - Heading "Practise it before the real thing.", then 3 ticked lines:
+    - "Answer out loud, against the clock"
+    - "The interviewer asks the follow-ups"
+    - "Get scored, and told exactly what to fix"
+  - Then a dark button "Practise this question · 🔒 Members". It goes to the members' interview coach with this question loaded (pass `ask` and `followUps`).
+  - **Only keep a ticked line if the members' coach really does it.** If it has no timer, no follow-ups or no scoring, remove that line and tell me. Never advertise something members don't get.
+- **No locked "more lines" row** on this screen.
 
 ## 4. Also fix
 - Score screen: "We marked 1 lines" → "We marked 1 line" (singular and plural).
