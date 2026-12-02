@@ -1,0 +1,33 @@
+{
+ "source": {
+  "type": "Article or guide",
+  "name": "Wall Street Oasis: Behavioural interview questions (free guide)",
+  "url": "https://www.wallstreetoasis.com/resources/interviews/behavioral-interview-questions",
+  "date": "2026-12-02"
+ },
+ "batch": "wso-behavioral-2026-12-02",
+ "note": "The Desk's interpretation in our own words. Transferable points only (no US-specific, firm-quirk or outdated content). Source is staff-only.",
+ "points": [
+  {
+   "kind": "answer_technique",
+   "statement": "Read the job description, list the 4 or 5 skills it asks for, and match each to a story from your experience before the interview.",
+   "detail": "",
+   "division": "",
+   "stage": "First round"
+  },
+  {
+   "kind": "answer_technique",
+   "statement": "Prepare stories for common themes: time management, adapting to change, learning fast, handling pressure, and doing something you'd never done before.",
+   "detail": "",
+   "division": "",
+   "stage": "First round"
+  },
+  {
+   "kind": "answer_technique",
+   "statement": "A strong closing question: \"what advice would you give someone starting in this role?\" Then link their answer back to your strengths.",
+   "detail": "",
+   "division": "",
+   "stage": "First round"
+  }
+ ]
+}

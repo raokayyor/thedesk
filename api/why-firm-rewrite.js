@@ -1,3 +1,5 @@
+import {hasAccess} from '../lib/report-store.mjs';
+import {buildWhyRoute,gradeWhyFirm} from '../lib/why-firm-answer.mjs';
 import {sameOrigin,ownedRecord,sql,hash,apiFailure} from '../lib/report-store.mjs';
 import {allow} from '../lib/accounts.mjs';
 import {structuredWhy} from '../lib/structured-why-firm.mjs';
@@ -9,6 +11,7 @@ export default async function handler(req,res){
  if(req.method!=='POST')return res.status(405).end();if(!sameOrigin(req,res))return;
  try{
   const row=await ownedRecord(req,res,req.body?.assessmentId);if(!row)return res.status(404).json({error:'Assessment not found.'});
+  if(!await hasAccess(row)){const built=buildWhyRoute(row.input.cvText,row.input.profile?.targetSector||row.input.profile?.targetDivision||'');if(built.unavailable)return res.json({unavailable:true});const own=String(req.body?.answer||'').trim().slice(0,1800);return res.json({draft:{...built,script:built.answer},...(own?{originalGrade:gradeWhyFirm(own,'route:'+built.route,row.input.cvText)}:{})});}
   let result;try{result=structuredWhy(row,req.body?.answer,req.body?.firm);}catch(e){return res.status(400).json({error:e.message});}
   if(result.unavailable){console.warn('Structured why unavailable',result.firm,result.errors);return res.json({unavailable:true});}
   // Preserve the existing production answer flow until the new editorial writer

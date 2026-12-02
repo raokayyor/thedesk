@@ -1,0 +1,96 @@
+{
+ "source": {
+  "type": "Article or guide",
+  "name": "Wall Street Oasis: IB interview questions (free guide)",
+  "url": "https://www.wallstreetoasis.com/resources/interviews/investment-banking-interview-questions-answers",
+  "date": "2026-12-02"
+ },
+ "batch": "wso-ib-2026-12-02",
+ "note": "The Desk's interpretation in our own words. Transferable points only (no US-specific, firm-quirk or outdated content). Source is staff-only.",
+ "points": [
+  {
+   "kind": "interviewer_looks_for",
+   "statement": "Interviewers want humble confidence: someone sharp they would happily work late with, not someone trying to impress.",
+   "detail": "",
+   "division": "Investment Banking",
+   "stage": "First round"
+  },
+  {
+   "kind": "answer_technique",
+   "statement": "Listen to the exact question, answer it in a few punchy sentences, then stop. Rambling is one of the most common ways strong candidates lose marks.",
+   "detail": "Get comfortable with a short silence while the interviewer takes in your answer.",
+   "division": "",
+   "stage": "First round"
+  },
+  {
+   "kind": "answer_technique",
+   "statement": "On a calculation, think out loud. The method matters more than the number, and it gives the interviewer something to credit.",
+   "detail": "",
+   "division": "Investment Banking",
+   "stage": "First round"
+  },
+  {
+   "kind": "answer_technique",
+   "statement": "If challenged with \"are you sure?\", take a few seconds, recheck, and answer calmly. They are testing composure, not trying to trick you.",
+   "detail": "",
+   "division": "Investment Banking",
+   "stage": "First round"
+  },
+  {
+   "kind": "answer_technique",
+   "statement": "If you don't know a technical answer, say so, then reason it through: \"here's how I'd think about it\". Bluffing is worse than not knowing.",
+   "detail": "Analysts who admit gaps and think them through are exactly who seniors want.",
+   "division": "Investment Banking",
+   "stage": "First round"
+  },
+  {
+   "kind": "answer_technique",
+   "statement": "Prepare 6 to 8 stories that can cover most behavioural questions with small tweaks, each about 90 seconds to 2 minutes, mostly on what you did.",
+   "detail": "A simple shape: situation briefly, the obstacle, your actions in detail, the result.",
+   "division": "",
+   "stage": "First round"
+  },
+  {
+   "kind": "answer_technique",
+   "statement": "For \"what isn't on your CV that I should know\", pick a quality grades can't show (e.g. ease speaking to strangers) and prove it with one story.",
+   "detail": "",
+   "division": "",
+   "stage": "First round"
+  },
+  {
+   "kind": "answer_technique",
+   "statement": "For \"what are you looking for in this job\", show you understand the hours and workload and frame the role as the fastest learning available to you.",
+   "detail": "",
+   "division": "",
+   "stage": "First round"
+  },
+  {
+   "kind": "answer_technique",
+   "statement": "Brainteasers test how you think, not whether you get the answer. Talk through your approach and check in with the interviewer as you go.",
+   "detail": "",
+   "division": "Investment Banking",
+   "stage": "First round"
+  },
+  {
+   "kind": "answer_technique",
+   "statement": "End with a question Google can't answer, e.g. what drew them to the firm or what they learned on their last deal, then genuinely listen to the reply.",
+   "detail": "",
+   "division": "Investment Banking",
+   "stage": "First round"
+  },
+  {
+   "kind": "answer_technique",
+   "statement": "For video interviews, rehearse on camera, watch it back and fix your delivery. Look at the lens, check your sound first, and dress as for an in-person interview.",
+   "detail": "Most recorded interviews are mostly behavioural, so stories matter more than technicals there.",
+   "division": "",
+   "stage": "Video interview"
+  },
+  {
+   "kind": "interviewer_looks_for",
+   "statement": "Even for banking roles, be ready to pitch a stock if your CV shows any markets, investing or trading interest.",
+   "detail": "Have one idea ready with a clear reason, even if you're never asked.",
+   "division": "",
+   "stage": "First round"
+  }
+ ]
+}

@@ -19,10 +19,16 @@
     let box = $('kbTips');
     if (!box) { const hint = $('questionHint'); if (!hint) return; box = document.createElement('div'); box.id = 'kbTips'; box.style.cssText = 'margin-top:12px;padding:12px 14px;border-radius:12px;background:#eef3f9;font-size:15px;line-height:1.5'; hint.after(box); }
     const tips = (K.tips || []).slice(0, 3);
-    if (!tips.length && !(K.myths || []).length) { box.hidden = true; return; }
+    if (!tips.length && !(K.myths || []).length && !(K.technicalSet || []).length) { box.hidden = true; return; }
     box.hidden = false;
     box.innerHTML = `<b>What interviewers look for</b><ul style="margin:6px 0 0;padding-left:18px">${tips.map(t => `<li>${esc(t.text)}</li>`).join('')}${(K.myths || []).slice(0, 1).map(m => `<li><b>Common advice to ignore:</b> ${esc(m.myth)} ${esc(m.view)}</li>`).join('')}</ul><span style="font-size:13px;color:#5f6b76">From The Desk’s practitioners.</span>`;
   }
+  const originalTipsBox = tipsBox;
+  tipsBox = function () {
+    originalTipsBox();
+    const box = $('kbTips');
+    if (box && (K.technicalSet || []).length) box.innerHTML += '<section class="accounting-technical-set"><b>Accounting technical practice</b>' + K.technicalSet.map(q => '<details><summary>' + esc(q.question) + '</summary><p>' + esc(q.answer) + '</p><p><b>What this tests:</b> ' + esc(q.testing) + '</p><p><b>Common mistake:</b> ' + esc(q.commonMistake) + '</p><small>' + esc(q.level) + ' · ' + esc(q.divisions.join(', ')) + '</small></details>').join('') + '</section>';
+  };
   const originalDerive = derive, originalRender = render;
   // eslint-disable-next-line no-global-assign
   derive = function () {

@@ -86,6 +86,14 @@
   ],
   "rewrites": [
     {
+      "source": "/data/knowledge/:path*",
+      "destination": "/api/knowledge?view=staff"
+    },
+    {
+      "source": "/data/interview-accounting.json",
+      "destination": "/api/accounting-interviews"
+    },
+    {
       "source": "/try.html",
       "destination": "/api/legacy-entry"
     },
@@ -271,7 +279,7 @@
       "/((?!api/).*\\.html)"
     ]
   },
-  "buildCommand": "node scripts/build-site-meta.mjs && node scripts/build-amelia-showcase.mjs --check",
+  "buildCommand": "node scripts/check-free-framework.mjs",
   "outputDirectory": ".",
   "headers": [
     {

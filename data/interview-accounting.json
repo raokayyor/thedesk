@@ -1,0 +1,610 @@
+[
+  {
+    "id": "acc-01",
+    "topic": "Three statements",
+    "level": "core",
+    "question": "Walk me through the three financial statements.",
+    "answer": "The income statement shows revenue, costs and profit over a period. The balance sheet is a snapshot of what the company owns (assets), owes (liabilities) and what's left for shareholders (equity) at one date, and it always balances. The cash flow statement starts from net income, adjusts for non-cash items and working capital, then adds investing and financing flows to explain the change in cash.",
+    "testing": "Whether you understand what each statement is for, not just its name.",
+    "commonMistake": "Listing line items without saying what question each statement answers.",
+    "divisions": [
+      "IB",
+      "Big Four",
+      "AM",
+      "Markets"
+    ],
+    "approved": false
+  },
+  {
+    "id": "acc-02",
+    "topic": "Three statements",
+    "level": "core",
+    "question": "How do the three statements link together?",
+    "answer": "Net income from the income statement starts the cash flow statement and also flows into retained earnings on the balance sheet. The cash flow statement's closing cash becomes cash on the balance sheet. Non-cash items such as depreciation are added back on the cash flow and reduce the asset's value on the balance sheet.",
+    "testing": "Whether you can trace a number from one statement into the others.",
+    "commonMistake": "Forgetting that net income hits both the cash flow statement and retained earnings.",
+    "divisions": [
+      "IB",
+      "Big Four",
+      "AM",
+      "Markets"
+    ],
+    "approved": false
+  },
+  {
+    "id": "acc-03",
+    "topic": "Three statements",
+    "level": "core",
+    "question": "If you could only look at one statement to judge a company, which would you choose?",
+    "answer": "Usually the cash flow statement, because cash is hard to dress up and it shows whether profits turn into money the business can actually spend. A fair caveat: for a bank or insurer the balance sheet matters more, so the answer depends on the business.",
+    "testing": "Judgement and the ability to defend a view.",
+    "commonMistake": "Picking one without a reason, or refusing to choose.",
+    "divisions": [
+      "IB",
+      "Big Four",
+      "AM",
+      "Markets"
+    ],
+    "approved": false
+  },
+  {
+    "id": "acc-04",
+    "topic": "Three statements",
+    "level": "core",
+    "question": "Which statement would you want for a company you are lending to, and why?",
+    "answer": "As a lender I care most about repayment, so the cash flow statement and the balance sheet together: can it generate cash to pay interest, and what assets and other debts sit around my loan if things go wrong.",
+    "testing": "Whether you can change your answer to fit who is asking.",
+    "commonMistake": "Giving the same answer as for an equity investor.",
+    "divisions": [
+      "IB",
+      "Big Four",
+      "AM",
+      "Markets"
+    ],
+    "approved": false
+  },
+  {
+    "id": "acc-05",
+    "topic": "Flow-through",
+    "level": "core",
+    "question": "Depreciation goes up by £10. Walk me through the three statements (assume a 25% tax rate).",
+    "answer": "Income statement: operating profit falls £10, tax falls £2.50, so net income falls £7.50. Cash flow: start with net income down £7.50, add back the £10 non-cash depreciation, so cash is up £2.50 (the tax saving). Balance sheet: cash up £2.50, fixed assets down £10, so assets fall £7.50; retained earnings fall £7.50, so both sides fall by £7.50 and still balance.",
+    "testing": "The classic test of whether the statements link in your head, under pressure.",
+    "commonMistake": "Forgetting the tax effect, or saying cash goes down.",
+    "divisions": [
+      "IB",
+      "Big Four",
+      "AM",
+      "Markets"
+    ],
+    "approved": false
+  },
+  {
+    "id": "acc-06",
+    "topic": "Flow-through",
+    "level": "core",
+    "question": "A company buys £100 of equipment with cash. What happens on each statement?",
+    "answer": "Nothing on the income statement at the moment of purchase. Cash flow: £100 out under investing activities. Balance sheet: cash down £100, fixed assets up £100, so total assets are unchanged. Profit is only hit later, as the equipment is depreciated.",
+    "testing": "Whether you know capital spending is not an expense on day one.",
+    "commonMistake": "Putting the £100 through the income statement.",
+    "divisions": [
+      "IB",
+      "Big Four",
+      "AM",
+      "Markets"
+    ],
+    "approved": false
+  },
+  {
+    "id": "acc-07",
+    "topic": "Flow-through",
+    "level": "core",
+    "question": "The company raises £50 of debt. Walk it through.",
+    "answer": "Income statement: nothing until interest is charged. Cash flow: £50 in under financing. Balance sheet: cash up £50, debt up £50. Once interest starts, it reduces pre-tax profit, and the after-tax cost reduces net income and cash.",
+    "testing": "Clear separation of financing from operations.",
+    "commonMistake": "Saying borrowing increases profit.",
+    "divisions": [
+      "IB",
+      "Big Four",
+      "AM",
+      "Markets"
+    ],
+    "approved": false
+  },
+  {
+    "id": "acc-08",
+    "topic": "Flow-through",
+    "level": "core",
+    "question": "Inventory worth £20 is written down to zero. What happens (25% tax rate)?",
+    "answer": "Income statement: a £20 expense, tax down £5, net income down £15. Cash flow: start at minus £15, add back the £20 non-cash write-down, so cash is up £5 from the tax saving. Balance sheet: inventory down £20, cash up £5, so assets fall £15; retained earnings fall £15.",
+    "testing": "Applying the same logic as depreciation to a new case.",
+    "commonMistake": "Treating the write-down as a cash cost.",
+    "divisions": [
+      "IB",
+      "Big Four",
+      "AM",
+      "Markets"
+    ],
+    "approved": false
+  },
+  {
+    "id": "acc-09",
+    "topic": "Flow-through",
+    "level": "stretch",
+    "question": "A customer pays £30 upfront for a service you will deliver next year. Walk it through.",
+    "answer": "No revenue yet, because it hasn't been earned. Cash flow: £30 in, through the increase in deferred revenue in working capital. Balance sheet: cash up £30 and a £30 deferred revenue liability. Next year, as you deliver, revenue is recognised and the liability falls.",
+    "testing": "Whether you separate cash received from revenue earned.",
+    "commonMistake": "Booking it as revenue when the cash arrives.",
+    "divisions": [
+      "IB",
+      "Big Four",
+      "AM",
+      "Markets"
+    ],
+    "approved": false
+  },
+  {
+    "id": "acc-10",
+    "topic": "Flow-through",
+    "level": "stretch",
+    "question": "You pay a £12 annual insurance premium upfront. What happens in month one?",
+    "answer": "Cash falls £12 when you pay, and you hold a £12 prepaid expense (an asset). Each month £1 moves from the prepayment to the income statement as an expense. After month one: prepayment £11, expense £1.",
+    "testing": "Understanding of accruals and prepayments.",
+    "commonMistake": "Expensing the full £12 on day one.",
+    "divisions": [
+      "IB",
+      "Big Four",
+      "AM",
+      "Markets"
+    ],
+    "approved": false
+  },
+  {
+    "id": "acc-11",
+    "topic": "Flow-through",
+    "level": "stretch",
+    "question": "A company issues £40 of new shares. What changes?",
+    "answer": "Income statement: nothing. Cash flow: £40 in under financing. Balance sheet: cash up £40, share capital and share premium up £40 in equity. Existing shareholders own a smaller percentage unless they bought in.",
+    "testing": "Equity versus debt financing.",
+    "commonMistake": "Calling it revenue, or forgetting dilution.",
+    "divisions": [
+      "IB",
+      "Big Four",
+      "AM",
+      "Markets"
+    ],
+    "approved": false
+  },
+  {
+    "id": "acc-12",
+    "topic": "Working capital",
+    "level": "core",
+    "question": "What is working capital and why does it matter?",
+    "answer": "Roughly current assets minus current liabilities. In valuation people usually mean the operating part: receivables plus inventory minus payables. It matters because growing businesses often tie up cash in stock and unpaid customer invoices, so profit can rise while cash falls.",
+    "testing": "Whether you link working capital to cash, not just define it.",
+    "commonMistake": "Giving the definition with no \"so what\".",
+    "divisions": [
+      "IB",
+      "Big Four",
+      "AM",
+      "Markets"
+    ],
+    "approved": false
+  },
+  {
+    "id": "acc-13",
+    "topic": "Working capital",
+    "level": "core",
+    "question": "Receivables go up by £15. What does that do to cash?",
+    "answer": "Cash flow falls by £15 compared with profit, because you've booked sales you haven't been paid for yet. On the balance sheet, receivables rise £15 and the extra profit you booked sits in retained earnings.",
+    "testing": "The direction of the working capital adjustment.",
+    "commonMistake": "Getting the sign the wrong way round.",
+    "divisions": [
+      "IB",
+      "Big Four",
+      "AM",
+      "Markets"
+    ],
+    "approved": false
+  },
+  {
+    "id": "acc-14",
+    "topic": "Working capital",
+    "level": "stretch",
+    "question": "Can a profitable company run out of cash? How?",
+    "answer": "Yes. If it grows fast and has to buy stock and wait to be paid, cash goes out before it comes in. Heavy capital spending or debt repayments can do the same. This is why lenders and analysts watch cash conversion, not just profit.",
+    "testing": "Understanding that profit and cash are different.",
+    "commonMistake": "Saying no because profit means money.",
+    "divisions": [
+      "IB",
+      "Big Four",
+      "AM",
+      "Markets"
+    ],
+    "approved": false
+  },
+  {
+    "id": "acc-15",
+    "topic": "Working capital",
+    "level": "stretch",
+    "question": "What does negative working capital tell you about a business?",
+    "answer": "Often that customers pay before the company pays its suppliers. Supermarkets and subscription businesses do this, and it can fund growth. It can also be a warning sign if it comes from stretching suppliers or falling behind on bills, so you check which it is.",
+    "testing": "Nuance: the same number can be good or bad.",
+    "commonMistake": "Calling it always bad.",
+    "divisions": [
+      "IB",
+      "Big Four",
+      "AM",
+      "Markets"
+    ],
+    "approved": false
+  },
+  {
+    "id": "acc-16",
+    "topic": "Cash flow and profit",
+    "level": "core",
+    "question": "Why might net income and operating cash flow be very different?",
+    "answer": "Non-cash items (depreciation, write-downs, share-based pay), working capital movements, and timing differences like deferred revenue. A big gap that persists, especially profit well above cash, is something to dig into.",
+    "testing": "Whether you can explain the reconciliation in plain English.",
+    "commonMistake": "Naming only depreciation.",
+    "divisions": [
+      "IB",
+      "Big Four",
+      "AM",
+      "Markets"
+    ],
+    "approved": false
+  },
+  {
+    "id": "acc-17",
+    "topic": "Cash flow and profit",
+    "level": "core",
+    "question": "What is free cash flow?",
+    "answer": "Cash from operations minus capital expenditure: the cash left after keeping the business running and investing in it. It is what's available to repay debt, pay dividends or buy back shares. Firms define it slightly differently, so say which version you mean.",
+    "testing": "A clean, usable definition.",
+    "commonMistake": "Confusing it with operating cash flow.",
+    "divisions": [
+      "IB",
+      "Big Four",
+      "AM",
+      "Markets"
+    ],
+    "approved": false
+  },
+  {
+    "id": "acc-18",
+    "topic": "Cash flow and profit",
+    "level": "stretch",
+    "question": "Is EBITDA a good proxy for cash flow?",
+    "answer": "Only a rough one. It ignores capital spending, working capital, tax and interest, so a capital-heavy or fast-growing business can have strong EBITDA and weak cash. It's useful for comparing operating performance across firms with different debt and depreciation, but not as a cash number.",
+    "testing": "Whether you know the limits of a metric everyone uses.",
+    "commonMistake": "Treating EBITDA as cash.",
+    "divisions": [
+      "IB",
+      "Big Four",
+      "AM",
+      "Markets"
+    ],
+    "approved": false
+  },
+  {
+    "id": "acc-19",
+    "topic": "Balance sheet",
+    "level": "core",
+    "question": "Why must the balance sheet balance?",
+    "answer": "Every asset is funded by something, either money owed to others (liabilities) or the owners' stake (equity). Every transaction touches at least two entries, so assets always equal liabilities plus equity.",
+    "testing": "Understanding double entry, not memorising the equation.",
+    "commonMistake": "Just stating the formula.",
+    "divisions": [
+      "IB",
+      "Big Four",
+      "AM",
+      "Markets"
+    ],
+    "approved": false
+  },
+  {
+    "id": "acc-20",
+    "topic": "Balance sheet",
+    "level": "core",
+    "question": "What is goodwill and when does it appear?",
+    "answer": "Goodwill arises when one company buys another for more than the fair value of its identifiable net assets. The extra reflects things like brand, customers and expected synergies. Under IFRS it isn't amortised; it's tested for impairment at least once a year.",
+    "testing": "Acquisition accounting basics.",
+    "commonMistake": "Saying goodwill is amortised under IFRS.",
+    "divisions": [
+      "IB",
+      "Big Four",
+      "AM",
+      "Markets"
+    ],
+    "approved": false
+  },
+  {
+    "id": "acc-21",
+    "topic": "Balance sheet",
+    "level": "stretch",
+    "question": "Goodwill is impaired by £50. What happens (assume the impairment is not tax-deductible)?",
+    "answer": "Income statement: a £50 expense, and no tax saving because it isn't deductible, so net income falls £50. Cash flow: add back £50, so cash is unchanged. Balance sheet: goodwill down £50, retained earnings down £50.",
+    "testing": "Applying a tax assumption correctly.",
+    "commonMistake": "Giving a tax saving on a non-deductible item.",
+    "divisions": [
+      "IB",
+      "Big Four",
+      "AM",
+      "Markets"
+    ],
+    "approved": false
+  },
+  {
+    "id": "acc-22",
+    "topic": "Balance sheet",
+    "level": "stretch",
+    "question": "What is a deferred tax liability, in simple terms?",
+    "answer": "Tax you will pay later because the accounts and the tax rules recognise something at different times. For example, if tax rules let you depreciate an asset faster than your accounts do, you pay less tax now and more later. The future amount sits on the balance sheet as a liability.",
+    "testing": "Whether you can explain a technical term simply.",
+    "commonMistake": "Reciting a definition you can't explain.",
+    "divisions": [
+      "IB",
+      "Big Four",
+      "AM",
+      "Markets"
+    ],
+    "approved": false
+  },
+  {
+    "id": "acc-23",
+    "topic": "Leases and IFRS",
+    "level": "stretch",
+    "question": "How did IFRS 16 change how leases appear?",
+    "answer": "Most leases now go on the balance sheet: a right-of-use asset and a lease liability. Instead of one rent expense, the income statement shows depreciation and interest, so EBITDA rises even though the business hasn't changed. Debt-type metrics rise too, which matters when you compare companies.",
+    "testing": "Awareness of UK/IFRS reporting, relevant to UK firms.",
+    "commonMistake": "Not knowing that EBITDA changes.",
+    "divisions": [
+      "IB",
+      "Big Four",
+      "AM"
+    ],
+    "approved": false
+  },
+  {
+    "id": "acc-24",
+    "topic": "Leases and IFRS",
+    "level": "stretch",
+    "question": "What are the main differences between IFRS and US GAAP that matter in interviews?",
+    "answer": "Common ones: LIFO inventory is allowed under US GAAP but not IFRS; lease accounting is presented differently for operating leases; some development costs can be capitalised under IFRS; and impairments can be reversed under IFRS (except goodwill) but not under US GAAP. For UK roles, IFRS is the default.",
+    "testing": "Breadth, and knowing which framework UK firms use.",
+    "commonMistake": "Claiming they are identical.",
+    "divisions": [
+      "Big Four",
+      "IB"
+    ],
+    "approved": false
+  },
+  {
+    "id": "acc-25",
+    "topic": "Revenue and costs",
+    "level": "core",
+    "question": "When should a company recognise revenue?",
+    "answer": "When it has delivered what the customer paid for, i.e. met its performance obligation (the IFRS 15 idea), not just when the cash arrives. A software firm selling a 3-year licence with support might recognise parts of the price at different times.",
+    "testing": "Concept over rule-recitation.",
+    "commonMistake": "Saying revenue is recognised when cash is received.",
+    "divisions": [
+      "IB",
+      "Big Four",
+      "AM",
+      "Markets"
+    ],
+    "approved": false
+  },
+  {
+    "id": "acc-26",
+    "topic": "Revenue and costs",
+    "level": "core",
+    "question": "What is the difference between capitalising and expensing a cost?",
+    "answer": "Expensing hits profit straight away. Capitalising puts the cost on the balance sheet as an asset and spreads it over its useful life through depreciation or amortisation. Capitalise when the spending creates a benefit beyond this year.",
+    "testing": "Judgement on how costs flow.",
+    "commonMistake": "Not knowing why it matters for profit.",
+    "divisions": [
+      "IB",
+      "Big Four",
+      "AM",
+      "Markets"
+    ],
+    "approved": false
+  },
+  {
+    "id": "acc-27",
+    "topic": "Revenue and costs",
+    "level": "stretch",
+    "question": "A company starts capitalising costs it used to expense. Why might an analyst be suspicious?",
+    "answer": "It flatters profit now by pushing costs into future years, without changing cash. Analysts check whether cash flow tells the same story and whether the change looks justified by the business.",
+    "testing": "Scepticism about earnings quality.",
+    "commonMistake": "Taking higher profit at face value.",
+    "divisions": [
+      "IB",
+      "Big Four",
+      "AM",
+      "Markets"
+    ],
+    "approved": false
+  },
+  {
+    "id": "acc-28",
+    "topic": "Audit and Big Four",
+    "level": "core",
+    "question": "What does an auditor actually do?",
+    "answer": "Gives an independent opinion on whether the financial statements are true and fair, by testing a sample of transactions and balances, checking controls, and challenging management's judgements. It isn't a guarantee that there's no fraud; it's reasonable assurance.",
+    "testing": "Whether you understand the job you are applying for.",
+    "commonMistake": "Saying auditors check every transaction.",
+    "divisions": [
+      "Big Four"
+    ],
+    "approved": false
+  },
+  {
+    "id": "acc-29",
+    "topic": "Audit and Big Four",
+    "level": "core",
+    "question": "What is materiality?",
+    "answer": "The size of error that would change a reasonable reader's decision. Auditors set a materiality level, often a percentage of profit or revenue, to decide how much testing to do and which errors matter.",
+    "testing": "Core audit judgement.",
+    "commonMistake": "Treating it as a fixed rule.",
+    "divisions": [
+      "Big Four"
+    ],
+    "approved": false
+  },
+  {
+    "id": "acc-30",
+    "topic": "Audit and Big Four",
+    "level": "stretch",
+    "question": "You find an invoice dated 3 January booked as December revenue. What do you do?",
+    "answer": "Treat it as a possible cut-off error: confirm when the goods or service were actually delivered, check whether it is a one-off or a pattern, estimate the impact, and raise it with the senior. Patterns near year end matter more than one invoice.",
+    "testing": "Practical scepticism and escalation.",
+    "commonMistake": "Correcting it yourself without telling anyone.",
+    "divisions": [
+      "Big Four"
+    ],
+    "approved": false
+  },
+  {
+    "id": "acc-31",
+    "topic": "Audit and Big Four",
+    "level": "stretch",
+    "question": "Why does going concern matter?",
+    "answer": "The accounts assume the business will keep trading for at least 12 months. If that is in doubt, asset values and how debts are presented change, and the auditor may have to flag it in the report. It's one of the most serious judgements in an audit.",
+    "testing": "Awareness of the big-picture judgements.",
+    "commonMistake": "Not knowing the 12-month idea.",
+    "divisions": [
+      "Big Four"
+    ],
+    "approved": false
+  },
+  {
+    "id": "acc-32",
+    "topic": "Ratios and analysis",
+    "level": "core",
+    "question": "How would you tell if a company is in financial trouble from its accounts?",
+    "answer": "Falling cash from operations, rising debt relative to EBITDA, interest cover getting thin, slower customer payments, stretched suppliers, and repeated one-off charges. No single number decides it; you look for the pattern.",
+    "testing": "Joining the statements up into a view.",
+    "commonMistake": "Quoting one ratio.",
+    "divisions": [
+      "IB",
+      "Big Four",
+      "AM",
+      "Markets"
+    ],
+    "approved": false
+  },
+  {
+    "id": "acc-33",
+    "topic": "Ratios and analysis",
+    "level": "core",
+    "question": "What is the difference between gross margin and operating margin?",
+    "answer": "Gross margin is revenue minus the direct cost of what you sold, as a percentage of revenue. Operating margin also takes off running costs such as staff, rent and marketing. A business can have a high gross margin and still lose money if overheads are heavy.",
+    "testing": "Basic literacy with margins.",
+    "commonMistake": "Mixing the two up.",
+    "divisions": [
+      "IB",
+      "Big Four",
+      "AM",
+      "Markets"
+    ],
+    "approved": false
+  },
+  {
+    "id": "acc-34",
+    "topic": "Ratios and analysis",
+    "level": "stretch",
+    "question": "Two companies have the same profit. Why might one be worth much more?",
+    "answer": "Growth, how much of the profit turns into cash, how much capital it needs to grow, how predictable the earnings are, and the risk (debt, customer concentration). Value comes from future cash flows, not this year's profit.",
+    "testing": "Moving from accounting to valuation thinking.",
+    "commonMistake": "Saying they should be worth the same.",
+    "divisions": [
+      "IB",
+      "Big Four",
+      "AM",
+      "Markets"
+    ],
+    "approved": false
+  },
+  {
+    "id": "acc-35",
+    "topic": "Three statements",
+    "level": "stretch",
+    "question": "If you could see two of the three statements, which two and why?",
+    "answer": "The income statement and the balance sheet, because you can rebuild most of the cash flow statement from them: net income and non-cash items from the income statement, and working capital, capital spending, debt and equity movements from the change between two balance sheets. You can't rebuild the balance sheet from the other two.",
+    "testing": "Whether you understand how the statements depend on each other.",
+    "commonMistake": "Picking the cash flow statement again without thinking about what can be rebuilt.",
+    "divisions": [
+      "IB",
+      "Big Four",
+      "AM",
+      "Markets"
+    ],
+    "approved": false
+  },
+  {
+    "id": "acc-36",
+    "topic": "Balance sheet",
+    "level": "core",
+    "question": "What is the difference between enterprise value and equity value?",
+    "answer": "Equity value is what the shares are worth. Enterprise value is the value of the whole business to all its funders: equity value plus net debt (debt minus cash), plus things like preferred shares and minority interests. A takeover buyer effectively pays enterprise value because it takes on the debt.",
+    "testing": "A bridge from accounting into valuation.",
+    "commonMistake": "Forgetting to subtract cash, or mixing up which one includes debt.",
+    "divisions": [
+      "IB",
+      "Big Four",
+      "AM",
+      "Markets"
+    ],
+    "approved": false
+  },
+  {
+    "id": "acc-37",
+    "topic": "Balance sheet",
+    "level": "stretch",
+    "question": "Can a company have negative shareholders' equity? How?",
+    "answer": "Yes. Years of losses can wipe out equity, and so can large dividends or share buybacks funded by debt. It doesn't always mean distress: some well-known, profitable companies have negative equity because they've bought back so many shares. You check cash flow and debt service before judging.",
+    "testing": "Nuance: the same number can mean very different things.",
+    "commonMistake": "Saying it always means the company is bust.",
+    "divisions": [
+      "IB",
+      "Big Four",
+      "AM",
+      "Markets"
+    ],
+    "approved": false
+  },
+  {
+    "id": "acc-38",
+    "topic": "Working capital",
+    "level": "core",
+    "question": "What is the difference between trade payables and accruals?",
+    "answer": "Both are amounts owed. Trade payables are for goods or services you've been invoiced for, e.g. stock from a supplier. Accruals are costs you've incurred but haven't been invoiced for yet, e.g. a month's electricity or staff bonuses earned but not paid. Both sit in current liabilities and in working capital.",
+    "testing": "Precision with basic terms.",
+    "commonMistake": "Saying they are the same thing.",
+    "divisions": [
+      "Big Four",
+      "IB",
+      "AM"
+    ],
+    "approved": false
+  },
+  {
+    "id": "acc-39",
+    "topic": "Ratios and analysis",
+    "level": "stretch",
+    "question": "Project A has a higher IRR but a lower NPV than project B. Which do you choose?",
+    "answer": "Usually B, the higher NPV, if the projects are mutually exclusive and you can fund either, because NPV measures how much value is created in pounds. IRR can favour small or short projects with high percentage returns. The exception is when capital is tightly limited and you need the best return per pound.",
+    "testing": "Whether you know why NPV and IRR can disagree.",
+    "commonMistake": "Picking the higher IRR automatically.",
+    "divisions": [
+      "IB",
+      "Big Four",
+      "AM",
+      "Markets"
+    ],
+    "approved": false
+  }
+]

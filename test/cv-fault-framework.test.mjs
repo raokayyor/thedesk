@@ -144,3 +144,130 @@ console.log('strong-CV, route and PDF tests pass');
   for (const [k,v] of Object.entries(r)) console.log('ATS', k, v.level, v.score, '|', v.topIssue);
   assert.equal(r.james.level,'WEAK'); assert.equal(r.tom.level,'WEAK'); assert.notEqual(r.sophie.level,'WEAK');
   console.log('ats tests pass'); }
+// Why-firm: assembled answer always passes the rubric; generic answers score low; nothing invented.
+{ const { buildWhyFirm, gradeWhyFirm } = await import('../lib/why-firm-answer.mjs');
+  const j = buildWhyFirm(pdfJ, 'barclays'); assert.ok(j.grade.score >= 9 && j.words <= 90, 'template passes rubric');
+  assert.ok(!/helped with|great British|global reach|always wanted/i.test(j.answer), 'no weak or generic wording');
+  assert.ok(j.answer.includes('Patel & Co'), 'proof from CV');
+  assert.ok(gradeWhyFirm("Barclays is a great British bank with global reach and I've always wanted to work in banking.", 'barclays', pdfJ).score <= 3, 'generic answer scores low');
+  const a = buildWhyFirm(CVS.amelia, 'jpm'); assert.ok(a.answer.includes('4 companies'), 'keeps the student number');
+  console.log('why-firm tests pass'); }
+// Why-firm hard rules: every answer we show passes the validator; invented facts are rejected.
+{ const { buildWhyFirm, validateWhyFirm } = await import('../lib/why-firm-answer.mjs'); const fs3 = await import('node:fs');
+  const all = { ...CVS }; for (const f of ['pdf-james','pdf-sophie','pdf-hannah']) all[f] = fs3.readFileSync(new URL(`./fixtures/${f}.txt`, import.meta.url), 'utf8');
+  for (const [k, cv] of Object.entries(all)) for (const firm of ['barclays','jpm','pwc']) {
+    const r = buildWhyFirm(cv, firm);
+    if (r.unavailable) { assert.ok(firm === 'pwc', `${k}/${firm} unexpectedly unavailable: ${r.errors}`); continue; }
+    const v = validateWhyFirm(r.answer, firm, cv, r.proofLine); assert.ok(v.ok, `${k}/${firm}: ${v.errors}`);
+  }
+  const j = buildWhyFirm(all['pdf-james'], 'barclays');
+  assert.ok(!validateWhyFirm(j.answer.replace('Patel & Co Accountants', 'Goldman Sachs'), 'barclays', all['pdf-james'], j.proofLine).ok, 'invented employer rejected');
+  assert.ok(!validateWhyFirm(j.answer.replace('small business clients', '42 small business clients'), 'barclays', all['pdf-james'], j.proofLine).ok, 'invented number rejected');
+  assert.ok(!validateWhyFirm(j.answer + ' Barclays has a great reputation.', 'barclays', all['pdf-james'], j.proofLine).ok, 'extra sentence + banned phrase rejected');
+  console.log('why-firm hard-rule tests pass'); }
+// Briefing personalisation: matches only real overlaps
+{ const { personaliseBriefing } = await import('../lib/briefing-personal.mjs'); const fs4 = await import('node:fs');
+  const B = { date: '2026-12-01', routeAngles: { ib: 'x', big4: 'y' },
+    firmMentions: [{ firm: 'J.P. Morgan', line: 'J.P. Morgan Cazenove advises Vesuvius.' }],
+    concepts: [{ topic: 'EV/EBITDA', keys: ['ev/ebitda', 'ev / ebitda valuation'], line: 'Vesuvius at 8.9x EBITDA.' }],
+    sectors: [{ sector: 'retail', keys: ['retail', 'sales assistant', 'customers'], line: 'Shop prices rising.' }, { sector: 'hospitality', keys: ['hospitality', 'restaurant'], line: 'Food costs.' }] };
+  const pj = fs4.readFileSync(new URL('./fixtures/pdf-james.txt', import.meta.url), 'utf8');
+  const j = personaliseBriefing(B, { firstName: 'James', route: 'ib', firms: ['Barclays', 'J.P. Morgan'], cvText: pj, missedTopics: ['EV / EBITDA valuation', 'Enterprise value vs equity value'] });
+  assert.equal(j.greeting, 'James, your 2 minutes for Tuesday'); assert.ok(j.firm && j.concept && j.cv && j.route, 'James matches all four');
+  assert.ok(/Patel & Co|Next/.test(j.cv.label), 'CV link names his employer');
+  const s = personaliseBriefing(B, { firstName: 'Sophie', route: 'big4', firms: ['PwC'], cvText: CVS.sophie, missedTopics: ['Accruals'] });
+  assert.ok(!s.firm && !s.concept, 'no forced matches for Sophie');
+  console.log('briefing personalisation tests pass', JSON.stringify(j.cv)); }
+// Proof relevance: Barclays (UK businesses angle) picks the client/sector line, not data entry
+{ const { buildWhyFirm } = await import('../lib/why-firm-answer.mjs');
+  // full CV line names clients + sectors → chosen; the short test CV says only 'Helped with bookkeeping', so its client-accounts line wins (correct)
+  assert.ok(/bookkeeping for small business clients/.test(buildWhyFirm(pdfJ, 'barclays').parts.proof), 'Barclays proof = client/sector line');
+  assert.ok(/client accounts/.test(buildWhyFirm(CVS.james, 'barclays').parts.proof), 'short CV: the line that names clients');
+  assert.ok(/4 companies/.test(buildWhyFirm(CVS.amelia, 'jpm').parts.proof), 'J.P. Morgan proof keeps Amelia\'s screening line');
+  console.log('proof relevance tests pass'); }
+
+// ---- Fresh-CV bank (Dec 1): the framework must find what a reader would find ----
+{
+  const { competencyCheck: cc, runFramework: rf } = await import('../lib/cv-fault-framework.mjs');
+  const fs2 = await import('node:fs');
+  const read = f => fs2.readFileSync(new URL('./fixtures/' + f, import.meta.url), 'utf8');
+  const st = (r, id) => r.rows.find(x => x.id === id).status;
+  const priya = read('cv-priya-markets.txt'), tom = read('cv-tom-consulting.txt');
+  const cp = cc(priya), ct = cc(tom);
+  assert.equal(st(cp, 'leadership'), 'shown', 'Priya: Head of Research + runs a competition = leadership');
+  assert.equal(st(cp, 'commercial'), 'shown', 'Priya: weekly market updates = commercial');
+  assert.equal(st(cp, 'communication'), 'shown', 'Priya: tutoring = communication');
+  assert.equal(st(ct, 'leadership'), 'shown', 'Tom: captain / assistant manager = leadership');
+  assert.equal(st(ct, 'commercial'), 'shown', 'Tom: cut waste by 15% = commercial');
+  assert.equal(st(ct, 'drive'), 'shown', 'Tom: raised £4,000 / introduced a system = drive');
+  assert.equal(st(ct, 'analytical'), 'shown', 'Tom: analysed survey data from 1,200 residents');
+  const ft = rf(tom, { route: 'consulting' });
+  assert.ok(!ft.flaggedLines.some(l => l.tier === 'hurting' && /\d/.test(l.text) && !/^(helped|responsible|did|assisted)/i.test(l.text)), 'a line with a number and an action is never hurting');
+  assert.ok(!ft.flaggedLines.some(l => /cut waste by 15%|Raised £4,000|team of 8/.test(l.text) && l.tier === 'hurting'), 'Tom\'s strongest lines are not hurting');
+  // Same CV in, same result out.
+  assert.deepEqual(rf(priya, { route: 'markets' }), rf(priya, { route: 'markets' }));
+  assert.deepEqual(cc(tom), cc(tom));
+  console.log('ok - fresh CV bank (Priya, Tom)');
+}
+
+// ---- Consistency across CVs: weaker CVs must never look better than stronger ones ----
+{
+  const F = await import('../lib/cv-fault-framework.mjs');
+  const fs3 = await import('node:fs');
+  const rd = f => fs3.readFileSync(new URL('./fixtures/' + f, import.meta.url), 'utf8');
+  const run = (f, r) => ({ fw: F.runFramework(rd(f), { route: r }), ats: F.atsCheck(rd(f), { route: r }), comp: F.competencyCheck(rd(f)) });
+  const james = run('pdf-james.txt', 'ib'), priya = run('cv-priya-markets.txt', 'markets'), tom = run('cv-tom-consulting.txt', 'consulting'), sophie = run('pdf-sophie.txt', 'big4');
+  assert.ok(james.fw.hurtingCount > priya.fw.hurtingCount && priya.fw.hurtingCount > tom.fw.hurtingCount, 'hurting: James > Priya > Tom');
+  assert.equal(sophie.fw.hurtingCount, 0, 'strong CV has no hurting lines');
+  assert.ok(james.ats.score < priya.ats.score && james.ats.score < tom.ats.score && sophie.ats.score > priya.ats.score, 'ATS order matches CV quality');
+  assert.equal(james.ats.level, 'WEAK'); assert.notEqual(priya.ats.level, 'WEAK'); assert.notEqual(tom.ats.level, 'WEAK');
+  assert.ok(james.comp.shown < priya.comp.shown && james.comp.shown < tom.comp.shown, 'competencies order matches CV quality');
+  for (const x of [james, priya, tom, sophie]) assert.equal(x.fw.markedCount, x.fw.hurtingCount + x.fw.sharpenCount);
+  console.log('ok - cross-CV consistency');
+}
+
+// ---- "Why {route}?" — every student gets a full, valid answer ----
+{
+  const { buildWhyRoute, validateWhyFirm } = await import('../lib/why-firm-answer.mjs');
+  const { makeCv, render } = await import('./bank/generate.mjs');
+  const fs4 = await import('node:fs');
+  let n = 0;
+  for (let i = 0; i < 200; i++) { const cv = makeCv(5000 + i * 7919); const x = buildWhyRoute(render(cv), cv.route); assert.ok(!x.unavailable, `route answer for seed ${cv.seed}: ${x.errors}`); assert.ok(validateWhyFirm(x.answer, 'route:' + cv.route, render(cv), x.proofLine).ok); n++; }
+  const pr = buildWhyRoute(fs4.readFileSync(new URL('./fixtures/cv-priya-markets.txt', import.meta.url), 'utf8'), 'Markets');
+  assert.equal(pr.question, 'Why markets?'); assert.ok(/Trading Society/.test(pr.answer), 'Priya: proof is the markets-relevant line, not the barista job');
+  assert.ok(buildWhyRoute('X', 'Not sure yet').unavailable, 'no route → no answer');
+  console.log(`ok - why-route answers (${n} CVs)`);
+}
+
+// ---------- overall score (framework-only) ----------
+{
+  const { overallScore } = await import('../lib/cv-fault-framework.mjs');
+  const fsx = await import('node:fs');
+  const sc = (f, r) => overallScore(fsx.readFileSync(new URL('./fixtures/' + f, import.meta.url), 'utf8'), { route: r });
+  const j = sc('pdf-james.txt', 'big4'), p = sc('cv-priya-markets.txt', 'markets'), t = sc('cv-tom-consulting.txt', 'consulting'), so = sc('pdf-sophie.txt', 'ib');
+  if (!(j.score < p.score && p.score < t.score && t.score <= so.score)) throw new Error(`overall order wrong ${j.score} ${p.score} ${t.score} ${so.score}`);
+  if (j.score > 44 || so.score < 75) throw new Error('overall bands wrong');
+  if (so.score > 88) throw new Error('cap');
+  if (JSON.stringify(sc('pdf-james.txt', 'big4')) !== JSON.stringify(j)) throw new Error('not deterministic');
+  console.log('ok - overall score', j.score, p.score, t.score, so.score);
+}
+
+// ---------- CV questions: same model as Why {route} ----------
+{
+  const { cvQuestion } = await import('../lib/cv-questions.mjs');
+  const { buildWhyRoute } = await import('../lib/why-firm-answer.mjs');
+  const { makeCv, render } = await import('./bank/generate.mjs');
+  let n = 0;
+  for (let i = 0; i < 200; i++) {
+    const cv = makeCv(500000 + i * 7919); const t = render(cv);
+    const q = cvQuestion(t, cv.route), w = buildWhyRoute(t, cv.route);
+    if (q.unavailable) throw new Error('cv question unavailable seed ' + cv.seed);
+    if (!w.unavailable && q.proofLine !== w.proofLine) throw new Error(`question line ≠ why proof line seed ${cv.seed}`);
+    if (/undefined|null/.test(q.question)) throw new Error('bad question ' + q.question);
+    if (!t.includes(q.line)) throw new Error('question line not on CV');
+    for (const p of q.points) if (p.from === 'cv' && !p.text.replace(/\.$/, '').split(' · ').every(x => t.includes(x))) throw new Error(`point not from CV: ${p.text}`);
+    if (JSON.stringify(cvQuestion(t, cv.route)) !== JSON.stringify(q)) throw new Error('not deterministic');
+    n++;
+  }
+  console.log('ok - cv questions consistent with why-route (' + n + ' CVs)');
+}

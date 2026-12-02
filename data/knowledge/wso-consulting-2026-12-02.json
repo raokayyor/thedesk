@@ -1,0 +1,33 @@
+{
+ "source": {
+  "type": "Article or guide",
+  "name": "Wall Street Oasis: Consulting case interviews (free guide)",
+  "url": "https://www.wallstreetoasis.com/resources/interviews/consulting-case-interview-questions",
+  "date": "2026-12-02"
+ },
+ "batch": "wso-consulting-2026-12-02",
+ "note": "The Desk's interpretation in our own words. Transferable points only (no US-specific, firm-quirk or outdated content). Source is staff-only.",
+ "points": [
+  {
+   "kind": "interviewer_looks_for",
+   "statement": "Case interviews are usually scored on manner, notes, structure, communication, maths and creativity, not just the final answer.",
+   "detail": "",
+   "division": "Consulting",
+   "stage": "Assessment centre / superday"
+  },
+  {
+   "kind": "answer_technique",
+   "statement": "Before solving a case, separate useful facts from noise and note how they connect, e.g. falling profit alongside a cut in marketing spend.",
+   "detail": "",
+   "division": "Consulting",
+   "stage": "Assessment centre / superday"
+  },
+  {
+   "kind": "answer_technique",
+   "statement": "Lay out a clear structure on the page before diving in, keep your maths tidy, and track findings as you go so you can summarise at the end.",
+   "detail": "",
+   "division": "Consulting",
+   "stage": "Assessment centre / superday"
+  }
+ ]
+}
