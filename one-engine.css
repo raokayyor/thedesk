@@ -16,3 +16,5 @@
 .stories-open #proof .lines-e2 .lines-rest{font-weight:700}.answer-v2 .answer-continuation{filter:blur(4.5px);user-select:none;color:#8a8273}.answer-v2 .answer-full-lock{display:block;color:#1f2a2e;font:700 12px/1.4 Figtree,sans-serif;margin:6px 0 10px;text-decoration:none}
 
 .ats-v3 .framework-count.coverage-low>strong{color:#e0594b}.ats-v3 .framework-count.coverage-mid>strong{color:#d9a04a}.ats-v3 .framework-count.coverage-high>strong{color:#9fd3b1}
+
+.answer-v2 .answer-continuation{display:block;filter:none;margin-top:2px}.answer-continuation-line{display:block;width:fit-content;max-width:100%;background:linear-gradient(transparent 8%,#f6d860 8%,#f6d860 92%,transparent 92%);line-height:1.42;padding:0 2px}.answer-continuation-line>span{filter:blur(4.5px);color:#8a8273;user-select:none}
