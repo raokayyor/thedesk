@@ -83,7 +83,7 @@ Data: `cvQuestion(cvText, route)`. New fields: `ask`, `context`, `chips`, `gaps`
 ## 4. Also fix
 - Score screen: "We marked 1 lines" → "We marked 1 line" (singular and plural).
 
-## 5. Competencies page v6: shorter, 2 opened and 4 locked (mockup `design/competencies-v6-mock.html`, screenshot `design/competencies-v6.png`)
+## 5. Competencies page v6: shorter, 2 opened and 4 locked (mockup `design/competencies-v7-mock.html`, screenshot `design/competencies-v7.png`)
 
 Data: `competencyStory(cvText)`. The rows are already sorted worst first (missing, then weak, then evidenced). Less writing. Order (dark page):
 
@@ -94,7 +94,15 @@ Data: `competencyStory(cvText)`. The rows are already sorted worst first (missin
 5. **Six one-line rows:** a dot, the label, and the status on the right (MISSING / WEAK / EVIDENCED).
    - **The first 2 rows are opened:** the evidence in italics (or "Same line as {sameAs}"), then "→ {next.step}" only, coloured to match the light. Don't show `next.text`.
    - **Rows 3 to 6 are locked:** keep the label and status visible, with the detail line blurred.
-6. **Locked offer:** "Unlock all six, and build answers you can defend · 🔒 Members".
+6. **Offer box with a clear call to action** (replaces the locked row). Yellow-outlined box with the kicker "WITH MEMBERSHIP, FOR YOUR COMPETENCIES" and four yellow ticks:
+   - "A fix for all six, built from your own CV"
+   - "We ask you the right questions to find your missing examples"
+   - "Each example turned into an answer for application forms and interviews"
+   - "Practise telling them out loud before the real thing"
+
+   Then a full-width yellow button, **"Get my six answers · £89"**, which goes to checkout.
+
+   **Only keep a tick if members really get it today.** If one isn't true yet, remove it and tell me.
 7. Rao's note, small, at the bottom.
 
 Remove the probe line ("You have material to work with…") and the long next-step text.
