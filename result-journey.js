@@ -5,7 +5,7 @@ import {routeStoryMarkup,routeAnswerMarkup,cvQuestionMarkup} from './route-answe
 import {salaryStakesMarkup} from './salary-stakes.js?v=20261201-london';
 import {linesStoryMarkup} from './lines-story.js?v=20261202-note-position';
 import {loadDeadlineStory,deadlinesMarkup} from './deadlines-story.js?v=20261202-targets';
-import {interviewStoryMarkup,mountInterviewStory} from './interview-story.js?v=20261202-route-question';
+import {interviewStoryMarkup,mountInterviewStory} from './interview-story.js?v=20261202-model-answers';
 import {PRACTITIONERS,FIRM_LOGOS} from './data/home-practitioners.mjs';
 import {TESTIMONIALS} from './data/testimonials.mjs';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
