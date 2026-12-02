@@ -181,6 +181,21 @@ What's next was showing other firms' deadlines.
 
 **G. Competencies are marked harder (framework change, no UI change).** Green now needs proof: the line shows what they did AND a number or a result, either in that line or in another bullet under the same role. A title alone ("President", "Captain") or an action with no number or result is yellow. The competencies screen, score and home truths already read `competencyCheck` and `competencyStory`, so just deploy the latest framework.
 
+
+## 13. "Everything we found" (the £89 page): better colours (mockup `design/offer-colours-mock.html`, screenshot `design/offer-colours.png`)
+
+Keep this page light. It's the relief at the end. But give it real colour:
+- **Dark band at the top** (`#141311`): the kicker, "Everything we found, fixed for you." in serif, then the stakes, "~£{salary} vs £89", in large serif. Show the £89 in yellow (`#f6d860`). The salary source line goes underneath, small.
+- **The four benefits as white cards** with green tick circles, not thin grey rows. Keep the weak-line count in red ("3 weak lines").
+- **Main button in yellow** (`#f6d860`) with dark text: "Get it all fixed · £89", then "For the year. One payment, no auto-renewal." It's the same yellow as every Members lock on the way through.
+- **The testimonial** as a quote with a yellow left rule.
+
+Keep the 1:1 link, "Not ready yet? Try the tools free" and "What else is included", restyled to match.
+
+**Also fix:**
+- The page header shows Kwame's whole education line ("University of Bedfordshire - BSc Business Management - 2025 to 2028 - Expected 2:1"). Show only `academicsCheck(cv).university`.
+- **Deadlines:** a Big Four student sees "No deadlines for your targets right now", and the tracker says "Checked 13 Oct". Refresh the tracker data. For a route with no target firms, show that route's soonest open deadlines rather than nothing.
+
 ## Check after deploy
 
 Run James, Priya, Tom and Sophie through the live site. Every screen must match the mockups, and the scores must equal `overallScore(...)` with the same test answers.
