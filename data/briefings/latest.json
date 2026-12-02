@@ -1,202 +1,135 @@
 {
- "date": "2026-12-01",
- "generatedAt": "2026-12-01T11:25:00Z",
- "headline": "Vesuvius agrees a 542p deal; its shares say 472p",
+ "date": "2026-12-02",
+ "generatedAt": "2026-12-02T08:24:48Z",
+ "headline": "Thames Water's lenders offer a £6.4bn write-off to keep control",
+ "summary3": [
+  "Rates: Breeden says a **December rise** is in play, not assured.",
+  "FTSE 100 closed up **0.8%** on miners; flat open expected today.",
+  "**Paragon** buys a specialist lender for **£77.9m**; Thames Water creditors bid **£10bn**."
+ ],
  "roundup": [
   {
    "tag": "UK rates",
-   "text": "Bank Rate is **4%** after November's first rise since 2023. S&P Global says a hike at the **17 December** meeting is \"practically nailed on\".",
+   "text": "Bank Rate is **4%**, and markets price roughly an **85%** chance of a rise to **4.25%** on **17 December**. Deputy Governor **Sarah Breeden** said a further increase is in play but not assured.",
    "sources": [
-    "https://cambridgecurrencies.com/next-bank-of-england-interest-rate-decision/",
-    "https://piqmarkets.com/story/uk-factory-pmi-hits-53-0-highest-since-may-survey-says"
+    "https://wabx.net/2026/12/01/bank-of-englands-breeden-says-another-rate-hike-might-be-needed/",
+    "https://za.investing.com/news/world-news/boes-breeden-signals-december-rate-hike-is-not-assured-as-policy-divide-widens-4604032"
    ]
   },
   {
    "tag": "UK prices",
-   "text": "Shop price inflation rose to **2.2%** in November, the highest since February 2024. Food prices climbed **3.3%** as Middle East costs reached grocery shelves.",
+   "text": "Nationwide said annual house price growth stalled at **0.0%** in November, the weakest since January 2024. Prices fell **0.2%** on the month to an average **£273,104**, as higher market rates pushed up mortgage pricing.",
    "sources": [
-    "https://www.bloomberg.com/news/articles/2026-12-01/food-sends-uk-shop-price-inflation-to-33-month-high-brc-says"
+    "https://www.nationwide.co.uk/media/hpi/reports/annual-house-price-growth-stalls-in-november"
    ]
   },
   {
    "tag": "FTSE",
-   "text": "The **FTSE 100** rose **0.65%** early on miners, then pared gains to **10,741** by mid-morning; **GSK** was the biggest faller, down **2.13%**. On Monday the **FTSE 250** fell **0.8%** as housebuilders slid after a sell-off in **Vistry**.",
+   "text": "The **FTSE 100** closed up **0.8%** at **10,785.39** and the **FTSE 250** **0.3%** at **24,201.43**, led by **Glencore** as copper rose. Futures point to a flat open, with **Brent** at **$95.61** after tanker attacks.",
    "sources": [
-    "https://www.proactiveinvestors.com/companies/news/1102698/markets-live-ftse-100-and-ftse-250-pare-early-gains-1102698.html",
-    "https://www.share-talk.com/what-happened-overnight-tuesday-1st-december-2026/"
+    "https://www.ajbell.co.uk/news/articles/late-market-roundup-ftse-100-ends-higher-us-stocks-grow-strength",
+    "https://www.share-talk.com/ftse-100-outlook-subdued-amid-nvidia-scrutiny-and-buffetts-death/",
+    "https://www.home.saxo/en-gb/content/articles/macro/market-quick-take---chipmakers-extend-the-rally-as-tanker-attacks-lift-oil---2-december-2026-02122026"
    ]
   },
   {
    "tag": "US overnight",
-   "text": "The **S&P 500** rose **0.65%** to **7,344.73** and the Nasdaq **1.45%** on Monday. The S&P still fell **3.1%** in November, its worst month since March.",
+   "text": "The **S&P 500** rose **0.83%** to **7,405** and the **Nasdaq** **1.31%**, as chip and AI stocks rebounded. Markets price a quarter-point Fed rise on **9 December**.",
    "sources": [
-    "https://www.fool.com/coverage/stock-market-today/2026/11/30/stock-market-today-nov-30-ai-stocks-rebound-but-s-and-p-500-and-nasdaq-post-worst-november-since-2008/",
-    "https://rockandturner.substack.com/p/mon-nov-30-2026-the-market-today"
+    "https://www.fool.com/coverage/stock-market-today/2026/12/01/stock-market-today-dec-1-stocks-roar-back-after-a-brutal-november-is-wall-street-setting-up-for-a-december-rally/",
+    "https://www.share-talk.com/ftse-100-outlook-subdued-amid-nvidia-scrutiny-and-buffetts-death/"
    ]
   },
   {
    "tag": "Deal",
-   "text": "**RHI Magnesita** agreed to buy **Vesuvius** for **470p** cash plus **0.028** new RHIM shares, worth **541.7p** on Friday's prices. Yet Vesuvius shares closed at **471.6p**, barely above the cash part alone.",
+   "text": "**Thames Water**'s creditors made a **£10bn** 'final' offer: a **£6.4bn** debt write-off, **£3.5bn** of new equity and a government golden share. Separately, **Paragon** agreed to buy **Independent Growth Finance**'s lending arm for **£77.9m**.",
    "sources": [
-    "https://www.asktraders.com/analysis/vesuvius-backs-rhi-magnesita-takeover/",
-    "https://www.tipranks.com/news/company-announcements/rhi-magnesita-agrees-recommended-offer-for-vesuvius"
+    "https://www.aol.co.uk/articles/thames-water-creditors-put-forward-071415000.html",
+    "https://journalarta.com/en/2026/12/01/thames-water-creditors-offer-10bn-rescue-and-6-4bn-debt-write-off/",
+    "https://www.ajbell.co.uk/news/articles/paragon-banking-swoops-independent-growth-finance-profit-rises"
    ]
   }
  ],
+ "macro": "Rates are rising to fight an energy-driven price shock, and the Bank is split on how far to go. Dearer borrowing is already stalling house prices, and it makes heavily indebted firms like Thames Water harder to fix without lenders taking losses.",
  "takeaway": {
-  "everyday": "Food is getting dearer again because of weaker harvests and higher transport costs. That keeps pressure on the Bank of England to raise rates, which means pricier mortgages and business loans.",
-  "nuance": "The deal says 542p; the market says 472p. When a target trades well below an agreed price, investors are pricing the risk the deal doesn't complete. Here the buyer is Vesuvius's largest competitor, the deal is a reverse takeover for RHI, and RHI warned the same day that conditions would stay challenging. The gap is the market's bet against completion, and merger-arbitrage funds are paid to take that bet.",
+  "everyday": "Thames Water customers would see bills rise about 2% more under the plan, on top of the 35% rise already agreed to 2030. Flat house prices and likely higher rates mean mortgages stay expensive into 2027.",
+  "nuance": "The creditors writing off £6.4bn aren't being generous: they're paying to avoid something worse. In special administration they would likely lose more and get no control. A 40% haircut plus £3.5bn of equity turns lenders into owners of a regulated monopoly. I'd argue the real negotiation isn't the write-off but the roughly £800m of penalties they want waived: that is where the government has leverage.",
   "divisions": [
    {
-    "division": "M&A",
-    "why": "Advisers on both sides of RHI Magnesita / Vesuvius earn fees when the deal completes."
-   },
-   {
-    "division": "Sales & Trading",
-    "why": "Merger-arbitrage funds buy Vesuvius below the offer and need financing, stock borrow and hedging from banks."
-   },
-   {
-    "division": "ECM",
-    "why": "RHI Magnesita is issuing new shares to pay for part of Vesuvius."
+    "division": "Restructuring",
+    "why": "Thames Water's debt write-off is a live restructuring; advisers to creditors and the company are paid for the negotiation, win or lose."
    },
    {
     "division": "DCM",
-    "why": "The cash part needs financing, at a time when borrowing is getting dearer."
+    "why": "The plan needs more than £6.5bn of new debt, which banks would arrange and sell to bond investors."
+   },
+   {
+    "division": "FIG M&A",
+    "why": "Paragon's £77.9m purchase of a specialist lender is a bank buying growth instead of building it."
+   },
+   {
+    "division": "Sales & Trading",
+    "why": "Rate-rise pricing in London and New York and Brent above $95 keep rates and commodities desks busy."
    }
   ]
  },
  "deal": {
-  "name": "RHI Magnesita / Vesuvius",
+  "name": "Paragon Banking Group / Independent Growth Finance (asset-based lending business)",
   "status": "announced",
-  "value": "c.£1,384m equity; 541.7p per share on 27 Nov prices",
-  "advisers": [
-   "J.P. Morgan Cazenove",
-   "Perella Weinberg",
-   "Rothschild & Co",
-   "Jefferies"
-  ],
-  "source": "https://www.asktraders.com/analysis/vesuvius-backs-rhi-magnesita-takeover/"
+  "value": "£77.9m",
+  "advisers": [],
+  "source": "https://www.ajbell.co.uk/news/articles/paragon-banking-swoops-independent-growth-finance-profit-rises"
  },
- "pitch": "A story I've been following is RHI Magnesita's agreed takeover of Vesuvius. On paper it's worth about 542p a share, but on the day it was announced Vesuvius shares closed around 472p, barely above the 470p cash part. That gap interests me more than the headline. It tells you the market isn't sure the deal completes. RHI is Vesuvius's biggest competitor, so I'd expect close competition scrutiny, and RHI warned the same day that trading would stay challenging, which puts the share part of the price at risk. Against that, Cevian, which owns about 23%, has committed to back it. So for me the lesson is that an agreed deal isn't a done deal: the price shows what the board accepted, the share price shows what investors believe will happen.",
+ "pitch": "I've been following Thames Water. On Tuesday its creditors, led by Elliott and Silver Point, made what they call a final offer: write off about £6.4bn of debt, put in £3.5bn of new equity and give the government a golden share. What interests me is why lenders would volunteer a 40% loss. The alternative is special administration, where they'd likely lose more and have no control, so the write-off is the price of keeping the asset. It links to the macro picture: Bank Rate is 4% and markets expect a rise on 17 December, and higher rates are exactly what turns a heavily indebted utility from stretched to broken. So for me it shows that restructuring isn't just about the numbers, it's a negotiation with government and the regulator, and the next step is Ofwat's review.",
  "followUp": {
-  "q": "If you were an arbitrage fund, would you buy Vesuvius at 472p?",
-  "a": "Only if I thought the chance of completion was higher than the market implies, because the upside is about 70p and the downside is the share falling back towards its pre-bid level. I'd want a view on the competition review and on RHI's share price, since part of the payment is in RHI shares."
+  "q": "Why wouldn't the government just put Thames Water into special administration?",
+  "a": "The government has so far refused special administration, and creditors would likely lose more in it, which is why they are offering a deeper write-off now. The catch is that their plan asks Ofwat to waive about £800m of penalties, which is politically awkward."
  },
- "routeAngles": {
-  "ib": "An agreed deal isn't a closed deal. Vesuvius trading at 472p against a 542p offer shows what investors think of completion risk, which is exactly what advisers manage after announcement.",
-  "markets": "Vesuvius's 15% gap to the offer price is a merger-arbitrage trade. Know how arbs size the gap: upside to the offer against downside if the deal breaks.",
-  "am": "Rising food inflation and a likely rate rise favour exporters and miners over UK-focused shares. That's why the FTSE 100 and FTSE 250 moved differently.",
-  "big4": "Cash-and-share deals need careful due diligence and valuation work, and transaction services teams earn fees on both. Rising rates also squeeze clients' borrowing.",
-  "consulting": "Food retailers are being hit by weaker harvests and transport costs. A client question would be: how do you protect margin without losing shoppers before Christmas?"
- },
- "sources": [
-  {
-   "title": "Food sends UK shop price inflation to 33-month high (Bloomberg)",
-   "url": "https://www.bloomberg.com/news/articles/2026-12-01/food-sends-uk-shop-price-inflation-to-33-month-high-brc-says"
-  },
-  {
-   "title": "UK factory PMI hits 53.0 (PiQ)",
-   "url": "https://piqmarkets.com/story/uk-factory-pmi-hits-53-0-highest-since-may-survey-says"
-  },
-  {
-   "title": "Bank of England raised to 4%, next 17 December",
-   "url": "https://cambridgecurrencies.com/next-bank-of-england-interest-rate-decision/"
-  },
-  {
-   "title": "RHI Magnesita agrees recommended offer for Vesuvius (TipRanks)",
-   "url": "https://www.tipranks.com/news/company-announcements/rhi-magnesita-agrees-recommended-offer-for-vesuvius"
-  },
-  {
-   "title": "Recommended acquisition of Vesuvius plc (RNS via Halifax)",
-   "url": "https://www.investments.halifax.co.uk/research-centre/news-centre/article/?id=36384518&type=rns"
-  },
-  {
-   "title": "Stock market today, Nov 30 (Motley Fool)",
-   "url": "https://www.fool.com/coverage/stock-market-today/2026/11/30/stock-market-today-nov-30-ai-stocks-rebound-but-s-and-p-500-and-nasdaq-post-worst-november-since-2008/"
-  },
-  {
-   "title": "Markets Live: FTSE 100 and FTSE 250 pare early gains (Proactive)",
-   "url": "https://www.proactiveinvestors.com/companies/news/1102698/markets-live-ftse-100-and-ftse-250-pare-early-gains-1102698.html"
-  },
-  {
-   "title": "Vesuvius backs RHI Magnesita takeover; shares closed at 471.6p (AskTraders)",
-   "url": "https://www.asktraders.com/analysis/vesuvius-backs-rhi-magnesita-takeover/"
-  },
-  {
-   "title": "RHI Magnesita agrees Vesuvius takeover, warns on demand outlook (Alliance News)",
-   "url": "https://www.morningstar.com/news/alliance-news/1796051922736728800/rhi-magnesita-agrees-vesuvius-takeover-warns-on-demand-outlook"
-  },
-  {
-   "title": "Reverse takeover notice in the RNS (Reuters/TradingView)",
-   "url": "https://in.tradingview.com/news/reuters.com,2026-11-30:newsml_RSd2428Fa:0-reg-rhi-magnesita-n-v-vesuvius-plc-recommended-acquisition-of-vesuvius-plc"
-  }
- ],
- "summary3": [
-  "Rates: a **December rise** looks likely; food inflation hit **3.3%**.",
-  "FTSE up early on miners; **GSK** the biggest faller.",
-  "**Vesuvius** agreed a 542p takeover, but trades at 472p."
- ],
- "macro": "Prices are rising again because of the energy shock from the Middle East, and food is now following. So a Bank of England rise on 17 December looks likely. Higher rates hit UK borrowers first, which is why housebuilders fell while global miners rose.",
  "firmMentions": [
   {
-   "firm": "J.P. Morgan",
-   "line": "J.P. Morgan Cazenove is a lead financial adviser and joint broker to Vesuvius on its agreed sale to RHI Magnesita.",
-   "source": "https://www.investments.halifax.co.uk/research-centre/news-centre/article/?id=36384518&type=rns"
+   "firm": "BlackRock",
+   "line": "BlackRock is among the institutional investors in the Thames Water creditor group offering a £6.4bn debt write-off.",
+   "source": "https://www.aol.co.uk/articles/thames-water-creditors-put-forward-071415000.html"
   },
   {
-   "firm": "Rothschild & Co",
-   "line": "Rothschild & Co is a lead financial adviser to Vesuvius on the RHI Magnesita deal.",
-   "source": "https://www.investments.halifax.co.uk/research-centre/news-centre/article/?id=36384518&type=rns"
+   "firm": "Bank of America",
+   "line": "Bank of America downgraded GSK to underperform, sending its shares down 1.4%, and upgraded Vestas to buy.",
+   "source": "https://www.ajbell.co.uk/news/articles/late-market-roundup-ftse-100-ends-higher-us-stocks-grow-strength"
   },
   {
-   "firm": "Perella Weinberg",
-   "line": "Perella Weinberg is a lead financial adviser to Vesuvius on the RHI Magnesita deal.",
-   "source": "https://www.investments.halifax.co.uk/research-centre/news-centre/article/?id=36384518&type=rns"
-  },
-  {
-   "firm": "Jefferies",
-   "line": "Jefferies is financial adviser and joint broker to Vesuvius, and separately published takeover scenarios for Imperial Brands.",
-   "source": "https://www.investments.halifax.co.uk/research-centre/news-centre/article/?id=36384518&type=rns"
-  },
-  {
-   "firm": "Lloyds",
-   "line": "Lloyds is reported to be front-runner to buy specialist lender Aldermore (reported, not confirmed).",
-   "source": "https://www.mpamag.com/uk/mortgage-types/specialist-finance/lloyds-edges-ahead-in-race-for-aldermore/599285"
+   "firm": "Barclays",
+   "line": "Barclays is reviewing a private bank in Hong Kong and hired Wee Yee-Yeong from Morgan Stanley to head its Asia private bank.",
+   "source": "https://www.caproasia.com/2026/12/02/uk-72-billion-barclays-reviewing-to-setup-barclays-private-bank-in-hong-kong-morgan-stanley-singapore-wealth-management-chief-executive-wee-yee-yeong-joins-as-head-of-private-bank-singapore-head-o/"
   }
  ],
  "concepts": [
   {
-   "topic": "EV/EBITDA",
+   "topic": "Debt restructuring",
    "keys": [
-    "ev/ebitda",
-    "ev / ebitda",
-    "ebitda multiple",
-    "enterprise value",
-    "ev/ebitda valuation",
-    "ev / ebitda valuation"
+    "restructuring",
+    "debt restructuring",
+    "haircut",
+    "write-off",
+    "leverage",
+    "gearing",
+    "debt to equity",
+    "capital structure"
    ],
-   "line": "Vesuvius is being bought at about 8.9x EBITDA: the price of the whole business, including debt, divided by a year's operating profit of £218m.",
-   "source": "https://uk.advfn.com/stock-market/london/vesuvius-VSVS/share-news/RHI-Magnesita-N-V-RECOMMENDED-ACQUISITION-OF-VESU/99804719"
+   "line": "Thames Water's creditors would write off £6.4bn, about 40% of the debt they hold, and add £3.5bn of equity to cut gearing.",
+   "source": "https://www.aol.co.uk/articles/thames-water-creditors-put-forward-071415000.html"
   },
   {
-   "topic": "Enterprise value vs equity value",
+   "topic": "Price to book",
    "keys": [
-    "enterprise value vs equity value",
-    "equity value",
-    "enterprise value"
+    "price to book",
+    "p/b",
+    "price/book",
+    "book value",
+    "net assets",
+    "bank valuation"
    ],
-   "line": "Vesuvius's shares are valued at about £1.38bn (equity value), but the whole business at about £1.94bn (enterprise value), because the buyer also takes on its debt.",
-   "source": "https://www.tipranks.com/news/company-announcements/rhi-magnesita-agrees-recommended-offer-for-vesuvius"
-  },
-  {
-   "topic": "Takeover premium",
-   "keys": [
-    "premium",
-    "takeover premium",
-    "control premium"
-   ],
-   "line": "RHI is paying about 47% more than Vesuvius's share price before talks were public: that's the premium for taking control.",
-   "source": "https://www.tipranks.com/news/company-announcements/rhi-magnesita-agrees-recommended-offer-for-vesuvius"
+   "line": "Paragon is paying £77.9m for a lender with £65.1m of net assets: a premium to book value for a business earning £10.1m pre-tax.",
+   "source": "https://www.ajbell.co.uk/news/articles/paragon-banking-swoops-independent-growth-finance-profit-rises"
   },
   {
    "topic": "Inflation and interest rates",
@@ -204,54 +137,66 @@
     "inflation",
     "interest rates",
     "base rate",
-    "percentage change",
-    "cpi"
+    "bank rate",
+    "monetary policy",
+    "cpi",
+    "mortgage rates"
    ],
-   "line": "Food prices rose 3.3% in a year. When prices rise faster than the 2% target, the Bank of England raises rates to cool spending.",
-   "source": "https://www.bloomberg.com/news/articles/2026-12-01/food-sends-uk-shop-price-inflation-to-33-month-high-brc-says"
+   "line": "With Bank Rate at 4% and an 85% chance of 4.25% priced for 17 December, house price growth has already stalled at 0.0%.",
+   "source": "https://wabx.net/2026/12/01/bank-of-englands-breeden-says-another-rate-hike-might-be-needed/"
+  },
+  {
+   "topic": "Bond yields",
+   "keys": [
+    "bond yields",
+    "yield",
+    "treasury",
+    "gilts",
+    "fixed income",
+    "bonds"
+   ],
+   "line": "The US 10-year Treasury yield edged down to 4.93% as markets priced a quarter-point Fed rise on 9 December.",
+   "source": "https://www.fool.com/coverage/stock-market-today/2026/12/01/stock-market-today-dec-1-stocks-roar-back-after-a-brutal-november-is-wall-street-setting-up-for-a-december-rally/"
   }
  ],
  "sectors": [
   {
-   "sector": "retail",
+   "sector": "utilities",
    "keys": [
-    "retail",
-    "shop",
-    "store",
-    "supermarket",
-    "sales assistant",
-    "till",
-    "customers"
+    "utilities",
+    "water",
+    "energy",
+    "infrastructure",
+    "regulation",
+    "ofwat"
    ],
-   "line": "Shop prices are rising at their fastest since February 2024, led by food, so retailers face harder choices on pricing before Christmas."
+   "line": "Thames Water's creditors offered a £6.4bn write-off; bills would rise about 2% more under the plan, now with Ofwat."
   },
   {
-   "sector": "hospitality",
+   "sector": "property",
    "keys": [
-    "hospitality",
-    "restaurant",
-    "cafe",
-    "café",
-    "bar",
-    "pub",
-    "hotel",
-    "waiter",
-    "waitress",
-    "barista"
-   ],
-   "line": "Higher food and transport costs squeeze restaurants and cafés, which can't always pass them on to customers."
-  },
-  {
-   "sector": "housebuilding",
-   "keys": [
-    "housebuilding",
-    "construction",
     "property",
+    "housebuilding",
     "estate agent",
+    "mortgage",
+    "real estate",
     "surveying",
-    "mortgage"
+    "construction"
    ],
-   "line": "Housebuilders were among Monday's biggest fallers, as likely higher rates make mortgages dearer for buyers."
+   "line": "House price growth stalled at 0.0% in November as higher market rates pushed up fixed mortgage costs."
+  },
+  {
+   "sector": "banking",
+   "keys": [
+    "banking",
+    "bank",
+    "lending",
+    "finance",
+    "credit",
+    "branch",
+    "customer service"
+   ],
+   "line": "Paragon is buying a specialist lender for £77.9m, while Barclays expands private banking in Asia."
   },
   {
    "sector": "mining",
@@ -260,21 +205,74 @@
     "commodities",
     "metals",
     "geology",
-    "energy",
     "oil"
    ],
-   "line": "Miners led the FTSE higher on firmer copper and silver prices."
+   "line": "Glencore led the FTSE 100 higher as copper rose; Brent sits above $95 after tanker attacks."
+  }
+ ],
+ "routeAngles": {
+  "ib": "Thames Water shows restructuring as a negotiation: creditors accept a 40% loss to avoid special administration. Paragon's £77.9m deal is classic FIG bolt-on M&A.",
+  "markets": "Rate pricing is the story: about 85% odds of a UK rise on 17 December and a Fed rise priced for 9 December, with Brent above $95.",
+  "am": "BlackRock sits in the Thames creditor group, so asset managers are now part-owners deciding a utility's future. Distressed debt can become equity.",
+  "big4": "A restructuring like Thames needs independent valuation, financial modelling and regulatory reporting work. Paragon's deal needs due diligence on a £250m-plus loan book.",
+  "consulting": "Ofwat must judge whether Thames Water's plan improves performance. A consultant would ask: what operating changes deliver £21.1bn of spending by 2030 credibly?"
+ },
+ "sources": [
+  {
+   "title": "Thames Water creditors put forward £10bn 'final' rescue offer (Guardian via AOL)",
+   "url": "https://www.aol.co.uk/articles/thames-water-creditors-put-forward-071415000.html"
   },
   {
-   "sector": "manufacturing",
-   "keys": [
-    "manufacturing",
-    "engineering",
-    "factory",
-    "industrial",
-    "steel"
-   ],
-   "line": "UK factory activity grew at its fastest since May, and Vesuvius, which supplies steelmakers, agreed a takeover."
+   "title": "Thames Water creditors offer £10bn rescue and £6.4bn write-off (JournalArta)",
+   "url": "https://journalarta.com/en/2026/12/01/thames-water-creditors-offer-10bn-rescue-and-6-4bn-debt-write-off/"
+  },
+  {
+   "title": "Thames Water creditors make 'final' offer (JBizNews)",
+   "url": "https://jbiznews.com/thames-water-creditors-make-final-offer-6-4bn-debt-write-off-3-5bn-new-equity-and-a-government-golden-share/"
+  },
+  {
+   "title": "Paragon Banking swoops for Independent Growth Finance (Alliance News via AJ Bell)",
+   "url": "https://www.ajbell.co.uk/news/articles/paragon-banking-swoops-independent-growth-finance-profit-rises"
+  },
+  {
+   "title": "Late market roundup: FTSE 100 ends higher (Alliance News via AJ Bell)",
+   "url": "https://www.ajbell.co.uk/news/articles/late-market-roundup-ftse-100-ends-higher-us-stocks-grow-strength"
+  },
+  {
+   "title": "Early market roundup, 1 December (Alliance News via AJ Bell)",
+   "url": "https://www.ajbell.co.uk/news/articles/early-market-roundup-stocks-rise-after-tech-firms-lead-us-rally"
+  },
+  {
+   "title": "Breeden says another rate hike might be needed (Reuters via WABX)",
+   "url": "https://wabx.net/2026/12/01/bank-of-englands-breeden-says-another-rate-hike-might-be-needed/"
+  },
+  {
+   "title": "Breeden signals December hike not assured (Investing.com)",
+   "url": "https://za.investing.com/news/world-news/boes-breeden-signals-december-rate-hike-is-not-assured-as-policy-divide-widens-4604032"
+  },
+  {
+   "title": "Annual house price growth stalls in November (Nationwide)",
+   "url": "https://www.nationwide.co.uk/media/hpi/reports/annual-house-price-growth-stalls-in-november"
+  },
+  {
+   "title": "Stock market today, Dec 1 (Motley Fool)",
+   "url": "https://www.fool.com/coverage/stock-market-today/2026/12/01/stock-market-today-dec-1-stocks-roar-back-after-a-brutal-november-is-wall-street-setting-up-for-a-december-rally/"
+  },
+  {
+   "title": "FTSE 100 outlook subdued (Share Talk)",
+   "url": "https://www.share-talk.com/ftse-100-outlook-subdued-amid-nvidia-scrutiny-and-buffetts-death/"
+  },
+  {
+   "title": "Market Quick Take, 2 December 2026 (Saxo)",
+   "url": "https://www.home.saxo/en-gb/content/articles/macro/market-quick-take---chipmakers-extend-the-rally-as-tanker-attacks-lift-oil---2-december-2026-02122026"
+  },
+  {
+   "title": "FTSE 100 today: miners rally, UK PMI (Investing.com)",
+   "url": "https://www.investing.com/news/stock-market-news/ftse-100-today-stocks-rise-as-miners-gain-for-third-straight-session-5057660"
+  },
+  {
+   "title": "Barclays reviewing Hong Kong private bank (Caproasia)",
+   "url": "https://www.caproasia.com/2026/12/02/uk-72-billion-barclays-reviewing-to-setup-barclays-private-bank-in-hong-kong-morgan-stanley-singapore-wealth-management-chief-executive-wee-yee-yeong-joins-as-head-of-private-bank-singapore-head-o/"
   }
  ]
 }

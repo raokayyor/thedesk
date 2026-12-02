@@ -1,0 +1,278 @@
+{
+ "date": "2026-12-02",
+ "generatedAt": "2026-12-02T08:24:48Z",
+ "headline": "Thames Water's lenders offer a £6.4bn write-off to keep control",
+ "summary3": [
+  "Rates: Breeden says a **December rise** is in play, not assured.",
+  "FTSE 100 closed up **0.8%** on miners; flat open expected today.",
+  "**Paragon** buys a specialist lender for **£77.9m**; Thames Water creditors bid **£10bn**."
+ ],
+ "roundup": [
+  {
+   "tag": "UK rates",
+   "text": "Bank Rate is **4%**, and markets price roughly an **85%** chance of a rise to **4.25%** on **17 December**. Deputy Governor **Sarah Breeden** said a further increase is in play but not assured.",
+   "sources": [
+    "https://wabx.net/2026/12/01/bank-of-englands-breeden-says-another-rate-hike-might-be-needed/",
+    "https://za.investing.com/news/world-news/boes-breeden-signals-december-rate-hike-is-not-assured-as-policy-divide-widens-4604032"
+   ]
+  },
+  {
+   "tag": "UK prices",
+   "text": "Nationwide said annual house price growth stalled at **0.0%** in November, the weakest since January 2024. Prices fell **0.2%** on the month to an average **£273,104**, as higher market rates pushed up mortgage pricing.",
+   "sources": [
+    "https://www.nationwide.co.uk/media/hpi/reports/annual-house-price-growth-stalls-in-november"
+   ]
+  },
+  {
+   "tag": "FTSE",
+   "text": "The **FTSE 100** closed up **0.8%** at **10,785.39** and the **FTSE 250** **0.3%** at **24,201.43**, led by **Glencore** as copper rose. Futures point to a flat open, with **Brent** at **$95.61** after tanker attacks.",
+   "sources": [
+    "https://www.ajbell.co.uk/news/articles/late-market-roundup-ftse-100-ends-higher-us-stocks-grow-strength",
+    "https://www.share-talk.com/ftse-100-outlook-subdued-amid-nvidia-scrutiny-and-buffetts-death/",
+    "https://www.home.saxo/en-gb/content/articles/macro/market-quick-take---chipmakers-extend-the-rally-as-tanker-attacks-lift-oil---2-december-2026-02122026"
+   ]
+  },
+  {
+   "tag": "US overnight",
+   "text": "The **S&P 500** rose **0.83%** to **7,405** and the **Nasdaq** **1.31%**, as chip and AI stocks rebounded. Markets price a quarter-point Fed rise on **9 December**.",
+   "sources": [
+    "https://www.fool.com/coverage/stock-market-today/2026/12/01/stock-market-today-dec-1-stocks-roar-back-after-a-brutal-november-is-wall-street-setting-up-for-a-december-rally/",
+    "https://www.share-talk.com/ftse-100-outlook-subdued-amid-nvidia-scrutiny-and-buffetts-death/"
+   ]
+  },
+  {
+   "tag": "Deal",
+   "text": "**Thames Water**'s creditors made a **£10bn** 'final' offer: a **£6.4bn** debt write-off, **£3.5bn** of new equity and a government golden share. Separately, **Paragon** agreed to buy **Independent Growth Finance**'s lending arm for **£77.9m**.",
+   "sources": [
+    "https://www.aol.co.uk/articles/thames-water-creditors-put-forward-071415000.html",
+    "https://journalarta.com/en/2026/12/01/thames-water-creditors-offer-10bn-rescue-and-6-4bn-debt-write-off/",
+    "https://www.ajbell.co.uk/news/articles/paragon-banking-swoops-independent-growth-finance-profit-rises"
+   ]
+  }
+ ],
+ "macro": "Rates are rising to fight an energy-driven price shock, and the Bank is split on how far to go. Dearer borrowing is already stalling house prices, and it makes heavily indebted firms like Thames Water harder to fix without lenders taking losses.",
+ "takeaway": {
+  "everyday": "Thames Water customers would see bills rise about 2% more under the plan, on top of the 35% rise already agreed to 2030. Flat house prices and likely higher rates mean mortgages stay expensive into 2027.",
+  "nuance": "The creditors writing off £6.4bn aren't being generous: they're paying to avoid something worse. In special administration they would likely lose more and get no control. A 40% haircut plus £3.5bn of equity turns lenders into owners of a regulated monopoly. I'd argue the real negotiation isn't the write-off but the roughly £800m of penalties they want waived: that is where the government has leverage.",
+  "divisions": [
+   {
+    "division": "Restructuring",
+    "why": "Thames Water's debt write-off is a live restructuring; advisers to creditors and the company are paid for the negotiation, win or lose."
+   },
+   {
+    "division": "DCM",
+    "why": "The plan needs more than £6.5bn of new debt, which banks would arrange and sell to bond investors."
+   },
+   {
+    "division": "FIG M&A",
+    "why": "Paragon's £77.9m purchase of a specialist lender is a bank buying growth instead of building it."
+   },
+   {
+    "division": "Sales & Trading",
+    "why": "Rate-rise pricing in London and New York and Brent above $95 keep rates and commodities desks busy."
+   }
+  ]
+ },
+ "deal": {
+  "name": "Paragon Banking Group / Independent Growth Finance (asset-based lending business)",
+  "status": "announced",
+  "value": "£77.9m",
+  "advisers": [],
+  "source": "https://www.ajbell.co.uk/news/articles/paragon-banking-swoops-independent-growth-finance-profit-rises"
+ },
+ "pitch": "I've been following Thames Water. On Tuesday its creditors, led by Elliott and Silver Point, made what they call a final offer: write off about £6.4bn of debt, put in £3.5bn of new equity and give the government a golden share. What interests me is why lenders would volunteer a 40% loss. The alternative is special administration, where they'd likely lose more and have no control, so the write-off is the price of keeping the asset. It links to the macro picture: Bank Rate is 4% and markets expect a rise on 17 December, and higher rates are exactly what turns a heavily indebted utility from stretched to broken. So for me it shows that restructuring isn't just about the numbers, it's a negotiation with government and the regulator, and the next step is Ofwat's review.",
+ "followUp": {
+  "q": "Why wouldn't the government just put Thames Water into special administration?",
+  "a": "The government has so far refused special administration, and creditors would likely lose more in it, which is why they are offering a deeper write-off now. The catch is that their plan asks Ofwat to waive about £800m of penalties, which is politically awkward."
+ },
+ "firmMentions": [
+  {
+   "firm": "BlackRock",
+   "line": "BlackRock is among the institutional investors in the Thames Water creditor group offering a £6.4bn debt write-off.",
+   "source": "https://www.aol.co.uk/articles/thames-water-creditors-put-forward-071415000.html"
+  },
+  {
+   "firm": "Bank of America",
+   "line": "Bank of America downgraded GSK to underperform, sending its shares down 1.4%, and upgraded Vestas to buy.",
+   "source": "https://www.ajbell.co.uk/news/articles/late-market-roundup-ftse-100-ends-higher-us-stocks-grow-strength"
+  },
+  {
+   "firm": "Barclays",
+   "line": "Barclays is reviewing a private bank in Hong Kong and hired Wee Yee-Yeong from Morgan Stanley to head its Asia private bank.",
+   "source": "https://www.caproasia.com/2026/12/02/uk-72-billion-barclays-reviewing-to-setup-barclays-private-bank-in-hong-kong-morgan-stanley-singapore-wealth-management-chief-executive-wee-yee-yeong-joins-as-head-of-private-bank-singapore-head-o/"
+  }
+ ],
+ "concepts": [
+  {
+   "topic": "Debt restructuring",
+   "keys": [
+    "restructuring",
+    "debt restructuring",
+    "haircut",
+    "write-off",
+    "leverage",
+    "gearing",
+    "debt to equity",
+    "capital structure"
+   ],
+   "line": "Thames Water's creditors would write off £6.4bn, about 40% of the debt they hold, and add £3.5bn of equity to cut gearing.",
+   "source": "https://www.aol.co.uk/articles/thames-water-creditors-put-forward-071415000.html"
+  },
+  {
+   "topic": "Price to book",
+   "keys": [
+    "price to book",
+    "p/b",
+    "price/book",
+    "book value",
+    "net assets",
+    "bank valuation"
+   ],
+   "line": "Paragon is paying £77.9m for a lender with £65.1m of net assets: a premium to book value for a business earning £10.1m pre-tax.",
+   "source": "https://www.ajbell.co.uk/news/articles/paragon-banking-swoops-independent-growth-finance-profit-rises"
+  },
+  {
+   "topic": "Inflation and interest rates",
+   "keys": [
+    "inflation",
+    "interest rates",
+    "base rate",
+    "bank rate",
+    "monetary policy",
+    "cpi",
+    "mortgage rates"
+   ],
+   "line": "With Bank Rate at 4% and an 85% chance of 4.25% priced for 17 December, house price growth has already stalled at 0.0%.",
+   "source": "https://wabx.net/2026/12/01/bank-of-englands-breeden-says-another-rate-hike-might-be-needed/"
+  },
+  {
+   "topic": "Bond yields",
+   "keys": [
+    "bond yields",
+    "yield",
+    "treasury",
+    "gilts",
+    "fixed income",
+    "bonds"
+   ],
+   "line": "The US 10-year Treasury yield edged down to 4.93% as markets priced a quarter-point Fed rise on 9 December.",
+   "source": "https://www.fool.com/coverage/stock-market-today/2026/12/01/stock-market-today-dec-1-stocks-roar-back-after-a-brutal-november-is-wall-street-setting-up-for-a-december-rally/"
+  }
+ ],
+ "sectors": [
+  {
+   "sector": "utilities",
+   "keys": [
+    "utilities",
+    "water",
+    "energy",
+    "infrastructure",
+    "regulation",
+    "ofwat"
+   ],
+   "line": "Thames Water's creditors offered a £6.4bn write-off; bills would rise about 2% more under the plan, now with Ofwat."
+  },
+  {
+   "sector": "property",
+   "keys": [
+    "property",
+    "housebuilding",
+    "estate agent",
+    "mortgage",
+    "real estate",
+    "surveying",
+    "construction"
+   ],
+   "line": "House price growth stalled at 0.0% in November as higher market rates pushed up fixed mortgage costs."
+  },
+  {
+   "sector": "banking",
+   "keys": [
+    "banking",
+    "bank",
+    "lending",
+    "finance",
+    "credit",
+    "branch",
+    "customer service"
+   ],
+   "line": "Paragon is buying a specialist lender for £77.9m, while Barclays expands private banking in Asia."
+  },
+  {
+   "sector": "mining",
+   "keys": [
+    "mining",
+    "commodities",
+    "metals",
+    "geology",
+    "oil"
+   ],
+   "line": "Glencore led the FTSE 100 higher as copper rose; Brent sits above $95 after tanker attacks."
+  }
+ ],
+ "routeAngles": {
+  "ib": "Thames Water shows restructuring as a negotiation: creditors accept a 40% loss to avoid special administration. Paragon's £77.9m deal is classic FIG bolt-on M&A.",
+  "markets": "Rate pricing is the story: about 85% odds of a UK rise on 17 December and a Fed rise priced for 9 December, with Brent above $95.",
+  "am": "BlackRock sits in the Thames creditor group, so asset managers are now part-owners deciding a utility's future. Distressed debt can become equity.",
+  "big4": "A restructuring like Thames needs independent valuation, financial modelling and regulatory reporting work. Paragon's deal needs due diligence on a £250m-plus loan book.",
+  "consulting": "Ofwat must judge whether Thames Water's plan improves performance. A consultant would ask: what operating changes deliver £21.1bn of spending by 2030 credibly?"
+ },
+ "sources": [
+  {
+   "title": "Thames Water creditors put forward £10bn 'final' rescue offer (Guardian via AOL)",
+   "url": "https://www.aol.co.uk/articles/thames-water-creditors-put-forward-071415000.html"
+  },
+  {
+   "title": "Thames Water creditors offer £10bn rescue and £6.4bn write-off (JournalArta)",
+   "url": "https://journalarta.com/en/2026/12/01/thames-water-creditors-offer-10bn-rescue-and-6-4bn-debt-write-off/"
+  },
+  {
+   "title": "Thames Water creditors make 'final' offer (JBizNews)",
+   "url": "https://jbiznews.com/thames-water-creditors-make-final-offer-6-4bn-debt-write-off-3-5bn-new-equity-and-a-government-golden-share/"
+  },
+  {
+   "title": "Paragon Banking swoops for Independent Growth Finance (Alliance News via AJ Bell)",
+   "url": "https://www.ajbell.co.uk/news/articles/paragon-banking-swoops-independent-growth-finance-profit-rises"
+  },
+  {
+   "title": "Late market roundup: FTSE 100 ends higher (Alliance News via AJ Bell)",
+   "url": "https://www.ajbell.co.uk/news/articles/late-market-roundup-ftse-100-ends-higher-us-stocks-grow-strength"
+  },
+  {
+   "title": "Early market roundup, 1 December (Alliance News via AJ Bell)",
+   "url": "https://www.ajbell.co.uk/news/articles/early-market-roundup-stocks-rise-after-tech-firms-lead-us-rally"
+  },
+  {
+   "title": "Breeden says another rate hike might be needed (Reuters via WABX)",
+   "url": "https://wabx.net/2026/12/01/bank-of-englands-breeden-says-another-rate-hike-might-be-needed/"
+  },
+  {
+   "title": "Breeden signals December hike not assured (Investing.com)",
+   "url": "https://za.investing.com/news/world-news/boes-breeden-signals-december-rate-hike-is-not-assured-as-policy-divide-widens-4604032"
+  },
+  {
+   "title": "Annual house price growth stalls in November (Nationwide)",
+   "url": "https://www.nationwide.co.uk/media/hpi/reports/annual-house-price-growth-stalls-in-november"
+  },
+  {
+   "title": "Stock market today, Dec 1 (Motley Fool)",
+   "url": "https://www.fool.com/coverage/stock-market-today/2026/12/01/stock-market-today-dec-1-stocks-roar-back-after-a-brutal-november-is-wall-street-setting-up-for-a-december-rally/"
+  },
+  {
+   "title": "FTSE 100 outlook subdued (Share Talk)",
+   "url": "https://www.share-talk.com/ftse-100-outlook-subdued-amid-nvidia-scrutiny-and-buffetts-death/"
+  },
+  {
+   "title": "Market Quick Take, 2 December 2026 (Saxo)",
+   "url": "https://www.home.saxo/en-gb/content/articles/macro/market-quick-take---chipmakers-extend-the-rally-as-tanker-attacks-lift-oil---2-december-2026-02122026"
+  },
+  {
+   "title": "FTSE 100 today: miners rally, UK PMI (Investing.com)",
+   "url": "https://www.investing.com/news/stock-market-news/ftse-100-today-stocks-rise-as-miners-gain-for-third-straight-session-5057660"
+  },
+  {
+   "title": "Barclays reviewing Hong Kong private bank (Caproasia)",
+   "url": "https://www.caproasia.com/2026/12/02/uk-72-billion-barclays-reviewing-to-setup-barclays-private-bank-in-hong-kong-morgan-stanley-singapore-wealth-management-chief-executive-wee-yee-yeong-joins-as-head-of-private-bank-singapore-head-o/"
+  }
+ ]
+}
