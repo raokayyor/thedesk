@@ -44,12 +44,12 @@ Data: `cvQuestion(cvText, route)`. New fields: `ask`, `context`, `chips`, `gaps`
 - **CV excerpt:** a white "paper" card.
   - Show `context.role` in bold, then each of `context.lines`.
   - The line with `hit: true` is ringed in red (slightly rotated, rounded), with a red "THEY'LL ASK" tag. The other lines are faded.
-- **The question:** "WHAT THEY'LL SAY", then `ask` in quotes, large serif. Underline "you". Then `followUp` in italics, prefixed "Then:".
-- **If `chips` has items:** "THE FACTS THEY'LL PUSH YOU ON, FROM YOUR CV". Each number chip already includes what it counts, e.g. "120 potential buyers".
-  - Show `chips` as yellow chips.
-  - Add a dark chip "your part, not the team's".
-  - If a `points[]` item has a label starting "Back it up", add a dark chip "backup: {text}".
-- **If `gaps` has items:** "RIGHT NOW, YOU'D HAVE NOTHING TO POINT TO", then a red-bordered box with one row per gap. Bold the first two words in red.
+- **The question:** "WHAT THEY'LL ASK, THEN THE FOLLOW-UPS", then `ask` in quotes, large serif, with "you" underlined.
+- **Two follow-ups:** the 2 items in `followUps`, each on its own line in quotes, prefixed "↳".
+- **"HOW TO ANSWER IT, FROM YOUR CV":**
+  - If `chips` has items: "Your facts:", then `chips` in bold yellow, separated by " · ". Each number chip already includes what it counts.
+  - If `gaps` has items: the red-bordered box, one row per gap. Bold the first two words in red. Keep it visible.
+  - Then the answer plan: render `plan` (4 steps) **blurred**, with a yellow overlay button "🔒 Your answer plan · Members". The plan is real and built from their line; members see it unblurred.
 - **Locked row:** "{locked.count} more lines they'll stop at · 🔒 Members". Blur the role names after it.
 
 ## 4. Also fix
