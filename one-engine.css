@@ -72,3 +72,5 @@
 .screening-story .screening-practitioner{margin-top:8px;padding:8px}
 
 .home-truths-subtitle{font:400 13px/1.45 Figtree,sans-serif;color:#cfc6b6;margin:0 0 18px}.home-truths-item>summary.home-truths-question{display:grid;grid-template-columns:minmax(0,1fr) 94px 12px;align-items:start;gap:8px}.home-truths-item>summary strong{text-align:right;white-space:normal;font-size:18px}.home-truths-item>summary::after{text-align:right;margin-top:3px}
+
+.stories-open #proof .screening-story .screening-ats{padding:12px 0 16px;border-bottom:0}.stories-open #proof .screening-story .screening-tests{margin:0;padding:16px 0 0;border-top:1px solid #3a3631}.screening-story .screening-ats>.framework-kicker,.screening-story .screening-tests>.framework-kicker{font-weight:800;font-size:12px;color:#f6d860;letter-spacing:.09em}.screening-story .screening-compact-pills{margin-bottom:0;position:relative}
