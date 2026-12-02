@@ -251,3 +251,23 @@ console.log('strong-CV, route and PDF tests pass');
   if (JSON.stringify(sc('pdf-james.txt', 'big4')) !== JSON.stringify(j)) throw new Error('not deterministic');
   console.log('ok - overall score', j.score, p.score, t.score, so.score);
 }
+
+// ---------- CV questions: same model as Why {route} ----------
+{
+  const { cvQuestion } = await import('../lib/cv-questions.mjs');
+  const { buildWhyRoute } = await import('../lib/why-firm-answer.mjs');
+  const { makeCv, render } = await import('./bank/generate.mjs');
+  let n = 0;
+  for (let i = 0; i < 200; i++) {
+    const cv = makeCv(500000 + i * 7919); const t = render(cv);
+    const q = cvQuestion(t, cv.route), w = buildWhyRoute(t, cv.route);
+    if (q.unavailable) throw new Error('cv question unavailable seed ' + cv.seed);
+    if (!w.unavailable && q.proofLine !== w.proofLine) throw new Error(`question line ≠ why proof line seed ${cv.seed}`);
+    if (/undefined|null/.test(q.question)) throw new Error('bad question ' + q.question);
+    if (!t.includes(q.line)) throw new Error('question line not on CV');
+    for (const p of q.points) if (p.from === 'cv' && !p.text.replace(/\.$/, '').split(' · ').every(x => t.includes(x))) throw new Error(`point not from CV: ${p.text}`);
+    if (JSON.stringify(cvQuestion(t, cv.route)) !== JSON.stringify(q)) throw new Error('not deterministic');
+    n++;
+  }
+  console.log('ok - cv questions consistent with why-route (' + n + ' CVs)');
+}

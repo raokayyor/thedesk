@@ -45,6 +45,22 @@ Then the answer, using `buildWhyRoute(cvText, route)` (unchanged API). It now al
 - Then the locked rows: "Why {Firm}? · built from your CV · Members" (as before).
 - "Not sure yet" route: `unavailable`. Show the 4-part structure only, plus the "pick a route" prompt.
 
-## 3. No other changes
+## 3. New tile: "The question they'll ask about your CV"
+
+Place it straight after "Why {sector}?". Same model: it drills into the SAME CV line the Why answer uses as proof.
+
+- `import { cvQuestion } from './lib/cv-questions.mjs'`
+- `cvQuestion(cvText, route)` returns `{ question, followUp, line, proofLine, employer, theme, points[], locked: { count, label } }`.
+- Kicker: `THE QUESTION THEY'LL ASK ABOUT YOUR CV`
+- `question`: large, in quote style. `followUp`: small, underneath ("And how does that help you in markets?").
+- "What to bring into your answer", one row per `points[]` item:
+  - `from: 'cv'`: show `label`, then `text` **bold, highlighted** (a yellow marker style), then `tip` muted.
+  - `from: 'gap'`: amber row, show `label` and `tip` only ("This line has no number…"). This is the upsell nudge.
+  - `from: 'approved'`: show as the closing line.
+- Skip the "Say I, not we" row's `text` on phone (the line is already in the question); show its tip only.
+- Locked row: "🔒 {locked.label} · Members", e.g. "5 more questions from your CV". The count is the real number of other lines; never inflate it.
+- `unavailable`: hide the tile.
+
+## 4. No other changes
 
 The new ① and ② lines are already in `lib/why-firm-answer.mjs`; nothing to copy. Run `node test/cv-fault-framework.test.mjs` and `node test/bank/run-bank.mjs --ci`. Both must pass before deploy.
