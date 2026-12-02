@@ -377,7 +377,11 @@ console.log('strong-CV, route and PDF tests pass');
   if (practitionerFor('Consulting / Advisory', 'x').key !== 'chris' || practitionerFor('Accounting / Audit', 'x').key !== 'chris') throw new Error('consulting/Big Four = Chris');
   if (practitionerFor('Asset Management / Investing', 'x').key !== 'peter' || practitionerFor('Not sure yet', 'x').key !== 'rao') throw new Error('AM = Peter, unsure = Rao');
   if (practitionerFor('Investment Banking / IBD', 'abc').key !== practitionerFor('Investment Banking / IBD', 'abc').key) throw new Error('must be stable per student');
-  const lp = loadingPeople('abc'); if (lp.length !== 3 || new Set(lp.map(p => p.key)).size !== 3) throw new Error('loading: 3 different people');
+  // loading page: 3 different people once 3+ have approved quotes; until then only approved people (now: Rao alone)
+  const { quotedPractitionerFor } = await import('../lib/practitioners.mjs');
+  for (let i = 0; i < 200; i++) for (const r of ['Investment Banking / IBD', 'Consulting / Advisory', 'Accounting / Audit', 'Asset Management / Investing', 'Markets / Trading'])
+    if (quotedPractitionerFor(r, 'id' + i).key !== 'rao') throw new Error('quoted cards must fall back to Rao until others approve wording');
+  const lpq = loadingPeople('z'); if (lpq.length !== 1 || lpq[0].key !== 'rao') throw new Error('loading quotes: Rao only for now');
   console.log('ok - practitioners by route');
 }
 
