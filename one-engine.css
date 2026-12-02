@@ -64,3 +64,4 @@
 .stories-open #proof .screening-story .screening-heading{margin:6px 0 14px}.stories-open #proof .screening-story .screening-ats{padding:12px 0 0;margin:0;border-top:1px solid #3a3631}.stories-open #proof .screening-story .screening-tests{padding:12px 0 0;margin:14px 0 0}.screening-story .screening-ats .framework-kicker{margin:0 0 10px}
 
 .stories-open #proof .lines-e2 .lines-prompts .lines-note{font:400 13px/1.4 Figtree,sans-serif;font-style:normal;color:#a52f29;margin:7px 0 10px}
+.stories-open #proof .screening-story .screening-compact-pills{display:flex;flex-wrap:wrap;align-items:center;gap:8px 6px;margin:12px 0 0;padding:0}.stories-open #proof .screening-story .screening-compact-pills>span{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:24px;margin:0!important;padding:3px 8px;font:500 11px/1.2 Figtree,sans-serif;white-space:nowrap;vertical-align:middle}
