@@ -3,7 +3,7 @@ import {homeTruthsMarkup} from './home-truths-story.js?v=20261202-before-intervi
 import {competencyStoryMarkup,screeningStoryMarkup} from './framework-story-cards.js?v=20261202-annotation-order';
 import {routeStoryMarkup,routeAnswerMarkup,cvQuestionMarkup} from './route-answer-story.js?v=20261202-restore-cv-comp';
 import {salaryStakesMarkup} from './salary-stakes.js?v=20261201-london';
-import {linesStoryMarkup} from './lines-story.js?v=20261202-trim';
+import {linesStoryMarkup} from './lines-story.js?v=20261202-note-position';
 import {loadDeadlineStory,deadlinesMarkup} from './deadlines-story.js?v=20261202-targets';
 import {interviewStoryMarkup,mountInterviewStory} from './interview-story.js?v=20261202-practitioner';
 import {PRACTITIONERS,FIRM_LOGOS} from './data/home-practitioners.mjs';
