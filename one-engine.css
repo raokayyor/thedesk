@@ -70,3 +70,5 @@
 
 .home-truths-item>summary{cursor:pointer;list-style:none}.home-truths-item>summary::-webkit-details-marker{display:none}.home-truths-item>summary::after{content:"+";font:600 15px Figtree,sans-serif;color:#a39a8a;flex:none}.home-truths-item[open]>summary::after{content:"−"}.home-truths-item>summary:focus-visible{outline:2px solid #f6d860;outline-offset:4px}
 .screening-story .screening-practitioner{margin-top:8px;padding:8px}
+
+.home-truths-subtitle{font:400 13px/1.45 Figtree,sans-serif;color:#cfc6b6;margin:0 0 18px}.home-truths-item>summary.home-truths-question{display:grid;grid-template-columns:minmax(0,1fr) 94px 12px;align-items:start;gap:8px}.home-truths-item>summary strong{text-align:right;white-space:normal;font-size:18px}.home-truths-item>summary::after{text-align:right;margin-top:3px}
