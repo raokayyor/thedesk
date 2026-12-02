@@ -22,7 +22,7 @@ Pull `claude/assessment-test` (latest). Match the mockup exactly: `design/answer
 3. **Your answer** (dark)
 4. **CV question** (dark). Add a button at the bottom: "Practise this question · 🔒 Members", which goes to the members' interview coach with `ask` and `followUps` loaded.
 5. **Competencies** (dark)
-6. **Before a person reads it** (dark): ATS and tests merged, see section 6.
+6. **The AI screening** (dark): ATS and tests merged, see section 6.
 7. **Your home truths** (dark), see section 10.
 8. **What's next** (LIGHT): deadlines first, then the live seminar, then the £89.
 
@@ -99,20 +99,22 @@ Same layout as the E2 lines story: the count, one opened up, the rest locked. Da
 - **Rao's note** (`note`), under the locked row: a dark card with Rao's photo (the same as on the ATS page), "Rao · 20 years in banking" in bold, then `note.text` in quotes. Show it on every competencies page.
 - **All six proven** (`open` is null): show `big` and the dots only, plus "Members: practise telling each one out loud →".
 
-## 6. "Before a person reads it": ATS and tests on ONE screen (mockup `design/screening-merged-mock.html`, screenshot `design/screening-merged.png`)
+## 6. "The AI screening": ATS and tests on ONE screen (mockup `design/screening-merged-mock.html`, screenshot `design/screening-merged.png`)
 
-Data: `screeningStory(atsStory(cv, { route }), testsStory(bank, answers))` from `lib/tests-story.mjs`.
-- `bank` = `questionsForRoute(route)`.
-- `answers` = the student's answers, or `{ skipped: true }`. Pass the same answers to `overallScore`.
+Data: `screeningStory(atsStory(cv, { route }), testsStory(bank, answers))` from `lib/tests-story.mjs`. Pass the same answers to `overallScore`.
 
-The function returns `{ kicker, title, ats, tests, locked }`.
+Order top to bottom, so the tests fit on the same phone screen without scrolling:
 
-- **Dark page.** Kicker `kicker`, then `title` ("Two machines decide if a person ever sees it.") in large serif.
-- **"1 · SCREENING SOFTWARE":** `ats.line` in serif, with the number in red. Then the word pills from `ats.words`: hit = green "✓ term", and every missing word blurred (none shown free).
-- **ATS upsell row** (no free fix on this screen): "See every missing word, and where on your CV it belongs · 🔒 Members".
-- **"2 · ONLINE TESTS":** two simple score tiles side by side, "NUMERICAL {tests.numerical.correct}/5" and "COMMERCIAL {tests.commercial.correct}/5", in large serif. Under them, `tests.sub` in red. If skipped: show `tests.line` ("You skipped the tests.") instead of the tiles, and the main button becomes "Take the tests →".
-- **Tests upsell row** (no worked example on this screen): "1,000+ practice questions, timed, with worked answers · 🔒 Members". Use the real number from the question bank if it's higher, but never claim more than members get.
+1. Kicker "BEFORE A PERSON READS YOUR APPLICATION", then title **"The AI screening."** (`title`) in large serif.
+2. **"1 · SCREENING SOFTWARE":** `ats.line` in serif, with the "N of 10" in red. For example: "5 of 10 words the screening software searches for are missing."
+3. **The upsell row straight under it:** "See every missing word, and where on your CV it belongs · 🔒 Members".
+4. **Word pills, compact:** one green "✓ term" pill per word in `ats.found`, then ONE red pill "{ats.missingCount} missing 🔒". Don't list or grey out the missing words.
+5. **"2 · ONLINE TESTS":**
+   - Taken: two tiles, "NUMERICAL x/5" and "COMMERCIAL y/5", then `tests.sub` in red.
+   - Skipped: one tile with a red **"0/10"** and "You skipped the tests.", and the main button becomes "Take the tests →".
+6. **Upsell row:** "1,000+ practice questions, timed, with worked answers · 🔒 Members". Never claim more than members get.
 
+No free fixes and no worked examples on this screen. In the top progress tabs, call this step "AI screening".
 
 ## 8. Bug: postcode line deletes the student's email (live)
 
