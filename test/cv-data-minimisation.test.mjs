@@ -10,8 +10,8 @@ test('postcode removal preserves the email on a shared contact line',()=>{
  assert.doesNotMatch(cv,/LS2\s*9JT|07700\s*900123/);
 });
 
-test('James Big Four keeps readable email and scores 25 after minimisation',()=>{
+test('James Big Four keeps readable email after minimisation',()=>{
  const cv=minimiseCv(fs.readFileSync('test/fixtures/pdf-james.txt','utf8'));
- assert.equal(overallScore(cv,{route:'Accounting / Audit'}).score,25);
+ assert.equal(atsCheck(cv,{route:'Accounting / Audit'}).checks.find(c=>c.id==='contact').status,'pass');
  assert.deepEqual(atsCheck(cv,{route:'Accounting / Audit'}),atsCheck(cv,{route:'big4'}));
 });

@@ -2,6 +2,14 @@ import test from 'node:test';import assert from 'node:assert/strict';import fs f
 import {runFramework,competencyCheck,atsCheck,overallScore} from '../lib/cv-fault-framework.mjs';
 import {freeJourneyEntry} from '../lib/free-journey.mjs';import {journeyMarkup} from '../result-journey.js';
 import {approvedAccountingQuestions} from '../lib/accounting-interviews.mjs';
+test('server graded tests feed only the framework score',()=>{
+ const cv=fs.readFileSync('test/fixtures/pdf-james.txt','utf8');
+ const input={cvText:cv,profile:{targetSector:'Accounting / Audit'},quiz:{numericalCorrect:2,commercialCorrect:3}};
+ const e=freeJourneyEntry({input});
+ assert.equal(e.score,overallScore(cv,{route:input.profile.targetSector,tests:{numerical:2,commercial:3}}).score);
+ assert.equal(e.scoreParts.tests,10);assert.equal(e.scorePartsMax.tests,20);assert.equal(e.scoreTests.skipped,false);
+ const skipped=freeJourneyEntry({input:{...input,quiz:{skipped:true}}});assert.equal(skipped.scoreParts.tests,0);assert.equal(skipped.scoreTests.skipped,true);
+});
 const fixtures=[['pdf-james','Investment Banking / IBD',6,2,'LOW',0],['cv-priya-markets','Sales & Trading / Markets',3,5,'MEDIUM',4],['cv-tom-consulting','Consulting / Advisory',1,1,'MEDIUM',6],['pdf-sophie','Accounting / Audit',0,1,'HIGH',6]];
 for(const [id,route,h,s,ats,comp]of fixtures)test(id+' free wire is the exact framework and ignores poisoned AI judgements',()=>{
  const cv=fs.readFileSync('test/fixtures/'+id+'.txt','utf8'),input={cvText:cv,profile:{targetSector:route,targetFirms:['Barclays','J.P. Morgan']},quiz:{skipped:true}};
@@ -9,7 +17,7 @@ for(const [id,route,h,s,ats,comp]of fixtures)test(id+' free wire is the exact fr
  assert.equal(e.hurtingCount,h);assert.equal(e.sharpenCount,s);assert.equal(e.ats.displayLevel,ats);assert.equal(e.competencies.shown,comp);assert.equal(e.score,overallScore(cv,{route}).score);
  const f=runFramework(cv,{route,firms:input.profile.targetFirms});assert.deepEqual(e.lineGroups,f.lineGroups);assert.equal(e.lineCount,f.markedCount);assert.equal(e.mode,f.mode);assert.deepEqual(e.ats.checks,atsCheck(cv,{route}).checks);assert.deepEqual(e.competencies.rows.map(r=>r.status),competencyCheck(cv).rows.map(r=>r.status));
  assert(!('_all'in e));assert(!('flaggedLines'in e));assert(!('allFlaggedLines'in e));assert(!JSON.stringify(e).includes('applicationCriteria'));
- const html=journeyMarkup(e,'test');assert.match(html,/Your answer/);assert.match(html,/FROM YOUR CV/);assert.match(html,/data-locked-firm/);assert(!html.includes('Barclays in the news'));
+ const html=journeyMarkup(e,'test');assert.match(html,/Your answer/);assert.match(html,/BUILT FROM YOUR CV/);assert.match(html,/data-locked-firm/);assert(!html.includes('Barclays in the news'));
  if(id==='pdf-james'){assert.equal(e.application.grade.score,6);assert.match(e.application.parts.proof,/At Patel & Co Accountants, I worked on bookkeeping/);}if(id==='cv-priya-markets')assert.match(e.application.parts.proof,/Warwick Trading Society/);if(id==='cv-tom-consulting')assert.equal(e.application.grade.score,8);
 });
 test('unsure has structure only and no invented route answer',()=>{const e=freeJourneyEntry({input:{cvText:fs.readFileSync('test/fixtures/pdf-james.txt','utf8'),profile:{targetSector:'General Finance'},quiz:{skipped:true}}});assert(e.application.unavailable);assert.match(journeyMarkup(e,'test'),/Pick a route/);});
