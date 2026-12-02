@@ -364,7 +364,7 @@ console.log('strong-CV, route and PDF tests pass');
   const { homeTruths } = await import('../lib/cv-fault-framework.mjs');
   const { makeCv, render } = await import('./bank/generate.mjs');
   for (let i = 0; i < 100; i++) { const cv = makeCv(300000 + i * 7919); const t = render(cv); const h = homeTruths(t, { route: cv.route });
-    if (h.items.length !== 6 || h.items.some(x => !x.q || !x.a || !x.truth || !x.you || !x.help || /undefined|null/.test(x.you))) throw new Error('home truths item empty');
+    if (h.items.length !== 15 || h.items.some(x => !x.q || !x.a || !x.truth || !x.you || !x.help || /undefined|null/.test(x.you))) throw new Error('home truths item empty');
     if (JSON.stringify(homeTruths(t, { route: cv.route })) !== JSON.stringify(h)) throw new Error('home truths not deterministic'); }
   console.log('ok - home truths (100 CVs)');
 }
