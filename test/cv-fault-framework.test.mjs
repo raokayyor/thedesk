@@ -358,3 +358,13 @@ console.log('strong-CV, route and PDF tests pass');
   if (academicsCheck('EDUCATION\nUniversity of Derby, BSc Accounting\nACHIEVEMENTS\nDistinction in AAT Level 3', { route: 'big4' }).grade !== 'none') throw new Error('AAT distinction is not a degree grade');
   console.log('ok - academics', ox, lds, lm, '| IB gap', gapIB, 'Big Four gap', gapB4);
 }
+
+// ---------- home truths: six items, every line filled, deterministic ----------
+{
+  const { homeTruths } = await import('../lib/cv-fault-framework.mjs');
+  const { makeCv, render } = await import('./bank/generate.mjs');
+  for (let i = 0; i < 100; i++) { const cv = makeCv(300000 + i * 7919); const t = render(cv); const h = homeTruths(t, { route: cv.route });
+    if (h.items.length !== 6 || h.items.some(x => !x.q || !x.a || !x.truth || !x.you || !x.help || /undefined|null/.test(x.you))) throw new Error('home truths item empty');
+    if (JSON.stringify(homeTruths(t, { route: cv.route })) !== JSON.stringify(h)) throw new Error('home truths not deterministic'); }
+  console.log('ok - home truths (100 CVs)');
+}

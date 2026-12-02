@@ -142,6 +142,27 @@ Remove everything on this screen except the demo video. That means removing the 
 - **Only keep a ticked line if the members' interview coach really does it** (CV-based questions, camera, timer, scoring). Remove any line it doesn't do, and tell me.
 - Nothing on this screen is specific to their CV. The CV question screen before it does the personal part.
 
+
+## 10. NEW screen: "Your home truths" (the last dark screen, just before What's next)
+
+Mockup `design/home-truths-mock.html` (screenshot `design/home-truths.png`). Data: `homeTruths(cvText, { route, tests })` from `lib/cv-fault-framework.mjs`, with the same `tests` you pass to `overallScore`. It returns `{ kicker, title, items[6], close }`.
+
+- **Dark page.** Kicker `kicker`, then "{firstName}, your home truths." in large serif.
+- **Six items,** separated by thin rules. For each:
+  - `q` in serif, with `a` (the straight answer) on the right in red serif.
+  - `truth` in muted text.
+  - "**You:** {you}" in yellow.
+  - "→ {help}" in green, semi-bold.
+- **Closing light card:** `close` ("We're here to help.") centred in serif, then a dark button "See what's next →" that goes to the light What's next page.
+- **Every `help` line must describe something members really get:**
+  - the deadlines tracker
+  - line rewrites
+  - live seminars with practitioners
+  - timed practice tests and the missing ATS words
+
+  If any isn't true today, tell me rather than shipping it.
+- The progress bar becomes 9 steps.
+
 ## Check after deploy
 
 Run James, Priya, Tom and Sophie through the live site. Every screen must match the mockups, and the scores must equal `overallScore(...)` with the same test answers.
