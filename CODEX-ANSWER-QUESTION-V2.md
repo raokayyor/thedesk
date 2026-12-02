@@ -83,21 +83,21 @@ Data: `cvQuestion(cvText, route)`. New fields: `ask`, `context`, `chips`, `gaps`
 ## 4. Also fix
 - Score screen: "We marked 1 lines" → "We marked 1 line" (singular and plural).
 
-## 5. Competencies page v5 (Codex's proposal plus Rao's notes) (mockup `design/competencies-v5-mock.html`, screenshot `design/competencies-v5.png`)
+## 5. Competencies page v6: shorter, 2 opened and 4 locked (mockup `design/competencies-v6-mock.html`, screenshot `design/competencies-v6.png`)
 
-Evidence found is not an answer ready, so don't reassure. Data: `competencyStory(cvText)` → `{ open, tally, probe, shared, rows[].next, rows[].sameAs, offer, note }`. Replace the v4 page.
+Data: `competencyStory(cvText)`. The rows are already sorted worst first (missing, then weak, then evidenced). Less writing. Order (dark page):
 
-Order, top to bottom (dark page):
 1. Kicker "COMPETENCIES".
-2. **The opened question first** (`open`): a light card with a red kicker "{open.label} · THEY WILL ASK", `open.question` in large serif in quotes, then `open.problem` in bold red ("Your CV gives you no example to answer this yet." when it's missing). Then a green "YOUR FREE PROMPT" and `open.fix`, with `open.highlight` highlighted.
-3. **The tally, gaps first:** "{tally.missing} missing" (red), "{tally.weak} weak" (amber), "{tally.evidenced} evidenced" (green, smaller). Big serif numbers.
-4. `probe` in cream text.
-5. If `shared`: an amber warning box, "⚠ {shared}".
-6. **Six rows:** a dot, the label, and a status on the right (MISSING / WEAK / EVIDENCED). Under it:
-   - the evidence in italics, or "Same line as {sameAs}" when `sameAs` is set
-   - then "→ **{next.step}.** {next.text}", with the step coloured to match the light
-7. **Locked offer:** `offer` ("Find your missing examples. Strengthen the ones you have. Build six answers you can defend.") + "🔒 Members".
-8. Rao's note, small, at the bottom (his words, attributed to Rao).
+2. **The opened question first** (`open`): a light card with a red kicker "{label} · THEY WILL ASK", the question in large serif, `open.problem` in bold red, then a green "YOUR FREE PROMPT" and `open.fix` (highlight `open.highlight`).
+3. **Tally, gaps first:** big serif numbers, "{missing} missing" (red), "{weak} weak" (amber), "{evidenced} evidenced" (green, smaller).
+4. If `shared`: an amber warning box, "⚠ {shared}".
+5. **Six one-line rows:** a dot, the label, and the status on the right (MISSING / WEAK / EVIDENCED).
+   - **The first 2 rows are opened:** the evidence in italics (or "Same line as {sameAs}"), then "→ {next.step}" only, coloured to match the light. Don't show `next.text`.
+   - **Rows 3 to 6 are locked:** keep the label and status visible, with the detail line blurred.
+6. **Locked offer:** "Unlock all six, and build answers you can defend · 🔒 Members".
+7. Rao's note, small, at the bottom.
+
+Remove the probe line ("You have material to work with…") and the long next-step text.
 
 ## 6. "The AI screening": ATS and tests on ONE screen (mockup `design/screening-merged-mock.html`, screenshot `design/screening-merged.png`)
 
