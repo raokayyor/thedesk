@@ -182,29 +182,10 @@ What's next was showing other firms' deadlines.
 **G. Competencies are marked harder (framework change, no UI change).** Green now needs proof: the line shows what they did AND a number or a result, either in that line or in another bullet under the same role. A title alone ("President", "Captain") or an action with no number or result is yellow. The competencies screen, score and home truths already read `competencyCheck` and `competencyStory`, so just deploy the latest framework.
 
 
-## 13. "Everything we found" (the £89 page): charcoal and coral, stakes = their application (mockup `design/offer-coral-mock.html`, screenshot `design/offer-coral.png`)
+## 13. £89 page and deadlines: leave the design as it is (Rao is deciding). Two fixes only
 
-Keep the current layout. Change the colours and replace the salary box.
-
-- **Colours:**
-  - Page background `#f6f3ee`, text `#1c1c1c`, muted text `#66625c`, rules `#dcd6cc`.
-  - Accent coral `#e8603c` for the stakes numbers, the £89, the → arrows, "I'm now at J.P. Morgan" and the button.
-  - Button: coral with white text.
-  - Testimonial box `#eee8df`.
-- **Remove the salary "What's at stake ~£35k vs £89" box from this page.**
-- **Replace it with a charcoal box (`#1c1c1c`):** coral kicker "WHAT'S AT STAKE", then "Your application." in serif. Then four rows, each with the label on the left and their number in coral serif on the right:
-  - "Weak lines on your CV" → `hurtingCount + sharpenCount`
-  - "Competency examples ready" → "{competencyStory.counts.green} of 6"
-  - "Screening words missing" → `atsStory.big.n`
-  - "Interview answers practised" → "None"
-
-  Finish with "All fixed, for the whole recruiting year" and a large coral **£89**.
-- The four benefit rows, the button, the fine print, the testimonial, the 1:1 link, "Try the tools free" and "What else is included" stay as they are, restyled in these colours.
-- Salary can stay as one small line on the score screen only.
-
-**Also fix:**
-- **Header:** show only the university, `academicsCheck(cv).university`, not the whole education line.
-- **Deadlines:** a Big Four student sees "No deadlines for your targets right now", and the tracker says "Checked 13 Oct". Refresh the data. For a route with no target firms, show that route's soonest open deadlines.
+- **Header:** show only the university, `academicsCheck(cv).university`, not the whole education line. For example, Kwame's header currently shows "University of Bedfordshire - BSc Business Management - 2025 to 2028 - Expected 2:1".
+- **Deadlines:** a Big Four student sees "No deadlines for your targets right now", and the tracker says "Checked 13 Oct". Refresh the tracker data. When no target firms match, show that route's soonest open deadlines.
 
 ## Check after deploy
 
