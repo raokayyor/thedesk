@@ -114,6 +114,21 @@ In `lib/cv-data-minimisation.mjs`, a line containing a postcode is dropped entir
 - **Fix:** remove only the postcode token, e.g. `line.replace(/\b[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}\b/gi, '')`, instead of filtering the line out. Keep the phone, address and date-of-birth removal as they are.
 - **Add a test:** `minimiseCv("Leeds, LS2 9JT | 07700 900123 | james.patel@student.leeds.ac.uk")` must still contain the email, and must not contain the postcode or the phone number.
 
+
+## 9. "Interviews from your CV" (the video screen): simplify to an advert (mockup `design/interview-ad-mock.html`, screenshot `design/interview-ad.png`)
+
+Remove everything on this screen except the demo video. That means removing the CV quote, the question, the live transcript text, "The generic answer 3/10", the locked "A strong answer does 3 things" box, "3 → 8+/10", the quote and the members line.
+
+- **Dark page.** Kicker "INTERVIEW PRACTICE", then "They'll grill you on your CV. Practise before they do." in large serif.
+- **The existing demo video,** unchanged.
+- **Three ticked lines:**
+  - "Questions built from your own CV"
+  - "Answer out loud, on camera, against the clock"
+  - "Get scored, and told exactly what to fix"
+- **One yellow button:** "Practise your interview · 🔒 Members". It goes to the members' interview coach.
+- **Only keep a ticked line if the members' interview coach really does it** (CV-based questions, camera, timer, scoring). Remove any line it doesn't do, and tell me.
+- Nothing on this screen is specific to their CV. The CV question screen before it does the personal part.
+
 ## Check after deploy
 
 Run James, Priya, Tom and Sophie through the live site. Every screen must match the mockups, and the scores must equal `overallScore(...)` with the same test answers.
