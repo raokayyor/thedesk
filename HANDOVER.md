@@ -1741,3 +1741,4 @@ Runtime work isolated in work/knowledge-imports, based on d554033; original dirt
 Production imports already completed ONCE: accounting77 new+1 merge; eight WSO files52 new. All154 knowledge points remain pending; none approved.39 full accounting QAs default approved:false, API strict true-only; raw data URLs gated. Do not rerun imports. JSON QA approval is separate from knowledge point approval.
 Research-only knowledge-export branch pushed cb88eb662b08db569f5d6864c6c76a2841e34660 (625 sources,520 YouTube captures indexed; notes only, no raw transcripts).
 Deployment: this batch about to push/deploy; verify READY exact Git SHA, served assets and production fixtures before calling live. Test receipts in ignored outputs/. No secrets or CV receipts committed.
+Deployment build gate initially caught tests/ excluded by .vercelignore; moved the integration gate to included test/ and reran successfully before redeploy.
