@@ -5,6 +5,15 @@ Pull `claude/assessment-test` (latest). Match the mockup exactly: `design/answer
 - `node test/bank/run-bank.mjs --ci`
 - `node test/stress/run-stress.mjs --ci`
 
+
+## 0. ONE visual rule for the whole free result (do this first)
+
+- **Every result screen is a dark page** (`#141311`, cream text): score, lines, your answer, CV question, competencies, ATS, tests.
+  - The one thing we open up on each screen sits on a **light card** (`#f6f2ea`): their answer, the CV excerpt, the free fix, the worked answer.
+  - Buttons: Back is dark (`#2a2723`); Next is cream with dark text. Locked rows: yellow "🔒 Members" tag.
+- **What's next and the £89 screen are the only fully light pages.** They're the relief at the end of the journey.
+- The mockups for Your answer and CV question are now dark too: `design/answer-question-v2.png`. Remove all the old light-page styles from those screens.
+
 ## 1. Score: tests now count for 20 marks
 
 - Call `overallScore(cvText, { route, tests: { numerical, commercial } })`. `numerical` and `commercial` are the number of correct answers out of 5 each. If the student skipped the tests, pass `tests: { skipped: true }`.
