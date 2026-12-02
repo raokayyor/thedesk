@@ -1784,3 +1784,7 @@ LIVE verified: deployment dpl_GQcZhJt93oHZYA8TcMKea2Z21HG9 READY exact SHA aff54
 # 2 Dec — Framework-only release from 8427a81
 Imported exact lib/cv-fault-framework.mjs, lib/cv-questions.mjs and lib/why-firm-answer.mjs from 8427a818d5d9e3a7acfd543c88b8962aed44bb2e plus 14 new stress fixtures s11–s24. Preserved all current UI, postcode/email regression, integration checks, and Windows fileURLToPath stress-runner portability fix. Upstream branch has newer unrelated commits; used requested exact8427a81. Three requested commands passed exit0: framework, bank --ci (no hard failures), stress --ci (consistent). Full check-free-framework gate also passes including heldout and10integration/regression tests. Production pending verification.
 
+
+# 2 Dec — Academics and university update (960e7c2)
+User attached revised score section. Imported exact framework + upstream tests from960e7c2 (latest fetched source includes academics); no judgement logic edited. Six part maxima20/20/15/15/15/15. Wire passes academics data; reveal shows six bars using partsMax, academics.line amber for22/third/none or tierC. CV-only scoring regression proves profile university/grade cannot change academics or score. Retained current annotated stories/UI apart from requested extra score bar. Three required checks plus heldout and11integration/regression tests pass. Overall remains framework calibrated/capped number, not sum of rounded displayed components; no scoring rewrite. Prior8427release is READYdad6a99; this academics batch pending deploy.
+

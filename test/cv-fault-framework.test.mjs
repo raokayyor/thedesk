@@ -307,7 +307,7 @@ console.log('strong-CV, route and PDF tests pass');
   const sc = x => overallScore(t, { route: 'Big Four', tests: x });
   const skip = sc(null), low = sc({ numerical: 1, commercial: 1 }), full = sc({ numerical: 5, commercial: 5 });
   if (skip.parts.tests !== 0 || !skip.tests.skipped) throw new Error('skipped tests must score 0');
-  if (full.parts.tests !== 20 || low.parts.tests !== 4) throw new Error('tests marks wrong');
+  if (full.parts.tests !== 15 || low.parts.tests !== 3) throw new Error('tests marks wrong');
   if (!(skip.score < low.score && low.score < full.score)) throw new Error('better tests must score higher');
   if (sc({ numerical: 9, commercial: 1 }).parts.tests !== 0) throw new Error('invalid test counts must not score');
   console.log('ok - tests worth 20 marks', skip.score, low.score, full.score);
@@ -341,4 +341,20 @@ console.log('strong-CV, route and PDF tests pass');
   const t7 = testsStory(bank, { numerical: [0, 1, 2, 0, 0], commercial: [1, 1, 1, 0, 0] });
   if (t7.correct !== 7 || t7.big.n !== 14 || t7.open.topic !== 'N3' || t7.open.yours !== 0) throw new Error('tests story marking wrong');
   console.log('ok - ats + tests stories');
+}
+
+// ---------- academics: university + degree grade, by route ----------
+{
+  const { overallScore, academicsCheck } = await import('../lib/cv-fault-framework.mjs');
+  const fsx = await import('node:fs');
+  const base = fsx.readFileSync(new URL('./stress/s05-very-strong.txt', import.meta.url), 'utf8');
+  const as = (uni, grade) => base.replace('University of Cambridge, BA Economics, 2022 - 2025, First (top 10% of year)', `${uni}, BA Economics, 2022 - 2025, ${grade}`);
+  const sc = (u, g, r) => overallScore(as(u, g), { route: r, tests: { numerical: 4, commercial: 4 } }).score;
+  const ox = sc('University of Oxford', 'Predicted First', 'ib'), lds = sc('University of Leeds', 'Predicted 2:1', 'ib'), lm = sc('London Metropolitan University', 'Predicted 2:2', 'ib');
+  if (!(ox > lds && lds > lm)) throw new Error(`academics order wrong ${ox} ${lds} ${lm}`);
+  const gapIB = ox - lm, gapB4 = sc('University of Oxford', 'Predicted First', 'big4') - sc('London Metropolitan University', 'Predicted 2:2', 'big4');
+  if (!(gapB4 < gapIB)) throw new Error('academics should matter less for the Big Four');
+  if (academicsCheck('EDUCATION\nNottingham Trent University, BA Finance, 2023 - 2026, 2:1', { route: 'ib' }).tier !== 'C') throw new Error('Nottingham Trent is not Russell Group');
+  if (academicsCheck('EDUCATION\nUniversity of Derby, BSc Accounting\nACHIEVEMENTS\nDistinction in AAT Level 3', { route: 'big4' }).grade !== 'none') throw new Error('AAT distinction is not a degree grade');
+  console.log('ok - academics', ox, lds, lm, '| IB gap', gapIB, 'Big Four gap', gapB4);
 }
