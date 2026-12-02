@@ -279,8 +279,8 @@
       "/((?!api/).*\\.html)"
     ]
   },
-  "buildCommand": "node scripts/check-free-framework.mjs",
-  "outputDirectory": ".",
+  "buildCommand": "node scripts/build-free-site.mjs",
+  "outputDirectory": ".site",
   "headers": [
     {
       "source": "/",
