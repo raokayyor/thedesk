@@ -24,7 +24,7 @@ Data: `buildCompetencyAnswer(cvText, route)` from `lib/competency-answer.mjs`. I
 
 ## Two small fixes on the same page
 1. Typo: "Competences on your CV" → **"Competencies on your CV"**.
-2. Add a yellow button under the offer text: **"Build my six answers · £89"**, which goes to checkout.
+2. Under the offer text, add a locked member row, styled the same as the other screens' member rows (e.g. "See every missing word… · MEMBER"): **"🔒 Build all six answers with you · MEMBER"**. No big yellow £89 button. The £89 ask belongs on the final screen only.
 
 ## Check after deploy
 Rerun these through the live site:
