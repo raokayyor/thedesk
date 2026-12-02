@@ -82,22 +82,21 @@ Data: `cvQuestion(cvText, route)`. New fields: `ask`, `context`, `chips`, `gaps`
 ## 4. Also fix
 - Score screen: "We marked 1 lines" → "We marked 1 line" (singular and plural).
 
-## 5. Competencies page (mockup `design/competencies-v3-mock.html`, screenshot `design/competencies-v3.png`)
+## 5. Competencies page v4: "examples ready" (mockup `design/competencies-v4-mock.html`, screenshot `design/competencies-v4.png`)
 
-Same layout as the E2 lines story: the count, one opened up, the rest locked. Data: `competencyStory(cvText)` → `{ big, rows, open, locked, counts }`. Remove the current "Make it work harder" rows and the blurred evidence.
+The point of this page: **every application form, interview and assessment centre tests these six, and you need one strong example for each.** Data: `competencyStory(cvText)` → `{ rows, counts, open, locked, note }`. Replace the current page (the ✓/✗ list and the "Your competencies need to work harder…" line).
 
-- **Dark page.** Kicker "THE SIX THINGS EVERY INTERVIEWER TESTS".
-- **Big number:** `big.n` in very large serif with a muted "of 6" after it. Then `big.text` in large serif.
-- **All six as dots:** a 2-column grid of `rows`, each with a dot coloured by `light` (red, amber or green) and the `label`. Red labels in bold white; others muted. No detail text here.
-- **The opened one** (if `open`): a light card containing:
-  - red kicker "{open.label} · THEY WILL ASK"
-  - `open.question` in serif, in quotes
-  - `open.problem` in small dark red
-  - a dashed divider, then a green kicker "YOUR FIX, FREE" and `open.fix`
-  - highlight every string in `open.highlight` (names from their CV) with a yellow marker
-- **Locked row** (if `locked`): "{locked}" with the number or name in yellow, plus "🔒 Members".
-- **Rao's note** (`note`), under the locked row: a dark card with Rao's photo (the same as on the ATS page), "Rao · 20 years in banking" in bold, then `note.text` in quotes. Show it on every competencies page.
-- **All six proven** (`open` is null): show `big` and the dots only, plus "Members: practise telling each one out loud →".
+- **Dark page.** Red kicker "THE SIX THINGS EVERY FIRM TESTS YOU ON".
+- **Big number:** `counts.green` in very large serif, a muted "of 6", then **"examples ready."** in serif.
+- **Fear line** (fixed text): "Application forms ask for them. Interviewers ask for them. At an assessment centre, assessors score you on them while they watch. You need one strong example for each, ready to tell."
+- **Three small yellow tags:** "Application form", "Interview", "Assessment centre".
+- **Six rows,** red first, then yellow, then green. Each row has:
+  - a coloured dot, `label` in bold, and on the right a status: NONE (red), WEAK (yellow) or READY (green)
+  - underneath: "Your example: *{evidence}*" in italics, or, if there's no evidence, "No example on your CV" in red
+- **The opened one** (`open`): a light card with a red kicker "{label} · THEY WILL ASK", the question in serif, `open.problem` in dark red, then "YOUR FIX, FREE" and `open.fix`. Highlight `open.highlight`.
+- **Locked row:** "Turn all {6 − counts.green, or 6 if that's 0} into examples you can tell in 60 seconds · 🔒 Members".
+- **Practitioner card:** Rao's note (his words, always attributed to Rao).
+- **All six green:** keep the page, with "6 of 6 examples ready." Then the locked row "Practise telling all 6 in 60 seconds · 🔒 Members".
 
 ## 6. "The AI screening": ATS and tests on ONE screen (mockup `design/screening-merged-mock.html`, screenshot `design/screening-merged.png`)
 

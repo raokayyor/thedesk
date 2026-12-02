@@ -320,7 +320,7 @@ console.log('strong-CV, route and PDF tests pass');
   for (let i = 0; i < 150; i++) { const t = render(makeCv(900000 + i * 7919)); const s = competencyStory(t), c = competencyCheck(t);
     if (s.rows.length !== 6 || s.rows.some(r => !r.line || /undefined|null/.test(r.line))) throw new Error('story row empty');
     if (s.counts.green !== c.shown) throw new Error('story disagrees with competencyCheck');
-    for (const r of s.rows) if (r.evidence && !t.includes(r.evidence.replace(/…$/, '').replace(/^Interests: /, '').split(' · ')[0])) throw new Error('evidence not from CV: ' + r.evidence);
+    for (const r of s.rows) { const src = r.source || r.evidence; if (src && !t.includes(src.replace(/…$/, '').replace(/^Interests: /, '').split(' · ')[0])) throw new Error('evidence not from CV: ' + src); }
     if (JSON.stringify(competencyStory(t)) !== JSON.stringify(s)) throw new Error('not deterministic'); }
   console.log('ok - competency story (150 CVs)');
 }
