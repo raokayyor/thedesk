@@ -83,21 +83,21 @@ Data: `cvQuestion(cvText, route)`. New fields: `ask`, `context`, `chips`, `gaps`
 ## 4. Also fix
 - Score screen: "We marked 1 lines" → "We marked 1 line" (singular and plural).
 
-## 5. Competencies page v4: "examples ready" (mockup `design/competencies-v4-mock.html`, screenshot `design/competencies-v4.png`)
+## 5. Competencies page v5 (Codex's proposal plus Rao's notes) (mockup `design/competencies-v5-mock.html`, screenshot `design/competencies-v5.png`)
 
-The point of this page: **every application form, interview and assessment centre tests these six, and you need one strong example for each.** Data: `competencyStory(cvText)` → `{ rows, counts, open, locked, note }`. Replace the current page (the ✓/✗ list and the "Your competencies need to work harder…" line).
+Evidence found is not an answer ready, so don't reassure. Data: `competencyStory(cvText)` → `{ open, tally, probe, shared, rows[].next, rows[].sameAs, offer, note }`. Replace the v4 page.
 
-- **Dark page.** Red kicker "THE SIX THINGS EVERY FIRM TESTS YOU ON".
-- **Big number:** `counts.green` in very large serif, a muted "of 6", then **"examples ready."** in serif.
-- **Fear line** (fixed text): "Application forms ask for them. Interviewers ask for them. At an assessment centre, assessors score you on them while they watch. You need one strong example for each, ready to tell."
-- **Three small yellow tags:** "Application form", "Interview", "Assessment centre".
-- **Six rows,** red first, then yellow, then green. Each row has:
-  - a coloured dot, `label` in bold, and on the right a status: NONE (red), WEAK (yellow) or READY (green)
-  - underneath: "Your example: *{evidence}*" in italics, or, if there's no evidence, "No example on your CV" in red
-- **The opened one** (`open`): a light card with a red kicker "{label} · THEY WILL ASK", the question in serif, `open.problem` in dark red, then "YOUR FIX, FREE" and `open.fix`. Highlight `open.highlight`.
-- **Locked row:** "Turn all {6 − counts.green, or 6 if that's 0} into examples you can tell in 60 seconds · 🔒 Members".
-- **Practitioner card:** Rao's note (his words, always attributed to Rao).
-- **All six green:** keep the page, with "6 of 6 examples ready." Then the locked row "Practise telling all 6 in 60 seconds · 🔒 Members".
+Order, top to bottom (dark page):
+1. Kicker "COMPETENCIES".
+2. **The opened question first** (`open`): a light card with a red kicker "{open.label} · THEY WILL ASK", `open.question` in large serif in quotes, then `open.problem` in bold red ("Your CV gives you no example to answer this yet." when it's missing). Then a green "YOUR FREE PROMPT" and `open.fix`, with `open.highlight` highlighted.
+3. **The tally, gaps first:** "{tally.missing} missing" (red), "{tally.weak} weak" (amber), "{tally.evidenced} evidenced" (green, smaller). Big serif numbers.
+4. `probe` in cream text.
+5. If `shared`: an amber warning box, "⚠ {shared}".
+6. **Six rows:** a dot, the label, and a status on the right (MISSING / WEAK / EVIDENCED). Under it:
+   - the evidence in italics, or "Same line as {sameAs}" when `sameAs` is set
+   - then "→ **{next.step}.** {next.text}", with the step coloured to match the light
+7. **Locked offer:** `offer` ("Find your missing examples. Strengthen the ones you have. Build six answers you can defend.") + "🔒 Members".
+8. Rao's note, small, at the bottom (his words, attributed to Rao).
 
 ## 6. "The AI screening": ATS and tests on ONE screen (mockup `design/screening-merged-mock.html`, screenshot `design/screening-merged.png`)
 
