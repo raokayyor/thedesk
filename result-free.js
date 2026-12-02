@@ -1,4 +1,4 @@
-import {renderFreeJourney} from './result-journey.js?v=20261202-competency-v7-trim';
+import {renderFreeJourney} from './result-journey.js?v=20261202-competency-gaps-v8';
 import {renderAssessmentEntry} from './result-entry.js?v=20261130-cache-cv-first';
 import {reallyAskingCard} from './why-firm-sheet.js';
 import {reallyAskingFor} from './data/question-coaching.mjs';
