@@ -1,0 +1,14 @@
+Zara Ahmed
+zara.ahmed@durham.ac.uk
+Education
+Durham University, MMath Mathematics, 2022 - 2026, Predicted First
+Experience
+Quantitative Research Intern, Man Group, London, Jun 2025 - Sep 2025
+1. Backtested a momentum signal across 15 years of FX data in Python
+2. Cut the run time of the team's backtesting script from 40 minutes to 6
+Teaching Assistant, Durham Maths Department, 2024 - 2025
+1. Ran weekly problem classes for 25 first-year students
+Activities
+Captain, Durham Women's Chess Team: won the 2024 BUCS league
+Skills
+Python, SQL, C++, LaTeX

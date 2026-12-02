@@ -1780,3 +1780,7 @@ Latest user addition: Asset Management capitalised in route question; Firm guide
 Blurred answer continuation strengthened: transparent text, 7px shadow plus 5px blur and reduced opacity; inline yellow highlighter retained. Full gate passes.
 Final story order update: Interviews now directly after Tests; navigation labels and rendered card order changed together. Full release gate passes.
 LIVE verified: deployment dpl_GQcZhJt93oHZYA8TcMKea2Z21HG9 READY exact SHA aff548d9774ad7d96c90484b49fea6f1d5c2296b with all five public aliases. Public result-journey, lines-story, route-answer-story, interview-story and one-engine.css all HTTP200 and exact normalized source matches. Latest order Tests then Interviews; stronger locked blur included. Full framework checks passed before release.
+
+# 2 Dec — Framework-only release from 8427a81
+Imported exact lib/cv-fault-framework.mjs, lib/cv-questions.mjs and lib/why-firm-answer.mjs from 8427a818d5d9e3a7acfd543c88b8962aed44bb2e plus 14 new stress fixtures s11–s24. Preserved all current UI, postcode/email regression, integration checks, and Windows fileURLToPath stress-runner portability fix. Upstream branch has newer unrelated commits; used requested exact8427a81. Three requested commands passed exit0: framework, bank --ci (no hard failures), stress --ci (consistent). Full check-free-framework gate also passes including heldout and10integration/regression tests. Production pending verification.
+
