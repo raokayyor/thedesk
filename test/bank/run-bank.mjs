@@ -49,7 +49,8 @@ for (let i = 0; i < 400; i++) {
   for (const fmt of Object.keys(FORMATS)) {
     if (fmt === 'standard') continue;
     const a = analyse(render(cv, fmt), cv.route);
-    if (sig(a) !== sig(base)) { formatFails++; if (formatFailEx.length < 8) formatFailEx.push(`seed ${cv.seed} [${fmt}] ${sig(base)} → ${sig(a)}`); }
+    const os0 = overallScore(render(cv), cv.route).score, os1 = overallScore(render(cv, fmt), cv.route).score;
+    if (sig(a) !== sig(base) || os0 !== os1) { formatFails++; if (formatFailEx.length < 8) formatFailEx.push(`seed ${cv.seed} [${fmt}] ${sig(base)} → ${sig(a)} score ${os0}→${os1}`); }
   }
   // better-must-score-better: upgrade each weak line that has a known rewrite
   for (const x of [...cv.experience, ...cv.positions]) for (const b of x.bullets) {
