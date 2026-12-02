@@ -180,6 +180,8 @@ What's next was showing other firms' deadlines.
 
 **F. Your answer screen.** Remove the extra filler text after the answer ("Your fuller answer connects this experience…"). Show only the four-sentence answer.
 
+**G. Competencies are marked harder (framework change, no UI change).** Green now needs proof: the line shows what they did AND a number or a result, either in that line or in another bullet under the same role. A title alone ("President", "Captain") or an action with no number or result is yellow. The competencies screen, score and home truths already read `competencyCheck` and `competencyStory`, so just deploy the latest framework.
+
 ## Check after deploy
 
 Run James, Priya, Tom and Sophie through the live site. Every screen must match the mockups, and the scores must equal `overallScore(...)` with the same test answers.
