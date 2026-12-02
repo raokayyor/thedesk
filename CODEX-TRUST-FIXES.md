@@ -49,7 +49,13 @@ Rerun Chloe (Big Four) and Ibrahim (IB) through the live site:
 
 ## 6. From an outside review of Aarav's live run (2 Dec)
 Sections 1 and 5 already cover "Participant", the LUTIS job title and "University of Leeds Sept". These are the UI items left:
-1. **Desktop width.** On a 1920px screen the whole result sits in a ~380px phone strip. Keep the card-by-card flow, but from 1024px wide make the container 680px with body text one step larger. Mobile stays as it is.
+1. **Desktop width.** On a 1920px screen the whole result sits in a ~380px phone strip.
+   - From 768px wide, make the result container 680px and centred, with body text one step larger (about 16px) and wider side padding (40px). Make the sticky £89 bar the same width.
+   - Make the page background behind it the same dark as the cards, so it doesn't float in a beige sea.
+   - Mock: `design/competency-desktop-680.png`.
+   - Use the real class names, scoped to the result page only (not `main` or the homepage), with no `!important`.
+   - Mobile stays exactly as it is.
+   - Screenshot at 375px, 1024px and 1920px.
 2. **Last screen, sticky button.** The bottom of the final testimonial card ("…J.P. Morgan.") is hidden behind the sticky "Get it all fixed · £89" bar. Add bottom padding to the scroll area at least as tall as the bar plus 24px. Check at 375px and 1920px.
 3. **Step 1 preview copy.** It promises "Why Barclays?", but the free card gives "Why investment banking?" (the firm version is for members). Change the preview to "Why {route}? Built from your own CV" so nothing reads as bait-and-switch.
 4. **Homepage free list.** If it says "One interview question with feedback" or "One CV line fixed", it has to match what the free result actually gives. Right now the interview card is locked, and the lines card shows a flagged line plus three questions, not a rewrite. Change those homepage lines to match exactly, for example "Your interview question, built from your CV" and "Your weakest line, flagged, with what's missing". Don't add features to make old copy true.
