@@ -24,6 +24,8 @@ UI and copy only. No engine change.
 - **Darren Weston:** "Portfolio Manager, 1OAK Capital · ex-Nomura credit trading · 20 years' experience". Firms: Nomura, 1OAK Capital.
   - Take this from `PEOPLE.darren` in `lib/practitioners.mjs` (pull `claude/assessment-test`). Don't type it by hand.
   - No quote from Darren until he approves his wording.
+- **Peter Cheley: 30 years' experience**, everywhere. Some pages may still say 40. Neil Robertson is also 30 years.
+- **Every practitioner's name, title and years** come from `PEOPLE` in `lib/practitioners.mjs`. Search the site for any hand-typed versions and replace them.
 
 ## Check before deploy
 - Search the built site for "Full Cycle", "£7.40", "Member + Practitioner", "Membership + 2", "Jim Staples", "a year a year", "£0" and "CV rewrite". There should be zero matches in visible text.
