@@ -21,7 +21,7 @@ UI and copy only. No engine change.
 
 ## People
 - **Remove Jim Staples** everywhere (fullcycle-plan.html and anywhere else).
-- **Darren Weston:** "Banking, Markets & Asset Management · 20 years' experience". Firms: Nomura, 1OAK Capital.
+- **Darren Weston:** "Portfolio Manager, 1OAK Capital · ex-Nomura credit trading · 20 years' experience". Firms: Nomura, 1OAK Capital.
   - Take this from `PEOPLE.darren` in `lib/practitioners.mjs` (pull `claude/assessment-test`). Don't type it by hand.
   - No quote from Darren until he approves his wording.
 
