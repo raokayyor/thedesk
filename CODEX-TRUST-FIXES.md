@@ -2,7 +2,7 @@
 
 Pull `claude/assessment-test` at the latest commit (0ac13a1) and deploy the framework from it. Don't edit the logic in `lib/`.
 
-Run all four checks first. All must pass:
+Run all five checks (`node test/run-all.mjs`) first. All must pass:
 - `node test/cv-fault-framework.test.mjs`
 - `node test/bank/run-bank.mjs --ci`
 - `node test/stress/run-stress.mjs --ci`
@@ -42,7 +42,7 @@ Rerun Chloe (Big Four) and Ibrahim (IB) through the live site:
 
 ## 5. Stacked headings (Aarav, 2 Dec): engine fix, nothing to build
 - **Bug:** a CV that puts the employer and the job title on separate lines ("PwC Virtual Insight Programme" / "Participant") had "Participant" scored as a CV line. It became the teaser and produced "What did you personally do as PwC Virtual Insight Programme?". The same bug made the competency answer read "I worked as a leeds university trading & investment society".
-- **Fixed in the engine** at the latest commit on `claude/assessment-test`. Deploy the framework from there with all four checks passing. Don't patch it in the UI.
+- **Fixed in the engine** at the latest commit on `claude/assessment-test`. Deploy the framework from there with all five checks (`node test/run-all.mjs`) passing. Don't patch it in the UI.
 - **Check after deploy:** rerun `test/stress/s30-aarav-stacked.txt` (Aarav, Big Four):
   - The lines example is a real bullet ("Completed modules on audit, consulting, and deals…"), never "Participant".
   - The competency draft starts "At Leeds University Trading & Investment Society (LUTIS), I worked as an equity research analyst."

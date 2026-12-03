@@ -57,4 +57,4 @@ Everything must fit on one phone screen with no scrolling. In order:
 | Zara (`test/stress/s31-zara-coventry-retail.txt`, IB, tests skipped) | 21 | 65 | Competencies: 0 → 15 | shown: "Most of what's holding you back is fixable. That's the good news." |
 
 - Every number on both pages comes from `scoreStory`. None are typed into the page.
-- All four checks pass.
+- All five checks (`node test/run-all.mjs`) pass.
