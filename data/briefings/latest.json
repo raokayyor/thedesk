@@ -1,278 +1,309 @@
 {
- "date": "2026-12-02",
- "generatedAt": "2026-12-02T08:24:48Z",
- "headline": "Thames Water's lenders offer a £6.4bn write-off to keep control",
+ "date": "2026-12-03",
+ "generatedAt": "2026-12-03T08:45:00Z",
+ "headline": "FTSE hits a record as Berkeley's profit warning floors housebuilders",
  "summary3": [
-  "Rates: Breeden says a **December rise** is in play, not assured.",
-  "FTSE 100 closed up **0.8%** on miners; flat open expected today.",
-  "**Paragon** buys a specialist lender for **£77.9m**; Thames Water creditors bid **£10bn**."
+  "Rates: Bank Rate **4%**; over **80%** odds of a rise on **17 December**.",
+  "**FTSE 100** closed at a record **10,924.10**; **Berkeley** fell **10%** on a warning.",
+  "**Shionogi** buys UK biotech **F2G** for **$800m** upfront plus milestones."
  ],
  "roundup": [
   {
    "tag": "UK rates",
-   "text": "Bank Rate is **4%**, and markets price roughly an **85%** chance of a rise to **4.25%** on **17 December**. Deputy Governor **Sarah Breeden** said a further increase is in play but not assured.",
+   "text": "Bank Rate is **4%** and the OIS curve prices **more than 80%** odds of a quarter-point rise on **17 December**. October CPI was **3.6%**, and **Catherine Mann** is arguing for a bigger **50bp** move.",
    "sources": [
-    "https://wabx.net/2026/12/01/bank-of-englands-breeden-says-another-rate-hike-might-be-needed/",
-    "https://za.investing.com/news/world-news/boes-breeden-signals-december-rate-hike-is-not-assured-as-policy-divide-widens-4604032"
-   ]
-  },
-  {
-   "tag": "UK prices",
-   "text": "Nationwide said annual house price growth stalled at **0.0%** in November, the weakest since January 2024. Prices fell **0.2%** on the month to an average **£273,104**, as higher market rates pushed up mortgage pricing.",
-   "sources": [
-    "https://www.nationwide.co.uk/media/hpi/reports/annual-house-price-growth-stalls-in-november"
+    "https://www.fxbrokertrust.com/insights/mann-backs-50bp-hike-as-boe-division-weighs-on-the-pound",
+    "https://www.tradingnews.com/news/pound-clings-to-13028-above-a-20-month-low-13130-usd-upside-target-rests-on-a-boe-hike"
    ]
   },
   {
    "tag": "FTSE",
-   "text": "The **FTSE 100** closed up **0.8%** at **10,785.39** and the **FTSE 250** **0.3%** at **24,201.43**, led by **Glencore** as copper rose. Futures point to a flat open, with **Brent** at **$95.61** after tanker attacks.",
+   "text": "The **FTSE 100** rose **1.3%** to a record close of **10,924.10** and the **FTSE 250** **0.2%** to **24,259.63**, with **Shell** and **BP** higher and **Aberdeen** up **4.3%** on a **£200m** buyback. Futures point to a flat-to-lower open at about **10,921.60**.",
    "sources": [
-    "https://www.ajbell.co.uk/news/articles/late-market-roundup-ftse-100-ends-higher-us-stocks-grow-strength",
-    "https://www.share-talk.com/ftse-100-outlook-subdued-amid-nvidia-scrutiny-and-buffetts-death/",
-    "https://www.home.saxo/en-gb/content/articles/macro/market-quick-take---chipmakers-extend-the-rally-as-tanker-attacks-lift-oil---2-december-2026-02122026"
+    "https://www.aol.co.uk/articles/ftse-100-achieves-record-close-171634000.html",
+    "https://www.share-talk.com/ftse-100-set-for-cautious-open-after-record-high-as-nvidia-falls-3/"
+   ]
+  },
+  {
+   "tag": "UK prices",
+   "text": "**Berkeley** now targets profit of about **£265m**, down more than **40%**, as reservations fell **25%** over three months and prices run about **2%** below plan. Shares fell as much as **31%** before closing **10%** lower, and **Peel Hunt** cut them to Hold.",
+   "sources": [
+    "https://www.irishnews.com/news/uk/berkeley-sends-housebuilder-shares-tumbling-as-it-warns-over-profits-XJK7UJAS6ZOYLHRTGOHM7XN2ZU/",
+    "https://www.aol.co.uk/articles/ftse-100-achieves-record-close-171634000.html",
+    "https://stocknow.ai/en/breaking-news/k6ak2m8p6200lcwc3weeekv5/additional-european-equity-news-3rd-december-2026"
    ]
   },
   {
    "tag": "US overnight",
-   "text": "The **S&P 500** rose **0.83%** to **7,405** and the **Nasdaq** **1.31%**, as chip and AI stocks rebounded. Markets price a quarter-point Fed rise on **9 December**.",
+   "text": "The **Dow** rose **0.6%** but the **Nasdaq** fell **0.5%**, as **Nvidia** dropped **3%** before a Senate hearing on chips diverted to China. **Brent** is at **$94.85** this morning.",
    "sources": [
-    "https://www.fool.com/coverage/stock-market-today/2026/12/01/stock-market-today-dec-1-stocks-roar-back-after-a-brutal-november-is-wall-street-setting-up-for-a-december-rally/",
-    "https://www.share-talk.com/ftse-100-outlook-subdued-amid-nvidia-scrutiny-and-buffetts-death/"
+    "https://www.share-talk.com/ftse-100-set-for-cautious-open-after-record-high-as-nvidia-falls-3/"
    ]
   },
   {
    "tag": "Deal",
-   "text": "**Thames Water**'s creditors made a **£10bn** 'final' offer: a **£6.4bn** debt write-off, **£3.5bn** of new equity and a government golden share. Separately, **Paragon** agreed to buy **Independent Growth Finance**'s lending arm for **£77.9m**.",
+   "text": "**Shionogi** agreed to buy Cheshire-based **F2G** for **$800m** upfront plus up to **$750m** in milestones, taking full rights to antifungal drug **olorofim**. Completion is targeted for January 2027.",
    "sources": [
-    "https://www.aol.co.uk/articles/thames-water-creditors-put-forward-071415000.html",
-    "https://journalarta.com/en/2026/12/01/thames-water-creditors-offer-10bn-rescue-and-6-4bn-debt-write-off/",
-    "https://www.ajbell.co.uk/news/articles/paragon-banking-swoops-independent-growth-finance-profit-rises"
+    "https://europepharmatoday.com/news/shionogi-f2g-olorofim-acquisition-december-2026"
    ]
   }
  ],
- "macro": "Rates are rising to fight an energy-driven price shock, and the Bank is split on how far to go. Dearer borrowing is already stalling house prices, and it makes heavily indebted firms like Thames Water harder to fix without lenders taking losses.",
+ "macro": "Inflation is still well above target, so the Bank looks set to keep borrowing dear. That splits the market: global oil and mining giants carry the FTSE to records, while UK housebuilders, which live on affordable mortgages, take the hit.",
  "takeaway": {
-  "everyday": "Thames Water customers would see bills rise about 2% more under the plan, on top of the 35% rise already agreed to 2030. Flat house prices and likely higher rates mean mortgages stay expensive into 2027.",
-  "nuance": "The creditors writing off £6.4bn aren't being generous: they're paying to avoid something worse. In special administration they would likely lose more and get no control. A 40% haircut plus £3.5bn of equity turns lenders into owners of a regulated monopoly. I'd argue the real negotiation isn't the write-off but the roughly £800m of penalties they want waived: that is where the government has leverage.",
+  "everyday": "Higher rates have reached the housing market: Berkeley says buyers are holding back and its prices are about 2% below plan. If the Bank raises rates on 17 December, mortgages stay expensive and first-time buyers stay squeezed.",
+  "nuance": "A record FTSE and a housebuilder crash on the same day aren't a contradiction. The FTSE 100 is mostly oil, mining and consumer giants earning abroad, so UK rates barely touch them; Berkeley lives on UK mortgage costs. The twist is Aberdeen: it sold half its Standard Life stake and is spending the cash on its own shares, which I'd read as saying its own stock is cheaper.",
   "divisions": [
    {
-    "division": "Restructuring",
-    "why": "Thames Water's debt write-off is a live restructuring; advisers to creditors and the company are paid for the negotiation, win or lose."
+    "division": "M&A",
+    "why": "Shionogi's F2G purchase and Altria's possible Imperial Brands bid pay advisory fees mainly on completion; milestone payments help bridge price gaps."
+   },
+   {
+    "division": "ECM",
+    "why": "Aberdeen's £200m buyback, funded by its Standard Life placing, earns execution fees for Citi, which buys the shares in the market."
    },
    {
     "division": "DCM",
-    "why": "The plan needs more than £6.5bn of new debt, which banks would arrange and sell to bond investors."
-   },
-   {
-    "division": "FIG M&A",
-    "why": "Paragon's £77.9m purchase of a specialist lender is a bank buying growth instead of building it."
+    "why": "Aberdeen redeems £210m of AT1 bonds on 14 December; banks earn fees when issuers retire or refinance capital securities."
    },
    {
     "division": "Sales & Trading",
-    "why": "Rate-rise pricing in London and New York and Brent above $95 keep rates and commodities desks busy."
+    "why": "Rate-rise pricing, Nvidia's 3% fall and Berkeley's slump gave rates and equity desks volatility and client volume."
    }
   ]
  },
  "deal": {
-  "name": "Paragon Banking Group / Independent Growth Finance (asset-based lending business)",
+  "name": "Shionogi / F2G",
   "status": "announced",
-  "value": "£77.9m",
+  "value": "$800m upfront plus up to $750m in milestones",
   "advisers": [],
-  "source": "https://www.ajbell.co.uk/news/articles/paragon-banking-swoops-independent-growth-finance-profit-rises"
+  "source": "https://europepharmatoday.com/news/shionogi-f2g-olorofim-acquisition-december-2026"
  },
- "pitch": "I've been following Thames Water. On Tuesday its creditors, led by Elliott and Silver Point, made what they call a final offer: write off about £6.4bn of debt, put in £3.5bn of new equity and give the government a golden share. What interests me is why lenders would volunteer a 40% loss. The alternative is special administration, where they'd likely lose more and have no control, so the write-off is the price of keeping the asset. It links to the macro picture: Bank Rate is 4% and markets expect a rise on 17 December, and higher rates are exactly what turns a heavily indebted utility from stretched to broken. So for me it shows that restructuring isn't just about the numbers, it's a negotiation with government and the regulator, and the next step is Ofwat's review.",
+ "pitch": "I've been following Berkeley's profit warning on Wednesday. The London housebuilder now expects profit of around £265m this year, down more than 40%, because sales reservations fell about 25% in three months. The shares fell as much as 31% before closing 10% lower. What struck me is that the FTSE 100 closed at a record the same day. That tells you the index is dominated by global oil and mining companies, while domestic housebuilders are directly exposed to UK rates. And rates are the macro link: Bank Rate is 4%, inflation was 3.6% in October, and markets price more than an 80% chance of another rise on 17 December. So for me it shows how monetary policy flows straight through to mortgage costs and buyer confidence, and I'll be watching whether other builders follow Berkeley in cutting investment.",
  "followUp": {
-  "q": "Why wouldn't the government just put Thames Water into special administration?",
-  "a": "The government has so far refused special administration, and creditors would likely lose more in it, which is why they are offering a deeper write-off now. The catch is that their plan asks Ofwat to waive about £800m of penalties, which is politically awkward."
+  "q": "Why would a housebuilder's profit fall much faster than its sales?",
+  "a": "Housebuilders carry heavy fixed costs in land, staff and sites already under way, so a drop in sales hits profit disproportionately: that is operating leverage. Berkeley is also selling about 2% below planned prices, and that discount comes straight off the margin."
  },
  "firmMentions": [
   {
-   "firm": "BlackRock",
-   "line": "BlackRock is among the institutional investors in the Thames Water creditor group offering a £6.4bn debt write-off.",
-   "source": "https://www.aol.co.uk/articles/thames-water-creditors-put-forward-071415000.html"
+   "firm": "Citi",
+   "line": "Citi is executing Aberdeen's buyback of up to £200m as riskless principal, running from 3 December to May 2027.",
+   "source": "https://kalkinemedia.com/uk/news/announcements/aberdeen-group-plc-abdn-unveils-200m-share-buyback-funded-by-standard-life-stake-liquidation"
   },
   {
-   "firm": "Bank of America",
-   "line": "Bank of America downgraded GSK to underperform, sending its shares down 1.4%, and upgraded Vestas to buy.",
-   "source": "https://www.ajbell.co.uk/news/articles/late-market-roundup-ftse-100-ends-higher-us-stocks-grow-strength"
+   "firm": "Deutsche Bank",
+   "line": "Deutsche Bank started coverage of insurer Admiral with a Buy rating.",
+   "source": "https://stocknow.ai/en/breaking-news/k6ak2m8p6200lcwc3weeekv5/additional-european-equity-news-3rd-december-2026"
   },
   {
-   "firm": "Barclays",
-   "line": "Barclays is reviewing a private bank in Hong Kong and hired Wee Yee-Yeong from Morgan Stanley to head its Asia private bank.",
-   "source": "https://www.caproasia.com/2026/12/02/uk-72-billion-barclays-reviewing-to-setup-barclays-private-bank-in-hong-kong-morgan-stanley-singapore-wealth-management-chief-executive-wee-yee-yeong-joins-as-head-of-private-bank-singapore-head-o/"
+   "firm": "Goldman Sachs",
+   "line": "Goldman Sachs reiterated Buy ratings on argenx and L'Oréal.",
+   "source": "https://stocknow.ai/en/breaking-news/k6ak2m8p6200lcwc3weeekv5/additional-european-equity-news-3rd-december-2026"
+  },
+  {
+   "firm": "M&G",
+   "line": "M&G named Duncan Russell as its new chief financial officer.",
+   "source": "https://stocknow.ai/en/breaking-news/k6ak2m8p6200lcwc3weeekv5/additional-european-equity-news-3rd-december-2026"
+  },
+  {
+   "firm": "Legal & General",
+   "line": "Legal & General Investment Management lifted its Imperial Brands holding to 1.48% as Altria weighs a possible cash offer.",
+   "source": "https://ad-hoc-news.de/boerse/news/unternehmensnachrichten/imperial-brands-draws-rival-suitors-as-fund-giants-reveal-stakes/70583414"
+  },
+  {
+   "firm": "Fidelity",
+   "line": "Fidelity's FMR and FIL together disclosed 8.14% of Imperial Brands; Altria must firm up or walk away by 24 December.",
+   "source": "https://ad-hoc-news.de/boerse/news/unternehmensnachrichten/imperial-brands-draws-rival-suitors-as-fund-giants-reveal-stakes/70583414"
+  },
+  {
+   "firm": "EY",
+   "line": "EY forecasts UK GDP growth of 1.6% in 2026 and 1.2% in 2027, with inflation peaking at 4.3%.",
+   "source": "https://cpa.co.uk/uk-business-news-today-2-december-2026-economy-markets-insolvencies/"
   }
  ],
  "concepts": [
   {
-   "topic": "Debt restructuring",
+   "topic": "Operating leverage",
    "keys": [
-    "restructuring",
-    "debt restructuring",
-    "haircut",
-    "write-off",
-    "leverage",
-    "gearing",
-    "debt to equity",
-    "capital structure"
+    "operating leverage",
+    "fixed costs",
+    "profit warning",
+    "margins",
+    "operating margin",
+    "earnings",
+    "profitability"
    ],
-   "line": "Thames Water's creditors would write off £6.4bn, about 40% of the debt they hold, and add £3.5bn of equity to cut gearing.",
-   "source": "https://www.aol.co.uk/articles/thames-water-creditors-put-forward-071415000.html"
+   "line": "Berkeley's reservations fell 25% in three months, yet profit is guided down more than 40% to about £265m: fixed costs magnify a sales slowdown.",
+   "source": "https://www.irishnews.com/news/uk/berkeley-sends-housebuilder-shares-tumbling-as-it-warns-over-profits-XJK7UJAS6ZOYLHRTGOHM7XN2ZU/"
   },
   {
-   "topic": "Price to book",
+   "topic": "Share buybacks",
    "keys": [
-    "price to book",
-    "p/b",
-    "price/book",
-    "book value",
-    "net assets",
-    "bank valuation"
+    "share buyback",
+    "buyback",
+    "share repurchase",
+    "return of capital",
+    "capital return",
+    "eps accretion",
+    "capital allocation"
    ],
-   "line": "Paragon is paying £77.9m for a lender with £65.1m of net assets: a premium to book value for a business earning £10.1m pre-tax.",
-   "source": "https://www.ajbell.co.uk/news/articles/paragon-banking-swoops-independent-growth-finance-profit-rises"
+   "line": "Aberdeen will buy back up to £200m of its shares, funded by about £430m raised selling half its Standard Life stake; bought shares are cancelled.",
+   "source": "https://kalkinemedia.com/uk/news/announcements/aberdeen-group-plc-abdn-unveils-200m-share-buyback-funded-by-standard-life-stake-liquidation"
   },
   {
    "topic": "Inflation and interest rates",
    "keys": [
     "inflation",
     "interest rates",
-    "base rate",
     "bank rate",
+    "base rate",
     "monetary policy",
     "cpi",
+    "real interest rate",
     "mortgage rates"
    ],
-   "line": "With Bank Rate at 4% and an 85% chance of 4.25% priced for 17 December, house price growth has already stalled at 0.0%.",
-   "source": "https://wabx.net/2026/12/01/bank-of-englands-breeden-says-another-rate-hike-might-be-needed/"
+   "line": "With CPI at 3.6% and Bank Rate at 4%, real rates are barely positive, so markets price over 80% odds of a rise on 17 December.",
+   "source": "https://www.fxbrokertrust.com/insights/mann-backs-50bp-hike-as-boe-division-weighs-on-the-pound"
   },
   {
-   "topic": "Bond yields",
+   "topic": "Contingent consideration (earn-outs)",
    "keys": [
-    "bond yields",
-    "yield",
-    "treasury",
-    "gilts",
-    "fixed income",
-    "bonds"
+    "earn-out",
+    "earnout",
+    "contingent consideration",
+    "milestone payments",
+    "deal structure",
+    "m&a",
+    "acquisition",
+    "valuation"
    ],
-   "line": "The US 10-year Treasury yield edged down to 4.93% as markets priced a quarter-point Fed rise on 9 December.",
-   "source": "https://www.fool.com/coverage/stock-market-today/2026/12/01/stock-market-today-dec-1-stocks-roar-back-after-a-brutal-november-is-wall-street-setting-up-for-a-december-rally/"
+   "line": "Shionogi pays $800m upfront for F2G plus up to $750m tied to FDA approval and US sales, so sellers share the drug's risk.",
+   "source": "https://europepharmatoday.com/news/shionogi-f2g-olorofim-acquisition-december-2026"
   }
  ],
  "sectors": [
   {
-   "sector": "utilities",
+   "sector": "housebuilding",
    "keys": [
-    "utilities",
-    "water",
-    "energy",
-    "infrastructure",
-    "regulation",
-    "ofwat"
-   ],
-   "line": "Thames Water's creditors offered a £6.4bn write-off; bills would rise about 2% more under the plan, now with Ofwat."
-  },
-  {
-   "sector": "property",
-   "keys": [
-    "property",
     "housebuilding",
+    "property",
+    "construction",
     "estate agent",
     "mortgage",
     "real estate",
     "surveying",
-    "construction"
+    "building site"
    ],
-   "line": "House price growth stalled at 0.0% in November as higher market rates pushed up fixed mortgage costs."
+   "line": "Berkeley cut its profit target as reservations fell 25% in three months; Barratt Redrow also fell and builders are trimming investment."
   },
   {
-   "sector": "banking",
+   "sector": "financial services",
    "keys": [
+    "financial services",
+    "investment",
+    "wealth management",
+    "asset management",
+    "pensions",
     "banking",
-    "bank",
-    "lending",
     "finance",
-    "credit",
-    "branch",
     "customer service"
    ],
-   "line": "Paragon is buying a specialist lender for £77.9m, while Barclays expands private banking in Asia."
+   "line": "AJ Bell added a record 152,000 net customers and reached £126bn of assets, while Aberdeen returns up to £200m to shareholders."
   },
   {
-   "sector": "mining",
+   "sector": "pharma",
    "keys": [
+    "pharma",
+    "pharmaceutical",
+    "biotech",
+    "healthcare",
+    "laboratory",
+    "science",
+    "research",
+    "pharmacy"
+   ],
+   "line": "Japan's Shionogi is buying Cheshire biotech F2G for $800m upfront, showing UK drug developers remain targets for overseas buyers."
+  },
+  {
+   "sector": "energy",
+   "keys": [
+    "energy",
+    "oil",
+    "gas",
     "mining",
     "commodities",
     "metals",
-    "geology",
-    "oil"
+    "geology"
    ],
-   "line": "Glencore led the FTSE 100 higher as copper rose; Brent sits above $95 after tanker attacks."
+   "line": "Shell, BP and Antofagasta rose as commodity strength helped carry the FTSE 100 to a record close."
+  },
+  {
+   "sector": "transport",
+   "keys": [
+    "transport",
+    "rail",
+    "train",
+    "engineering",
+    "manufacturing",
+    "logistics"
+   ],
+   "line": "Alstom won an order for 149 new Southeastern trains, work that flows to UK rail suppliers and engineers."
   }
  ],
  "routeAngles": {
-  "ib": "Thames Water shows restructuring as a negotiation: creditors accept a 40% loss to avoid special administration. Paragon's £77.9m deal is classic FIG bolt-on M&A.",
-  "markets": "Rate pricing is the story: about 85% odds of a UK rise on 17 December and a Fed rise priced for 9 December, with Brent above $95.",
-  "am": "BlackRock sits in the Thames creditor group, so asset managers are now part-owners deciding a utility's future. Distressed debt can become equity.",
-  "big4": "A restructuring like Thames needs independent valuation, financial modelling and regulatory reporting work. Paragon's deal needs due diligence on a £250m-plus loan book.",
-  "consulting": "Ofwat must judge whether Thames Water's plan improves performance. A consultant would ask: what operating changes deliver £21.1bn of spending by 2030 credibly?"
+  "ib": "Shionogi's F2G deal shows milestone payments bridging a biotech valuation gap. Altria has until 24 December to firm up or drop a possible Imperial Brands bid.",
+  "markets": "Rates desks price more than 80% odds of a 17 December rise, while equities split: a record FTSE 100 alongside Berkeley's 10% fall and Nvidia's 3% drop.",
+  "am": "AJ Bell added a record 152,000 net customers and £126bn of assets. Aberdeen is recycling Standard Life sale proceeds into a £200m buyback.",
+  "big4": "EY forecasts UK growth of 1.6% this year. Berkeley's warning raises audit questions on land and work-in-progress values when house prices soften.",
+  "consulting": "Berkeley is cutting work-in-progress investment as sales slow. A consultant would ask which sites to pause to protect cash without starving the future pipeline."
  },
  "sources": [
   {
-   "title": "Thames Water creditors put forward £10bn 'final' rescue offer (Guardian via AOL)",
-   "url": "https://www.aol.co.uk/articles/thames-water-creditors-put-forward-071415000.html"
+   "title": "FTSE 100 achieves record close but New York remains mixed (Evening Standard / Alliance News via AOL)",
+   "url": "https://www.aol.co.uk/articles/ftse-100-achieves-record-close-171634000.html"
   },
   {
-   "title": "Thames Water creditors offer £10bn rescue and £6.4bn write-off (JournalArta)",
-   "url": "https://journalarta.com/en/2026/12/01/thames-water-creditors-offer-10bn-rescue-and-6-4bn-debt-write-off/"
+   "title": "FTSE 100 set for cautious open after record high as Nvidia falls 3% (Share Talk)",
+   "url": "https://www.share-talk.com/ftse-100-set-for-cautious-open-after-record-high-as-nvidia-falls-3/"
   },
   {
-   "title": "Thames Water creditors make 'final' offer (JBizNews)",
-   "url": "https://jbiznews.com/thames-water-creditors-make-final-offer-6-4bn-debt-write-off-3-5bn-new-equity-and-a-government-golden-share/"
+   "title": "Berkeley sends housebuilder shares tumbling as it warns over profits (PA via Irish News)",
+   "url": "https://www.irishnews.com/news/uk/berkeley-sends-housebuilder-shares-tumbling-as-it-warns-over-profits-XJK7UJAS6ZOYLHRTGOHM7XN2ZU/"
   },
   {
-   "title": "Paragon Banking swoops for Independent Growth Finance (Alliance News via AJ Bell)",
-   "url": "https://www.ajbell.co.uk/news/articles/paragon-banking-swoops-independent-growth-finance-profit-rises"
+   "title": "Mann backs 50bp hike as BoE division weighs on the pound (FX Broker Trust)",
+   "url": "https://www.fxbrokertrust.com/insights/mann-backs-50bp-hike-as-boe-division-weighs-on-the-pound"
   },
   {
-   "title": "Late market roundup: FTSE 100 ends higher (Alliance News via AJ Bell)",
-   "url": "https://www.ajbell.co.uk/news/articles/late-market-roundup-ftse-100-ends-higher-us-stocks-grow-strength"
+   "title": "Pound clings to 1.3028 on BoE hike odds (TradingNews)",
+   "url": "https://www.tradingnews.com/news/pound-clings-to-13028-above-a-20-month-low-13130-usd-upside-target-rests-on-a-boe-hike"
   },
   {
-   "title": "Early market roundup, 1 December (Alliance News via AJ Bell)",
-   "url": "https://www.ajbell.co.uk/news/articles/early-market-roundup-stocks-rise-after-tech-firms-lead-us-rally"
+   "title": "Shionogi agrees to buy F2G for olorofim rights (Europe Pharma Today)",
+   "url": "https://europepharmatoday.com/news/shionogi-f2g-olorofim-acquisition-december-2026"
   },
   {
-   "title": "Breeden says another rate hike might be needed (Reuters via WABX)",
-   "url": "https://wabx.net/2026/12/01/bank-of-englands-breeden-says-another-rate-hike-might-be-needed/"
+   "title": "Aberdeen unveils £200m share buyback (Kalkine Media)",
+   "url": "https://kalkinemedia.com/uk/news/announcements/aberdeen-group-plc-abdn-unveils-200m-share-buyback-funded-by-standard-life-stake-liquidation"
   },
   {
-   "title": "Breeden signals December hike not assured (Investing.com)",
-   "url": "https://za.investing.com/news/world-news/boes-breeden-signals-december-rate-hike-is-not-assured-as-policy-divide-widens-4604032"
+   "title": "Aberdeen launches share buyback programme for up to £200m (Investment Week)",
+   "url": "https://www.investmentweek.co.uk/news/4539903/aberdeen-launches-share-buyback-programme-200m"
   },
   {
-   "title": "Annual house price growth stalls in November (Nationwide)",
-   "url": "https://www.nationwide.co.uk/media/hpi/reports/annual-house-price-growth-stalls-in-november"
+   "title": "AJ Bell FY 2026 slides: profit up 18%, record 152k customers added (Investing.com)",
+   "url": "https://www.investing.com/news/company-news/aj-bell-fy-2026-slides-profit-up-18-record-152k-customers-added-93CH-5063563"
   },
   {
-   "title": "Stock market today, Dec 1 (Motley Fool)",
-   "url": "https://www.fool.com/coverage/stock-market-today/2026/12/01/stock-market-today-dec-1-stocks-roar-back-after-a-brutal-november-is-wall-street-setting-up-for-a-december-rally/"
+   "title": "Additional European equity news, 3 December 2026 (Newsquawk via StockNow)",
+   "url": "https://stocknow.ai/en/breaking-news/k6ak2m8p6200lcwc3weeekv5/additional-european-equity-news-3rd-december-2026"
   },
   {
-   "title": "FTSE 100 outlook subdued (Share Talk)",
-   "url": "https://www.share-talk.com/ftse-100-outlook-subdued-amid-nvidia-scrutiny-and-buffetts-death/"
+   "title": "Imperial Brands draws rival suitors as fund giants reveal stakes (ad-hoc-news)",
+   "url": "https://ad-hoc-news.de/boerse/news/unternehmensnachrichten/imperial-brands-draws-rival-suitors-as-fund-giants-reveal-stakes/70583414"
   },
   {
-   "title": "Market Quick Take, 2 December 2026 (Saxo)",
-   "url": "https://www.home.saxo/en-gb/content/articles/macro/market-quick-take---chipmakers-extend-the-rally-as-tanker-attacks-lift-oil---2-december-2026-02122026"
-  },
-  {
-   "title": "FTSE 100 today: miners rally, UK PMI (Investing.com)",
-   "url": "https://www.investing.com/news/stock-market-news/ftse-100-today-stocks-rise-as-miners-gain-for-third-straight-session-5057660"
-  },
-  {
-   "title": "Barclays reviewing Hong Kong private bank (Caproasia)",
-   "url": "https://www.caproasia.com/2026/12/02/uk-72-billion-barclays-reviewing-to-setup-barclays-private-bank-in-hong-kong-morgan-stanley-singapore-wealth-management-chief-executive-wee-yee-yeong-joins-as-head-of-private-bank-singapore-head-o/"
+   "title": "UK business news today, 2 December 2026 (CPA)",
+   "url": "https://cpa.co.uk/uk-business-news-today-2-december-2026-economy-markets-insolvencies/"
   }
  ]
 }
