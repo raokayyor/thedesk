@@ -17,6 +17,13 @@ UI only. Phone first (375px). Don't redesign desktop now, but make sure nothing 
 - Change the small kicker above "Morning, {name}." from **"YOUR CV CHECK"** to **"FREE TRIAL"**.
   - Show it only for free users. Members see no kicker, or "MEMBER".
 - **Remove** the "Explore membership →" button under the greeting. The "Unlock full membership · £89 for the year" bar at the bottom stays.
+- **The first card depends on whether they've done the assessment:**
+  - **Done:** as now. "YOUR FREE ASSESSMENT", the score (e.g. 41/100), "View my result →".
+  - **Not done:** the same card, but:
+    - Kicker "FREE ASSESSMENT · 10 MINS".
+    - Headline "Find out why you'd be rejected."
+    - A dark button "Start my free assessment →", which goes to `/assessment-start.html`.
+    - Show no score, no "0/100" and no empty state.
 
 ## 3. Morning briefing tile (mock: `design/briefing-tile-mock.png`)
 Make it a normal light card, the same style as every other My Desk card. Remove the dark box and the coral date chip.
@@ -32,3 +39,4 @@ Make it a normal light card, the same style as every other My Desk card. Remove 
   - The kicker says "FREE TRIAL".
   - There's no "Explore membership" button.
   - The briefing tile matches the mock.
+- Logged in, but no assessment done: the first card says "Start my free assessment →".
