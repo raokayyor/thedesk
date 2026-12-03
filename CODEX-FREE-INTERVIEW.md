@@ -5,12 +5,13 @@ Keep what already works:
 - The live transcription (`interview-teaser-transcript.js`, `/api/interview-transcribe`).
 - The marking (`scoreTeamworkAnswer` in `lib/interview-taster-rubric.mjs`): rule-based, out of 10, six rows. **No AI marking.**
 
-Pull `claude/assessment-test` and copy `lib/cv-questions.mjs` exactly. Don't edit the framework.
+Pull `claude/assessment-test` and copy `lib/free-interview.mjs`, `lib/competency-answer.mjs` and `lib/cv-fault-framework.mjs` exactly. Don't edit the framework.
 
-## The question
-- **If `/api/interview-context` returns their CV:** use `cvQuestion(cv, route).ask` (the same question as their free assessment) and show "Question 1 of 1 · from your CV".
-- **If there's no CV:** use the current `FREE_INTERVIEW_QUESTION` ("Tell me about a time you worked in a team.").
-- **Marking:** use `scoreTeamworkAnswer` for both. Its six rows are general (role, situation, action, result, reflection, concise).
+## The question: a HireVue competency question
+- Call `freeInterviewQuestion(cvText, route)` from `lib/free-interview.mjs`. **With or without a CV, it's always a standard competency question,** exactly as banks ask it.
+  - **With a CV:** it picks the weakest competency on their CV (leadership and teamwork first). It returns `why` (e.g. "Teamwork is weak on your CV.") and `locked`.
+  - **No CV:** the teamwork question, with `locked.plan` (generic steps).
+- **Marking:** `scoreTeamworkAnswer` for every question. Its six rows are general.
 
 ## Four screens, all dark (same style as the free result)
 1. **Ready**
@@ -18,17 +19,23 @@ Pull `claude/assessment-test` and copy `lib/cv-questions.mjs` exactly. Don't edi
    - "30 seconds to think, then up to 2 minutes to answer. Just like a bank's video interview."
    - Small: "Your video stays on your phone. Only your words are used to mark it."
    - Button: "Start my interview →".
+   - **Under the text, three format chips:**
+     - **HireVue** (selected, light): "Free".
+     - **Competency** and **Technical**: greyed, "🔒 Member", **not clickable** (`aria-disabled`, no tap action, no link).
    - Ask for **camera and mic** permission here.
 2. **Think**
-   - The question in serif, with a 30-second ring countdown.
-   - Under it, a **locked card**: "🔒 Your answer, built from your CV · MEMBER".
-     - The card contains the real `cvQuestion(...).plan` text, **blurred** (CSS blur, plus `aria-hidden` and `user-select: none`). It's never readable, but it's genuinely there.
-     - No CV: blur the generic plan steps (scene, what you did, result, link to the job) instead.
-     - Tapping it opens the membership page in a new tab, so the interview isn't lost.
+   - Kicker "HIREVUE · QUESTION 1 OF 1". The question in serif.
+   - If there's a `why`, show it as one amber line under the question.
+   - A 30-second ring countdown.
+   - Under it, a **locked card**, blurred (CSS blur, plus `aria-hidden` and `user-select: none`):
+     - If `locked.builtFromCv`: "🔒 Your answer, built from your CV · MEMBER", containing `locked.answer`.
+     - Otherwise: "🔒 How to answer it · MEMBER", containing the `locked.plan` steps.
+     - The text is real but never readable.
+     - Tapping it opens the membership page in a new tab.
    - Button: "Start answering now" (skips the countdown). It starts recording automatically at 0:00.
 3. **Answer on camera**
    - Front camera full screen (mirrored), the question across the top, "● 1:12 / 2:00", live captions at the bottom.
-   - A small locked pill above the captions: "🔒 Your answer from your CV · MEMBER". It does nothing on tap while recording.
+   - A small locked pill above the captions, with the same wording as the locked card ("Your answer from your CV" or "How to answer it") and MEMBER. It does nothing on tap while recording.
    - Button: "I'm done". It stops automatically at 2:00.
    - Record the video **locally only**: a MediaRecorder blob kept in memory for playback. **Never upload the video.** Only the transcript goes to the server, as now.
 4. **Your mark**
@@ -59,5 +66,7 @@ Log `interview_ready`, `interview_think`, `interview_record`, `interview_marked`
 ## Check before deploy
 - A real phone (iOS Safari and Android Chrome): camera, mic, captions, a mark, and playback all work.
 - Turn off wifi after recording: the video still plays back, which proves it never left the phone.
-- With Ibrahim's CV: the question is "Talk me through the £4,000…" and the blurred plan is his.
-- With no CV: the teamwork question.
+- Aarav (s30): the teamwork question, "Teamwork is weak on your CV.", and his own answer blurred.
+- Ibrahim (s28): the leadership question, "Leadership is missing from your CV.", and "How to answer it" blurred.
+- No CV: the teamwork question, no `why` line, and "How to answer it".
+- The Competency and Technical chips can't be tapped.

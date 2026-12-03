@@ -502,3 +502,20 @@ console.log('strong-CV, route and PDF tests pass');
   if (o.upTo >= 75 && o.upToWithExperience !== null) throw new Error('no second step when weeks already reach 75');
   console.log('ok - up to with experience, shortlist line');
 }
+
+// ---------- free HireVue question: weakest competency from the CV, locked answer is real (3 Dec) ----------
+{
+  const fs = await import('fs');
+  const { freeInterviewQuestion } = await import('../lib/free-interview.mjs');
+  const { COMPETENCIES } = await import('../lib/cv-fault-framework.mjs');
+  const rd = f => fs.readFileSync(new URL('./stress/' + f, import.meta.url), 'utf8');
+  const none = freeInterviewQuestion('', 'ib');
+  if (none.competency !== 'teamwork' || none.locked.builtFromCv) throw new Error('no CV: teamwork, generic plan');
+  for (const f of fs.readdirSync(new URL('./stress/', import.meta.url)).filter(x => x.endsWith('.txt'))) {
+    const r = freeInterviewQuestion(rd(f), 'ib');
+    if (!COMPETENCIES.some(c => c.question === r.question)) throw new Error('question must be a standard competency question: ' + f);
+    if (r.locked.builtFromCv && !r.locked.answer) throw new Error('locked answer must exist when promised: ' + f);
+    if (r.format !== 'hirevue') throw new Error('format');
+  }
+  console.log('ok - free HireVue question');
+}
