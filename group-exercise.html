@@ -155,7 +155,7 @@ select,input,textarea,button{font-family:inherit;font-size:14px}select{line-heig
     <div class="controls"><button class="btn hot" type="button" id="again">Try again</button><a class="btn ghost" href="/assessment-centre.html">Back to assessment centres</a></div>
   </section>
 </main>
-<link rel="stylesheet" href="/group-taster.css?v=20261203-live"><script src="/group-taster-ui.js?v=20261203-retry"></script><script src="/group-case-bank.js"></script><script src="/group-updates.js"></script><script src="/group-roles.js"></script><script src="/interview-teaser-transcript.js"></script>
+<link rel="stylesheet" href="/group-taster.css?v=20261203-full-brief"><script src="/group-taster-ui.js?v=20261203-full-brief"></script><script src="/group-case-bank.js"></script><script src="/group-updates.js"></script><script src="/group-roles.js"></script><script src="/interview-teaser-transcript.js"></script>
 <script>
 (() => {
   const $ = id => document.getElementById(id);
@@ -208,6 +208,7 @@ select,input,textarea,button{font-family:inherit;font-size:14px}select{line-heig
     voicePlayer.src='data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQIAAACAgA==';
     try{return voicePlayer.play().then(()=>voicePlayer.pause()).catch(()=>{});}catch{return Promise.resolve();}
   }
+  if(freeTaster&&window.DeskGroupTaster)window.DeskGroupTaster.unlockVoice=unlockVoice;
   const post = body => fetch('/api/assessment-centre', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({...body,taster:freeTaster,mode,allocation,chair,newsCount,candidateName,roundSeed}),signal:AbortSignal.timeout(115000) }).then(async r => ({ ok: r.ok, status: r.status, j: await r.json().catch(() => ({})) })).catch(()=>({ok:false,status:0,j:{error:'Connection interrupted. Please try again.'}}));
   const elapsed = () => Math.floor(((paused?pauseAt:Date.now()) - startAt) / 1000);
   function speaking(who) { ['you', 'dominic', 'priya', 'sam'].forEach(w => {const tile=$('t-'+w);tile.classList.toggle('on',w===who);tile.setAttribute('aria-label',(w==='you'?candidateName:NAMES[w])+(w===who?' — speaking':' — waiting'));const status=tile.querySelector?.('.st');if(status)status.textContent=w===who?'Speaking / your floor':w==='you'?'Your turn when ready':'AI candidate';}); }
@@ -225,12 +226,13 @@ select,input,textarea,button{font-family:inherit;font-size:14px}select{line-heig
     if (!$('voice').checked) { await new Promise(r => setTimeout(r, Math.min(4000, 400 + text.length * 25))); return done(); }
     if (info?.voice) {
       try {
-        const r = await fetch('/api/assessment-centre', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'voice', speaker: who, text,taster:freeTaster }),signal:AbortSignal.timeout(20000) });
+        const r = await fetch('/api/assessment-centre', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'voice', speaker: who, text,taster:freeTaster }),signal:AbortSignal.timeout(freeTaster?8000:20000) });
         if(voiceRun!==generation||ended)return;
         if (r.ok) {
           const url = URL.createObjectURL(await r.blob()); const a = voicePlayer || new Audio(); voicePlayer=a; a.src=url; audioNow = a;
-          await new Promise(res => {let lastTime=0,lastProgress=Date.now();const watchdog=setInterval(()=>{if(a.currentTime>lastTime){lastTime=a.currentTime;lastProgress=Date.now();}else if(Date.now()-lastProgress>30000){a.pause();$('roomMsg').textContent='Audio stalled. The full contribution remains in the discussion transcript.';}},5000);const finish=()=>{clearInterval(watchdog);res();};a.onended=finish;a.onerror=finish;a.onpause=finish;a.play().catch(()=>{
+          await new Promise(res => {let lastTime=0,lastProgress=Date.now();const watchdog=setInterval(()=>{if(a.currentTime>lastTime){lastTime=a.currentTime;lastProgress=Date.now();}else if(Date.now()-lastProgress>(freeTaster?8000:30000)){a.pause();$('roomMsg').textContent='Audio stalled. The full contribution remains in the discussion transcript.';}},5000);const finish=()=>{clearInterval(watchdog);res();};a.onended=finish;a.onerror=finish;a.onpause=finish;a.play().catch(()=>{
             if(ended||voiceRun!==generation)return finish();
+            if(freeTaster){$('roomMsg').textContent='Audio could not play. Priya’s introduction is in the chat; you can start with your view.';return finish();}
             const retry=document.createElement('button');retry.type='button';retry.className='btn hot';retry.textContent='Tap to hear '+NAMES[who];
             $('roomMsg').textContent='Your browser needs a tap to enable discussion audio.';$('roomMsg').appendChild(retry);
             retry.onclick=()=>{a.play().then(()=>retry.remove()).catch(()=>{$('roomMsg').textContent='Audio is unavailable. Read the opening in the discussion transcript.';finish();});};
@@ -245,7 +247,8 @@ select,input,textarea,button{font-family:inherit;font-size:14px}select{line-heig
         const u = new SpeechSynthesisUtterance(text); const vs = speechSynthesis.getVoices().filter(v => /^en/i.test(v.lang));
         const pick = { dominic: 0, priya: 1, sam: 2 }[who] || 0; if (vs.length) u.voice = vs[pick % vs.length];
         u.pitch = { dominic: 0.9, priya: 1.15, sam: 1.05 }[who] || 1; u.rate = 1.03; u.onend = res; u.onerror = res; speechSynthesis.speak(u);
-        // Let device speech finish naturally; pause/end can still cancel it.
+        // A device voice that never fires onend must not block the student's turn.
+        if(freeTaster)setTimeout(()=>{speechSynthesis.cancel();res();},15000);
       });
     }
     done();
@@ -269,9 +272,9 @@ select,input,textarea,button{font-family:inherit;font-size:14px}select{line-heig
   $('start').addEventListener('click', async () => {
     if(freeTaster&&window.DeskGroupTaster&&!await window.DeskGroupTaster.beforeStart(requestMicrophone))return;
     if(freeTaster)allocation=window.DeskGroupTaster.allocation();
-    $('start').disabled=true;const voiceUnlocked=unlockVoice();await voiceUnlocked;await nameReady;try{const response=await fetch('/api/assessment-centre?view=info'+(freeTaster?'&taster=1':''));const access=await response.json();if(!response.ok||!access.member&&!access.taster){$('briefAccess').hidden=false;$('briefAccess').textContent='Membership access is required before starting. Sign in or open the sample paid Preview session above.';$('start').disabled=true;return;}}catch{$('briefAccess').hidden=false;$('briefAccess').textContent='Could not check access. Please try again.';$('start').disabled=false;return;}clearInterval(readT);$('start').disabled=true;$('start').textContent='Setting up microphone…';try{if(freeTaster&&window.DeskGroupTaster?.typeOnly)throw Error('Type instead');readyMic=window.DeskGroupTaster?.preparedStream?.getAudioTracks().some(t=>t.readyState==='live')?window.DeskGroupTaster.preparedStream:await requestMicrophone();readyMic.getAudioTracks().forEach(t=>t.enabled=false);autoMic=true;}catch{autoMic=false;$('roomMsg').textContent='Microphone access was not granted. You can type your contribution.';}finally{$('start').disabled=false;$('start').textContent='Start discussion →';}
-    candidateName=$('candidateName').value.trim().slice(0,40)||'You';NAMES.you=candidateName;floorRequested=false;generation++;busy=false;clearInterval(readT);
-    $('briefStep').hidden = true; window.DeskFunnel?.tool('start','assessment');$('room').hidden = false; $('rTitle').textContent = scenario.title; $('rBriefBody').innerHTML = briefHtml(scenario);$('rBrief').open=false;if(freeTaster)window.DeskGroupTaster?.track('taster_start');
+    $('start').disabled=true;const voiceUnlocked=unlockVoice();await voiceUnlocked;await nameReady;try{const response=await fetch('/api/assessment-centre?view=info'+(freeTaster?'&taster=1':''),{signal:AbortSignal.timeout(8000)});const access=await response.json();if(!response.ok||!access.member&&!access.taster){$('briefAccess').hidden=false;$('briefAccess').textContent='Membership access is required before starting. Sign in or open the sample paid Preview session above.';$('start').disabled=true;if(freeTaster)window.DeskGroupTaster?.discussionFailed($('briefAccess').textContent);return;}}catch{$('briefAccess').hidden=false;$('briefAccess').textContent='Could not check access. Please try again.';$('start').disabled=false;if(freeTaster)window.DeskGroupTaster?.discussionFailed($('briefAccess').textContent);return;}clearInterval(readT);$('start').disabled=true;$('start').textContent='Setting up microphone…';try{if(freeTaster&&window.DeskGroupTaster?.typeOnly)throw Error('Type instead');readyMic=window.DeskGroupTaster?.preparedStream?.getAudioTracks().some(t=>t.readyState==='live')?window.DeskGroupTaster.preparedStream:await requestMicrophone();readyMic.getAudioTracks().forEach(t=>t.enabled=false);autoMic=true;}catch{autoMic=false;$('roomMsg').textContent='Microphone access was not granted. You can type your contribution.';}finally{$('start').disabled=false;$('start').textContent='Start discussion →';}
+    if(freeTaster)window.DeskGroupTaster?.microphoneAvailable(autoMic);candidateName=$('candidateName').value.trim().slice(0,40)||'You';NAMES.you=candidateName;floorRequested=false;generation++;busy=false;clearInterval(readT);
+    $('briefStep').hidden = true; window.DeskFunnel?.tool('start','assessment');$('room').hidden = false; $('rTitle').textContent = scenario.title; $('rBriefBody').innerHTML = briefHtml(scenario);$('rBrief').open=false;if(freeTaster){window.DeskGroupTaster?.discussionStarted();window.DeskGroupTaster?.track('taster_start');}
     finishing=false;if(freeTaster){$('timer').textContent='3:00 left';document.getElementById('groupProgress').value=180;}directedSpeaker=null;userFloor=false;speakerQueue=[];queueCursor=0;for(let i=0;i<300;i++){queuedSpeaker();queueCursor++;}queueCursor=0;pendingNews=false;newsCount=0;newsSchedule=freeTaster?[]:globalThis.DeskGroupUpdates.schedule();$('newsUpdates').textContent='No developments yet. Use the original brief.';$('nextUpdate').disabled=false;transcript = []; $('log').innerHTML = ''; paused=false;pauseAt=0;$('pauseDiscussion').textContent='Stop / pause discussion';ended = false; startAt = Date.now(); lastActivity = Date.now();
     clearInterval(tick);
     tick = setInterval(() => {

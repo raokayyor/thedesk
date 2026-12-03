@@ -46,6 +46,7 @@ select{font:inherit;font-size:15px;padding:10px 12px;border:1px solid #c9c1b5;bo
 @media(max-width:700px){#hero{grid-template-columns:1fr!important}#hero>div:last-child{border-left:0!important;padding-left:0!important;border-top:1px solid rgba(255,255,255,.15);padding-top:16px}}
 @media(max-width:700px){#hero .hub-hero-actions{display:none!important}}
 .assessment-day-trial{display:inline-flex;align-items:flex-start;flex-direction:column;gap:4px;font-size:13px;margin-top:4px}.assessment-day-trial small{font-size:11px;font-weight:400;color:#d5dce0}
+body:not([data-trial-hub="1"]) #hero .hub-hero-actions{display:flex!important}
 </style>
 <script type="module" src="/public-session.js"></script><link rel="stylesheet" href="/brand-header.css?v=20261201-tagline" data-desk-brand-assets><script src="/brand-header.js?v=20261201-tagline" defer></script></head>
 <body>
@@ -66,9 +67,8 @@ select{font:inherit;font-size:15px;padding:10px 12px;border:1px solid #c9c1b5;bo
 
   <section class="grid3" aria-label="Tools">
     <div class="card tool"><h3>Your crib sheet</h3><p class="mute" style="margin:0">One printable page built from your CV for your firm: your 30-second intro, six stories matched to what assessors score, questions to ask, and the gaps they’ll probe.</p><a class="btn" href="/ac-crib.html" id="cribLink">Build it</a></div>
-    <div class="card tool"><h3>Assessment Centre Exercise</h3><p class="mute" style="margin:0">A 20-minute case discussion with three AI candidates: one dominates, one is quiet, one drifts. Speak out loud, then get scored the way an assessor would.</p><a class="btn hot" href="/group-exercise.html">Start a group exercise</a></div>
-    <div class="card tool"><h3>Case study</h3><p class="mute" style="margin:0">Read a financial case pack, write your recommendation, present it and answer two follow-up questions. Get feedback and a worked example.</p><a class="btn" href="/case-study.html">Start a case study</a></div>
-    <div class="card tool"><h3>Inbox exercise</h3><p class="mute" style="margin:0">Prioritise 15 emails, check a P&amp;L and write two replies in 30 minutes. Review your decisions and practical improvements.</p><a class="btn" href="/inbox-exercise.html">Start the inbox</a></div>
+    <div class="card tool"><span class="tag m">🔒 Member</span><h3>Case study</h3><p class="mute" style="margin:0">Read a financial case pack, write your recommendation, present it and answer two follow-up questions. Get feedback and a worked example.</p><a class="btn" href="/case-study.html">Start a case study</a></div>
+    <div class="card tool"><span class="tag m">🔒 Member</span><h3>Inbox exercise</h3><p class="mute" style="margin:0">Prioritise 15 emails, check a P&amp;L and write two replies in 30 minutes. Review your decisions and practical improvements.</p><a class="btn" href="/inbox-exercise.html">Start the inbox</a></div>
   </section>
 
   <section class="card" aria-labelledby="exH">
@@ -115,11 +115,16 @@ select{font:inherit;font-size:15px;padding:10px 12px;border:1px solid #c9c1b5;bo
   const bank = globalThis.DeskInterviewBank, packs = bank?.firmPacks || {};
   const keys = Object.keys(packs).sort((a, b) => bank.firms[a].label.localeCompare(bank.firms[b].label));
   $('firm').innerHTML = '<option value="">Choose a firm</option>' + keys.map(k => `<option value="${k}">${esc(bank.firms[k].label)}</option>`).join('');
-  const trialHub=document.body.dataset.trialHub==='1';
-  if(trialHub){const hero=document.getElementById('hero'),title=hero.querySelector('h1'),primary=hero.querySelector('.hub-hero-actions a');primary.textContent='Try a free group exercise · 3 minutes →';primary.href='/group-exercise.html?taster=group&scenario=harbour';primary.id='startFreeExercise';title.after(primary);document.querySelector('.firmbar').hidden=true;document.getElementById('firmInfo').hidden=true;const change=document.createElement('button');change.type='button';change.className='btn ghost trial-change-firm';change.textContent='Barclays (free) · Change firm';change.onclick=()=>{const dialog=document.createElement('dialog');dialog.className='trial-firm-sheet';dialog.innerHTML='<button type="button" data-close>Close ×</button><h2>Choose a firm</h2><button type="button" data-free>Barclays · free</button><p>Members unlock preparation for every firm.</p>'+keys.filter(k=>k!=='barclays').map(k=>'<a href="/membership-start.html?return=%2Fassessment-centre.html">'+esc(bank.firms[k].label)+' · 🔒 Member</a>').join('');document.body.append(dialog);dialog.querySelector('[data-close]').onclick=()=>dialog.close();dialog.querySelector('[data-free]').onclick=()=>dialog.close();dialog.addEventListener('close',()=>dialog.remove());dialog.showModal();};hero.querySelector('h1').parentElement.append(change);}
-  if(trialHub){$('firm').value='barclays';for(const option of $('firm').options){option.disabled=option.value!=='barclays';if(option.value&&option.value!=='barclays')option.textContent+=' · Member';}}
+  const trialHub=document.body.dataset.trialHub==='1'||new URLSearchParams(location.search).get('trial')==='1';
+  if(trialHub){
+    document.body.dataset.trialHub='1';const hero=$('hero'),title=hero.querySelector('h1'),primary=hero.querySelector('.hub-hero-actions a');
+    primary.textContent='Start group assessment →';primary.href='/group-exercise.html?taster=group&scenario=harbour';primary.id='startFreeExercise';title.after(primary);
+    hero.querySelector('.hub-hero-actions').remove();hero.lastElementChild.hidden=true;hero.style.gridTemplateColumns='1fr';
+    hero.querySelector('p').textContent='Harbour & Co is ready to go. Two minutes to prepare, then three minutes to discuss with Dominic, Sam and Priya, your chair.';
+    document.querySelectorAll('a[href="/case-study.html"],a[href="/inbox-exercise.html"]').forEach(link=>{link.href='/membership-start.html?return='+encodeURIComponent(link.getAttribute('href'));link.textContent='Unlock with Member →';});
+  }
   function showFirm() {
-    if(trialHub)$('firm').value='barclays';
+    if(trialHub){$('cribLink').href='/ac-crib.html?trial=1';return;}
     const k = $('firm').value, p = packs[k];
     if (!p) { $('firmInfo').textContent = 'Choose a firm for a short breakdown of its assessment format.'; return; }
     const label = bank.firms[k].label, brief=globalThis.DeskAssessmentBriefs?.[k];
