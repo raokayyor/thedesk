@@ -46,3 +46,5 @@ section.band{padding:72px 0}section.band h2{font-size:44px}.phone-score-bar{disp
 .hero-rejected{color:var(--bad)}
 
 .hero-session-host{display:block;font:600 11px/1.35 Figtree,Arial,sans-serif;color:var(--mute);margin-top:5px}.hero-session-career{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:10px 0 0 48px}.hero-session-career>span{font:500 10px/1.2 Figtree,Arial,sans-serif;color:var(--mute)}.hero-session-career img{display:block;width:auto!important;max-width:72px;height:14px!important;border-radius:0!important;object-fit:contain;filter:grayscale(1)}
+
+@media(max-width:900px){.hero>div:first-child{min-height:calc(100svh - 64px)}}
