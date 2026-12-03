@@ -37,7 +37,7 @@ async function finish(){
    if(playbackUrl)URL.revokeObjectURL(playbackUrl);const replay=videoBlob?.size?videoBlob:audioBlob;playbackUrl=replay?.size?URL.createObjectURL(replay):'';$('localPlayback').src=playbackUrl;$('watchBack').textContent=videoBlob?.size?'▶ Watch yourself back':'▶ Listen to your answer';$('watchBack').disabled=!playbackUrl;recordedStream?.getTracks().forEach(t=>t.stop());if(stream===recordedStream)$('cameraPreview').srcObject=null;
    try{text=await liveCapture?.finish()||transcript||text;if(!text&&audioBlob.size)text=await transcribeAudioOnly(audioBlob,fetch,FileReader,{signal});}catch{failed=true;text=transcript||text;}
    return {transcript:text,failed};
-  }finally{
+  }catch(error){console.warn('interview_recording_finish',error?.name,error?.message);throw error;}finally{
    clearTimeout(transcriptionDeadline);liveCapture?.cancel();recordedStream?.getTracks().forEach(t=>t.stop());
    if(local===recording)local=null;if(live===liveCapture)live=null;if(stream===recordedStream){stream=null;$('cameraPreview').srcObject=null;}
   }
