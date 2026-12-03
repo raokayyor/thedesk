@@ -6,3 +6,5 @@ body.group-taster{--ink:#eee9df;--paper:#141311;--card:#24221d;--line:#423e34;--
 .practice-exit{position:fixed;top:8px;right:max(12px,calc((100vw - 680px)/2 + 12px));z-index:20;background:#24221d;color:#eee8dc;border:1px solid #615744;border-radius:18px;padding:6px 12px;text-decoration:none;font:600 12px/1.4 Figtree,sans-serif}.practice-exit:focus-visible{outline:2px solid #eeb637;outline-offset:3px}
 
 .group-taster main{padding-top:52px!important}
+
+#groupIntro{display:flex;flex-direction:column;gap:20px;min-height:calc(100svh - 92px)}#groupIntro h1{font:500 36px/1.12 "EB Garamond",Georgia,serif}#groupIntro p{font-size:15px;line-height:1.5}#groupIntro #groupSeeCase{margin-top:auto}.group-role-choices{display:grid;gap:10px;margin-top:18px}.group-role-choices button{white-space:normal;text-align:left;padding:12px;border:1px solid #615a3b;border-radius:10px;background:#25231e;color:#eee9df}.group-role-choices button[aria-pressed=true]{border-color:#eab735;background:#3a321e}.group-role-choices h3{font:600 23px "EB Garamond",Georgia,serif}
