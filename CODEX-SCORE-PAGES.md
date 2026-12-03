@@ -20,9 +20,16 @@ Call `scoreStory(cvText, { route, tests, name })`. It returns `page1` and `page2
 Everything must fit on one phone screen with no scrolling. In order:
 1. **Kicker:** `page2.kicker` ("Where your 50 comes from").
 2. **The six bars:** from `page2.parts` (label, score/max), styled the same as today's bars.
-3. **"Up to" card:**
-   - Left: "{now} now". Right: "Up to {upTo}", large, in green.
-   - Under it, one bar: the current score in amber, then a striped green section from `now` to `upTo`.
+3. **"Up to" card** (mock: `design/score-reach-mock.png`):
+   - "{now} now" at the top.
+   - **One bar:**
+     - The current score in amber.
+     - A bright striped green section from `now` to `upTo`.
+     - If `upToWithExperience` is set, a darker striped green section from `upTo` to `upToWithExperience`.
+     - A dashed white marker at `shortlistAt` (75), labelled "SHORTLISTED · 75".
+   - **Under the bar, two rows:**
+     - "With what you can fix in weeks": `upTo`.
+     - "With a spring week or internship": `upToWithExperience`. Only if it isn't null; that happens when weeks alone don't reach 75.
    - **No other text.** Don't say "guaranteed", don't mention offers.
 4. **Team row:**
    - Overlapping round photos for `page2.team.people` in that order. Rao's photo is real. Use initials for the others until their photos arrive.

@@ -489,3 +489,16 @@ console.log('strong-CV, route and PDF tests pass');
   if (z.page2.upTo !== 65) throw new Error('Zara up-to 65, got ' + z.page2.upTo);
   console.log('ok - score pages (up-to, biggest win, Rao line)');
 }
+
+// ---------- second step: with an internship, and the 75 shortlist line (3 Dec) ----------
+{
+  const fs = await import('fs');
+  const { scoreStory } = await import('../lib/score-story.mjs');
+  const rd = f => fs.readFileSync(new URL('./stress/' + f, import.meta.url), 'utf8');
+  const z = scoreStory(rd('s31-zara-coventry-retail.txt'), { route: 'ib' }).page2;
+  if (z.upTo !== 65 || z.upToWithExperience !== 82 || z.shortlistAt !== 75) throw new Error('Zara 65 then 82: ' + JSON.stringify([z.upTo, z.upToWithExperience]));
+  const o = scoreStory(rd('s32-oliver-ucl-boutique.txt'), { route: 'ib' }).page2;
+  if (o.upTo < 75 && o.upToWithExperience == null) throw new Error('second step shows when below 75');
+  if (o.upTo >= 75 && o.upToWithExperience !== null) throw new Error('no second step when weeks already reach 75');
+  console.log('ok - up to with experience, shortlist line');
+}
