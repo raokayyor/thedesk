@@ -552,3 +552,58 @@ console.log('strong-CV, route and PDF tests pass');
   if (!/15 personal tax returns/.test(buildWhyRoute(t, 'Accounting / Audit').answer)) throw new Error('Why answer must use the counted tax-returns line, not the paperwork line');
   console.log('ok - live run 3 Dec (Megan)');
 }
+
+// ---------- member CV rewrite: built only from the line + the student's answers (3 Dec) ----------
+{
+  const fs = await import('fs');
+  const { rewriteLine, validateRewrite, linesForReview } = await import('../lib/cv-rewrite.mjs');
+  const r1 = rewriteLine('Responsible for stock checks', { did: 'checked stock levels for 3 departments every Saturday', who: 'the store manager', changed: 'cut missing stock by 20%' });
+  if (r1.after !== 'Checked stock levels for 3 departments every Saturday for the store manager, which cut missing stock by 20%.' || !r1.valid) throw new Error('rewrite: ' + r1.after);
+  const r2 = rewriteLine('Responsible for stock checks', {});
+  if (!r2.gaps.length || !/\[Add what changed/.test(r2.display) || /\d/.test(r2.after)) throw new Error('no answers → a gap, never an invented number');
+  if (rewriteLine('Helped customers', { did: 'Serving 200 customers a day' }).after.indexOf('Served 200') !== 0) throw new Error('gerund → past');
+  // an "AI polish" that adds a fact must be rejected
+  if (validateRewrite('Checked stock for 3 departments, cutting losses by £5,000.', 'Responsible for stock checks', { did: 'checked stock for 3 departments' }).valid) throw new Error('validator must reject an invented £5,000');
+  if (validateRewrite('Led a team of 12 analysts.', 'Worked in a team', {}).valid) throw new Error('validator must reject invented "Led … 12 analysts"');
+  // every line on every stress CV: the composer's own output always passes the validator, with or without answers
+  for (const f of fs.readdirSync(new URL('./stress/', import.meta.url)).filter(x => x.endsWith('.txt'))) {
+    for (const L of linesForReview(fs.readFileSync(new URL('./stress/' + f, import.meta.url), 'utf8'), { route: 'ib' })) {
+      if (!rewriteLine(L.text, {}).valid) throw new Error('composer added words: ' + L.text);
+      const words = L.text.split(/\s+/);
+      const a = { did: words.slice(0, 6).join(' '), who: '12 people', changed: 'saved 3 hours a week' };
+      const r = rewriteLine(L.text, a); if (!r.valid) throw new Error('composer added words with answers: ' + r.after + ' / ' + r.added);
+    }
+  }
+  console.log('ok - member CV rewrite (nothing invented)');
+}
+
+// ---------- deep review (member CV, beta): targeted questions, honest rewrites, score never goes down (3 Dec) ----------
+{
+  const fs = await import('fs');
+  const { deepReview, applyAnswers, exportCv, PROBES } = await import('../lib/deep-review.mjs');
+  const t = fs.readFileSync(new URL('./stress/s31-zara-coventry-retail.txt', import.meta.url), 'utf8');
+  const r = deepReview(t, { route: 'ib' });
+  for (const L of r.lines) {
+    if (!L.questions.length || L.questions.length > 3) throw new Error('1–3 questions per line');
+    for (const q of L.questions) if (q.fault !== 'polish' && !PROBES[q.fault]) throw new Error('every question must come from a flagged fault: ' + q.ask);
+  }
+  const stock = r.lines.find(l => /stock checks/.test(l.text));
+  if (!stock.questions.some(q => q.fault === 'duty_not_achievement')) throw new Error('"Responsible for…" must get the duty question');
+  const a = applyAnswers(t, { [stock.id]: { did: 'counted stock for the menswear floor every Sunday', who: '2,000 items a week', changed: 'cut stock errors by 15%' } }, { route: 'ib' });
+  const kept = a.results.find(x => x.id === stock.id);
+  if (!kept.kept || kept.tierAfter !== 'ready') throw new Error('a full answer must turn the line ready: ' + JSON.stringify(kept));
+  if (!(a.scoreAfter > a.scoreBefore)) throw new Error('score must go up after a real improvement: ' + a.scoreBefore + ' → ' + a.scoreAfter);
+  // a lazy answer that doesn't fix anything is not kept
+  const lazy = applyAnswers(t, { [stock.id]: { did: 'helped with stock' } }, { route: 'ib' });
+  if (lazy.results.find(x => x.id === stock.id).kept) throw new Error('a rewrite that is not better must not be kept');
+  if (lazy.scoreAfter < lazy.scoreBefore) throw new Error('score can never go down');
+  // across every stress CV: no answers → no change, and the score never goes down
+  for (const f of fs.readdirSync(new URL('./stress/', import.meta.url)).filter(x => x.endsWith('.txt'))) {
+    const tx = fs.readFileSync(new URL('./stress/' + f, import.meta.url), 'utf8');
+    const z = applyAnswers(tx, {}, { route: 'ib' }); if (z.scoreAfter !== z.scoreBefore) throw new Error('no answers must change nothing: ' + f);
+  }
+  const ex = exportCv(a.cv);
+  if (/\d{5}|07\d{3}/.test(JSON.stringify(ex.contact)) || ex.contact.phone !== '[Your phone]') throw new Error('export never carries a phone number');
+  if (!ex.sections.some(s => s.title === 'Experience' && s.items.some(i => i.lines.some(l => /2,000 items/.test(l))))) throw new Error('export must carry the rewritten line');
+  console.log('ok - deep review (beta)');
+}
