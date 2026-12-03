@@ -3,5 +3,7 @@
 .env.*
 node_modules
 docs
-tests
+tests/*
+!tests/score-pages.test.mjs
+!tests/cv-data-minimisation.test.mjs
 *.md
