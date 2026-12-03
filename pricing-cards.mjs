@@ -1,0 +1,3 @@
+import {MEMBERSHIP_PLANS} from './data/membership-plans.mjs';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+export const pricingCardsMarkup=()=>'<div class="membership-plan-grid" data-pricing-table>'+MEMBERSHIP_PLANS.map(p=>'<article class="membership-plan '+(p.key==='member'?'membership-plan-primary':'')+'" data-plan-key="'+p.key+'"><h3>'+esc(p.name)+'</h3><div class="membership-plan-price">'+esc(p.price)+'</div><p class="membership-plan-under">'+esc(p.under)+'</p><ul>'+p.features.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul><a class="membership-plan-button" href="'+esc(p.href)+'">'+esc(p.button)+' →</a></article>').join('')+'</div>';

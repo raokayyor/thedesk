@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* 1:1 page. Same tokens as home-c.html (version C). Prices live in PRICES below and in the data-price attributes. */
+/* 1:1 page. Shared prices are generated from data/membership-plans.mjs. */
 :root{--ink:#1f2a2e;--ink-2:#3d4a50;--mute:#6b747a;--paper:#f4f1ec;--card:#fbfaf7;--line:#e2ddd5;--soft:#ebe6de;--accent:#c4562a;--good:#2f7a4f;--good-soft:#e5f0e8}
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 Figtree,Arial,sans-serif;-webkit-font-smoothing:antialiased}
@@ -101,7 +101,7 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:22px 0 40px;font
 }
 </style>
 <link rel="stylesheet" href="/testimonials.css">
-<script src="/testing-analytics.js?v=20261118" data-testing-analytics defer></script><script type="module" src="/public-session.js"></script><link rel="stylesheet" href="/brand-header.css?v=20261201-tagline" data-desk-brand-assets><script src="/brand-header.js?v=20261201-tagline" defer></script></head>
+<script src="/testing-analytics.js?v=20261118" data-testing-analytics defer></script><script type="module" src="/public-session.js"></script><link rel="stylesheet" href="/brand-header.css?v=20261201-tagline" data-desk-brand-assets><script src="/brand-header.js?v=20261201-tagline" defer></script><link rel="stylesheet" href="/pricing-cards.css?v=20261203-plans"></head>
 <body>
 <header class="top"><a class="logo" href="/">The Desk</a><nav><a href="/signup.html">Membership</a><a href="/about.html">About</a><a href="/signin.html">Log in</a></nav></header>
 
@@ -117,71 +117,17 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:22px 0 40px;font
     <div class="k">Who you’ll work with</div>
     <h2>Decades inside the firms you’re applying to.</h2>
     <div class="people" id="people"></div>
-    <p class="honest">Between them, more than 130 years in banking, markets, asset management and audit. They know what a desk wants from a graduate because they worked on one. We match you with the practitioner closest to your route.</p>
+    <p class="honest">Experienced finance practitioners who know what firms expect. We match you with the practitioner closest to your route.</p>
   </section>
 
   <aside class="testimonial-slot" data-testimonial-slot="one-to-one" hidden aria-label="Student testimonials"></aside>
   <div class="k" style="margin-top:56px">Choose how much help you want</div>
-  <div class="tiers">
-    <div class="tier">
-      <div class="for">For an interview coming up</div>
-      <h3>One practitioner session</h3>
-      <div class="price"><b data-price="single">£99</b><span>per session</span></div>
-      <div class="worth"></div>
-      <ul>
-        <li>45-minute video call</li>
-        <li>A mock interview for your firm and round</li>
-        <li>Your practitioner reads your CV and Desk result first</li>
-        <li>Written notes within 24 hours</li>
-        <li>Book again whenever you need to</li>
-      </ul>
-      <a class="btn ghost" href="/signup.html?plan=single">Book a session</a>
-      <div class="small">You don’t need to be a member</div>
-    </div>
-
-    <div class="tier rec">
-      <span class="badge">Best value</span>
-      <div class="for">For your whole application season</div>
-      <h3>Membership + 2 sessions</h3>
-      <div class="price"><b data-price="plus">£349</b><span>paid once</span></div>
-      
-      <ul>
-        <li>Everything in the £89 for the year membership for 12 months</li>
-        <li><span><b>Session 1:</b> your CV and which firms to apply to</span></li>
-        <li><span><b>Session 2:</b> a mock interview, assessment centre or Superday prep, when you need it</span></li>
-        <li>The same practitioner each time, with written notes</li>
-      </ul>
-      <a class="btn" href="/signup.html?plan=plus">Get membership + 2 sessions</a>
-      <div class="small">Use your sessions any time in 12 months</div>
-    </div>
-
-    <div class="tier">
-      <div class="for">For someone with you all the way</div>
-      <h3>1:1 support, application to offer</h3>
-      <div class="price"><b data-price="coaching">£3,000</b><span>per season</span></div>
-      <div class="worth"></div>
-      <ul>
-        <li>One named practitioner for your whole season</li>
-        <li>Weekly calls and a plan for every firm</li>
-        <li>Every CV, cover letter and form checked before you send it</li>
-        <li>Mock interviews before every round</li>
-        <li>Message your practitioner between calls</li>
-        <li>Full membership included</li>
-      </ul>
-      <a class="btn ghost" href="/signup.html?plan=coaching">Ask about 1:1</a>
-      <div class="small">Starts with a free 15-minute call</div>
-    </div>
-  </div>
+<div class="membership-plan-grid" data-pricing-table><article class="membership-plan membership-plan-primary" data-plan-key="member"><h3>Member</h3><div class="membership-plan-price">£89 for the year</div><p class="membership-plan-under">One payment · no auto-renewal · or 3 interest-free payments with Klarna · about £1.71 a week</p><ul><li>Deep CV review and personalised repairs</li><li>Application answers and interview practice</li><li>Tests, firm preparation and competency builders</li><li>Daily markets briefing and practitioner Q&amp;A</li></ul><a class="membership-plan-button" href="/signup.html?plan=member">Become a member →</a></article><article class="membership-plan " data-plan-key="plus"><h3>Member + 1:1</h3><div class="membership-plan-price">£349, paid once</div><p class="membership-plan-under">Everything in Member, plus 2 one-to-one sessions with a practitioner</p><ul><li>Your CV, applications and interview preparation</li><li>Two sessions with a practitioner</li><li>Written notes and clear next steps</li></ul><a class="membership-plan-button" href="/signup.html?plan=plus">Choose Member + 1:1 →</a></article><article class="membership-plan " data-plan-key="coaching"><h3>Full 1:1 support</h3><div class="membership-plan-price">£3,000 per season</div><p class="membership-plan-under">Someone who has worked in finance for 20+ years, with you from first application to offer</p><ul><li>A named practitioner for the season</li><li>Personal guidance on your applications and interviews</li><li>Member access included</li></ul><a class="membership-plan-button" href="/signup.html?plan=coaching">Ask about Full 1:1 support →</a></article></div><p class="single-session-link"><a href="/signup.html?plan=single">Just need one session? £99 →</a></p><p class="single-session-link"></p>
 
   <section>
     <div class="k">Not sure which?</div>
     <h2>Pick by where you are.</h2>
-    <div class="which">
-      <div><b>“I’ve got an interview next week.”</b><span>Book one session. We’ll run your firm’s format and tell you exactly what to fix.</span><br><a href="/signup.html?plan=single">One session · £99 →</a></div>
-      <div><b>“I’m applying this autumn.”</b><span>Membership + 2 sessions. The tools do the daily work; your practitioner checks it at the two moments that matter.</span><br><a href="/signup.html?plan=plus">Membership + 2 · £349 →</a></div>
-      <div><b>“I want someone in my corner.”</b><span>1:1 support. One practitioner, every application and every round, until you have an offer.</span><br><a href="/signup.html?plan=coaching">Ask about 1:1 →</a></div>
-    </div>
-  </section>
+    </section>
 
 
   <section>
@@ -221,7 +167,7 @@ const ini = p => p.init || p.name.split(' ').map(w => w[0]).join('');
 const [lead, ...rest] = PRACTITIONERS;
 document.getElementById('people').innerHTML =
   `<div class="lead"><img src="/assets/kayyor-rao.jpg" alt="${esc(lead.name)}"><div><div class="name">${esc(lead.name)}</div><div class="role">Founder · Managing Director · ${esc(lead.area)}</div><div class="firms">${esc(lead.firms.map(f=>f==='Aurel BGC'?'BGC':f).join(' · '))}</div></div></div>` +
-  `<div class="panel">${rest.map(p => `<div><span class="ini">${esc(ini(p))}</span><div><div class="name">${esc(p.name)}</div><div class="role">${esc(p.area)}</div><div class="firms">${esc(p.firms.join(' · '))}</div></div></div>`).join('')}</div>`;
+  `<div class="panel">${rest.map(p => `<div><span class="ini">${p.photo?`<img src="${esc(p.photo)}" alt="${esc(p.name)}" style="width:100%;height:100%;object-fit:cover;border-radius:50%">`:esc(ini(p))}</span><div><div class="name">${esc(p.name)}</div><div class="role">${esc(p.area)}</div><div class="firms">${esc(p.firms.join(' · '))}</div></div></div>`).join('')}</div>`;
 // Context from the link: /one-to-one.html?from=result&firm=Barclays&score=58
 const q = new URLSearchParams(location.search), firm = (q.get('firm') || '').slice(0, 40), score = (q.get('score') || '').replace(/\D/g, '').slice(0, 3);
 if (q.get('from') && firm) { const c = document.getElementById('ctx'); c.style.display = 'block';

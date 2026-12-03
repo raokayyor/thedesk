@@ -5,7 +5,7 @@
 <meta property="og:url" content="https://www.thedeskfinance.co.uk/fullcycle-report-v3-test.html">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Your Full Cycle Plan</title>
+<title>Your Member Plan</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Source+Sans+3:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -325,7 +325,7 @@ h3{font-size:20px;line-height:1.3;margin:0}
       <div class="mt8" style="font-size:14px"><b id="progTxt">0</b> <span class="mute" id="progOf"></span></div>
     </div>
   </nav>
-  <main id="main"><div class="card"><h1>Your Full Cycle report</h1><p id="loadStatus" role="status">Loading your saved assessment…</p></div></main>
+  <main id="main"><div class="card"><h1>Your Member report</h1><p id="loadStatus" role="status">Loading your saved assessment…</p></div></main>
 </div>
 
 <div class="pop" id="pop" role="dialog" aria-modal="false">
@@ -344,7 +344,6 @@ var PEOPLE=[
  {init:"KR",name:"Kayyor Rao",role:"Banking & Markets · MD · 20+ years’ experience",area:"UBS · Commerzbank · Aurel BGC"},
  {init:"PC",name:"Peter Cheley",role:"Banking & Asset Management · MD · 30 years’ experience",area:"SocGen · Commerzbank · JPM IM · BGC"},
  {init:"NR",name:"Neil Robertson",role:"Banking · MD · 30 years’ experience",area:"UBS · Knight · Stifel · Aurel"},
- {init:"JS",name:"Jim Staples",role:"Banking · MD · 30 years’ experience",area:"Barclays · BGC"},
  {init:"CS",name:"Chris Sharkey",role:"Audit, Accounting & Insurance · MD · 20+ years’ experience",area:"Lancashire Insurance · EY"}
 ];
 /* Test Hub deep links for missed quiz topics. Counts reflect the current question bank. */
@@ -367,12 +366,12 @@ async function load(){
  var params=new URLSearchParams(location.search),id=params.get('id');
  var sample=location.pathname.includes('fullcycle-amelia')||params.get('sample')==='amelia'||(!id&&location.pathname.includes('fullcycle-report'));
  if(sample){var preview=await api('/samples/amelia-report-v3-live.json');preview.sample=true;preview.preview=false;return preview;}
- if(!id||!/^[a-f0-9]{48}$/.test(id))throw new Error('Open Full Cycle from your paid assessment, or view the fictional sample below.');
+ if(!id||!/^[a-f0-9]{48}$/.test(id))throw new Error('Open Member from your paid assessment, or view the fictional sample below.');
  activeAssessmentId=id;
  var session=params.get('session_id');
  if(session){status('Verifying your checkout…');await api('/api/verify-checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({assessmentId:id,sessionId:session})});history.replaceState(null,'','/fullcycle.html?id='+encodeURIComponent(id)+location.hash);}
  var saved=await api('/api/assessment-result?id='+encodeURIComponent(id));
- if(!saved.paid)throw new Error('Full Cycle purchase required. Open your assessment result to continue to checkout.');
+ if(!saved.paid)throw new Error('Member purchase required. Open your assessment result to continue to checkout.');
  var paid={},parts=['verdict','repair','plan'];
  for(var i=0;i<parts.length;i++){
   var part=parts[i];status('Preparing '+part+' ('+(i+1)+' of 3)… Saved sections are reused.');
@@ -437,7 +436,7 @@ function render(R){
   KEY="desk-fc-"+(R.id||R.generatedAt||"sample-v3");restore();buildEvidenceMap(R);
   document.getElementById("sampleTag").hidden=!R.sample;
   document.getElementById("sampleTag").textContent=R.preview?'V3 design preview':'Sample report';
-  var notice=document.getElementById('reportNotice');notice.hidden=!R.sample;if(R.sample)notice.innerHTML='<strong>Fictional student · Live v3 engine test.</strong> This report was generated through the real free assessment and paid Full Cycle endpoints after a Stripe test-mode payment. No hand-written answers were added. Validation updated: the incomplete CV rewrite now uses the original source text, and the unsupported leadership draft has been withheld. Source evidence and confirmation questions remain available. Review all claims before submission. Payment, practitioner submission and rechecks are disabled in this public copy. <a href="/assessment-start.html">Start your own assessment →</a>';
+  var notice=document.getElementById('reportNotice');notice.hidden=!R.sample;if(R.sample)notice.innerHTML='<strong>Fictional student · Live v3 engine test.</strong> This report was generated through the real free assessment and paid Member endpoints after a Stripe test-mode payment. No hand-written answers were added. Validation updated: the incomplete CV improvements now uses the original source text, and the unsupported leadership draft has been withheld. Source evidence and confirmation questions remain available. Review all claims before submission. Payment, practitioner submission and rechecks are disabled in this public copy. <a href="/assessment-start.html">Start your own assessment →</a>';
   document.getElementById("dlTop").disabled=false;
   document.getElementById("topMeta").textContent=(prof.name||"")+" · "+(prof.targetFirm||"")+" · "+(prof.targetDivision||"")+" · "+(prof.programme||"");
 
@@ -453,7 +452,7 @@ function render(R){
     var roleKey=(prof.targetFirm||"")+"|"+(prof.targetDivision||"").split(" /")[0];
     var role=TRACKER_ROLES[roleKey];
     S.overview=
-    '<div class="eyebrow">Full Cycle · your plan</div>'+
+    '<div class="eyebrow">Member · your plan</div>'+
     '<h1 class="mt8">'+esc(first)+', here’s your preparation plan.</h1>'+
     ((P.profileWarnings||[]).length?'<div class="warn"><b>Check this first</b>'+P.profileWarnings.map(function(w){return esc(w.message);}).join("<br>")+'</div>':'')+
     '<div class="hero mt32">'+

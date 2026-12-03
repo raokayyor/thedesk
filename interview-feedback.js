@@ -82,7 +82,7 @@
         if(window.DeskFreeMode?.tool==='interview'){notice(d.error||'Your answer could not be assessed. Please try again.');return;}
         fallback.apply(this, arguments);
         const msg = d.error || 'Detailed feedback isn’t available right now, so this is the quick automatic check.';
-        extra().innerHTML = `<p class="fb-why">${esc(msg)}${d.upgrade ? ' <a href="/assessment-start.html">See Full Cycle</a>.' : ''}</p>`;
+        extra().innerHTML = `<p class="fb-why">${esc(msg)}${d.upgrade ? ' <a href="/assessment-start.html">See Member</a>.' : ''}</p>`;
         return;
       }
       show(d.feedback, d.paid);

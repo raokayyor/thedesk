@@ -1,0 +1,5 @@
+import {PEOPLE} from './lib/practitioners.mjs';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const keys=['rao','peter','neil','chris','darren','amy'];
+for(const root of document.querySelectorAll('[data-practitioner-person]')){const p=PEOPLE[root.dataset.practitionerPerson];if(!p)continue;root.innerHTML='<div class="av"><img src="'+esc(p.photo)+'" alt="'+esc(p.name)+'" style="width:100%;height:100%;object-fit:cover;border-radius:50%"></div><div><h3>'+esc(p.name)+'</h3><div class="yrs">'+esc(p.role)+'</div><div class="firms">'+esc(p.firms.join(' · '))+'</div></div>';}
+for(const root of document.querySelectorAll('[data-practitioner-roster]'))root.innerHTML=keys.map(key=>{const p=PEOPLE[key],photo=p.photo||(key==='rao'?'/assets/kayyor-rao.jpg':null);return '<article><div class="practitioner-avatar" aria-hidden="true">'+(photo?'<img src="'+esc(photo)+'" alt="">':esc(p.name.split(' ').map(x=>x[0]).join('')))+'</div><div><h3>'+esc(p.name)+'</h3><p>'+esc(p.role)+'</p>'+(p.firms?'<small>'+esc(p.firms.join(' · '))+'</small>':'')+'</div></article>';}).join('');

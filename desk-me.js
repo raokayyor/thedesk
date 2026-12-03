@@ -1,6 +1,6 @@
 // The Desk · shared bits for any page: a My Desk / Sign in link in the header, the "How did it go?" form
-// (window.DeskOutcome.open({ firm, stage })), real student quotes ([data-desk-proof]) and, for Full Cycle,
-// the 5-minute call card ([data-desk-call], or automatically at the top of the Full Cycle report).
+// (window.DeskOutcome.open({ firm, stage })), real student quotes ([data-desk-proof]) and, for Member,
+// the 5-minute call card ([data-desk-call], or automatically at the top of the Member report).
 (() => {
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const css = document.createElement('style');
@@ -27,13 +27,13 @@
     top.append(a);
   });
 
-  // 5-minute call card for Full Cycle.
+  // 5-minute call card for Member.
   me.then(d => {
     if (!d || !d.call) return;
     let mount = document.querySelector('[data-desk-call]');
     if (!mount && /fullcycle\.html$/.test(location.pathname)) { const main = document.getElementById('main'); if (main) { mount = document.createElement('div'); main.prepend(mount); } }
     if (!mount) return;
-    mount.innerHTML = `<div class="dm-call"><div><b>Included with Full Cycle</b><br>${esc(d.call.label)}: five minutes on what to fix first.</div><a href="${esc(d.call.url)}" target="_blank" rel="noopener">Book a time</a></div>`;
+    mount.innerHTML = `<div class="dm-call"><div><b>Included with Member</b><br>${esc(d.call.label)}: five minutes on what to fix first.</div><a href="${esc(d.call.url)}" target="_blank" rel="noopener">Book a time</a></div>`;
   });
 
   // Real, approved student quotes.

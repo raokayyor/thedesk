@@ -3,7 +3,7 @@ import path from 'node:path';
 await import('./check-free-framework.mjs');
 const root=process.cwd(),out=path.join(root,'.site');
 await fs.mkdir(out,{recursive:true});
-const excluded=new Set(['.git','.site','.vercel','node_modules','outputs','docs','test','tests','scripts','api','knowledge','.github']);
+const excluded=new Set(['.git','.site','.vercel','node_modules','outputs','docs','design','test','tests','scripts','api','knowledge','.github']);
 for(const name of await fs.readdir(root)){
  if(excluded.has(name)||name.startsWith('.env')||name.endsWith('.md')||name.endsWith('.log')||name.startsWith('live-engine-'))continue;
  await fs.cp(path.join(root,name),path.join(out,name),{recursive:true,filter:source=>{

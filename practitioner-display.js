@@ -1,6 +1,6 @@
 import {PEOPLE,practitionerFor,quotedPractitionerFor,loadingPeople} from './lib/practitioners.mjs';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const PHOTOS={rao:'/assets/kayyor-rao.jpg',chris:'/assets/people/chris-sharkey.jpg'};
+const PHOTOS={rao:'/assets/kayyor-rao.jpg',chris:'/assets/people/chris-sharkey.jpg',darren:PEOPLE.darren.photo};
 export const APPROVED_PRACTITIONER_QUOTES={rao:{screening:'This stuff is a lay-up. Practise the tests and optimise your CV and application.',interview:'Practising out loud with a guided answer, then listening back to your own voice, can help you prepare for HireVue.',loading:'Don’t just send 400 AI-written applications. Build one you can defend.'}};
 export function routePractitioner(route,id){return {...practitionerFor(route,id),route,assessmentId:id};}
 export function quotePractitioner(person,kind){const selected=quotedPractitionerFor(person?.route||'',person?.assessmentId||'');const key=APPROVED_PRACTITIONER_QUOTES[selected.key]?.[kind]?selected.key:'rao';return {...selected,key,...PEOPLE[key],quote:APPROVED_PRACTITIONER_QUOTES[key][kind]};}

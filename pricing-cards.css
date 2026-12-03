@@ -1,0 +1,14 @@
+.membership-plan-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:26px 0;align-items:stretch;width:100%}
+.membership-plan-grid .membership-plan{box-sizing:border-box;min-width:0;border:1px solid #ded8ce;border-radius:16px;background:#fbfaf7;color:#1f2a2e;padding:24px;display:flex;flex-direction:column;gap:14px;font:400 15px/1.5 Figtree,'DM Sans',Arial,sans-serif}
+.membership-plan-grid .membership-plan-primary{background:#1f2a2e;border-color:#1f2a2e;color:#fff}
+.membership-plan-grid .membership-plan h3{margin:0;font:600 25px/1.15 'EB Garamond',Georgia,serif;color:inherit;letter-spacing:0}
+.membership-plan-grid .membership-plan-price{font:600 31px/1.15 'EB Garamond',Georgia,serif;letter-spacing:-.02em;color:inherit}
+.membership-plan-grid .membership-plan-under{margin:0;color:#626b6f;font-size:13px;line-height:1.5;min-height:82px}
+.membership-plan-grid .membership-plan-primary .membership-plan-under{color:#e4e6e5}
+.membership-plan-grid .membership-plan ul{padding-left:18px;margin:0 0 12px;display:block;list-style:disc;font:400 14px/1.5 Figtree,Arial,sans-serif}
+.membership-plan-grid .membership-plan li{display:list-item;grid-template-columns:none;margin:0 0 8px;padding:0;border:0;color:inherit}
+.membership-plan-grid .membership-plan li:before{content:none}
+.membership-plan-grid .membership-plan-button{margin-top:auto;min-height:48px;box-sizing:border-box;padding:12px 14px;border:1px solid #1f2a2e;border-radius:8px;display:flex;align-items:center;justify-content:center;text-align:center;background:#1f2a2e;color:white;text-decoration:none;font:700 13px/1.35 Figtree,Arial,sans-serif}
+.membership-plan-grid .membership-plan-primary .membership-plan-button{background:#fff;color:#1f2a2e;border-color:#fff}
+.single-session-link{font:500 14px/1.5 Figtree,Arial,sans-serif;margin:12px 0 24px}.plan-payment-terms{font-size:13px;line-height:1.5;color:#687178}
+@media(max-width:767px){.membership-plan-grid{grid-template-columns:1fr;gap:16px}.membership-plan-grid .membership-plan{padding:24px}.membership-plan-grid .membership-plan-under{min-height:0}.membership-plan-grid .membership-plan-price{font-size:32px}}

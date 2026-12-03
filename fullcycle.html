@@ -5,7 +5,7 @@
 <meta property="og:url" content="https://www.thedeskfinance.co.uk/fullcycle.html">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Your Full Cycle Plan</title>
+<title>Your Member Plan</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Source+Sans+3:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -343,7 +343,6 @@ var PEOPLE=[
  {init:"KR",name:"Kayyor Rao",role:"Banking & Markets · MD · 20+ years’ experience",area:"UBS · Commerzbank · Aurel BGC"},
  {init:"PC",name:"Peter Cheley",role:"Banking & Asset Management · MD · 30 years’ experience",area:"SocGen · Commerzbank · JPM IM · BGC"},
  {init:"NR",name:"Neil Robertson",role:"Banking · MD · 30 years’ experience",area:"UBS · Knight · Stifel · Aurel"},
- {init:"JS",name:"Jim Staples",role:"Banking · MD · 30 years’ experience",area:"Barclays · BGC"},
  {init:"CS",name:"Chris Sharkey",role:"Audit, Accounting & Insurance · MD · 20+ years’ experience",area:"Lancashire Insurance · EY"}
 ];
 /* Test Hub deep links for missed quiz topics. Counts reflect the current question bank. */
@@ -381,19 +380,19 @@ async function load(){
  if(reviewStudent&&/^(?:[1-9]|10)$/.test(reviewStudent)){var review=await api('/samples/ten-students/'+reviewStudent+'.json');review.sample=true;review.generatedReview=true;return review;}
  var sample=location.pathname.includes('fullcycle-amelia')||params.get('sample')==='amelia'||(!id&&location.pathname.includes('fullcycle-report'));
  if(sample){var preview=await api('/samples/amelia-report-v3-preview.json');preview.sample=true;preview.preview=true;return preview;}
- if(!id||!/^[a-f0-9]{48}$/.test(id))throw new Error('Open Full Cycle from your paid assessment, or view the fictional sample below.');
+ if(!id||!/^[a-f0-9]{48}$/.test(id))throw new Error('Open Member from your paid assessment, or view the fictional sample below.');
  activeAssessmentId=id;
  var session=params.get('session_id');
  if(session){status('Verifying your checkout…');await api('/api/verify-checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({assessmentId:id,sessionId:session})});history.replaceState(null,'','/fullcycle.html?id='+encodeURIComponent(id)+location.hash);try{sessionStorage.removeItem('desk-navigation-cache');}catch(e){}if(window.DeskNavigation&&window.DeskNavigation.refresh)await window.DeskNavigation.refresh();}
  var saved=await api('/api/assessment-result?id='+encodeURIComponent(id));
- if(!saved.paid&&!saved.fullCycleReview)throw new Error('Full Cycle purchase required. Open your assessment result to continue to checkout.');
+ if(!saved.paid&&!saved.fullCycleReview)throw new Error('Member purchase required. Open your assessment result to continue to checkout.');
  if(saved.deep?.partial){document.getElementById('main').insertAdjacentHTML('beforebegin','<aside class="card"><h2>Finish this to sharpen your review</h2><p>Your unanswered sections remain marked as gaps.</p><a href="/deep-assessment.html?id='+encodeURIComponent(id)+'">Continue my answers →</a></aside>');}
  if(saved.deep?.status!=='complete'){
   var lineCount=Number(saved.conversion?.cvLineCount)||0;
   location.replace('/result-final-design.html?id='+encodeURIComponent(id)+'&paid=1');return new Promise(function(){});
  }
  if(session){var paidBanner=document.createElement('p');paidBanner.className='card';paidBanner.style.cssText='padding:14px 20px;max-width:1100px;margin:16px auto;background:#e5efe8';paidBanner.textContent='Your '+(saved.conversion?.cvLineCount||0)+' lines are ready.';document.querySelector('.wrap').before(paidBanner);}
- if(saved.fullCycleReview){var notice=document.createElement('p');notice.className='card';notice.style.cssText='padding:14px 18px;background:#edf5ef;color:#1d5939;margin:14px auto;max-width:1100px';notice.textContent='Full Cycle review mode · No payment or sign-up required. Check every draft against your actual experience before using it.';document.querySelector('.wrap').before(notice);}
+ if(saved.fullCycleReview){var notice=document.createElement('p');notice.className='card';notice.style.cssText='padding:14px 18px;background:#edf5ef;color:#1d5939;margin:14px auto;max-width:1100px';notice.textContent='Member review mode · No payment or sign-up required. Check every draft against your actual experience before using it.';document.querySelector('.wrap').before(notice);}
  showReportAsItBuilds(saved);
  var paid={},parts=['verdict','repair','plan'],draftPromise;
  function prepareCv(){reportLoader?.mark('cv','active');return api('/api/generate-cv',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({assessmentId:id}),signal:AbortSignal.timeout(30000)}).then(function(d){reportLoader?.mark('cv','done');return d;}).catch(function(){reportLoader?.mark('cv','failed');return {cv:{sourceText:'',preparationError:true}};});}
@@ -471,7 +470,7 @@ function render(R){
   document.getElementById("sampleTag").textContent=R.generatedReview?'Generated fictional student':'Sample · Amelia Chen, Economics, Bristol → Barclays';
   var notice=document.getElementById('reportNotice');notice.hidden=!R.sample;if(R.sample)notice.innerHTML='<strong>Fictional sample student.</strong> Explore the CV fixes, interview preparation and plan. Rechecks and practitioner submissions are available with your own membership. <a href="/assessment-start.html">Start your own assessment →</a>';
   if(R.sample&&R.scoreStory)notice.innerHTML+='<p>Current score: 58. Example recheck milestones: 67, then 71. Illustrative targets, not completed reassessments or guaranteed gains.</p>';
-  if(R.generatedReview)notice.innerHTML='<strong>Generated fictional student · Full Cycle £89 for the year output.</strong> Created through the current report generator and validators. Test answers were simulated ('+R.reviewAssumptions.correctPerSection+'/5 in each section), not inferred from the CV. No human review or purchase took place. Drafts still need factual checks.';
+  if(R.generatedReview)notice.innerHTML='<strong>Generated fictional student · Member £89 for the year output.</strong> Created through the current report generator and validators. Test answers were simulated ('+R.reviewAssumptions.correctPerSection+'/5 in each section), not inferred from the CV. No human review or purchase took place. Drafts still need factual checks.';
   
   document.getElementById("topMeta").textContent=(prof.name||"")+" · "+(prof.targetFirm||"")+" · "+(prof.targetDivision||"")+" · "+(prof.programme||"");
 

@@ -109,7 +109,7 @@
   const pr = document.createElement('section'); pr.className = 'dc-pr';
   let showFull = false, lastQ = '';
 
-  const PANEL = [['KR', 'Kayyor Rao'], ['PC', 'Peter Cheley'], ['NR', 'Neil Robertson'], ['JS', 'Jim Staples'], ['CS', 'Chris Sharkey']];
+  const PANEL = [['KR', 'Kayyor Rao'], ['PC', 'Peter Cheley'], ['NR', 'Neil Robertson'], ['CS', 'Chris Sharkey']];
   const LISTEN = {
     reasoning:['Clarify the question and state assumptions.','Explain each step of your reasoning.','Check the result and recognise uncertainty.'],
     teamwork: ['Your part, not the team’s: say “I”, not “we”.', 'How you handled a disagreement or a weak link.', 'What the team achieved because of what you did.'],

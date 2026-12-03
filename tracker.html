@@ -103,7 +103,7 @@ select{font:inherit;font-size:15px;color:var(--ink);background:var(--paper);bord
 footer{border-top:1px solid var(--line);padding-block:20px 32px;font-size:13px;color:var(--muted)}
 .empty{padding:28px;text-align:center;color:var(--muted);background:var(--paper);border:1px dashed var(--line)}
 
-/* Free vs Full Cycle view */
+/* Free vs Member view */
 .mode{display:flex;gap:0;border:1px solid var(--ink);border-radius:999px;overflow:hidden;margin-top:18px;width:max-content;max-width:100%}
 .mode button{font:inherit;font-size:14px;font-weight:700;padding:8px 16px;border:0;background:transparent;color:var(--ink);cursor:pointer}
 .mode button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
@@ -150,7 +150,7 @@ footer{border-top:1px solid var(--line);padding-block:20px 32px;font-size:13px;c
 <body>
 <header class="top"><div class="wrap">
   <a class="logo" href="/" style="text-decoration:none">The Desk<small>Finance careers. Done properly.</small></a>
-  <nav class="tabs" aria-label="Site navigation"><a href="/assessment-start.html">Assess your readiness</a><a id="backToPlan" href="/assessment-start.html">Full Cycle</a><span class="on">Graduate 2027</span></nav>
+  <nav class="tabs" aria-label="Site navigation"><a href="/assessment-start.html">Assess your readiness</a><a id="backToPlan" href="/assessment-start.html">Member</a><span class="on">Graduate 2027</span></nav>
 </div></header>
 <nav class="sectors wrap" aria-label="Sector"><button type="button" id="sBB" aria-pressed="true">Bulge bracket banks</button><button type="button" id="sAM" aria-pressed="false">Asset management</button><button type="button" id="sB4" aria-pressed="false">Big 4 accountancy</button><button type="button" id="sIN" aria-pressed="false">Insurance</button></nav>
 
@@ -196,7 +196,7 @@ function cur(){return P.filter(function(p){return targetOnly?targetFirmKeys.inde
 var CHECKED=null,P=[];try{var response=await fetch('/api/programmes',{cache:'no-store'});if(!response.ok)throw Error('Programme data unavailable');var data=await response.json();CHECKED=data.checked;P=data.programmes;document.getElementById('trackerTrust').textContent="Every date is checked against the firm's own careers page. Last full check: "+(CHECKED||'not completed')+". Older snapshot rows still need rechecking; confirm the official posting before applying.";}catch(error){document.getElementById('trackerTrust').textContent='Programme data could not load. Please refresh.';return;}
 var londonParts=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/London",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date());var calendar={};londonParts.forEach(function(p){calendar[p.type]=p.value});var today=new Date(Date.UTC(+calendar.year,+calendar.month-1,+calendar.day));
 var MODE="free";var contextParams=new URLSearchParams(location.search),contextId=contextParams.get("id"),contextSample=contextParams.get("sample");var contextQuery=contextId&&/^[a-f0-9]{48}$/.test(contextId)?"?id="+encodeURIComponent(contextId):["emily","elliot","amelia"].includes(contextSample)?"?sample="+encodeURIComponent(contextSample):"";var fullCycleUrl=contextQuery?"/fullcycle-plan.html"+contextQuery+location.hash:"/assessment-start.html";document.getElementById("backToPlan").href=fullCycleUrl;
-// Example students for the Full Cycle preview.
+// Example students for the Member preview.
 var EX=EXS.bb={name:"Amelia",overall:66,
   byArea:{"Investment Banking":66,"Markets":61,"Risk":74,"Corporate & Commercial":72,"Research":63,"Wealth & Asset Management":69,"Multiple divisions":66},
   fixes:{"Investment Banking":["Rewrite your Redcliffe bullet to show what you concluded","Practise enterprise value vs equity value"],
@@ -321,7 +321,7 @@ function roleTabsHtml(p,i){
 }
 function lockHtml(p){
  if(p.firm==='Deutsche Bank')return '<div class="prep"><div class="lock"><b>The Desk · DB interview guide</b><div class="prep-topics"><span>Why Deutsche Bank / why your division</span><span>Recorded-video interview practice</span><span>Ability tests and situational judgement</span></div><p class="prep-support">Programme dates, role insights, DB news and interview practice.</p></div><a href="/deutsche-bank.html">Explore the DB guide →</a></div>';
- return '<div class="prep"><div class="lock"><b>Prepare for '+esc(firmLabel(p))+' with Full Cycle.</b><div class="prep-topics">'+prepItems(p).map(function(item){return '<span>'+esc(item)+'</span>'}).join("")+'</div><p class="prep-support">Alongside your CV rewrite, competency answer drafts and readiness rechecks.</p></div><a href="'+esc(fullCycleUrl)+'">Explore Full Cycle →</a></div>';
+ return '<div class="prep"><div class="lock"><b>Prepare for '+esc(firmLabel(p))+' with Member.</b><div class="prep-topics">'+prepItems(p).map(function(item){return '<span>'+esc(item)+'</span>'}).join("")+'</div><p class="prep-support">Alongside your CV improvements, competency answer drafts and readiness rechecks.</p></div><a href="'+esc(fullCycleUrl)+'">Explore Member →</a></div>';
 }
 function render(){
   var rows=cur().filter(function(p){
