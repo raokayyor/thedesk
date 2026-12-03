@@ -513,7 +513,7 @@ console.log('strong-CV, route and PDF tests pass');
   if (none.competency !== 'teamwork' || none.locked.builtFromCv) throw new Error('no CV: teamwork, generic plan');
   for (const f of fs.readdirSync(new URL('./stress/', import.meta.url)).filter(x => x.endsWith('.txt'))) {
     const r = freeInterviewQuestion(rd(f), 'ib');
-    if (!COMPETENCIES.some(c => c.question === r.question)) throw new Error('question must be a standard competency question: ' + f);
+    if (r.question !== COMPETENCIES.find(c => c.id === 'teamwork').question) throw new Error('one question for everyone: ' + f);
     if (r.locked.builtFromCv && !r.locked.answer) throw new Error('locked answer must exist when promised: ' + f);
     if (r.format !== 'hirevue') throw new Error('format');
   }
@@ -527,7 +527,7 @@ console.log('strong-CV, route and PDF tests pass');
   const { markAnswer, MATRICES } = await import('../lib/competency-rubric.mjs');
   for (const f of fs.readdirSync(new URL('./stress/', import.meta.url)).filter(x => x.endsWith('.txt'))) {
     const r = freeInterviewQuestion(fs.readFileSync(new URL('./stress/' + f, import.meta.url), 'utf8'), 'ib');
-    if (!['teamwork', 'leadership'].includes(r.competency)) throw new Error('free question must be teamwork or leadership: ' + f + ' ' + r.competency);
+    if (r.competency !== 'teamwork') throw new Error('free question is always teamwork: ' + f + ' ' + r.competency);
   }
   for (const k of Object.keys(MATRICES)) if (MATRICES[k].reduce((n, r) => n + r.max, 0) + 1 !== 10) throw new Error('matrix must total 10: ' + k);
   const generic = markAnswer('I thrive in collaborative environments. In a group project, we divided tasks, communicated effectively and delivered on time.', 'teamwork');

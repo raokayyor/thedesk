@@ -9,10 +9,10 @@ Pull `claude/assessment-test` and copy `lib/free-interview.mjs`, `lib/competency
 
 ## The question: a HireVue competency question
 - Call `freeInterviewQuestion(cvText, route)` from `lib/free-interview.mjs`. **With or without a CV, it's always a standard competency question,** exactly as banks ask it.
-  - **It's always teamwork or leadership** (Rao: the two that matter most).
-  - **With a CV:** it picks the weaker of the two. It returns `why` (e.g. "Teamwork is weak on your CV.") and `locked`.
-  - **No CV:** the teamwork question, with `locked.plan` (generic steps).
-- **Marking:** `markAnswer(transcript, question.competency)`. Each competency has its own matrix, out of 10.
+  - **One question for everyone: teamwork** ("Tell me about a time you worked in a team. What was your part?").
+  - **With a CV:** it adds `why` when teamwork is weak or missing on their CV (e.g. "Teamwork is weak on your CV."), and `locked.answer` when we can build their answer from a teamwork line.
+  - **No CV:** no `why`, and `locked.plan` (generic steps).
+- **Marking:** `markAnswer(transcript, 'teamwork')`, out of 10.
 
 ## Four screens, all dark (same style as the free result)
 1. **Ready**
@@ -40,7 +40,7 @@ Pull `claude/assessment-test` and copy `lib/free-interview.mjs`, `lib/competency
    - Button: "I'm done". It stops automatically at 2:00.
    - Record the video **locally only**: a MediaRecorder blob kept in memory for playback. **Never upload the video.** Only the transcript goes to the server, as now.
 4. **Your mark** (the matrix)
-   - Kicker "{TEAMWORK|LEADERSHIP} · YOUR MARK". The big "N/10" from `markAnswer(...).score`: amber under 7, green 7+.
+   - Kicker "TEAMWORK · YOUR MARK". The big "N/10" from `markAnswer(...).score`: amber under 7, green 7+.
    - **One row per entry in `rows`:**
      - ✓ or ✗, then the label.
      - The points on the right (`score/max`, e.g. "2/2" in white, "0/2" in red).
@@ -68,6 +68,6 @@ Log `interview_ready`, `interview_think`, `interview_record`, `interview_marked`
 - Turn off wifi after recording: the video still plays back, which proves it never left the phone.
 - Aarav (s30): the teamwork question, "Teamwork is weak on your CV.", and his own answer blurred.
 - The generic ChatGPT teamwork answer ("I thrive in collaborative environments…") scores 3 or less.
-- Ibrahim (s28): the leadership question, "Leadership is missing from your CV.", and "How to answer it" blurred.
+- Ibrahim (s28): the teamwork question, "Teamwork is missing from your CV.", and "How to answer it" blurred.
 - No CV: the teamwork question, no `why` line, and "How to answer it".
 - The Competency and Technical chips can't be tapped.
