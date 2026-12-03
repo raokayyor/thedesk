@@ -47,6 +47,7 @@ select{font:inherit;font-size:15px;padding:10px 12px;border:1px solid #c9c1b5;bo
 @media(max-width:700px){#hero .hub-hero-actions{display:none!important}}
 .assessment-day-trial{display:inline-flex;align-items:flex-start;flex-direction:column;gap:4px;font-size:13px;margin-top:4px}.assessment-day-trial small{font-size:11px;font-weight:400;color:#d5dce0}
 body:not([data-trial-hub="1"]) #hero .hub-hero-actions{display:flex!important}
+#startFreeExercise{display:flex;width:100%;max-width:560px;min-height:64px;padding:18px 24px;font-size:18px;font-weight:700;background:#ff5a14;border:2px solid #ff5a14;color:#fff;border-radius:14px}#startFreeExercise:hover{background:#e94a08;border-color:#e94a08;color:#fff}
 </style>
 <script type="module" src="/public-session.js"></script><link rel="stylesheet" href="/brand-header.css?v=20261201-tagline" data-desk-brand-assets><script src="/brand-header.js?v=20261201-tagline" defer></script></head>
 <body>
@@ -118,7 +119,7 @@ body:not([data-trial-hub="1"]) #hero .hub-hero-actions{display:flex!important}
   const trialHub=document.body.dataset.trialHub==='1'||new URLSearchParams(location.search).get('trial')==='1';
   if(trialHub){
     document.body.dataset.trialHub='1';const hero=$('hero'),title=hero.querySelector('h1'),primary=hero.querySelector('.hub-hero-actions a');
-    primary.textContent='Start group assessment →';primary.href='/group-exercise.html?taster=group&scenario=harbour';primary.id='startFreeExercise';title.after(primary);
+    primary.textContent='Start group assessment →';primary.href='/group-exercise.html?taster=group&scenario=harbour';primary.id='startFreeExercise';primary.classList.remove('ghost');primary.classList.add('hot');title.after(primary);
     hero.querySelector('.hub-hero-actions').remove();hero.lastElementChild.hidden=true;hero.style.gridTemplateColumns='1fr';
     hero.querySelector('p').textContent='Harbour & Co is ready to go. Two minutes to prepare, then three minutes to discuss with Dominic, Sam and Priya, your chair.';
     document.querySelectorAll('a[href="/case-study.html"],a[href="/inbox-exercise.html"]').forEach(link=>{link.href='/membership-start.html?return='+encodeURIComponent(link.getAttribute('href'));link.textContent='Unlock with Member →';});
