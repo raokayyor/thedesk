@@ -364,7 +364,7 @@ console.log('strong-CV, route and PDF tests pass');
   const { homeTruths } = await import('../lib/cv-fault-framework.mjs');
   const { makeCv, render } = await import('./bank/generate.mjs');
   for (let i = 0; i < 100; i++) { const cv = makeCv(300000 + i * 7919); const t = render(cv); const h = homeTruths(t, { route: cv.route });
-    if (h.items.length !== 20 || h.items.some(x => !x.q || !x.a || !x.truth || !x.you || !x.help || /undefined|null/.test(x.you))) throw new Error('home truths item empty');
+    if (h.items.length !== 6 || h.items.some(x => !x.q || !x.a || !x.truth || !x.you || !x.help || /undefined|null/.test(x.you))) throw new Error('home truths item empty');
     if (JSON.stringify(homeTruths(t, { route: cv.route })) !== JSON.stringify(h)) throw new Error('home truths not deterministic'); }
   console.log('ok - home truths (100 CVs)');
 }
@@ -428,7 +428,7 @@ console.log('strong-CV, route and PDF tests pass');
     if (scored.includes(bad)) throw new Error('heading scored as a CV line: ' + bad);
   if (r.teaserLine.text === 'Participant') throw new Error('teaser must be a real bullet');
   const roles = [...new Set(parseCv(t).lines.filter(l => l.role).map(l => roleLabel(l.role)))];
-  if (!roles.includes('Equity Research Analyst · Leeds University Trading & Investment Society (LUTIS)') || !roles.includes('Participant · PwC Virtual Insight Programme')) throw new Error('stacked roles: ' + roles.join(' / '));
+  if (!roles.includes('Equity Research Analyst · Leeds University Trading & Investment Society') || !roles.includes('Participant · PwC Virtual Insight Programme')) throw new Error('stacked roles: ' + roles.join(' / '));
   const a = buildCompetencyAnswer(t, 'big4');
   if (!/worked as an equity research analyst\./i.test(a.answer) || /as a leeds/i.test(a.answer)) throw new Error('scene wrong: ' + a.answer);
   if (a.competency !== 'teamwork') throw new Error('"worked in a team… to the committee" is teamwork, not leadership');
@@ -446,4 +446,46 @@ console.log('strong-CV, route and PDF tests pass');
   }
   if (cleanUniName('Durham University') !== 'Durham University') throw new Error('plain name unchanged');
   console.log('ok - university name has no date tail');
+}
+
+// ---------- 2 Dec batch: boutique M&A internship counts; virtual counts barely; title in brackets is a heading ----------
+{
+  const fs = await import('fs');
+  const { experienceCheck, runFramework } = await import('../lib/cv-fault-framework.mjs');
+  const { buildCompetencyAnswer } = await import('../lib/competency-answer.mjs');
+  const rd = f => fs.readFileSync(new URL('./stress/' + f, import.meta.url), 'utf8');
+  const ol = experienceCheck(rd('s32-oliver-ucl-boutique.txt'), { route: 'ib' });
+  if (ol.points < 10) throw new Error('M&A summer analyst at a boutique must count for IB: ' + ol.points);
+  const me = experienceCheck(rd('s33-megan-exeter-accounting.txt'), { route: 'big4' });
+  if (me.roles.find(r => /Deloitte/.test(r.role)).points > 3) throw new Error('virtual experience counts barely');
+  const mr = runFramework(rd('s33-megan-exeter-accounting.txt'), { route: 'big4' });
+  if (mr._all.some(f => /^Admin Assistant/.test(f.text))) throw new Error('"Admin Assistant (family friend\'s firm)" is a heading');
+  if (/Excel/.test(runFramework(rd('s32-oliver-ucl-boutique.txt'), { route: 'ib' }).teaserLine.text)) throw new Error('Excel proven by a DCF elsewhere: not an empty claim');
+  if (!/I was Head of Research\./.test(buildCompetencyAnswer(rd('s32-oliver-ucl-boutique.txt'), 'ib').answer)) throw new Error('society position reads "I was Head of Research"');
+  console.log('ok - 2 Dec batch (Oliver, Megan)');
+}
+
+// ---------- score pages: up-to score, biggest win, Rao line by band (3 Dec) ----------
+{
+  const fs = await import('fs');
+  const { scoreStory, upToScore, biggestWin, RAO_LINES } = await import('../lib/score-story.mjs');
+  const { overallScore } = await import('../lib/cv-fault-framework.mjs');
+  const rd = f => fs.readFileSync(new URL('./stress/' + f, import.meta.url), 'utf8');
+  for (const [f, route] of [['s31-zara-coventry-retail.txt', 'ib'], ['s32-oliver-ucl-boutique.txt', 'ib'], ['s33-megan-exeter-accounting.txt', 'big4'], ['s30-aarav-stacked.txt', 'ib'], ['s28-b5-d.txt', 'ib']]) {
+    const s = scoreStory(rd(f), { route, name: 'Test Student' });
+    const o = overallScore(rd(f), { route });
+    if (s.page1.score !== o.score) throw new Error('page 1 score must be overallScore');
+    if (!(s.page2.upTo >= s.page1.score && s.page2.upTo <= 88)) throw new Error('up-to must be between the score and 88: ' + f);
+    // up-to = the score you would get with every fixable part full and nothing else changed
+    if (Math.abs(s.page2.upTo - Math.min(88, Math.round(5 + 0.85 * (o.academics.points + o.experience.points * 0.8 + 60)))) > 0) throw new Error('up-to formula');
+    if (s.page2.win && !['lines', 'competencies', 'ats', 'tests'].includes(s.page2.win.part)) throw new Error('biggest win must be fixable');
+    const band = RAO_LINES.find(b => s.page1.score >= b.min && s.page1.score <= b.max);
+    if (s.page1.rao.text !== band.text) throw new Error('Rao line by band');
+    if (!s.page1.headline.startsWith('Test, ')) throw new Error('headline uses first name');
+    if (s.page2.team.people.length !== 6 || s.page2.team.people[5].name !== 'Amy Dowden') throw new Error('team row');
+  }
+  // skipped tests → tests is the biggest win (15 points) unless something else has more to gain
+  const z = scoreStory(rd('s31-zara-coventry-retail.txt'), { route: 'ib' });
+  if (z.page2.upTo !== 65) throw new Error('Zara up-to 65, got ' + z.page2.upTo);
+  console.log('ok - score pages (up-to, biggest win, Rao line)');
 }
