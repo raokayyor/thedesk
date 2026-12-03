@@ -139,7 +139,7 @@ export default async function handler(req, res) {
       if (!await useQuota('ac-voice:' + p, 300)) return res.status(429).json({ error: 'Daily voice limit reached.' });
       const custom = String(process.env.ELEVENLABS_GROUP_VOICES || '').split(',').map(x => x.trim());
       const voice = ({ dominic: custom[0], priya: custom[1], sam: custom[2] })[b.speaker] || persona.voice;
-      const audio = taster?Buffer.from(await tasterRun(taster,'voice',12,async()=>{const audio=await generateInterviewSpeech(text,{voice});return Buffer.from(audio).toString('base64')}),'base64'):await generateInterviewSpeech(text, { voice });
+      const audio = taster?Buffer.from((await tasterRun(taster,'voice',12,async()=>{const audio=await generateInterviewSpeech(text,{voice});return {audio:Buffer.from(audio).toString('base64')}})).audio,'base64'):await generateInterviewSpeech(text, { voice });
       res.setHeader('Content-Type', 'audio/mpeg'); return res.status(200).send(audio);
     }
     return res.status(400).json({ error: 'Unknown action.' });
