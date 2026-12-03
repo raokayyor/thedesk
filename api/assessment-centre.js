@@ -45,8 +45,18 @@ export default async function handler(req, res) {
     }
     if (req.method !== 'POST') return res.status(405).end();
     if (!sameOrigin(req, res)) return;
-    let b = req.body || {};const taster=!paid&&b.taster===true?await startTaster(req,res,b.action==='crib'?'crib':'group'):null;if(taster&&b.action.startsWith('group-'))b={...b,chair:'priya',mode:'open',newsCount:0,roundSeed:1};
+    let b = req.body || {};const taster=!paid&&b.taster===true?await startTaster(req,res,b.action==='crib'?'crib':'group'):null;if(taster&&b.action.startsWith('group-'))b={...b,chair:'priya',mode:b.allocation?'debate':'open',newsCount:0,roundSeed:1};
 
+    if(b.action==='group-retry'){
+      if(!taster)return upsell(res);
+      if(b.scenario!=='harbour')return res.status(403).json({error:'Your free trial uses Harbour & Co.'});
+      const roles=globalThis.DeskGroupRoles.validate(SCENARIOS.harbour,b.allocation);
+      if(!roles||roles.priya!==-1)return res.status(400).json({error:'Keep your assigned role and Priya as chair.'});
+      if(!await useQuota('ac-retry:'+p,10))return res.status(429).json({error:'You have reached today’s group retry allowance.'});
+      const reset=await sql().query("UPDATE desk_free_tasters SET completed_at=NULL,state='{}'::jsonb,busy_until=NULL WHERE account_id=$1 AND tool=$2 AND (busy_until IS NULL OR busy_until<now()) RETURNING tool",[taster.account.id,taster.ledgerTool||taster.tool]);
+      if(!reset.length)return res.status(409).json({error:'Wait for your current round to finish, then try again.'});
+      return res.json({success:true});
+    }
     if (b.action === 'crib') {
       let rec = await ownedRecord(req, res, String(b.assessmentId || ''));
       if(!rec){const account=await currentAccount(req);if(account&&await accountOwnsAssessment(account.id,String(b.assessmentId||'')))rec=(await sql().query('SELECT * FROM desk_assessments WHERE id=$1 LIMIT 1',[String(b.assessmentId)]))[0];}
