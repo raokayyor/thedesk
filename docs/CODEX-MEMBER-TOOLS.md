@@ -78,7 +78,7 @@ What it is: we re-run their assessment, ask targeted questions on each weak line
 
 Engine (`lib/deep-review.mjs`), server-side:
 1. `deepReview(cvText, { route })` returns `{ beta: true, score, parts, lines: [ { id, text, tier, section, role, why, faults, questions: [ { key: 'did'|'who'|'changed', ask, because, fault } ] } ] }`. There are 1–3 questions per line, and each one comes from a fault on that line.
-2. `applyAnswers(cvText, answers, { route })`, where `answers = { [lineId]: { did, who, changed } }` (blank = skipped). Returns `{ cv, results: [ { id, kept, tierBefore, tierAfter, after, gaps, reason } ], scoreBefore, scoreAfter, partsBefore, partsAfter }`.
+2. `applyAnswers(cvText, answers, { route })`, where `answers = { [lineId]: { did, who, changed } }` (blank = skipped). Returns `{ cv, results: [ { id, before, after, display, kept, tierBefore, tierAfter, gaps, reason } ], scoreBefore, scoreAfter, partsBefore, partsAfter }`. `after` is the clean line that goes into the CV. `display` is the same line with any missing part in [brackets], for the screen only.
 3. `exportCv(cv)` returns `{ name, contact: { phone: '[Your phone]', location: '[Your town]' }, sections: [ { title, items: [ { heading, lines } ] } ], note }`.
 
 Flow (phone first, one line per screen):
@@ -95,7 +95,7 @@ Flow (phone first, one line per screen):
 3. **Results:** call `applyAnswers` once with all the answers.
    - At the top: **{scoreBefore} → {scoreAfter}**, big.
    - Then one card per line:
-     - `kept`: Before (struck through, grey) → After (black) and a tier chip ("hurting → ready"). If there are `gaps`, the bracket text stays in the line, in amber, so they know what's still missing.
+     - `kept`: Before (`before`, struck through, grey) → After (`display`, black, with any [bracket] in amber), plus a tier chip ("hurting → ready"). The download uses `after`, which has no brackets.
      - Not kept: "We kept your original. {reason}" and a "Try again" link back to that line's questions.
    - On every card, a small **"This isn't right"** link. It opens one text box and saves `{ lineId, before, after, comment, userId, ts }` to a `deep_review_feedback` table (beta feedback). No other storage.
 4. **Download:** buttons "Download Word (.docx)" and "Download PDF".
