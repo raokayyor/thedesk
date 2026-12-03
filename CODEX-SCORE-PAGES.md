@@ -13,7 +13,7 @@ Call `scoreStory(cvText, { route, tests, name })`. It returns `page1` and `page2
   - Rao's photo: `/assets/kayyor-rao.jpg`, round, about 46px.
   - "Kayyor Rao · 20 years in banking".
   - `page1.rao.text` in quote marks.
-- **Only show the card if `page1.rao.approved` is true.** Right now only the 45–64 band is approved. For other scores, hide the card until Rao approves those lines.
+- All three lines are approved, so the card shows for every score. Still check `page1.rao.approved`: if it's ever false, hide the card.
 - **Button:** "Show me why →" goes to page 2.
 
 ## Page 2: the breakdown and the way up (new screen, before Lines)
@@ -47,7 +47,7 @@ Everything must fit on one phone screen with no scrolling. In order:
 | CV | Score | Up to | Biggest win | Rao card |
 |---|---|---|---|---|
 | Ibrahim (`test/stress/s28-b5-d.txt`, IB, live tests 9/10 and 8/10) | 50 | 70 | Competencies | shown |
-| Zara (`test/stress/s31-zara-coventry-retail.txt`, IB, tests skipped) | 21 | 65 | Competencies: 0 → 15 | hidden until Rao approves the below-45 line |
+| Zara (`test/stress/s31-zara-coventry-retail.txt`, IB, tests skipped) | 21 | 65 | Competencies: 0 → 15 | shown: "Most of what's holding you back is fixable. That's the good news." |
 
 - Every number on both pages comes from `scoreStory`. None are typed into the page.
 - All four checks pass.
