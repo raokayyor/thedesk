@@ -1,11 +1,14 @@
 // Realtime microphone transcription with a short-lived server-issued token.
-window.DeskTeaserTranscript={start(stream,onText,onStatus,onLevel=()=>{}){
+(()=>{let primed=null;
+function release(){if(!primed)return;primed.warm?.stop();primed.gain?.disconnect();primed.context.close().catch(()=>{});primed=null;}
+function unlock(){try{if(!primed||primed.context.state==='closed'){const Context=window.AudioContext||window.webkitAudioContext;const context=new Context();primed={context};if(context.createOscillator){primed.warm=context.createOscillator();primed.gain=context.createGain();primed.gain.gain.value=0;primed.warm.connect(primed.gain);primed.gain.connect(context.destination);primed.warm.start();}}primed.context.resume().catch(()=>{});}catch{release();}}
+window.DeskTeaserTranscript={unlock,release,start(stream,onText,onStatus,onLevel=()=>{}){
  const s={queue:[],committed:'',text:'',ready:false,stopping:false};let resolveFlush;
  function cleanup(){clearTimeout(s.timeout);clearTimeout(s.closeTimer);clearInterval(s.monitor);s.node?.disconnect();s.source?.disconnect();s.gain?.disconnect();s.context?.close().catch(()=>{});if(s.socket&&s.socket.readyState<2)s.socket.close();resolveFlush?.();}
  const fail=()=>{if(s.failed||s.stopping)return;s.failed=true;cleanup();onStatus('Live connection unavailable. Your transcript will appear after you stop.');};
  s.timeout=setTimeout(fail,12000);
  (async()=>{
-  const Context=window.AudioContext||window.webkitAudioContext;s.context=new Context();await s.context.resume();if(s.stopping||s.failed){cleanup();return;}
+  const Context=window.AudioContext||window.webkitAudioContext;const prepared=primed;primed=null;s.context=prepared?.context||new Context();prepared?.warm?.stop();prepared?.gain?.disconnect();if(s.context.state!=='running')await s.context.resume();if(s.stopping||s.failed){cleanup();return;}
   onStatus('Connecting live captions…');
   const sendPcm=samples=>{if(s.stopping||s.failed)return;s.lastAudio=Date.now();let peak=0;for(const value of samples)peak=Math.max(peak,Math.abs(value));if(peak>0.003)s.lastSound=Date.now();onLevel(peak);const ratio=s.context.sampleRate/16000,count=Math.floor(samples.length/ratio),data=new Uint8Array(count*2),view=new DataView(data.buffer);for(let i=0;i<count;i++){let value=0;const begin=Math.floor(i*ratio),end=Math.min(samples.length,Math.max(begin+1,Math.floor((i+1)*ratio)));for(let j=begin;j<end;j++)value+=samples[j];value=Math.max(-1,Math.min(1,value/(end-begin)));view.setInt16(i*2,Math.round(value*32767),true);}let binary='';for(const b of data)binary+=String.fromCharCode(b);const message=JSON.stringify({message_type:'input_audio_chunk',audio_base_64:btoa(binary),sample_rate:16000});if(s.ready&&s.socket.readyState===1)s.socket.send(message);else if(s.queue.length<100)s.queue.push(message);};
   s.source=s.context.createMediaStreamSource(new MediaStream(stream.getAudioTracks()));s.gain=s.context.createGain();s.gain.gain.value=0;
@@ -24,3 +27,4 @@ window.DeskTeaserTranscript={start(stream,onText,onStatus,onLevel=()=>{}){
  })().catch(fail);
  return {cancel(){s.stopping=true;cleanup();},async finish(){if(s.stopping)return s.text;s.stopping=true;s.node?.disconnect();s.source?.disconnect();if(s.ready&&s.socket?.readyState===1){const pending=new Promise(resolve=>resolveFlush=resolve);s.socket.send(JSON.stringify({message_type:'input_audio_chunk',audio_base_64:btoa('\0'.repeat(3200)),sample_rate:16000,commit:true}));s.closeTimer=setTimeout(cleanup,1500);await pending;}else cleanup();return s.failed?'':s.text;}};
 }};
+})();
