@@ -464,3 +464,28 @@ console.log('strong-CV, route and PDF tests pass');
   if (!/I was Head of Research\./.test(buildCompetencyAnswer(rd('s32-oliver-ucl-boutique.txt'), 'ib').answer)) throw new Error('society position reads "I was Head of Research"');
   console.log('ok - 2 Dec batch (Oliver, Megan)');
 }
+
+// ---------- score pages: up-to score, biggest win, Rao line by band (3 Dec) ----------
+{
+  const fs = await import('fs');
+  const { scoreStory, upToScore, biggestWin, RAO_LINES } = await import('../lib/score-story.mjs');
+  const { overallScore } = await import('../lib/cv-fault-framework.mjs');
+  const rd = f => fs.readFileSync(new URL('./stress/' + f, import.meta.url), 'utf8');
+  for (const [f, route] of [['s31-zara-coventry-retail.txt', 'ib'], ['s32-oliver-ucl-boutique.txt', 'ib'], ['s33-megan-exeter-accounting.txt', 'big4'], ['s30-aarav-stacked.txt', 'ib'], ['s28-b5-d.txt', 'ib']]) {
+    const s = scoreStory(rd(f), { route, name: 'Test Student' });
+    const o = overallScore(rd(f), { route });
+    if (s.page1.score !== o.score) throw new Error('page 1 score must be overallScore');
+    if (!(s.page2.upTo >= s.page1.score && s.page2.upTo <= 88)) throw new Error('up-to must be between the score and 88: ' + f);
+    // up-to = the score you would get with every fixable part full and nothing else changed
+    if (Math.abs(s.page2.upTo - Math.min(88, Math.round(5 + 0.85 * (o.academics.points + o.experience.points * 0.8 + 60)))) > 0) throw new Error('up-to formula');
+    if (s.page2.win && !['lines', 'competencies', 'ats', 'tests'].includes(s.page2.win.part)) throw new Error('biggest win must be fixable');
+    const band = RAO_LINES.find(b => s.page1.score >= b.min && s.page1.score <= b.max);
+    if (s.page1.rao.text !== band.text) throw new Error('Rao line by band');
+    if (!s.page1.headline.startsWith('Test, ')) throw new Error('headline uses first name');
+    if (s.page2.team.people.length !== 6 || s.page2.team.people[5].name !== 'Amy Dowden') throw new Error('team row');
+  }
+  // skipped tests → tests is the biggest win (15 points) unless something else has more to gain
+  const z = scoreStory(rd('s31-zara-coventry-retail.txt'), { route: 'ib' });
+  if (z.page2.upTo !== 65) throw new Error('Zara up-to 65, got ' + z.page2.upTo);
+  console.log('ok - score pages (up-to, biggest win, Rao line)');
+}
