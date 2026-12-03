@@ -46,7 +46,7 @@ Everything must fit on one phone screen with no scrolling. In order:
 ## Check before deploy (375px and 1920px)
 | CV | Score | Up to | Biggest win | Rao card |
 |---|---|---|---|---|
-| Ibrahim (`test/stress/s28-b5-d.txt`, IB, live tests 9/10 and 8/10) | 50 | 70 | Competencies | shown |
+| Ibrahim (`test/stress/s28-b5-d.txt`, IB, with his live test answers) | same as page 1 after deploy | 70 | the part with most to gain | shown |
 | Zara (`test/stress/s31-zara-coventry-retail.txt`, IB, tests skipped) | 21 | 65 | Competencies: 0 → 15 | shown: "Most of what's holding you back is fixable. That's the good news." |
 
 - Every number on both pages comes from `scoreStory`. None are typed into the page.
