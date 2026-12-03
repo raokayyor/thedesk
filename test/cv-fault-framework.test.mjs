@@ -519,3 +519,23 @@ console.log('strong-CV, route and PDF tests pass');
   }
   console.log('ok - free HireVue question');
 }
+
+// ---------- free HireVue: teamwork or leadership only, marked by its own matrix (3 Dec) ----------
+{
+  const fs = await import('fs');
+  const { freeInterviewQuestion } = await import('../lib/free-interview.mjs');
+  const { markAnswer, MATRICES } = await import('../lib/competency-rubric.mjs');
+  for (const f of fs.readdirSync(new URL('./stress/', import.meta.url)).filter(x => x.endsWith('.txt'))) {
+    const r = freeInterviewQuestion(fs.readFileSync(new URL('./stress/' + f, import.meta.url), 'utf8'), 'ib');
+    if (!['teamwork', 'leadership'].includes(r.competency)) throw new Error('free question must be teamwork or leadership: ' + f + ' ' + r.competency);
+  }
+  for (const k of Object.keys(MATRICES)) if (MATRICES[k].reduce((n, r) => n + r.max, 0) + 1 !== 10) throw new Error('matrix must total 10: ' + k);
+  const generic = markAnswer('I thrive in collaborative environments. In a group project, we divided tasks, communicated effectively and delivered on time.', 'teamwork');
+  if (generic.score > 3) throw new Error('generic ChatGPT answer must score low: ' + generic.score);
+  const good = markAnswer("During my second-year group project, we had four days to build a valuation for a retail client. I was responsible for the comparable companies analysis. When two of us disagreed on which peers to use, I suggested we each tested our list and I checked both with the team on a call. We delivered on time and our group came first of 12 teams. I learned to settle a disagreement with the numbers, not opinions, and I would do that earlier next time.", 'teamwork');
+  if (good.score < 9) throw new Error('strong teamwork answer must score 9+: ' + good.score + ' ' + JSON.stringify(good.rows.map(r => [r.key, r.score])));
+  const lead = markAnswer("Last year at the Finance Society I took the lead on our first investment competition. I decided we would split into three sector teams and I assigned each person a company. I persuaded two reluctant members to present by pairing them with stronger speakers. We came second of 20 universities and raised £1,200 in sponsorship. I learned that giving people a clear part matters more than giving speeches, and I would plan the schedule earlier next time.", 'leadership');
+  if (lead.score < 9) throw new Error('strong leadership answer must score 9+: ' + lead.score + ' ' + JSON.stringify(lead.rows.map(r => [r.key, r.score])));
+  if (markAnswer(good.rows ? 'x' : '', 'teamwork').score !== 0) throw new Error('empty answer scores 0');
+  console.log('ok - free HireVue matrices (teamwork, leadership)');
+}

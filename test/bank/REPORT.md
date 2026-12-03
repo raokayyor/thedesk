@@ -1,6 +1,6 @@
 # CV bank report
 
-Generated 2026-12-03T09:51 · framework lib/cv-fault-framework.mjs
+Generated 2026-12-03T09:55 · framework lib/cv-fault-framework.mjs
 
 ## Gold set (50 CVs, 10 per route, weak/mid/strong)
 - Line tiers agree with the labels: **100.0%** (299/299 lines)

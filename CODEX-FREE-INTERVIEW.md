@@ -3,15 +3,16 @@
 Mock: `design/interview-live-mock.png` and `design/interview-live-mock.html`. Phone first.
 Keep what already works:
 - The live transcription (`interview-teaser-transcript.js`, `/api/interview-transcribe`).
-- The marking (`scoreTeamworkAnswer` in `lib/interview-taster-rubric.mjs`): rule-based, out of 10, six rows. **No AI marking.**
+- Rule-based marking: **no AI marking**. It now uses `markAnswer` from the new `lib/competency-rubric.mjs`, which replaces `scoreTeamworkAnswer` for this page.
 
-Pull `claude/assessment-test` and copy `lib/free-interview.mjs`, `lib/competency-answer.mjs` and `lib/cv-fault-framework.mjs` exactly. Don't edit the framework.
+Pull `claude/assessment-test` and copy `lib/free-interview.mjs`, `lib/competency-rubric.mjs`, `lib/competency-answer.mjs` and `lib/cv-fault-framework.mjs` exactly. Don't edit the framework.
 
 ## The question: a HireVue competency question
 - Call `freeInterviewQuestion(cvText, route)` from `lib/free-interview.mjs`. **With or without a CV, it's always a standard competency question,** exactly as banks ask it.
-  - **With a CV:** it picks the weakest competency on their CV (leadership and teamwork first). It returns `why` (e.g. "Teamwork is weak on your CV.") and `locked`.
+  - **It's always teamwork or leadership** (Rao: the two that matter most).
+  - **With a CV:** it picks the weaker of the two. It returns `why` (e.g. "Teamwork is weak on your CV.") and `locked`.
   - **No CV:** the teamwork question, with `locked.plan` (generic steps).
-- **Marking:** `scoreTeamworkAnswer` for every question. Its six rows are general.
+- **Marking:** `markAnswer(transcript, question.competency)`. Each competency has its own matrix, out of 10.
 
 ## Four screens, all dark (same style as the free result)
 1. **Ready**
@@ -38,17 +39,16 @@ Pull `claude/assessment-test` and copy `lib/free-interview.mjs`, `lib/competency
    - A small locked pill above the captions, with the same wording as the locked card ("Your answer from your CV" or "How to answer it") and MEMBER. It does nothing on tap while recording.
    - Button: "I'm done". It stops automatically at 2:00.
    - Record the video **locally only**: a MediaRecorder blob kept in memory for playback. **Never upload the video.** Only the transcript goes to the server, as now.
-4. **Your mark**
-   - The big score "N/10" (amber under 7, green 7+), then the six rows from the rubric: ✓ or ✗.
-   - Under each ✗, one amber fix line:
-     - Role: "Say what you were responsible for."
-     - Situation: "Name where and when it happened."
-     - Action: "Say what you did yourself, with 'I'."
-     - Result: "Say what changed because of you."
-     - Reflection: "One line on what you'd do next time."
-     - Concise: "Cut the filler words."
+4. **Your mark** (the matrix)
+   - Kicker "{TEAMWORK|LEADERSHIP} · YOUR MARK". The big "N/10" from `markAnswer(...).score`: amber under 7, green 7+.
+   - **One row per entry in `rows`:**
+     - ✓ or ✗, then the label.
+     - The points on the right (`score/max`, e.g. "2/2" in white, "0/2" in red).
+     - Under each ✗, its `fix` in amber.
+   - Use the labels and fixes exactly as the engine returns them. Don't reword.
    - "▶ Watch yourself back" plays the local recording.
    - The member row: "🔒 Every question for your firms, on camera · MEMBER".
+   - At the bottom, small and grey: `markAnswer(...).note` ("How we mark it: The Desk's practice framework… Not HireVue's or any employer's own scoring.").
    - Button: "Try again" goes back to screen 2 with the same question.
 
 ## Remove
@@ -67,6 +67,7 @@ Log `interview_ready`, `interview_think`, `interview_record`, `interview_marked`
 - A real phone (iOS Safari and Android Chrome): camera, mic, captions, a mark, and playback all work.
 - Turn off wifi after recording: the video still plays back, which proves it never left the phone.
 - Aarav (s30): the teamwork question, "Teamwork is weak on your CV.", and his own answer blurred.
+- The generic ChatGPT teamwork answer ("I thrive in collaborative environments…") scores 3 or less.
 - Ibrahim (s28): the leadership question, "Leadership is missing from your CV.", and "How to answer it" blurred.
 - No CV: the teamwork question, no `why` line, and "How to answer it".
 - The Competency and Technical chips can't be tapped.
