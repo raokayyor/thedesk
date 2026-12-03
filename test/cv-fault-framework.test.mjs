@@ -539,3 +539,16 @@ console.log('strong-CV, route and PDF tests pass');
   if (markAnswer(good.rows ? 'x' : '', 'teamwork').score !== 0) throw new Error('empty answer scores 0');
   console.log('ok - free HireVue matrices (teamwork, leadership)');
 }
+
+// ---------- live run 3 Dec (Megan): counted work beats a duty line, in tiers and in the Why answer ----------
+{
+  const fs = await import('fs');
+  const { runFramework } = await import('../lib/cv-fault-framework.mjs');
+  const { buildWhyRoute } = await import('../lib/why-firm-answer.mjs');
+  const t = fs.readFileSync(new URL('./stress/s33-megan-exeter-accounting.txt', import.meta.url), 'utf8');
+  const r = runFramework(t, { route: 'big4' });
+  const tax = r._all.find(f => /15 personal tax returns/.test(f.text));
+  if (tax.tier === 'hurting') throw new Error('"Helped prepare 15 tax returns" must not rank worse than "Filed paperwork"');
+  if (!/15 personal tax returns/.test(buildWhyRoute(t, 'Accounting / Audit').answer)) throw new Error('Why answer must use the counted tax-returns line, not the paperwork line');
+  console.log('ok - live run 3 Dec (Megan)');
+}
