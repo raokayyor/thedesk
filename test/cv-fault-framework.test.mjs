@@ -607,3 +607,38 @@ console.log('strong-CV, route and PDF tests pass');
   if (!ex.sections.some(s => s.title === 'Experience' && s.items.some(i => i.lines.some(l => /2,000 items/.test(l))))) throw new Error('export must carry the rewritten line');
   console.log('ok - deep review (beta)');
 }
+// ---------- member interview: six matrices, weakest first, built answers, never scored (3 Dec) ----------
+{
+  const fs = await import('fs');
+  const { memberInterview, markMemberAnswer } = await import('../lib/member-interview.mjs');
+  const { MATRICES } = await import('../lib/competency-rubric.mjs');
+  for (const k of ['leadership', 'teamwork', 'communication', 'commercial', 'analytical', 'drive'])
+    if (!MATRICES[k] || MATRICES[k].reduce((n, r) => n + r.max, 0) !== 9) throw new Error('every matrix is 9 + 1 = 10: ' + k);
+  const good = {
+    communication: "During my internship at a bakery last summer, a new manager didn't understand why our waste figures were so high. I explained it step by step with a one page chart of daily waste. As a result she cut the order by 20% and waste fell to 5% within a month. I learned that one picture beats ten emails.",
+    analytical: "In my second year I had to work out why our society's ticket sales dropped. I pulled the sales data for 3 years of events into a spreadsheet and compared them by day and price. It showed that Friday events sold 40% fewer tickets, so we moved them to Thursdays. I learned to check the data before guessing.",
+    commercial: "Unilever announced it would sell its ice cream business because it wants to focus on faster growing brands. The business makes around £8bn of revenue a year. I think it makes sense, but the risk is that the spun-off company carries too much debt. Next I would watch the integration and whether margins improve.",
+    drive: "Last year I set myself the goal of passing my ACCA exams alongside a full-time degree. I studied 10 hours every week, early mornings and weekends. I failed my first attempt at one paper, so I changed my approach and did past papers every day. I passed with 78% on the second attempt. It taught me that a plan beats motivation.",
+  };
+  for (const [k, v] of Object.entries(good)) {
+    if (markMemberAnswer(v, k).score !== 10) throw new Error('a full answer must score 10: ' + k);
+    if (markMemberAnswer('I am a great communicator and team player who is passionate about finance.', k).score !== 0) throw new Error('filler must score 0: ' + k);
+    if (markMemberAnswer(v, k).score !== markMemberAnswer(v, k).score) throw new Error('deterministic');
+  }
+  const d = new URL('./stress/', import.meta.url);
+  for (const f of fs.readdirSync(d).filter(x => x.endsWith('.txt'))) {
+    const r = memberInterview(fs.readFileSync(new URL(f, d), 'utf8'), 'ib');
+    if (r.competencies.length !== 6) throw new Error('six questions: ' + f);
+    const rank = { missing: 0, weak: 1, shown: 2 };
+    for (let i = 1; i < 6; i++) if (rank[r.competencies[i].status] < rank[r.competencies[i - 1].status]) throw new Error('weakest first: ' + f);
+    for (const c of r.competencies) {
+      if (c.answer.builtFromCv && 'mark' in c.answer) throw new Error('a built draft is never given a score');
+      if (c.answer.builtFromCv && !/\S/.test(c.answer.text)) throw new Error('empty built answer');
+      if (!c.answer.builtFromCv && c.answer.plan.length !== 4) throw new Error('no line → the 4-step plan');
+    }
+    if (!r.whyRoute || !r.cvQuestion) throw new Error('why-route and CV question for every CV: ' + f);
+  }
+  const none = memberInterview('', 'ib');
+  if (none.competencies.some(c => c.answer.builtFromCv) || none.whyRoute || none.cvQuestion) throw new Error('no CV → plans only, nothing invented');
+  console.log('ok - member interview');
+}
