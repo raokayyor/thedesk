@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Figtree;src:url(fonts/figtree-latin-400-normal.woff2);font-weight:400}
+@font-face{font-family:Figtree;src:url(fonts/figtree-latin-500-normal.woff2);font-weight:500}
+@font-face{font-family:Figtree;src:url(fonts/figtree-latin-600-normal.woff2);font-weight:600}
+@font-face{font-family:Figtree;src:url(fonts/figtree-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:'EB Garamond';src:url(fonts/eb-garamond-latin-400-normal.woff2);font-weight:400}
+@font-face{font-family:'EB Garamond';src:url(fonts/eb-garamond-latin-500-normal.woff2);font-weight:500}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#e9e4da;font-family:Figtree,Arial,sans-serif;padding:28px;display:flex;gap:36px;align-items:flex-start}
+.col{width:430px}
+.cap{font:600 13px Figtree;color:#5a544a;margin:0 0 10px 4px;letter-spacing:.02em}
+.phone{width:430px;background:#16130f;color:#ece6da;border-radius:28px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.tabs{display:flex;gap:4px;padding:12px 14px 8px;border-bottom:1px solid #2f2a22;align-items:flex-end}
+.tab{flex:1;font-size:7.5px;color:#7d766a;text-align:center;border-top:3px solid #e9e2d4;padding-top:7px;white-space:nowrap}
+.tab.on{color:#fff;font-weight:600}
+.tab.off{border-top-color:#3a342b}
+.x{font-size:9px;color:#fff;text-decoration:underline;margin-left:6px;white-space:nowrap;padding-bottom:1px}
+.body{padding:22px 20px 22px}
+h1{font:500 27px 'EB Garamond',Georgia,serif;color:#fff;margin-bottom:14px}
+.counts{display:flex;align-items:baseline;gap:6px;margin-bottom:10px}
+.counts b{font:500 32px 'EB Garamond',serif}.counts span{font-size:13px;color:#b9b1a3;margin-right:10px}
+.red{color:#f07264}.amb{color:#f2b33d}.grn{color:#62c48a}
+.lede{font-size:14px;line-height:1.45;color:#ddd6c8;margin-bottom:18px}
+
+.card{background:#f6f0e4;color:#1d1912;border-radius:14px;padding:16px 16px 14px;margin-bottom:18px}
+.kick{font:700 10px Figtree;letter-spacing:.12em;color:#8a7f6c;text-transform:uppercase;margin-bottom:8px}
+.kick em{font-style:normal;color:#1d1912}
+.q{font:500 19px/1.25 'EB Garamond',serif;margin-bottom:12px}
+.ans{font-size:14px;line-height:1.55;color:#2b261d;border-left:3px solid #1d1912;padding-left:11px}
+.hl{background:#ffe27a;padding:0 2px;border-radius:2px}
+.gap{background:#ffd9a8;color:#8a4a00;font-weight:600;padding:0 3px;border-radius:3px;border:1px dashed #d08a2a}
+.from{font-size:11.5px;color:#7a705f;margin-top:11px;line-height:1.4}
+.from i{font-style:normal;background:#ffe27a;padding:0 2px}
+.status{display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding-top:11px;border-top:1px solid #e2d8c6}
+.pill{font:700 11px Figtree;padding:4px 9px;border-radius:20px}
+.pill.ok{background:#ffe6c7;color:#8a4a00}.pill.no{background:#ffe6c7;color:#8a4a00}
+.more{font-size:11.5px;color:#7a705f}
+.lock{margin-top:10px;background:#1d1912;color:#f6f0e4;border-radius:10px;padding:10px 12px;font-size:12.5px;line-height:1.45}
+.lock b{color:#f5c518}
+
+.row{display:flex;align-items:flex-start;gap:12px;padding:11px 0;border-top:1px solid #2f2a22}
+.row:last-of-type{border-bottom:1px solid #2f2a22}
+.dot{width:10px;height:10px;border-radius:50%;margin-top:4px;flex:none}
+.rn{font-weight:700;font-size:14px;color:#fff;flex:1;min-width:0}
+.blur{max-width:100%}
+.blur{display:block;height:9px;width:240px;background:#3a342b;border-radius:4px;margin-top:8px;filter:blur(2px)}
+.tag{font-size:10px;font-weight:700;white-space:nowrap;margin-top:2px}
+.tag.done{color:#16130f;background:#f6f0e4;padding:2px 7px;border-radius:10px}
+
+.offer{border:1px solid #6b5f3c;background:#221d14;border-radius:14px;padding:16px;margin:18px 0 12px}
+.offer h3{font:500 21px 'EB Garamond',serif;color:#f2c95a;margin-bottom:6px}
+.offer p{font-size:13.5px;line-height:1.45;color:#ddd6c8}
+.buy{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #2f2a22;border-bottom:1px solid #2f2a22;padding:13px 0;margin:0 0 16px;font:600 14px Figtree;color:#ece6da}.buy .m{font:700 10px Figtree;letter-spacing:.08em;color:#16130f;background:#f5c518;border-radius:4px;padding:3px 7px}
+.quote{background:#2a251e;border-radius:14px;padding:14px;display:flex;gap:12px}
+.av{width:36px;height:36px;border-radius:50%;background:#8c7a66;flex:none}
+.quote b{font-size:12px;color:#fff;display:block;margin-bottom:5px}
+.quote p{font-size:13px;line-height:1.45;color:#ddd6c8}
+.nav{display:flex;gap:10px;padding:16px 20px 20px}
+.nav div{flex:1;border-radius:12px;padding:14px;text-align:center;font-weight:600;font-size:15px}
+.back{background:#2a251e;color:#fff;flex:.6!important}.next{background:#f1eadc;color:#16130f}
+.new{outline:2px dashed #f5c518;outline-offset:5px;position:relative}
+.newtag{position:absolute;top:-16px;right:-2px;background:#f5c518;color:#16130f;font:700 9px Figtree;padding:2px 6px;border-radius:4px;letter-spacing:.06em}
+
+body{display:block!important;padding:28px!important}
+.gk{font:700 10px Figtree;letter-spacing:.14em;color:#b9b1a3;text-transform:uppercase;margin:0 0 10px}
+.dl{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-top:1px solid #2f2a22}
+.dl:last-of-type{border-bottom:1px solid #2f2a22}
+.dl b{display:block;font-size:14.5px;color:#fff}.dl span{font-size:12px;color:#9d968a}
+.dl .when{text-align:right;font:700 12px Figtree;color:#f2b33d;white-space:nowrap}
+.ph{background:#3a342b;color:#3a342b;border-radius:4px}
+.trk{font-size:11.5px;color:#7d766a;margin:8px 0 26px}
+.sem{background:#f6f0e4;color:#1d1912;border-radius:16px;padding:16px}
+.sem .top{display:flex;gap:12px;align-items:center;margin-bottom:10px}
+.sem img{width:52px;height:52px;border-radius:50%;object-fit:cover}
+.sem .k{font:700 10px Figtree;letter-spacing:.12em;color:#8a7f6c;text-transform:uppercase}
+.sem h3{font:500 21px/1.2 'EB Garamond',serif;margin:2px 0}
+.sem .m{font-size:12.5px;color:#5a5246}
+.sem .go{display:block;text-align:center;background:#1d1912;color:#f6f0e4;border-radius:10px;padding:11px;font:600 14px Figtree;margin-top:12px}
+.ask{display:flex;align-items:center;gap:10px;margin-top:14px;font-size:13.5px;color:#ddd6c8}
+.ask u{color:#fff;text-underline-offset:3px}
+.faces{display:flex}.faces img,.faces div{width:26px;height:26px;border-radius:50%;border:2px solid #16130f;margin-left:-7px;background:#5c5246;display:flex;align-items:center;justify-content:center;font:700 8px Figtree;color:#e9e2d4;object-fit:cover}
+.faces>*:first-child{margin-left:0}
+</style></head><body><div class="col"><div class="cap">What's next: trimmed</div><div class="phone"><div class="tabs"><div class="tab">Score</div><div class="tab">Lines</div><div class="tab">Your answer</div><div class="tab">Interview</div><div class="tab">Competencies</div><div class="tab">AI screening</div><div class="tab">Home truths</div><div class="tab on">What's next</div><div class="x">Save &amp; exit ✕</div></div><div class="body">
+ <h1>What's next.</h1>
+ <div class="gk">Open now for you</div>
+ <div class="dl"><div><b><span class="ph">Programme name here</span></b><span><span class="ph">Firm · route</span></span></div><div class="when"><span class="ph">Closes 00 Mon</span></div></div><div class="dl"><div><b><span class="ph">Programme name here</span></b><span><span class="ph">Firm · route</span></span></div><div class="when"><span class="ph">Closes 00 Mon</span></div></div><div class="dl"><div><b><span class="ph">Programme name here</span></b><span><span class="ph">Firm · route</span></span></div><div class="when"><span class="ph">Closes 00 Mon</span></div></div>
+ <div class="trk"><u>See all deadlines →</u></div>
+ <div class="gk">Talk to people who did the job</div>
+ <div class="sem"><div class="top"><img src="img/rao-240.jpg"><div><div class="k">Live seminar · free</div><h3>Ask me anything on banking</h3><div class="m">Kayyor Rao · Fri 4 Dec, 6pm</div></div></div>
+  <div class="go">Save my place →</div></div>
+ <div class="ask"><div class="faces"><img src="img/rao-240.jpg"><div>NR</div><div>PC</div><div>CS</div><div>DW</div><div>AD</div></div><span>Can't make it? <u>Ask the team a question →</u></span></div>
+</div><div class="nav"><div class="back">← Back</div><div class="next">See everything we found →</div></div></div></div></body></html>
