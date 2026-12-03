@@ -1,16 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
-<link rel="canonical" href="https://www.thedeskfinance.co.uk/ac-crib.html">
-<meta property="og:url" content="https://www.thedeskfinance.co.uk/ac-crib.html">
-<script src="/member-tool-routing.js"></script><script src="/free-mode.js?v=member-routing"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Assessment centre crib sheet | The Desk</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&display=swap" rel="stylesheet">
 <script src="/desk-nav.js" defer></script>
-<script src="/question-coaching.js"></script>
 <script src="/interview-bank.js"></script>
 <script src="/interview-firm-packs.js"></script>
 <style>
@@ -47,14 +43,14 @@ select{font:inherit;font-size:15px;padding:10px 12px;border:1px solid #c9c1b5;bo
 @media (max-width:760px){.stories,.cols{grid-template-columns:1fr}.sheet{padding:18px}}
 @media print{
   @page{size:A4;margin:12mm}
-  body.desk-shell,body{background:#fff;padding:0!important}.desk-nav,.desk-group-nav,.desk-shell-header,.no-print{display:none!important}
+  body{background:#fff}.desk-nav,.no-print{display:none!important}
   main{padding:0;max-width:none}.sheet{border:0;padding:0;gap:10px}
   .stories{grid-template-columns:repeat(2,1fr)}.cols{grid-template-columns:repeat(2,1fr)}
   .story{font-size:11.5px;padding:7px 9px}.opening{font-size:13px}.sheet ul{font-size:12px}
 }
 </style>
-<script src="/tool-preview-access.js"></script><link rel="stylesheet" href="/why-firm-sheet.css"><script type="module" src="/public-session.js"></script><link rel="stylesheet" href="/brand-header.css?v=20261201-tagline" data-desk-brand-assets><script src="/brand-header.js?v=20261201-tagline" defer></script></head>
-<body>
+</head>
+<body><header style="max-width:1120px;margin:auto;padding:18px 20px;font:13px Figtree,Arial,sans-serif"><a href="/my.html" style="color:inherit">← My Desk</a></header>
 <main>
   <section class="card no-print" style="display:flex;flex-direction:column;gap:12px">
     <div class="kicker">Assessment centre · crib sheet</div>
@@ -92,22 +88,21 @@ select{font:inherit;font-size:15px;padding:10px 12px;border:1px solid #c9c1b5;bo
     $('sheet').innerHTML = `
       <header><div><div class="kicker">${esc(label)} · assessment centre</div><h2>${esc(c.name || 'Your')} crib sheet</h2></div><div class="mute">${esc(c.route || '')}</div></header>
       <section><h3>Your 30-second intro</h3><div class="opening">${esc(c.opening)}</div></section>
-      <section><h3>Your CV stories</h3><p class="mute">Each story uses the SAR structure: <b>Situation</b> — the context, <b>Your action</b> — what you personally did, and <b>Result</b> — what happened. Use it as a guide when answering, and confirm any missing details.</p><div class="stories">${c.stories.map(s => `<div class="story"><div class="c">${esc(s.competency)}</div><b>${esc(s.title)}</b> <span class="src">· ${esc(s.source)}</span>${s.number ? ` <span class="num">${esc(s.number)}</span>` : ''}<p><b>Situation:</b> ${esc(s.situation)}</p><p><b>Your action:</b> ${esc(s.action)}</p><p><b>Result:</b> ${esc(s.result)}</p>${s.check ? '<div class="flag">Check this detail before you say it</div>' : ''}</div>`).join('')}</div></section>
+      <section><h3>Your six stories</h3><div class="stories">${c.stories.map(s => `<div class="story"><div class="c">${esc(s.competency)}</div><b>${esc(s.title)}</b> <span class="src">· ${esc(s.source)}</span>${s.number ? ` <span class="num">${esc(s.number)}</span>` : ''}<p><b>S</b> ${esc(s.situation)}</p><p><b>A</b> ${esc(s.action)}</p><p><b>R</b> ${esc(s.result)}</p>${s.check ? '<div class="flag">Check this detail before you say it</div>' : ''}</div>`).join('')}</div></section>
       <section class="cols">
         <div><h3>What ${esc(label)} looks for</h3><ul>${looks.map(t => `<li>${esc(t)}</li>`).join('')}</ul>${rep.length ? `<h3 style="margin-top:12px">What recent candidates reported</h3><ul>${rep.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}</div>
-        <div><section class="wf-asking"><img src="/assets/kayyor-rao.jpg" alt="Kayyor Rao"><div><b>What the interviewer is really asking</b><small>Kayyor Rao · 20+ years in banking</small><blockquote>${esc(bank.coachQuestion({q:p.why}).reallyAsking)}</blockquote></div></section><h3>They may probe</h3><ul>${c.watchOuts.map(t => `<li>${esc(t)}</li>`).join('') || '<li>Nothing obvious: keep your numbers ready.</li>'}</ul>
+        <div><h3>They may probe</h3><ul>${c.watchOuts.map(t => `<li>${esc(t)}</li>`).join('') || '<li>Nothing obvious: keep your numbers ready.</li>'}</ul>
         <h3 style="margin-top:12px">Questions to ask</h3><ul>${c.questionsToAsk.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>
       </section>
       <section class="cols">
         <div><h3>The deal you’ll talk about</h3><div class="mute">Name, value, why the buyer did it, how it was paid for, your view.</div><div class="fill"></div><div class="fill"></div></div>
         <div><h3>Your market view today</h3><div class="mute">One story from today’s news, what it means, your view.</div><div class="fill"></div><div class="fill"></div></div>
       </section>
-      <div class="foot">Built by The Desk from your CV on ${new Date().toLocaleDateString('en-GB')}. The Desk’s independent firm preparation guidance is included; formats change, so check your invitation. Only say what you can back up.</div>`;
+      <div class="foot">Built by The Desk from your CV on ${new Date().toLocaleDateString('en-GB')}. Firm research is from recent candidate reports and our practitioners; formats change, so check your invitation. Only say what you can back up.</div>`;
     $('sheet').hidden = false; $('print').hidden = false;
   }
   async function load(k) {
     if (!assessmentId) return;
-    if(window.DeskFreeMode?.tool==='crib'){msg('Your assessment CV is loaded. Build your free introduction below.');return;}
     const d = await fetch(`/api/assessment-centre?view=crib&id=${assessmentId}&firm=${encodeURIComponent(bank.firms[k].label)}`).then(r => r.json().then(j => ({ ok: r.ok, status: r.status, j }))).catch(() => null);
     if (d?.ok && d.j.crib) { render(d.j.crib, k); msg('Your saved crib sheet for ' + bank.firms[k].label + '. Build it again after you update your CV.'); }
     else { $('sheet').hidden = true; $('print').hidden = true; if (d?.status === 402) msg('The crib sheet is part of membership. <a href="/signup.html?plan=member">See membership</a>', 'info', true); else msg(''); }
@@ -127,24 +122,12 @@ select{font:inherit;font-size:15px;padding:10px 12px;border:1px solid #c9c1b5;bo
   });
   $('print').addEventListener('click', () => window.print());
   $('firm').addEventListener('change', () => load($('firm').value));
-  if(new URLSearchParams(location.search).get('trial')==='1'){
-    const k=bank.resolveFirm('Barclays');
-    $('firm').value=k;$('firm').disabled=true;
-    document.querySelector('h1').textContent='Try a Barclays crib sheet.';
-    document.querySelector('main > section > p').textContent='Amelia Chen’s preloaded CV, on the same sheet members use. Build it, read it and print it. Membership makes one for your own CV and firm.';
-    const example={"name": "Amelia Chen", "route": "Bristol Economics · sample CV", "opening": "I’m a penultimate-year Economics student at the University of Bristol, working towards a 2:1. At Redcliffe Partners, I researched 12 UK software companies for an acquisition screen and flagged four whose recurring-revenue models matched the brief. I presented the comparison and my selection reasons to an associate. In a university project, I built a DCF and compared LVMH with three peers, testing how growth assumptions changed the valuation. Alongside my degree, I work 12 hours a week at Pho House and have trained three new colleagues. I’m interested in developing that combination of analysis and communication in investment banking at Barclays.", "stories": [{"competency": "Leadership", "title": "Training colleagues", "source": "Pho House", "situation": "Part-time work alongside university, 12 hours per week.", "action": "Trained 3 new colleagues on ordering and till procedures.", "result": "The CV does not say how their performance changed. Add only an outcome you can support.", "check": true}, {"competency": "Analytical ability", "title": "Software company screen", "source": "Redcliffe Partners", "number": "12 companies; 4 flagged", "situation": "A prospective acquisition screen.", "action": "Researched 12 UK software companies and flagged 4 whose recurring-revenue models matched the brief. Presented the comparison and selection reasons to an associate.", "result": "The CV documents the shortlist, but does not confirm a transaction or client outcome.", "check": true}], "watchOuts": ["What changed after training the three colleagues?", "Why did recurring revenue matter to this screen?", "Why Barclays and this business area? Research a genuine reason."], "questionsToAsk": ["What work does a summer intern contribute to in the first few weeks?", "How does the team give feedback to interns?"]};
-    $('build').textContent='Build the example sheet';
-    $('build').replaceWith($('build').cloneNode(true));
-    $('build').onclick=()=>{render(example,k);$('build').textContent='Example sheet ready';$('sheet').querySelector('.foot').textContent='Sample CV · only Amelia’s documented facts are used. The two evidence gaps are left visible. Firm guidance is independent preparation material; check your programme invitation.';};
-    const banner=document.createElement('aside');banner.className='card no-print';banner.innerHTML='<b>Free access · one preloaded example</b><p>Build sheets for your own experience and any firm with membership.</p><a class="btn" href="/signup.html?plan=member">Unlock the tools · £89 for the year →</a> <a href="/#tools">Back to your trial Desk</a>';document.querySelector('main').append(banner);
-    return;
-  }
   const wanted = new URLSearchParams(location.search).get('firm');
-  fetch('/api/desk-home').then(r => r.ok ? r.json() : null).then(async d => {
-    const taster=window.DeskFreeMode?.tool==='crib'?await window.DeskFreeMode.ready:null;assessmentId = taster?.assessmentId||d?.report?.assessmentId || null;
+  fetch('/api/desk-home').then(r => r.ok ? r.json() : null).then(d => {
+    assessmentId = d?.report?.assessmentId || null;
     const k = (wanted && packs[wanted]) ? wanted : bank.resolveFirm(d?.profile?.targetFirm || '');
     if (packs[k]) $('firm').value = k;
-    if(taster)$('firm').disabled=true;load($('firm').value);
+    load($('firm').value);
   }).catch(() => {});
 })();
 </script>

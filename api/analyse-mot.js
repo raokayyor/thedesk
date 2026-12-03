@@ -10,7 +10,7 @@ import {assessmentFingerprint} from '../lib/recheck-comparison.mjs';
 import {recordMembershipAccess} from '../lib/account-memberships.mjs';
 import {currentAccount,linkAssessment} from '../lib/accounts.mjs';
 import {questionsForRoute} from '../lib/question-banks.mjs';
-import {gradeAnswers} from '../lib/assessment-scoring.mjs';
+import {gradeAnswers} from '../server/live-assessment-scoring.mjs';
 import {owner,newId,sql,initStore,ownedRecord,sameOrigin,apiFailure} from '../lib/report-store.mjs';
 export const maxDuration=300;
 export default async function handler(req,res){

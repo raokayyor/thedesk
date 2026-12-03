@@ -10,7 +10,7 @@ import {currentAccount,entitlement,resultUnlocked,emailConfigured} from '../lib/
 import {FULL_CYCLE_REVIEW_MODE,fullCycleAccess} from '../lib/full-cycle-access.mjs';
 import {ownedRecord,hasAccess,apiFailure,sql} from '../lib/report-store.mjs';
 import {parsePart} from '../lib/full-cycle-contract.mjs';
-import {publicAssessment} from '../lib/assessment-scoring.mjs';
+import {publicAssessment} from '../server/live-assessment-scoring.mjs';
 export default async function handler(req,res){
  res.setHeader('Cache-Control','no-store');if(req.method!=='GET')return res.status(405).end();
  try{const row=await ownedRecord(req,res,req.query.id);if(!row)return res.status(404).json({success:false,error:'Result unavailable in this browser. Start your assessment again.'});

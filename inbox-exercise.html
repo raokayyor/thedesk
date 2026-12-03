@@ -1,8 +1,6 @@
 <!doctype html>
 <html lang="en">
 <head>
-<link rel="canonical" href="https://www.thedeskfinance.co.uk/inbox-exercise.html">
-<meta property="og:url" content="https://www.thedeskfinance.co.uk/inbox-exercise.html">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Inbox exercise | The Desk</title>
@@ -44,8 +42,8 @@ textarea{min-height:120px;resize:vertical}
 .meter{display:flex;gap:4px;margin:4px 0}.meter i{flex:1;height:8px;border-radius:4px;background:var(--soft)}.meter i.f{background:var(--accent)}
 @media (max-width:900px){.box{grid-template-columns:1fr}.reader{position:static}}
 </style>
-<script src="/tool-preview-access.js"></script><script type="module" src="/public-session.js"></script><link rel="stylesheet" href="/brand-header.css?v=20261201-tagline" data-desk-brand-assets><script src="/brand-header.js?v=20261201-tagline" defer></script></head>
-<body>
+</head>
+<body><header style="max-width:1120px;margin:auto;padding:18px 20px;font:13px Figtree,Arial,sans-serif"><a href="/my.html" style="color:inherit">← My Desk</a></header>
 <main>
   <section id="s-intro" class="card" style="display:flex;flex-direction:column;gap:10px">
     <div class="kicker">Assessment centre · inbox exercise</div>
@@ -81,13 +79,11 @@ textarea{min-height:120px;resize:vertical}
   const $ = id => document.getElementById(id);
   const esc = t => String(t ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const fmt = n => Math.floor(n / 60) + ':' + String(n % 60).padStart(2, '0');
-  $('go').disabled=true;
   let ib = null, pr = {}, replies = { 3: '', 4: '' }, errLine = '', errVal = '', T = null, current = null, member = false;
   fetch('/api/assessment-centre?view=inbox').then(r => r.json()).then(d => {
-    ib = d.inbox;$('go').disabled=false; member = d.member; $('setup').textContent = ib.setup;
+    ib = d.inbox; member = d.member; $('setup').textContent = ib.setup;
     if (!member) { $('introMsg').innerHTML = 'You can try the inbox, but marking is part of membership. <a href="/signup.html?plan=member">See membership</a>'; $('introMsg').hidden = false; }
   });
-  window.addEventListener('pagehide',()=>clearInterval(T));
   function renderList() {
     $('list').innerHTML = ib.emails.map(e => `<div class="mailrow${current === e.id ? ' sel' : ''}" role="listitem"><button type="button" data-open="${e.id}" aria-label="Open email from ${esc(e.from)}: ${esc(e.subject)}"><div class="who">${e.reply ? '<span class="pen">✎ </span>' : ''}${esc(e.from)}</div><div class="sub">${esc(e.subject)}</div><div class="tm">${esc(e.time)}</div></button><select aria-label="Priority for: ${esc(e.subject)}" data-pr="${e.id}"><option value="">Priority…</option>${ib.cats.map(c => `<option${pr[e.id] === c ? ' selected' : ''}>${c}</option>`).join('')}</select></div>`).join('');
     $('list').querySelectorAll('[data-open]').forEach(b => b.addEventListener('click', () => open(+b.dataset.open)));
@@ -105,7 +101,7 @@ textarea{min-height:120px;resize:vertical}
     renderList();
   }
   $('go').addEventListener('click', () => {
-    if(!ib)return;pr = {}; replies = { 3: '', 4: '' }; errLine = ''; errVal = ''; current = null; $('done').textContent = '0';
+    pr = {}; replies = { 3: '', 4: '' }; errLine = ''; errVal = ''; current = null; $('done').textContent = '0';
     $('s-intro').hidden = true; $('s-work').hidden = false; renderList(); open(ib.emails[0].id);
     let left = ib.minutes * 60; clearInterval(T); $('timer').textContent = fmt(left);
     T = setInterval(() => { left = Math.max(0, left - 1); $('timer').textContent = left ? fmt(left) : 'time’s up'; $('timer').classList.toggle('low', left < 300); if (!left) { clearInterval(T); submit(); } }, 1000);
@@ -113,7 +109,7 @@ textarea{min-height:120px;resize:vertical}
   });
   async function submit() {
     clearInterval(T); $('submit').disabled = true; $('submit').textContent = 'Marking…'; $('workMsg').hidden = true;
-    const r = await fetch('/api/assessment-centre', { method: 'POST', signal:AbortSignal.timeout(115000), headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'inbox-feedback', priorities: pr, errorLine: errLine, errorValue: errVal, replies }) }).then(async x => ({ ok: x.ok, status: x.status, j: await x.json().catch(() => ({})) })).catch(()=>({ok:false,status:0,j:{error:'Connection interrupted. Your work is still here; please try again.'}}));
+    const r = await fetch('/api/assessment-centre', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'inbox-feedback', priorities: pr, errorLine: errLine, errorValue: errVal, replies }) }).then(async x => ({ ok: x.ok, status: x.status, j: await x.json().catch(() => ({})) }));
     $('submit').disabled = false; $('submit').textContent = 'Submit';
     if (r.status === 402) { $('workMsg').className = 'msg info'; $('workMsg').innerHTML = 'Marking is part of membership. <a href="/signup.html?plan=member">See membership</a>'; $('workMsg').hidden = false; return; }
     if (!r.ok) { $('workMsg').className = 'msg err'; $('workMsg').textContent = r.j.error || 'Marking didn’t work. Try again.'; $('workMsg').hidden = false; return; }

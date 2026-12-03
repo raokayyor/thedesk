@@ -1,7 +1,7 @@
 import {londonDay,validBriefingDate,freeBriefing} from '../lib/daily-briefing.mjs';
 import {principal,isPaidOwner} from '../lib/value-accounts.mjs';
 import {latestBriefing,readBriefingFile} from '../lib/briefing-source.mjs';
-import {personaliseBriefing,briefingStudent} from '../lib/briefing-personal.mjs';
+import {personaliseBriefing,briefingStudent} from '../server/live-briefing-personal.mjs';
 import {ownedRecord} from '../lib/report-store.mjs';
 import {currentAccount,latestAssessment} from '../lib/accounts.mjs';
 export default async function handler(req,res){

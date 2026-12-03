@@ -1,7 +1,7 @@
 import {deepFor,evidenceText} from '../lib/deep-assessment.mjs';
 import {fullCycleAccess} from '../lib/full-cycle-access.mjs';
 import {buildRepairedCv} from '../lib/repaired-cv.mjs';
-import {assessAtsReadiness} from '../lib/ats-readiness.mjs';
+import {assessAtsReadiness} from '../server/live-ats-readiness.mjs';
 import {ownedRecord,hasAccess,sameOrigin,apiFailure} from '../lib/report-store.mjs';
 export default async function handler(req,res) {
   if(req.method!=='POST')return res.status(405).json({success:false,error:'Use POST'});

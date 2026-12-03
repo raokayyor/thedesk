@@ -552,3 +552,93 @@ console.log('strong-CV, route and PDF tests pass');
   if (!/15 personal tax returns/.test(buildWhyRoute(t, 'Accounting / Audit').answer)) throw new Error('Why answer must use the counted tax-returns line, not the paperwork line');
   console.log('ok - live run 3 Dec (Megan)');
 }
+
+// ---------- member CV rewrite: built only from the line + the student's answers (3 Dec) ----------
+{
+  const fs = await import('fs');
+  const { rewriteLine, validateRewrite, linesForReview } = await import('../lib/cv-rewrite.mjs');
+  const r1 = rewriteLine('Responsible for stock checks', { did: 'checked stock levels for 3 departments every Saturday', who: 'the store manager', changed: 'cut missing stock by 20%' });
+  if (r1.after !== 'Checked stock levels for 3 departments every Saturday for the store manager, which cut missing stock by 20%.' || !r1.valid) throw new Error('rewrite: ' + r1.after);
+  const r2 = rewriteLine('Responsible for stock checks', {});
+  if (!r2.gaps.length || !/\[Add what changed/.test(r2.display) || /\d/.test(r2.after)) throw new Error('no answers → a gap, never an invented number');
+  if (rewriteLine('Helped customers', { did: 'Serving 200 customers a day' }).after.indexOf('Served 200') !== 0) throw new Error('gerund → past');
+  // an "AI polish" that adds a fact must be rejected
+  if (validateRewrite('Checked stock for 3 departments, cutting losses by £5,000.', 'Responsible for stock checks', { did: 'checked stock for 3 departments' }).valid) throw new Error('validator must reject an invented £5,000');
+  if (validateRewrite('Led a team of 12 analysts.', 'Worked in a team', {}).valid) throw new Error('validator must reject invented "Led … 12 analysts"');
+  // every line on every stress CV: the composer's own output always passes the validator, with or without answers
+  for (const f of fs.readdirSync(new URL('./stress/', import.meta.url)).filter(x => x.endsWith('.txt'))) {
+    for (const L of linesForReview(fs.readFileSync(new URL('./stress/' + f, import.meta.url), 'utf8'), { route: 'ib' })) {
+      if (!rewriteLine(L.text, {}).valid) throw new Error('composer added words: ' + L.text);
+      const words = L.text.split(/\s+/);
+      const a = { did: words.slice(0, 6).join(' '), who: '12 people', changed: 'saved 3 hours a week' };
+      const r = rewriteLine(L.text, a); if (!r.valid) throw new Error('composer added words with answers: ' + r.after + ' / ' + r.added);
+    }
+  }
+  console.log('ok - member CV rewrite (nothing invented)');
+}
+
+// ---------- deep review (member CV, beta): targeted questions, honest rewrites, score never goes down (3 Dec) ----------
+{
+  const fs = await import('fs');
+  const { deepReview, applyAnswers, exportCv, PROBES } = await import('../lib/deep-review.mjs');
+  const t = fs.readFileSync(new URL('./stress/s31-zara-coventry-retail.txt', import.meta.url), 'utf8');
+  const r = deepReview(t, { route: 'ib' });
+  for (const L of r.lines) {
+    if (!L.questions.length || L.questions.length > 3) throw new Error('1–3 questions per line');
+    for (const q of L.questions) if (q.fault !== 'polish' && !PROBES[q.fault]) throw new Error('every question must come from a flagged fault: ' + q.ask);
+  }
+  const stock = r.lines.find(l => /stock checks/.test(l.text));
+  if (!stock.questions.some(q => q.fault === 'duty_not_achievement')) throw new Error('"Responsible for…" must get the duty question');
+  const a = applyAnswers(t, { [stock.id]: { did: 'counted stock for the menswear floor every Sunday', who: '2,000 items a week', changed: 'cut stock errors by 15%' } }, { route: 'ib' });
+  const kept = a.results.find(x => x.id === stock.id);
+  if (!kept.kept || kept.tierAfter !== 'ready') throw new Error('a full answer must turn the line ready: ' + JSON.stringify(kept));
+  if (!(a.scoreAfter > a.scoreBefore)) throw new Error('score must go up after a real improvement: ' + a.scoreBefore + ' → ' + a.scoreAfter);
+  // a lazy answer that doesn't fix anything is not kept
+  const lazy = applyAnswers(t, { [stock.id]: { did: 'helped with stock' } }, { route: 'ib' });
+  if (lazy.results.find(x => x.id === stock.id).kept) throw new Error('a rewrite that is not better must not be kept');
+  if (lazy.scoreAfter < lazy.scoreBefore) throw new Error('score can never go down');
+  // across every stress CV: no answers → no change, and the score never goes down
+  for (const f of fs.readdirSync(new URL('./stress/', import.meta.url)).filter(x => x.endsWith('.txt'))) {
+    const tx = fs.readFileSync(new URL('./stress/' + f, import.meta.url), 'utf8');
+    const z = applyAnswers(tx, {}, { route: 'ib' }); if (z.scoreAfter !== z.scoreBefore) throw new Error('no answers must change nothing: ' + f);
+  }
+  const ex = exportCv(a.cv);
+  if (/\d{5}|07\d{3}/.test(JSON.stringify(ex.contact)) || ex.contact.phone !== '[Your phone]') throw new Error('export never carries a phone number');
+  if (!ex.sections.some(s => s.title === 'Experience' && s.items.some(i => i.lines.some(l => /2,000 items/.test(l))))) throw new Error('export must carry the rewritten line');
+  console.log('ok - deep review (beta)');
+}
+// ---------- member interview: six matrices, weakest first, built answers, never scored (3 Dec) ----------
+{
+  const fs = await import('fs');
+  const { memberInterview, markMemberAnswer } = await import('../lib/member-interview.mjs');
+  const { MATRICES } = await import('../lib/competency-rubric.mjs');
+  for (const k of ['leadership', 'teamwork', 'communication', 'commercial', 'analytical', 'drive'])
+    if (!MATRICES[k] || MATRICES[k].reduce((n, r) => n + r.max, 0) !== 9) throw new Error('every matrix is 9 + 1 = 10: ' + k);
+  const good = {
+    communication: "During my internship at a bakery last summer, a new manager didn't understand why our waste figures were so high. I explained it step by step with a one page chart of daily waste. As a result she cut the order by 20% and waste fell to 5% within a month. I learned that one picture beats ten emails.",
+    analytical: "In my second year I had to work out why our society's ticket sales dropped. I pulled the sales data for 3 years of events into a spreadsheet and compared them by day and price. It showed that Friday events sold 40% fewer tickets, so we moved them to Thursdays. I learned to check the data before guessing.",
+    commercial: "Unilever announced it would sell its ice cream business because it wants to focus on faster growing brands. The business makes around £8bn of revenue a year. I think it makes sense, but the risk is that the spun-off company carries too much debt. Next I would watch the integration and whether margins improve.",
+    drive: "Last year I set myself the goal of passing my ACCA exams alongside a full-time degree. I studied 10 hours every week, early mornings and weekends. I failed my first attempt at one paper, so I changed my approach and did past papers every day. I passed with 78% on the second attempt. It taught me that a plan beats motivation.",
+  };
+  for (const [k, v] of Object.entries(good)) {
+    if (markMemberAnswer(v, k).score !== 10) throw new Error('a full answer must score 10: ' + k);
+    if (markMemberAnswer('I am a great communicator and team player who is passionate about finance.', k).score !== 0) throw new Error('filler must score 0: ' + k);
+    if (markMemberAnswer(v, k).score !== markMemberAnswer(v, k).score) throw new Error('deterministic');
+  }
+  const d = new URL('./stress/', import.meta.url);
+  for (const f of fs.readdirSync(d).filter(x => x.endsWith('.txt'))) {
+    const r = memberInterview(fs.readFileSync(new URL(f, d), 'utf8'), 'ib');
+    if (r.competencies.length !== 6) throw new Error('six questions: ' + f);
+    const rank = { missing: 0, weak: 1, shown: 2 };
+    for (let i = 1; i < 6; i++) if (rank[r.competencies[i].status] < rank[r.competencies[i - 1].status]) throw new Error('weakest first: ' + f);
+    for (const c of r.competencies) {
+      if (c.answer.builtFromCv && 'mark' in c.answer) throw new Error('a built draft is never given a score');
+      if (c.answer.builtFromCv && !/\S/.test(c.answer.text)) throw new Error('empty built answer');
+      if (!c.answer.builtFromCv && c.answer.plan.length !== 4) throw new Error('no line → the 4-step plan');
+    }
+    if (!r.whyRoute || !r.cvQuestion) throw new Error('why-route and CV question for every CV: ' + f);
+  }
+  const none = memberInterview('', 'ib');
+  if (none.competencies.some(c => c.answer.builtFromCv) || none.whyRoute || none.cvQuestion) throw new Error('no CV → plans only, nothing invented');
+  console.log('ok - member interview');
+}

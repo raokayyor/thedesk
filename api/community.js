@@ -5,7 +5,7 @@ import {sql,sameOrigin,apiFailure} from '../lib/report-store.mjs';
 import {currentAccount,latestAssessment} from '../lib/accounts.mjs';
 import {useQuota,isPaidOwner} from '../lib/value-accounts.mjs';
 import {PRACTITIONERS} from '../lib/practitioner-questions.mjs';
-import {loadProgrammes} from '../lib/programmes.mjs';
+import {loadProgrammes} from '../server/live-programmes.mjs';
 import {FREE_CAN_POST,TOPICS,YEARS,shareSettings,societyKey,safeText,publicIdentity} from '../lib/community-core.mjs';
 import {initCommunity,commProfile,scopeClause,identityRows,streak,communityLeaders,societyCup} from '../lib/community-store.mjs';
 export const maxDuration=60;

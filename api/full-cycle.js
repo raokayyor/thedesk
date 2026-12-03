@@ -7,7 +7,7 @@ import { knowledgeBlock } from '../lib/knowledge.mjs';
 import Anthropic from '@anthropic-ai/sdk';
 import { buildContext, buildPartPrompt, parsePart, getPartSchema, lintReport, REPORT_VERSION } from '../lib/full-cycle-contract.mjs';
 import { buildThirtyDayPlan } from '../lib/thirty-day-plan.mjs';
-import { assessAtsReadiness } from '../lib/ats-readiness.mjs';
+import { assessAtsReadiness } from '../server/live-ats-readiness.mjs';
 import {ownedRecord,hasAccess,sameOrigin,sql,apiFailure} from '../lib/report-store.mjs';
 
 export const maxDuration = 300;

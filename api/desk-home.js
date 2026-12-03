@@ -1,7 +1,7 @@
 import {cleanUniName} from '../lib/cv-fault-framework.mjs';
 import {savedCheckHome} from '../lib/saved-check-home.mjs';
 import {savedCheckLanding,latestOwnedCheck} from '../lib/check-destination.mjs';
-import {WEIGHTS,currentAssessmentScore} from '../lib/assessment-scoring.mjs';
+import {WEIGHTS,currentAssessmentScore} from '../server/live-assessment-scoring.mjs';
 import {nextExploreDeadlines} from '../lib/explore-deadline.mjs';
 import {loadTargets,withTargets} from '../lib/assessment-target-store.mjs';
 import {exploreDesk} from '../lib/explore-desk.mjs';
@@ -29,7 +29,7 @@ import { select as selectKnowledge, initKnowledge, KINDS } from '../lib/knowledg
 import { initQuestions } from '../lib/practitioner-questions.mjs';
 import { entitlement } from '../lib/accounts.mjs';
 import { FREE_PER_WEEK, PAID_PER_DAY } from '../lib/interview-feedback.mjs';
-import { loadProgrammes, SECTOR_LABELS, TYPES } from '../lib/programmes.mjs';
+import { loadProgrammes, SECTOR_LABELS, TYPES } from '../server/live-programmes.mjs';
 
 const require = createRequire(import.meta.url);
 let BANK;
@@ -238,7 +238,7 @@ export default async function handler(req, res) {
 
       const reportUrl = paid && latest ? (deepReady?'/fullcycle.html?id=':'/deep-assessment.html?id=') + reference.id : latest ? '/result-final-design.html?id=' + latest.id : null;
       // The interview coach loads the student's CV and target from their (paid, else latest) assessment.
-      const interviewUrl = latest ? '/interview-start.html?id=' + reference.id : '/interview-start.html';
+      const interviewUrl = paid ? '/interview.html?mode=member' : '/interview-taster.html'+(latest?'?id='+reference.id:'');
 
       // Next actions, most urgent first.
       const actions = [];

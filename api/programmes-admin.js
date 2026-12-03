@@ -1,6 +1,6 @@
 import {sameOrigin,sql,apiFailure} from '../lib/report-store.mjs';
 import {allProgrammes,writeProgramme,validateProgramme,programmeCsv,parseProgrammeCsv,staffOk} from '../lib/programme-store.mjs';
-import {clearProgrammeCache} from '../lib/programmes.mjs';
+import {clearProgrammeCache} from '../server/live-programmes.mjs';
 import {FIRM_DOMAINS} from '../data/firm-domains.mjs';
 import {useQuota,clientKey} from '../lib/value-accounts.mjs';
 export const maxDuration=120;

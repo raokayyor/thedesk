@@ -1,8 +1,6 @@
 <!doctype html>
 <html lang="en">
 <head>
-<link rel="canonical" href="https://www.thedeskfinance.co.uk/case-study.html">
-<meta property="og:url" content="https://www.thedeskfinance.co.uk/case-study.html">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Case study practice | The Desk</title>
@@ -42,15 +40,15 @@ video{width:100%;max-width:420px;border-radius:12px;background:#000;aspect-ratio
 .q{background:var(--ink);color:#fff;border-radius:14px;padding:16px;font-size:17px}
 @media (max-width:900px){.work,.pick{grid-template-columns:1fr}.beh{grid-template-columns:1fr}.sticky{position:static}}
 </style>
-<script src="/tool-preview-access.js"></script><script type="module" src="/public-session.js"></script><link rel="stylesheet" href="/brand-header.css?v=20261201-tagline" data-desk-brand-assets><script src="/brand-header.js?v=20261201-tagline" defer></script></head>
-<body>
+</head>
+<body><header style="max-width:1120px;margin:auto;padding:18px 20px;font:13px Figtree,Arial,sans-serif"><a href="/my.html" style="color:inherit">← My Desk</a></header>
 <main>
   <section id="s-pick" style="display:flex;flex-direction:column;gap:16px">
     <div class="card" style="display:flex;flex-direction:column;gap:10px">
       <div class="kicker">Assessment centre · case study</div>
       <h1>Write it, present it, defend it.</h1>
-      <p style="margin:0;color:#3b4652">Like the real thing: read a pack, write a recommendation against the clock, present it on camera, then answer two questions from the panel. Get feedback against The Desk’s practice framework and see a worked example at the end.</p>
-      <p class="mute" style="margin:0">Your camera stays on your device: nothing is recorded or uploaded. Your speech is turned into text in the browser so its content and structure can be assessed. Delivery, eye contact and vocal tone are not assessed.</p>
+      <p style="margin:0;color:#3b4652">Like the real thing: read a pack, write a recommendation against the clock, present it on camera, then answer two questions from the panel. You’re scored like an assessor would, and you see the model answer at the end.</p>
+      <p class="mute" style="margin:0">Your camera stays on your device: nothing is recorded or uploaded. Your speech is turned into text in the browser so it can be marked.</p>
     </div>
     <div class="pick" id="pick"></div>
     <div class="msg info" id="pickMsg" hidden></div>
@@ -100,7 +98,7 @@ video{width:100%;max-width:420px;border-radius:12px;background:#000;aspect-ratio
       <div class="row"><h2>How you did</h2><span class="band" id="band"></span></div>
       <p style="margin:0" id="sum"></p>
     </div>
-    <div class="card"><h3 style="margin-bottom:6px">The Desk’s practice assessment</h3><p class="mute" style="margin:0">1 Below · 2 Developing · 3 Meets · 4 Strong</p><div id="scores"></div></div>
+    <div class="card"><h3 style="margin-bottom:6px">Scored like the real thing</h3><p class="mute" style="margin:0">1 Below · 2 Developing · 3 Meets · 4 Strong</p><div id="scores"></div></div>
     <div class="card" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px">
       <div><h3 style="margin-bottom:6px">What you missed</h3><ul id="missed" style="margin:0;padding-left:18px"></ul></div>
       <div><h3 style="margin-bottom:6px">Do this next time</h3><ol id="fixes" style="margin:0;padding-left:20px"></ol></div>
@@ -116,8 +114,8 @@ video{width:100%;max-width:420px;border-radius:12px;background:#000;aspect-ratio
   const show = id => ['s-pick', 's-write', 's-present', 's-qs', 's-fb'].forEach(x => $(x).hidden = x !== id);
   const fmt = n => Math.floor(n / 60) + ':' + String(n % 60).padStart(2, '0');
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-  const post = b => fetch('/api/assessment-centre', { method: 'POST', signal:AbortSignal.timeout(115000), headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(b) }).then(async r => ({ ok: r.ok, status: r.status, j: await r.json().catch(() => ({})) })).catch(()=>({ok:false,status:0,j:{error:'Connection interrupted. Your work is still here; please try again.'}}));
-  let data = null, kase = null, wT = null, pT = null, stream = null, rec = null, qrec=null, qs = [];
+  const post = b => fetch('/api/assessment-centre', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(b) }).then(async r => ({ ok: r.ok, status: r.status, j: await r.json().catch(() => ({})) }));
+  let data = null, kase = null, wT = null, pT = null, stream = null, rec = null, qs = [];
 
   fetch('/api/assessment-centre?view=cases').then(r => r.json()).then(d => {
     data = d;
@@ -167,14 +165,14 @@ video{width:100%;max-width:420px;border-radius:12px;background:#000;aspect-ratio
   });
   async function toQuestions() {
     stopTalk(); if (stream) { stream.getTracks().forEach(t => t.stop()); stream = null; }
-    $('toFb').disabled=true;show('s-qs'); window.scrollTo(0, 0); $('qWrap').innerHTML = '<p class="mute">The panel is reading your recommendation…</p>';
+    show('s-qs'); window.scrollTo(0, 0); $('qWrap').innerHTML = '<p class="mute">The panel is reading your recommendation…</p>';
     const r = await post({ action: 'case-questions', caseId: kase.id, writeup: $('writeup').value, presentation: $('talk').value });
     if (r.status === 402) { $('qWrap').innerHTML = '<div class="msg info">Panel questions and marking are part of membership. <a href="/signup.html?plan=member">See membership</a></div>'; $('toFb').hidden = true; return; }
     if (!r.ok) { $('qWrap').innerHTML = `<div class="msg err">${esc(r.j.error || 'Couldn’t get the questions. Try again.')}</div>`; return; }
-    qs = r.j.questions;$('toFb').disabled=false; $('toFb').hidden = false;
+    qs = r.j.questions; $('toFb').hidden = false;
     $('qWrap').innerHTML = qs.map((q, i) => `<div style="display:flex;flex-direction:column;gap:8px"><div class="q">${esc(q)}</div><label for="a${i}" class="mute">Your answer (speak or type)</label><textarea id="a${i}" rows="4"></textarea><div class="row"><button class="btn" type="button" data-mic="${i}">Speak</button><button class="btn ghost" type="button" data-hear="${i}">Hear the question</button></div></div>`).join('');
     $('qWrap').querySelectorAll('[data-hear]').forEach(b => b.addEventListener('click', () => { if (!window.speechSynthesis) return; speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(qs[+b.dataset.hear]); u.lang = 'en-GB'; speechSynthesis.speak(u); }));
-    qrec = null;
+    let qrec = null;
     $('qWrap').querySelectorAll('[data-mic]').forEach(b => b.addEventListener('click', () => {
       if (!SR) { $('qMsg').textContent = 'Speech to text needs Chrome or Edge. Type your answer.'; return; }
       if (qrec) { qrec.onend = null; qrec.stop(); qrec = null; $('qWrap').querySelectorAll('[data-mic]').forEach(x => { x.textContent = 'Speak'; x.classList.remove('rec'); }); return; }
@@ -190,7 +188,6 @@ video{width:100%;max-width:420px;border-radius:12px;background:#000;aspect-ratio
   $('skipTalk').addEventListener('click', () => { $('talk').value = ''; toQuestions(); });
 
   $('toFb').addEventListener('click', async () => {
-    if(qrec){qrec.onend=null;qrec.stop();qrec=null;}
     if (window.speechSynthesis) speechSynthesis.cancel();
     $('toFb').disabled = true; $('qMsg').textContent = 'The assessor is marking… about 20 seconds';
     const r = await post({ action: 'case-feedback', caseId: kase.id, writeup: $('writeup').value, presentation: $('talk').value, qa: qs.map((q, i) => ({ q, a: $('a' + i)?.value || '' })) });
@@ -204,7 +201,6 @@ video{width:100%;max-width:420px;border-radius:12px;background:#000;aspect-ratio
     $('mHead').textContent = m.headline; $('mPts').innerHTML = m.points.map(x => `<li>${esc(x)}</li>`).join(''); $('mStruct').textContent = 'Structure: ' + m.structure;
     show('s-fb'); window.scrollTo(0, 0);
   });
-  window.addEventListener('pagehide',()=>{clearInterval(wT);stopTalk();if(qrec){qrec.onend=null;qrec.stop();qrec=null;}stream?.getTracks().forEach(t=>t.stop());window.speechSynthesis?.cancel();});
   $('again').addEventListener('click', () => { show('s-pick'); window.scrollTo(0, 0); });
 })();
 </script>

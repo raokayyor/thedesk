@@ -29,7 +29,7 @@ import { knowledgeBlock } from '../lib/knowledge.mjs';
 import Anthropic from '@anthropic-ai/sdk';
 import { owner, sameOrigin, hash, apiFailure, sql } from '../lib/report-store.mjs';
 import { isPaidOwner, useQuota, quotaLeft, saveItem, clientKey, principal, countItems } from '../lib/value-accounts.mjs';
-import { FEEDBACK_SCHEMA, schemaForFramework, feedbackPrompt, validateFeedback, validInput, FREE_PER_DAY, FREE_PER_WEEK, PAID_PER_DAY } from '../lib/interview-feedback.mjs';
+import { FEEDBACK_SCHEMA, schemaForFramework, feedbackPrompt, validateFeedback, validInput, FREE_PER_DAY, FREE_PER_WEEK, PAID_PER_DAY } from '../server/legacy-interview-feedback.mjs';
 
 // POST { question, kind, transcript, seconds, firm, role, cv, followUpOf? } → model feedback plus a follow-up question.
 // GET → how many feedbacks are left today. Free: FREE_PER_DAY a day. Full Cycle: PAID_PER_DAY.
