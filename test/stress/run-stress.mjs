@@ -1,9 +1,12 @@
 // Stress test: unseen, awkward CVs x 5 routes. Prints every output for a human read + automatic consistency checks.
 import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { overallScore, runFramework, competencyCheck, atsCheck } from '../../lib/cv-fault-framework.mjs';
 import { buildWhyRoute } from '../../lib/why-firm-answer.mjs';
 import { cvQuestion } from '../../lib/cv-questions.mjs';
-const dir = new URL('.', import.meta.url).pathname;
+// fileURLToPath, not .pathname: .pathname gives "/C:/..." on Windows, which became "C:\\C:\\" (Codex, 3 Dec).
+const dir = path.dirname(fileURLToPath(import.meta.url)) + path.sep;
 const ROUTES = ['ib', 'markets', 'am', 'big4', 'consulting'];
 const quiet = process.argv.includes('--ci'); const problems = [];
 // same CV, every common bullet style (incl. numbered, none, tabs, Windows line endings)
