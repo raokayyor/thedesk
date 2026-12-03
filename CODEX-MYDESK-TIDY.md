@@ -24,6 +24,9 @@ UI only. Phone first (375px). Don't redesign desktop now, but make sure nothing 
     - Headline "Find out why you'd be rejected."
     - A dark button "Start my free assessment →", which goes to `/assessment-start.html`.
     - Show no score, no "0/100" and no empty state.
+    - **Directly under it,** move the "What a strong answer looks like" card here from the Explore page, unchanged: the sample question, the weak "40/100" answer, and "See it fixed ↓".
+    - Label it small: "Example · from a sample CV".
+    - **Hide this card as soon as they've done the assessment.** From then on they see their own answers, not a sample.
 
 ## 3. Morning briefing tile (mock: `design/briefing-tile-mock.png`)
 Make it a normal light card, the same style as every other My Desk card. Remove the dark box and the coral date chip.
@@ -39,4 +42,5 @@ Make it a normal light card, the same style as every other My Desk card. Remove 
   - The kicker says "FREE TRIAL".
   - There's no "Explore membership" button.
   - The briefing tile matches the mock.
-- Logged in, but no assessment done: the first card says "Start my free assessment →".
+- Logged in, but no assessment done: the first card says "Start my free assessment →", with the "What a strong answer looks like" example under it.
+- Logged in, assessment done: no example card.
