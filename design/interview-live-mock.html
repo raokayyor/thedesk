@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Figtree;src:url(fonts/figtree-latin-400-normal.woff2);font-weight:400}
+@font-face{font-family:Figtree;src:url(fonts/figtree-latin-500-normal.woff2);font-weight:500}
+@font-face{font-family:Figtree;src:url(fonts/figtree-latin-600-normal.woff2);font-weight:600}
+@font-face{font-family:Figtree;src:url(fonts/figtree-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:'EB Garamond';src:url(fonts/eb-garamond-latin-400-normal.woff2);font-weight:400}
+@font-face{font-family:'EB Garamond';src:url(fonts/eb-garamond-latin-500-normal.woff2);font-weight:500}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#e9e4da;font-family:Figtree,Arial,sans-serif;padding:28px;display:flex;gap:36px;align-items:flex-start}
+.col{width:430px}
+.cap{font:600 13px Figtree;color:#5a544a;margin:0 0 10px 4px;letter-spacing:.02em}
+.phone{width:430px;background:#16130f;color:#ece6da;border-radius:28px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.tabs{display:flex;gap:4px;padding:12px 14px 8px;border-bottom:1px solid #2f2a22;align-items:flex-end}
+.tab{flex:1;font-size:7.5px;color:#7d766a;text-align:center;border-top:3px solid #e9e2d4;padding-top:7px;white-space:nowrap}
+.tab.on{color:#fff;font-weight:600}
+.tab.off{border-top-color:#3a342b}
+.x{font-size:9px;color:#fff;text-decoration:underline;margin-left:6px;white-space:nowrap;padding-bottom:1px}
+.body{padding:22px 20px 22px}
+h1{font:500 27px 'EB Garamond',Georgia,serif;color:#fff;margin-bottom:14px}
+.counts{display:flex;align-items:baseline;gap:6px;margin-bottom:10px}
+.counts b{font:500 32px 'EB Garamond',serif}.counts span{font-size:13px;color:#b9b1a3;margin-right:10px}
+.red{color:#f07264}.amb{color:#f2b33d}.grn{color:#62c48a}
+.lede{font-size:14px;line-height:1.45;color:#ddd6c8;margin-bottom:18px}
+
+.card{background:#f6f0e4;color:#1d1912;border-radius:14px;padding:16px 16px 14px;margin-bottom:18px}
+.kick{font:700 10px Figtree;letter-spacing:.12em;color:#8a7f6c;text-transform:uppercase;margin-bottom:8px}
+.kick em{font-style:normal;color:#1d1912}
+.q{font:500 19px/1.25 'EB Garamond',serif;margin-bottom:12px}
+.ans{font-size:14px;line-height:1.55;color:#2b261d;border-left:3px solid #1d1912;padding-left:11px}
+.hl{background:#ffe27a;padding:0 2px;border-radius:2px}
+.gap{background:#ffd9a8;color:#8a4a00;font-weight:600;padding:0 3px;border-radius:3px;border:1px dashed #d08a2a}
+.from{font-size:11.5px;color:#7a705f;margin-top:11px;line-height:1.4}
+.from i{font-style:normal;background:#ffe27a;padding:0 2px}
+.status{display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding-top:11px;border-top:1px solid #e2d8c6}
+.pill{font:700 11px Figtree;padding:4px 9px;border-radius:20px}
+.pill.ok{background:#ffe6c7;color:#8a4a00}.pill.no{background:#ffe6c7;color:#8a4a00}
+.more{font-size:11.5px;color:#7a705f}
+.lock{margin-top:10px;background:#1d1912;color:#f6f0e4;border-radius:10px;padding:10px 12px;font-size:12.5px;line-height:1.45}
+.lock b{color:#f5c518}
+
+.row{display:flex;align-items:flex-start;gap:12px;padding:11px 0;border-top:1px solid #2f2a22}
+.row:last-of-type{border-bottom:1px solid #2f2a22}
+.dot{width:10px;height:10px;border-radius:50%;margin-top:4px;flex:none}
+.rn{font-weight:700;font-size:14px;color:#fff;flex:1;min-width:0}
+.blur{max-width:100%}
+.blur{display:block;height:9px;width:240px;background:#3a342b;border-radius:4px;margin-top:8px;filter:blur(2px)}
+.tag{font-size:10px;font-weight:700;white-space:nowrap;margin-top:2px}
+.tag.done{color:#16130f;background:#f6f0e4;padding:2px 7px;border-radius:10px}
+
+.offer{border:1px solid #6b5f3c;background:#221d14;border-radius:14px;padding:16px;margin:18px 0 12px}
+.offer h3{font:500 21px 'EB Garamond',serif;color:#f2c95a;margin-bottom:6px}
+.offer p{font-size:13.5px;line-height:1.45;color:#ddd6c8}
+.buy{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #2f2a22;border-bottom:1px solid #2f2a22;padding:13px 0;margin:0 0 16px;font:600 14px Figtree;color:#ece6da}.buy .m{font:700 10px Figtree;letter-spacing:.08em;color:#16130f;background:#f5c518;border-radius:4px;padding:3px 7px}
+.quote{background:#2a251e;border-radius:14px;padding:14px;display:flex;gap:12px}
+.av{width:36px;height:36px;border-radius:50%;background:#8c7a66;flex:none}
+.quote b{font-size:12px;color:#fff;display:block;margin-bottom:5px}
+.quote p{font-size:13px;line-height:1.45;color:#ddd6c8}
+.nav{display:flex;gap:10px;padding:16px 20px 20px}
+.nav div{flex:1;border-radius:12px;padding:14px;text-align:center;font-weight:600;font-size:15px}
+.back{background:#2a251e;color:#fff;flex:.6!important}.next{background:#f1eadc;color:#16130f}
+.new{outline:2px dashed #f5c518;outline-offset:5px;position:relative}
+.newtag{position:absolute;top:-16px;right:-2px;background:#f5c518;color:#16130f;font:700 9px Figtree;padding:2px 6px;border-radius:4px;letter-spacing:.06em}
+
+body{display:flex!important;gap:24px;padding:28px!important}
+.phone{width:330px!important;min-height:640px;display:flex;flex-direction:column}
+.body{flex:1;padding:22px 18px!important}
+.k{font:700 10px Figtree;letter-spacing:.14em;color:#b9b1a3;text-transform:uppercase;margin-bottom:10px}
+h1{font-size:26px!important}
+.p{font-size:14px;color:#ddd6c8;line-height:1.45;margin-bottom:12px}
+.small{font-size:11.5px;color:#7d766a;line-height:1.4}
+.btn{display:block;text-align:center;background:#f1eadc;color:#16130f;border-radius:12px;padding:14px;font:600 15px Figtree;margin:16px 18px 20px}
+.ring{width:150px;height:150px;border-radius:50%;border:6px solid #2f2a22;border-top-color:#f2b33d;border-right-color:#f2b33d;margin:34px auto 10px;display:flex;align-items:center;justify-content:center;font:500 40px 'EB Garamond',serif;color:#fff}
+.q{font:500 22px/1.3 'EB Garamond',serif;color:#fff}
+.cam{position:relative;flex:1;background:radial-gradient(circle at 50% 38%,#4a4238 0 22%,#2a251e 23% 100%);margin:0}
+.cam .lbl{position:absolute;top:45%;width:100%;text-align:center;font-size:11px;color:#9d968a}
+.qtop{position:absolute;top:0;left:0;right:0;padding:14px 16px;background:linear-gradient(#000a,#0000);font:500 16px/1.3 'EB Garamond',serif;color:#fff}
+.rec{position:absolute;top:70px;left:16px;display:flex;gap:6px;align-items:center;font:700 12px Figtree;color:#fff;background:#0008;border-radius:20px;padding:4px 10px}
+.rec i{width:8px;height:8px;border-radius:50%;background:#e5534b}
+.cap2{position:absolute;bottom:14px;left:14px;right:14px;background:#000a;color:#fff;font-size:13px;line-height:1.4;border-radius:10px;padding:8px 10px}
+.score{display:flex;align-items:baseline;gap:4px;margin:6px 0 4px}.score b{font:500 72px/1 'EB Garamond',serif;color:#f2b33d}.score span{font-size:20px;color:#7d766a}
+.rr{display:flex;gap:10px;padding:8px 0;border-top:1px solid #2f2a22;font-size:13.5px;color:#ece6da}
+.rr:last-of-type{border-bottom:1px solid #2f2a22}
+.ok{color:#62c48a;font-weight:700;width:14px}.no{color:#f07264;font-weight:700;width:14px}
+.fix{font-size:12px;color:#f2b33d;display:block;margin-top:2px}
+.watch{display:flex;align-items:center;gap:8px;margin:14px 0 10px;font-size:14px;color:#fff}
+.watch i{font-style:normal;width:28px;height:28px;border-radius:50%;background:#2f2a22;display:flex;align-items:center;justify-content:center;font-size:11px}
+.buy{margin:0!important}
+</style></head><body><div class="col"><div class="cap">1 · Ready</div><div class="phone"><div class="body">
+<div class="k">Free interview</div><h1>One question. On camera. Marked.</h1>
+<p class="p">30 seconds to think, then up to 2 minutes to answer. Just like a bank's video interview.</p>
+<p class="small">Your video stays on your phone. Only your words are used to mark it.</p>
+</div><div class="btn">Start my interview →</div></div></div><div class="col"><div class="cap">2 · Think</div><div class="phone"><div class="body">
+<div class="k">Question 1 of 1</div><div class="q">“Tell me about a time you worked in a team.”</div>
+<div class="ring">0:24</div><p class="small" style="text-align:center">to think</p>
+</div><div class="btn">Start answering now</div></div></div><div class="col"><div class="cap">3 · Answer on camera</div><div class="phone"><div class="cam"><div class="lbl">Your front camera</div>
+<div class="qtop">Tell me about a time you worked in a team.</div>
+<div class="rec"><i></i>1:12 / 2:00</div>
+<div class="cap2">…so I split the stock list between the three of us and checked the totals each night…</div>
+</div><div class="btn">I'm done</div></div></div><div class="col"><div class="cap">4 · Your mark</div><div class="phone"><div class="body">
+<div class="k">Your answer</div><div class="score"><b>6</b><span>/10</span></div>
+<div class="rr"><span class="ok">✓</span><span>Your role is clear</span></div><div class="rr"><span class="ok">✓</span><span>A specific situation</span></div><div class="rr"><span class="ok">✓</span><span>What you actually did</span></div><div class="rr"><span class="no">✗</span><span>A result or what changed<span class="fix">Say what changed because of you.</span></span></div><div class="rr"><span class="no">✗</span><span>What you learned<span class="fix">One line on what you'd do next time.</span></span></div><div class="rr"><span class="ok">✓</span><span>Concise, no filler</span></div>
+<div class="watch"><i>▶</i>Watch yourself back</div>
+<div class="buy">🔒 Every question for your firms, on camera <span class="m">MEMBER</span></div>
+</div><div class="btn">Try again</div></div></div></body></html>
