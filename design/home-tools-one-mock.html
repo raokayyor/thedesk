@@ -1,0 +1,37 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Figtree;src:url(fonts/figtree-latin-400-normal.woff2);font-weight:400}
+@font-face{font-family:Figtree;src:url(fonts/figtree-latin-600-normal.woff2);font-weight:600}
+@font-face{font-family:Figtree;src:url(fonts/figtree-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:'EB Garamond';src:url(fonts/eb-garamond-latin-500-normal.woff2);font-weight:500}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#e9e4da;font-family:Figtree,sans-serif;padding:28px;display:flex;gap:28px;align-items:flex-start}
+.cap{font:600 13px Figtree;color:#5a544a;margin:0 0 10px 4px}
+.screen{width:375px;background:#f4f1ec;padding:28px 20px;border-radius:20px}
+.card{background:#16130f;border-radius:18px;overflow:hidden;color:#ece6da}
+.pics{position:relative;height:250px;background:radial-gradient(circle at 50% 120%,#3a3226,#16130f 70%);overflow:hidden}
+.pics img{position:absolute;width:150px;border-radius:18px;box-shadow:0 12px 30px rgba(0,0,0,.5)}
+.pics .a{left:14px;top:34px;transform:rotate(-5deg);width:140px}
+.pics .b{right:14px;top:22px;transform:rotate(4deg);width:140px}
+.txt{padding:18px 20px 20px}
+.k{font:700 10px Figtree;letter-spacing:.14em;color:#b9b1a3;text-transform:uppercase;margin-bottom:6px}
+.t{font:500 23px/1.2 'EB Garamond',serif;color:#fff;margin-bottom:12px}
+.btn{display:block;text-align:center;background:#f1eadc;color:#16130f;border-radius:10px;padding:12px;font:600 14.5px Figtree}
+.more{display:block;text-align:center;margin-top:12px;font-size:13px;color:#b9b1a3}
+.desk{width:880px;background:#f4f1ec;padding:40px;border-radius:20px}
+.desk .card{display:grid;grid-template-columns:1.1fr 1fr}
+.desk .pics{height:auto;min-height:300px}
+.desk .pics .a{left:40px;top:40px;width:165px}.desk .pics .b{right:40px;top:26px;width:165px}
+.desk .txt{display:flex;flex-direction:column;justify-content:center;padding:32px}
+.desk .t{font-size:30px}
+.desk .btn{display:inline-block;padding:12px 22px;align-self:flex-start}
+.desk .more{text-align:left}
+</style></head><body>
+<div><div class="cap">Phone</div><div class="screen"><div class="card">
+ <div class="pics"><img class="a" src="img/interview-cam-phone.png"><img class="b" src="img/interview-mark-phone.png"></div>
+ <div class="txt"><div class="k">Try it free</div><div class="t">A real video interview. One question, marked out of 10.</div><div class="btn">Try it free →</div><div class="more">Or see all the tools →</div></div>
+</div></div></div>
+<div><div class="cap">Desktop</div><div class="desk"><div class="card">
+ <div class="pics"><img class="a" src="img/interview-cam-phone.png"><img class="b" src="img/interview-mark-phone.png"></div>
+ <div class="txt"><div class="k">Try it free</div><div class="t">A real video interview. One question, marked out of 10.</div><div class="btn">Try it free →</div><div class="more">Or see all the tools →</div></div>
+</div></div></div>
+</body></html>
