@@ -201,7 +201,7 @@ select,input,textarea,button{font-family:inherit;font-size:14px}select{line-heig
 
   // ---------- room ----------
   // Reuse the player unlocked by the Start gesture (required by mobile Safari).
-  let voicePlayer=null,preparedOpening=null;const preparedVoices=new Map();
+  let voicePlayer=null,preparedOpening=null;const preparedVoices=new Map();const openingAudio=freeTaster?fetch('/assets/group-priya-opening.mp3').then(r=>r.ok?r.blob():null).catch(()=>null):null;
   function unlockVoice(){
     if(typeof Audio==='undefined')return Promise.resolve();
     voicePlayer??=new Audio();
@@ -213,7 +213,7 @@ select,input,textarea,button{font-family:inherit;font-size:14px}select{line-heig
   if(freeTaster&&window.DeskGroupTaster)window.DeskGroupTaster.prepareDiscussion=()=>{
     allocation=window.DeskGroupTaster.allocation();chair='priya';candidateName=$('candidateName').value.trim().slice(0,40)||'You';
     preparedOpening=Promise.resolve({ok:true,status:200,j:{turns:[{speaker:'priya',addressedTo:'you',text:'Welcome, everyone. I’m Priya and I’ll chair our discussion. Harbour & Co has £40 million to invest. We need to choose one option and explain whether it can pay back within four years. Let’s compare the returns and risks, then agree a recommendation. Please start us off with the option you’re defending, your reasons and the main risk.'}]}});
-    preparedOpening.then(r=>{if(!r.ok)return;for(const t of r.j.turns||[]){const key=t.speaker+':'+t.text;preparedVoices.set(key,fetch('/api/assessment-centre',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'voice',speaker:t.speaker,text:t.text,taster:true}),signal:AbortSignal.timeout(12000)}).then(r=>r.ok?r.blob():null).catch(()=>null));}});
+    preparedOpening.then(r=>{if(!r.ok)return;for(const t of r.j.turns||[]){const key=t.speaker+':'+t.text;preparedVoices.set(key,openingAudio);}});
   };
   const elapsed = () => Math.floor(((paused?pauseAt:Date.now()) - startAt) / 1000);
   function speaking(who) { ['you', 'dominic', 'priya', 'sam'].forEach(w => {const tile=$('t-'+w);tile.classList.toggle('on',w===who);tile.setAttribute('aria-label',(w==='you'?candidateName:NAMES[w])+(w===who?' — speaking':' — waiting'));const status=tile.querySelector?.('.st');if(status)status.textContent=w===who?'Speaking / your floor':w==='you'?'Your turn when ready':'AI candidate';}); }
@@ -358,7 +358,7 @@ select,input,textarea,button{font-family:inherit;font-size:14px}select{line-heig
     $('fixes').innerHTML = f.fixes.map(x => `<li>${esc(x)}</li>`).join('');
   }
   $('end').addEventListener('click', finish);$('endBelow').addEventListener('click',finish);
-  window.addEventListener('pagehide',()=>{ended=true;clearInterval(tick);clearInterval(readT);readyMic?.getTracks().forEach(t=>t.stop());capture?.live?.cancel();capture?.stream.getTracks().forEach(t=>t.stop());audioNow?.pause();window.speechSynthesis?.cancel();});
+  window.addEventListener('pagehide',()=>{window.DeskTeaserTranscript?.release?.();ended=true;clearInterval(tick);clearInterval(readT);readyMic?.getTracks().forEach(t=>t.stop());capture?.live?.cancel();capture?.stream.getTracks().forEach(t=>t.stop());audioNow?.pause();window.speechSynthesis?.cancel();});
   $('again').addEventListener('click', () => { $('result').hidden = true; $('setup').hidden = false; window.scrollTo(0, 0); });
 })();
 </script>
