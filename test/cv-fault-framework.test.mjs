@@ -489,3 +489,66 @@ console.log('strong-CV, route and PDF tests pass');
   if (z.page2.upTo !== 65) throw new Error('Zara up-to 65, got ' + z.page2.upTo);
   console.log('ok - score pages (up-to, biggest win, Rao line)');
 }
+
+// ---------- second step: with an internship, and the 75 shortlist line (3 Dec) ----------
+{
+  const fs = await import('fs');
+  const { scoreStory } = await import('../lib/score-story.mjs');
+  const rd = f => fs.readFileSync(new URL('./stress/' + f, import.meta.url), 'utf8');
+  const z = scoreStory(rd('s31-zara-coventry-retail.txt'), { route: 'ib' }).page2;
+  if (z.upTo !== 65 || z.upToWithExperience !== 82 || z.shortlistAt !== 75) throw new Error('Zara 65 then 82: ' + JSON.stringify([z.upTo, z.upToWithExperience]));
+  const o = scoreStory(rd('s32-oliver-ucl-boutique.txt'), { route: 'ib' }).page2;
+  if (o.upTo < 75 && o.upToWithExperience == null) throw new Error('second step shows when below 75');
+  if (o.upTo >= 75 && o.upToWithExperience !== null) throw new Error('no second step when weeks already reach 75');
+  console.log('ok - up to with experience, shortlist line');
+}
+
+// ---------- free HireVue question: weakest competency from the CV, locked answer is real (3 Dec) ----------
+{
+  const fs = await import('fs');
+  const { freeInterviewQuestion } = await import('../lib/free-interview.mjs');
+  const { COMPETENCIES } = await import('../lib/cv-fault-framework.mjs');
+  const rd = f => fs.readFileSync(new URL('./stress/' + f, import.meta.url), 'utf8');
+  const none = freeInterviewQuestion('', 'ib');
+  if (none.competency !== 'teamwork' || none.locked.builtFromCv) throw new Error('no CV: teamwork, generic plan');
+  for (const f of fs.readdirSync(new URL('./stress/', import.meta.url)).filter(x => x.endsWith('.txt'))) {
+    const r = freeInterviewQuestion(rd(f), 'ib');
+    if (r.question !== COMPETENCIES.find(c => c.id === 'teamwork').question) throw new Error('one question for everyone: ' + f);
+    if (r.locked.builtFromCv && !r.locked.answer) throw new Error('locked answer must exist when promised: ' + f);
+    if (r.format !== 'hirevue') throw new Error('format');
+  }
+  console.log('ok - free HireVue question');
+}
+
+// ---------- free HireVue: teamwork or leadership only, marked by its own matrix (3 Dec) ----------
+{
+  const fs = await import('fs');
+  const { freeInterviewQuestion } = await import('../lib/free-interview.mjs');
+  const { markAnswer, MATRICES } = await import('../lib/competency-rubric.mjs');
+  for (const f of fs.readdirSync(new URL('./stress/', import.meta.url)).filter(x => x.endsWith('.txt'))) {
+    const r = freeInterviewQuestion(fs.readFileSync(new URL('./stress/' + f, import.meta.url), 'utf8'), 'ib');
+    if (r.competency !== 'teamwork') throw new Error('free question is always teamwork: ' + f + ' ' + r.competency);
+  }
+  for (const k of Object.keys(MATRICES)) if (MATRICES[k].reduce((n, r) => n + r.max, 0) + 1 !== 10) throw new Error('matrix must total 10: ' + k);
+  const generic = markAnswer('I thrive in collaborative environments. In a group project, we divided tasks, communicated effectively and delivered on time.', 'teamwork');
+  if (generic.score > 3) throw new Error('generic ChatGPT answer must score low: ' + generic.score);
+  const good = markAnswer("During my second-year group project, we had four days to build a valuation for a retail client. I was responsible for the comparable companies analysis. When two of us disagreed on which peers to use, I suggested we each tested our list and I checked both with the team on a call. We delivered on time and our group came first of 12 teams. I learned to settle a disagreement with the numbers, not opinions, and I would do that earlier next time.", 'teamwork');
+  if (good.score < 9) throw new Error('strong teamwork answer must score 9+: ' + good.score + ' ' + JSON.stringify(good.rows.map(r => [r.key, r.score])));
+  const lead = markAnswer("Last year at the Finance Society I took the lead on our first investment competition. I decided we would split into three sector teams and I assigned each person a company. I persuaded two reluctant members to present by pairing them with stronger speakers. We came second of 20 universities and raised £1,200 in sponsorship. I learned that giving people a clear part matters more than giving speeches, and I would plan the schedule earlier next time.", 'leadership');
+  if (lead.score < 9) throw new Error('strong leadership answer must score 9+: ' + lead.score + ' ' + JSON.stringify(lead.rows.map(r => [r.key, r.score])));
+  if (markAnswer(good.rows ? 'x' : '', 'teamwork').score !== 0) throw new Error('empty answer scores 0');
+  console.log('ok - free HireVue matrices (teamwork, leadership)');
+}
+
+// ---------- live run 3 Dec (Megan): counted work beats a duty line, in tiers and in the Why answer ----------
+{
+  const fs = await import('fs');
+  const { runFramework } = await import('../lib/cv-fault-framework.mjs');
+  const { buildWhyRoute } = await import('../lib/why-firm-answer.mjs');
+  const t = fs.readFileSync(new URL('./stress/s33-megan-exeter-accounting.txt', import.meta.url), 'utf8');
+  const r = runFramework(t, { route: 'big4' });
+  const tax = r._all.find(f => /15 personal tax returns/.test(f.text));
+  if (tax.tier === 'hurting') throw new Error('"Helped prepare 15 tax returns" must not rank worse than "Filed paperwork"');
+  if (!/15 personal tax returns/.test(buildWhyRoute(t, 'Accounting / Audit').answer)) throw new Error('Why answer must use the counted tax-returns line, not the paperwork line');
+  console.log('ok - live run 3 Dec (Megan)');
+}

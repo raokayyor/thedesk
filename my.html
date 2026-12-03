@@ -90,7 +90,6 @@ async function load(){
   let d=await fetch('/api/desk-home'+(qp.get('explore')==='1'?'?explore=1':''),{credentials:'same-origin'}).then(r=>r.ok?r.json():null).catch(()=>null),me=await fetch('/api/value-account?view=me',{credentials:'same-origin'}).then(r=>r.ok?r.json():null).catch(()=>null);
   d=(await import('/lib/dashboard-display.mjs')).dashboardIdentity(d,me);
   if(!d){app.innerHTML='<div class="card">We couldn’t load your desk. Refresh to try again.</div>';return}
-  if(!d.signedIn&&!d.report&&!d.savedCheck&&!d.readiness){location.replace('/#tools');return;}
   if(d.redirect&&qp.get('explore')!=='1'){location.replace(d.redirect);return;}
   D=d;D.hasOwnAssessment=(await import('/lib/dashboard-display.mjs')).hasOwnAssessment(D);ME=me||{items:[]};
   if(qp.get('preview')==='empty'){
