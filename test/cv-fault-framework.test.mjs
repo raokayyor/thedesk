@@ -902,3 +902,10 @@ console.log('strong-CV, route and PDF tests pass');
   if (!/students/.test(probeFor('who', '', 'Tutored GCSE maths students').ask)) throw new Error('head noun');
   if (!/with social media/.test(probeFor('changed', '', 'Helped with social media for the society').ask)) throw new Error('keep their wording');
   console.log(`ok - line probes (${specific}/${total} about the line)`); }
+{ const { probeFor } = await import('../lib/line-probes.mjs');
+  if (!/How much was raised/.test(probeFor('who', '', 'Assisted with fundraising events for the trust').ask)) throw new Error('fundraising asks how much was raised');
+  if (/missing stock/.test(probeFor('changed', '', 'Helped run weekly food parcel deliveries').ask)) throw new Error('charity deliveries are not warehouse work');
+  if (!/did you run\?/.test(probeFor('who', '', 'Helped run weekly food parcel deliveries').ask)) throw new Error('"helped run" → run');
+  if (/supporting/.test(probeFor('changed', '', 'Volunteered at Northside Community Trust supporting local families').ask)) throw new Error('verb phrase kept short');
+  if (/^You assisted\./.test(probeFor('did', '', 'Assisted with fundraising events for the trust').ask)) throw new Error('keep the object');
+  console.log('ok - charity/community probes'); }
