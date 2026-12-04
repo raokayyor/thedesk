@@ -839,3 +839,11 @@ console.log('strong-CV, route and PDF tests pass');
   if (n.competencies.some(c => /Aarav/.test(c.question))) throw new Error('screen shows the plain question');
   for (const bad of ['', '123', 'x', '<script>', 'a'.repeat(30)]) if (cleanFirstName(bad)) throw new Error('bad typed name rejected: ' + bad);
   console.log('ok - first name from the typed profile only'); }
+{ const { frameworkFor, editFramework } = await import('../lib/member-interview.mjs'); const { freeInterviewQuestion } = await import('../lib/free-interview.mjs'); const fs = await import('fs');
+  const cv = fs.readFileSync(new URL('./stress/s30-aarav-stacked.txt', import.meta.url), 'utf8'); const fw = frameworkFor(cv, 'ib', 'teamwork');
+  const r0 = editFramework(fw.frame, {}, 'teamwork', { cvLine: fw.line }); if (!r0.stillEmpty.includes('Result') || r0.cvWarning) throw new Error('as built: result empty, no warning');
+  const r1 = editFramework(fw.frame, { R: 'Our pitch on Tesco came 2nd of 12 teams.', A: 'I built the valuation for our pitch on Tesco with one other analyst.' }, 'teamwork', { cvLine: fw.line });
+  if (!(r1.score > r0.score) || !r1.cvWarning || r1.stillEmpty.length) throw new Error('edits raise the mark and warn when the CV part changes: ' + JSON.stringify(r1));
+  if (!editFramework(fw.frame, { A: 'word '.repeat(80) }, 'teamwork').error) throw new Error('length limit');
+  const f = freeInterviewQuestion(cv, 'ib'); if (!/STAR\+ framework/.test(f.locked.label) || f.locked.frame?.length < 3) throw new Error('free locked box names the STAR+ framework');
+  console.log('ok - editable framework + free lock'); }
