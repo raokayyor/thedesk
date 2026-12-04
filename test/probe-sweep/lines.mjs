@@ -1,0 +1,31 @@
+// Real-world CV lines across every kind of student work. Add every bad question a person reports as a line here.
+export const LINE_BANK = [
+  // shops / retail
+  'Served customers on the tills', 'Worked on the tills during busy weekends', 'Responsible for stock checks', 'Restocked shelves and kept the floor tidy',
+  'Helped customers and kept the shop floor tidy', 'Handled cash and card payments', 'Dealt with customer complaints', 'Trained new starters on the tills',
+  'Customer assistant at Tesco', 'Processed online orders for click and collect',
+  // hospitality
+  'Waited tables in a busy restaurant', 'Took orders and served food and drinks', 'Worked as a barista making coffee', 'Helped in the kitchen during service',
+  // warehouse / stock
+  'Picked and packed orders to targets', 'Unloaded deliveries and checked stock against invoices', 'Worked in the warehouse during the Christmas peak',
+  // charity / community
+  'Volunteered at Northside Community Trust supporting local families', 'Helped run weekly food parcel deliveries', 'Supported young people at the youth club',
+  'Assisted with fundraising events for the trust', 'Volunteered at a care home reading to residents', 'Helped at the local food bank',
+  // tutoring / mentoring
+  'Tutored GCSE maths students', 'Mentored first year students', 'Taught swimming to children on Saturdays', 'Helped younger pupils with reading',
+  // societies / clubs / sport
+  'Member of the Finance Society', 'Treasurer of the Netball Club', 'Organised socials for the society', 'Captain of the college football team',
+  'Played for the university hockey team', 'Helped organise the society careers fair', 'Ran the society Instagram account',
+  // admin / office
+  'Filed client paperwork and answered the phone', 'Did data entry for the accounts team', 'Answered phones on reception', 'Updated client records on the system',
+  'Responsible for managing the office diary', 'Supported the team with admin tasks',
+  // finance / analysis / internships
+  'Used Excel to build basic financial models', 'Researched UK retail stocks for the investment committee', 'Helped prepare pitch books for clients',
+  'Shadowed analysts on the M&A team', 'Completed a virtual experience programme with JP Morgan', 'Attended a spring insight week at Barclays',
+  'Assisted with audit fieldwork for small clients', 'Prepared reconciliations for the finance team', 'Analysed sales data to find trends',
+  'Built a DCF model for a FTSE 100 company', 'Wrote a stock pitch on Tesco for the society',
+  // social media / marketing
+  'Helped with social media for the society', 'Created content for the cafe Instagram page', 'Managed the newsletter for the charity',
+  // misc
+  'Worked part time while studying', 'Babysat for local families', 'Delivered leaflets for a local business', 'Helped my parents run the family shop',
+];
