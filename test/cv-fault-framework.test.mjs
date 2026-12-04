@@ -759,3 +759,146 @@ console.log('strong-CV, route and PDF tests pass');
   const none = applicationSet('', { route: 'ib', firm: 'Barclays' }); if (none.questions.some(q => q.draft)) throw new Error('no CV → plans only');
   if (markApplicationAnswer('I am passionate.', 'teamwork').score !== 0) throw new Error('filler scores 0');
   console.log('ok - member applications'); }
+// ---------- marking real answers: spoken (unpunctuated) and the generic "AI" answer (4 Dec) ----------
+{ const { markAnswer } = await import('../lib/competency-rubric.mjs');
+  const spoken = 'so during my first year at leeds our trading society team of four had one week to pitch a uk retail stock my part was the valuation so i built the comparables in excel and checked every multiple with our analyst lead when two of us disagreed on the target price i suggested we test both cases and present the range as a result we placed second out of twelve teams i learned that showing your working ends arguments faster than opinions';
+  const m = markAnswer(spoken, 'teamwork'); if (m.score !== 10) throw new Error('spoken strong answer must score 10: ' + m.score);
+  if (m.rows.some(r => r.evidence && r.evidence.split(/\s+/).length > 30)) throw new Error('spoken evidence must be split into ideas');
+  if (markAnswer('I am a great team player and I thrive in collaborative environments. In a group project we divided tasks and communicated effectively and delivered on time.', 'teamwork').score !== 0) throw new Error('the generic AI answer scores 0');
+  console.log('ok - marking spoken + generic answers'); }
+// ---------- competency follow-ups + HireVue sessions (4 Dec) ----------
+{ const { followUp, markWithFollowUp, STRETCH } = await import('../lib/follow-ups.mjs'); const { hirevueSession } = await import('../lib/hirevue-set.mjs');
+  const { memberInterview } = await import('../lib/member-interview.mjs'); const fs = await import('fs');
+  const we = followUp('At uni we had a group project. We split the work, we met every week, we presented to the lecturer and we got a good mark. It went really well.', 'teamwork');
+  if (!/“we” \d+ times/.test(we.question)) throw new Error('we-heavy answer → the we follow-up: ' + we.question);
+  const strong = 'During my first year at Leeds, our trading society team of 4 had one week to pitch a UK retail stock. My part was the valuation, so I built the comparables in Excel and checked every multiple with our analyst lead. When two of us disagreed on the target price, I suggested we test both cases and present the range. As a result we placed 2nd of 12 teams. I learned that showing your working ends arguments faster than opinions.';
+  if (followUp(strong, 'teamwork').kind !== 'stretch' || !STRETCH.teamwork.includes(followUp(strong, 'teamwork').question)) throw new Error('strong → stretch question');
+  if (followUp(strong, 'teamwork').question !== followUp(strong, 'teamwork').question) throw new Error('deterministic');
+  const nn = 'During my first year at Leeds our society team of 4 pitched a retail stock. My part was the valuation, so I built the comparables in Excel. I suggested we test two cases when we disagreed. We did well in the end. I learned to show my working.';
+  const w = markWithFollowUp(nn, 'We placed 2nd out of 12 teams.', 'teamwork'); if (!w.fixed || w.after <= w.before) throw new Error('answering the follow-up must fix the row: ' + JSON.stringify(w.followUp));
+  for (const c of ['leadership', 'teamwork', 'communication', 'commercial', 'analytical', 'drive']) if (!followUp('I did some stuff.', c).question) throw new Error('every competency has a follow-up');
+  const cv = fs.readFileSync(new URL('./stress/s30-aarav-stacked.txt', import.meta.url), 'utf8');
+  if (memberInterview(cv, 'ib').competencies.some(c => c.likely?.length !== 2)) throw new Error('two likely follow-ups per competency');
+  const gs = hirevueSession(cv, { route: 'ib', firm: 'Goldman Sachs' }); if (gs.questions.length !== 6 || gs.format.answer !== 90 || gs.questions[0].confidence !== 'reported') throw new Error('GS HireVue format');
+  for (const f of ['UBS', 'Barclays', '', 'Schroders']) { const s = hirevueSession(cv, { route: 'ib', firm: f }); if (s.questions.length !== s.format.n || s.questions.some(q => !q.draft && !q.plan)) throw new Error('HireVue session: ' + f); }
+  if (hirevueSession('', { firm: 'UBS' }).questions.some(q => q.draft)) throw new Error('no CV → plans only');
+  console.log('ok - follow-ups + HireVue'); }
+// ---------- STAR+ and "what this question is really asking" (4 Dec) ----------
+{ const { markAnswer } = await import('../lib/competency-rubric.mjs'); const { INTENT, intentFor } = await import('../lib/question-intent.mjs');
+  const { memberInterview } = await import('../lib/member-interview.mjs'); const { hirevueSession } = await import('../lib/hirevue-set.mjs'); const { applicationSet } = await import('../lib/member-applications.mjs');
+  const fs = await import('fs'); const cv = fs.readFileSync(new URL('./stress/s30-aarav-stacked.txt', import.meta.url), 'utf8');
+  const linkOnly = 'During my first year at Leeds, our society team of 4 had a week to pitch a stock. My part was the valuation, so I built the comparables in Excel. When we disagreed I suggested we test both cases. We placed 2nd of 12 teams. That is exactly what an analyst on a deal team has to do.';
+  if (!markAnswer(linkOnly, 'teamwork').rows.find(r => r.key === 'learned').score) throw new Error('STAR+: linking to the job earns the +');
+  if (markAnswer(linkOnly, 'teamwork').rows.find(r => r.key === 'learned').label !== '+ Link it to the job') throw new Error('+ label');
+  const mi = memberInterview(cv, 'ib'); if (mi.competencies.some(c => !c.really?.text) || !mi.whyRoute.really || !mi.cvQuestion.really) throw new Error('every interview question says what it is really asking');
+  if (hirevueSession(cv, { route: 'ib', firm: 'Goldman Sachs' }).questions.some(q => !q.really)) throw new Error('HireVue: really');
+  if (applicationSet(cv, { route: 'ib', firm: 'KPMG' }).questions.some(q => !q.really)) throw new Error('applications: really');
+  for (const v of Object.values(INTENT)) { if (v.by !== 'rao') throw new Error('approved by Kayyor 4 Dec'); if (v.text.split(/\s+/).length > 32) throw new Error('keep it short'); }
+  if (intentFor('teamwork').person?.name !== 'Kayyor Rao' || !intentFor('teamwork').person.photo) throw new Error('approved → name + photo');
+  if (intentFor('teamwork', { approvedBy: [] }).person) throw new Error('no photo without approval');
+  console.log('ok - STAR+ and really-asking'); }
+{ const { memberInterview, FRAME_NOTE } = await import('../lib/member-interview.mjs'); const fs = await import('fs');
+  const d = new URL('./stress/', import.meta.url);
+  for (const f of fs.readdirSync(d).filter(x => x.endsWith('.txt'))) for (const c of memberInterview(fs.readFileSync(new URL(f, d), 'utf8'), 'ib').competencies) {
+    if (c.answer.builtFromCv && (c.answer.frame?.length !== 4 || c.answer.frame.some(x => !x.text) || c.answer.note !== FRAME_NOTE)) throw new Error('framework in 4 STAR+ parts: ' + f);
+    if (!c.answer.builtFromCv && !/STAR\+/.test(c.answer.label)) throw new Error('no CV line → how to answer (STAR+)'); }
+  console.log('ok - framework, not a script'); }
+{ const { exampleOptions, frameworkFor, memberInterview } = await import('../lib/member-interview.mjs'); const fs = await import('fs');
+  const d = new URL('./stress/', import.meta.url);
+  for (const f of fs.readdirSync(d).filter(x => x.endsWith('.txt'))) { const cv = fs.readFileSync(new URL(f, d), 'utf8'); const mi = memberInterview(cv, 'ib');
+    for (const c of mi.competencies) { const cur = c.answer.proofLine || null; const opts = exampleOptions(cv, c.competency, { exclude: cur });
+      if (cur && opts.some(o => o.text.replace(/\.$/, '') === cur.replace(/\.$/, ''))) throw new Error('other examples exclude the current one: ' + f);
+      for (const o of opts) { const fw = frameworkFor(cv, 'ib', c.competency, { line: o.text }); if (fw.error || fw.frame.length !== 4 || /undefined/.test(JSON.stringify(fw))) throw new Error(`framework from a chosen line (${f}, ${c.competency}): ${o.text}`); }
+      const own = frameworkFor(cv, 'ib', c.competency, { own: 'captained my college hockey team through a relegation season' });
+      if (own.source !== 'own' || !/^I captained/.test(own.frame[1].text) || /undefined/.test(JSON.stringify(own))) throw new Error('own example framework: ' + JSON.stringify(own.frame[1])); } }
+  if (!frameworkFor('', 'ib', 'teamwork', { own: 'x '.repeat(60) }).error) throw new Error('own example length limit');
+  console.log('ok - different examples (CV or own)'); }
+{ const { suggestAddToCv } = await import('../lib/member-interview.mjs'); const { addCvLine } = await import('../lib/cv-template-check.mjs'); const { overallScore } = await import('../lib/cv-fault-framework.mjs'); const fs = await import('fs');
+  const cv = fs.readFileSync(new URL('./stress/s31-zara-coventry-retail.txt', import.meta.url), 'utf8');
+  const s = suggestAddToCv('captained my college netball team through our first season in the league', 'Last year at Coventry I captained my college netball team in our first season in the league. My part was picking the team and running training twice a week. When two players fell out I sat them down and agreed new positions. As a result we finished 3rd of 10 teams. That is exactly what working on a deal team needs.', 'teamwork');
+  if (!s || /which finished/.test(s.line)) throw new Error('add-to-CV line keeps the subject: ' + s?.line);
+  if (suggestAddToCv('helped out', 'I helped out.', 'teamwork')) throw new Error('weak answers are not suggested for the CV');
+  const a = addCvLine(cv, s.line); if (!a.added || !/- Captained my college netball/.test(a.text)) throw new Error('line added to the CV');
+  if (overallScore(a.text, { route: 'ib' }).score < overallScore(cv, { route: 'ib' }).score) throw new Error('adding a strong line never lowers the score');
+  console.log('ok - add to CV from interview'); }
+// ---------- ElevenLabs transcription (mocked; real key needed live) ----------
+{ const { transcribeAnswer } = await import('../lib/interview-transcribe.mjs'); process.env.ELEVENLABS_API_KEY = process.env.ELEVENLABS_API_KEY || 'test-key';
+  let seen = null; const fetcher = async (url, opt) => { seen = { url, opt }; return { ok: true, json: async () => ({ language_code: 'en', text: '  so my part was   the valuation ' }) }; };
+  const out = await transcribeAnswer(Buffer.alloc(5000, 1), 'audio/webm;codecs=opus', { fetcher });
+  if (out.text !== 'so my part was the valuation') throw new Error('transcript cleaned');
+  if (seen.url !== 'https://api.elevenlabs.io/v1/speech-to-text' || seen.opt.headers['xi-api-key'] !== process.env.ELEVENLABS_API_KEY) throw new Error('endpoint + key header');
+  if (seen.opt.body.get('model_id') !== 'scribe_v2' || seen.opt.body.get('tag_audio_events') !== 'false' || !seen.opt.body.get('file')) throw new Error('form fields');
+  for (const [buf, mime] of [[Buffer.alloc(10), 'audio/webm'], [Buffer.alloc(5000), 'video/mp4'], [Buffer.alloc(9_000_000), 'audio/webm']]) { let threw = false; try { await transcribeAnswer(buf, mime, { fetcher }); } catch { threw = true; } if (!threw) throw new Error('guards: ' + mime + ' ' + buf.length); }
+  console.log('ok - transcription (mocked)'); }
+{ const { memberInterview } = await import('../lib/member-interview.mjs'); const fs = await import('fs');
+  const r = memberInterview(fs.readFileSync(new URL('./stress/s30-aarav-stacked.txt', import.meta.url), 'utf8'), 'ib');
+  if (r.competencies.some(c => c.spoken !== c.question)) throw new Error('no typed name → plain questions (never guessed from the CV)');
+  const { cleanFirstName } = await import('../lib/member-interview.mjs');
+  const n = memberInterview(fs.readFileSync(new URL('./stress/s30-aarav-stacked.txt', import.meta.url), 'utf8'), 'ib', { name: 'aarav patel' });
+  const named = n.competencies.filter(c => /Aarav/.test(c.spoken)).length; if (named < 3 || named > 4) throw new Error('typed name used every other question: ' + named);
+  if (n.competencies.some(c => /Aarav/.test(c.question))) throw new Error('screen shows the plain question');
+  for (const bad of ['', '123', 'x', '<script>', 'a'.repeat(30)]) if (cleanFirstName(bad)) throw new Error('bad typed name rejected: ' + bad);
+  console.log('ok - first name from the typed profile only'); }
+{ const { frameworkFor, editFramework } = await import('../lib/member-interview.mjs'); const { freeInterviewQuestion } = await import('../lib/free-interview.mjs'); const fs = await import('fs');
+  const cv = fs.readFileSync(new URL('./stress/s30-aarav-stacked.txt', import.meta.url), 'utf8'); const fw = frameworkFor(cv, 'ib', 'teamwork');
+  const r0 = editFramework(fw.frame, {}, 'teamwork', { cvLine: fw.line }); if (!r0.stillEmpty.includes('Result') || r0.cvWarning) throw new Error('as built: result empty, no warning');
+  const r1 = editFramework(fw.frame, { R: 'Our pitch on Tesco came 2nd of 12 teams.', A: 'I built the valuation for our pitch on Tesco with one other analyst.' }, 'teamwork', { cvLine: fw.line });
+  if (!(r1.score > r0.score) || !r1.cvWarning || r1.stillEmpty.length) throw new Error('edits raise the mark and warn when the CV part changes: ' + JSON.stringify(r1));
+  if (!editFramework(fw.frame, { A: 'word '.repeat(80) }, 'teamwork').error) throw new Error('length limit');
+  const f = freeInterviewQuestion(cv, 'ib'); if (!/STAR\+ framework/.test(f.locked.label) || f.locked.frame?.length < 3) throw new Error('free locked box names the STAR+ framework');
+  console.log('ok - editable framework + free lock'); }
+// ---------- framework prompts while answering (4 Dec) ----------
+{ const { frameworkFor, promptsFor, showPrompts, memberInterview } = await import('../lib/member-interview.mjs'); const fs = await import('fs');
+  const d = new URL('./stress/', import.meta.url);
+  for (const f of fs.readdirSync(d).filter(x => x.endsWith('.txt'))) { const cv = fs.readFileSync(new URL(f, d), 'utf8');
+    for (const c of memberInterview(cv, 'ib').competencies) { const fw = frameworkFor(cv, 'ib', c.competency); if (fw.error) continue;
+      const src = fw.frame.map(x => x.text).join(' ').toLowerCase();
+      for (const p of promptsFor(fw.frame)) { if (p.empty) continue;
+        if (p.prompt.split(/\s+/).length > 9) throw new Error(`prompts stay short (${f} ${c.competency}): ${p.prompt}`);
+        for (const w of p.prompt.toLowerCase().replace(/ · /g, ' ').split(/\s+/)) if (w && !src.includes(w)) throw new Error(`prompt word not from their framework (${f}): ${w}`);
+        if (/\b(and|or|but)$/i.test(p.prompt)) throw new Error('no dangling conjunction: ' + p.prompt); } } }
+  if (showPrompts({ mode: 'real' }) || !showPrompts({ attempt: 1 }) || showPrompts({ attempt: 2 }) || !showPrompts({ attempt: 2, toggle: true })) throw new Error('prompt rules');
+  console.log('ok - framework prompts'); }
+// ---------- firm-specific interview (4 Dec) ----------
+{ const { firmInterview, resolveFirm, firmList } = await import('../lib/firm-interview.mjs'); const fs = await import('fs');
+  const cv = fs.readFileSync(new URL('./stress/s30-aarav-stacked.txt', import.meta.url), 'utf8');
+  if (firmList().length < 15) throw new Error('firm packs loaded');
+  for (const [n, k] of [['Barclays', 'barclays'], ['gs', 'gs'], ['Goldman Sachs', 'gs'], ['PwC', 'pwc'], ['j.p. morgan', 'jpm']]) if (resolveFirm(n)?.key !== k) throw new Error('resolve ' + n);
+  for (const f of firmList()) { const r = firmInterview(cv, 'ib', { firm: f.label });
+    if (!r.firm || r.firmQuestions.length < 2 || r.firmQuestions.length > 3 || r.competencies.length !== 6) throw new Error('firm set: ' + f.label);
+    if (!/aren’t .*confirmed questions/i.test(r.firmNote)) throw new Error('firm questions are labelled as our view');
+    if (r.firmQuestions.some(q => !q.really || (!q.draft && !q.plan))) throw new Error('every firm question has really + draft/plan: ' + f.label); }
+  const none = firmInterview(cv, 'ib', { firm: 'McKinsey' }); if (none.firm || !/don’t have an interview pack/.test(none.firmNote)) throw new Error('unknown firm → standard set, said honestly');
+  console.log('ok - firm interviews'); }
+{ const { tagLive, liveChips, markAnswer } = await import('../lib/competency-rubric.mjs');
+  const t = 'In my first year at Leeds, our trading society had a week to pitch a UK retail stock. My part was the valuation. I built the comparables in Excel and checked every multiple with our analyst lead. When two of us disagreed on the price I suggested we test both cases. As a result we placed 2nd of 12 teams. That is exactly what a deal team needs.';
+  const tags = tagLive(t).map(x => x.tag).join(''); if (tags !== 'STAAR+') throw new Error('live tags: ' + tags);
+  if (liveChips(t).some(c => !c.ok)) throw new Error('all chips on a full answer');
+  if (markAnswer(t, 'teamwork').score < 9) throw new Error('chips and grade agree');
+  if (liveChips('I like teams.').some(c => c.ok)) throw new Error('no chips for nothing');
+  console.log('ok - live STAR+ tags'); }
+// ---------- ask the team: suggested questions from their result (4 Dec) ----------
+{ const { suggestedQuestions } = await import('../lib/ask-team.mjs'); const fs = await import('fs'); const d = new URL('./stress/', import.meta.url);
+  for (const f of fs.readdirSync(d).filter(x => x.endsWith('.txt'))) for (const route of ['ib', 'big4']) { const q = suggestedQuestions(fs.readFileSync(new URL(f, d), 'utf8'), { route });
+    if (q.length < 2 || q.length > 3 || new Set(q).size !== q.length) throw new Error('2–3 distinct questions: ' + f);
+    for (const x of q) { if (!/\?$/.test(x) || /undefined|null|\bjob job\b/.test(x) || x.split(/\s+/).length > 18) throw new Error(`question shape (${f}): ${x}`);
+      if (/(virtual|insight|spring|society|club)[^?]* job worth/i.test(x)) throw new Error('not a job: ' + x); } }
+  if (suggestedQuestions('', { route: 'ib' }).length !== 3) throw new Error('no CV → 3 general questions');
+  console.log('ok - ask the team suggestions'); }
+{ const { askTeam } = await import('../lib/ask-team.mjs'); const fs = await import('fs'); const d = new URL('./stress/', import.meta.url);
+  for (const f of fs.readdirSync(d).filter(x => x.endsWith('.txt'))) { const a = askTeam(fs.readFileSync(new URL(f, d), 'utf8'), { route: 'ib' });
+    if (a.questions.some(q => !q.offer?.line || !/£(89|349)/.test(q.offer.price) || !q.offer.href)) throw new Error('every question has a matching offer: ' + f); }
+  console.log('ok - ask the team offers'); }
+// ---------- line-specific probes (4 Dec, "it highlights Tesco but it means nothing") ----------
+{ const { deepReview } = await import('../lib/deep-review.mjs'); const { probeFor } = await import('../lib/line-probes.mjs'); const fs = await import('fs');
+  const d = new URL('./stress/', import.meta.url); let specific = 0, total = 0;
+  for (const f of fs.readdirSync(d).filter(x => x.endsWith('.txt'))) for (const l of deepReview(fs.readFileSync(new URL(f, d), 'utf8'), { route: 'ib' }).lines) {
+    if (!/^Needs: |^Nearly there/.test(l.needs)) throw new Error('needs line: ' + l.needs);
+    if (/^other$/i.test(l.role)) throw new Error('"Other" is not a place');
+    for (const q of l.questions) { total++; if (/undefined|null|\s\?|\b(\w+) \1\b/i.test(q.ask) || q.ask.split(/\s+/).length > 32) throw new Error(`probe shape (${f}): ${q.ask}`);
+      const words = l.text.toLowerCase().match(/[a-z]{4,}/g) || []; if (words.some(w => q.ask.toLowerCase().includes(w)) || /customers|students|members|items|files|companies|players|posts/.test(q.ask)) specific++; } }
+  if (specific / total < 0.6) throw new Error(`most probes must be about the line itself: ${specific}/${total}`);
+  if (probeFor('who', '', 'Worked on the tills during busy weekends').ask.includes('tills did')) throw new Error('never count the place');
+  if (!/students/.test(probeFor('who', '', 'Tutored GCSE maths students').ask)) throw new Error('head noun');
+  if (!/with social media/.test(probeFor('changed', '', 'Helped with social media for the society').ask)) throw new Error('keep their wording');
+  console.log(`ok - line probes (${specific}/${total} about the line)`); }
