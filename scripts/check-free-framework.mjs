@@ -1,5 +1,5 @@
 import {spawnSync} from 'node:child_process';
-for(const args of [['test/run-all.mjs'],['--test','tests/score-pages.test.mjs','tests/cv-data-minimisation.test.mjs']]){
+for(const args of [['test/run-all.mjs'],['--test','tests/score-pages.test.mjs','tests/cv-data-minimisation.test.mjs','tests/result-browser-build.test.mjs']]){
  const r=spawnSync(process.execPath,args,{encoding:'utf8'});process.stdout.write(r.stdout||'');process.stderr.write(r.stderr||'');
  if(args[0].includes('run-stress')&&/PROBLEMS:/.test(r.stdout))throw Error('Stress suite reported consistency failures');
  if(r.error||r.status!==0)process.exit(r.status||1);if(args[0]==='test/run-all.mjs'&&!r.stdout.includes('All 5 checks passed'))throw Error('All five framework checks must pass');

@@ -13,3 +13,6 @@ for(const name of await fs.readdir(root)){
  }});
 }
 console.log('Static site built; pending accounting and staff sources excluded.');
+
+// Compile the result's complete browser dependency graph; missing exports fail the build.
+await (await import('esbuild')).build({entryPoints:['result-free.js','why-firm-sheet.js','firm-mark.js'].map(p=>path.join(root,p)),outdir:out,bundle:true,platform:'browser',format:'esm',target:'es2022'});

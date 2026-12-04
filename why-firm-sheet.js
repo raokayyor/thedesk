@@ -1,6 +1,6 @@
 import {dictateBeat} from './interview-beat-dictation.js';
 import {firmMark} from './firm-mark.js';
-import {whyFirmFor} from './data/why-firm.mjs';
+import {whyFirmFor} from './server/live-why-firm-data.mjs';
 import {whyFirmDraft} from './lib/why-firm.mjs';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export function reallyAskingCard(text,firm='the interviewer') {return text?`<section class="wf-asking"><img src="/assets/kayyor-rao.jpg" alt="Kayyor Rao"><div><b>What ${esc(firm)} is really asking</b><small>Kayyor Rao · 20+ years in banking</small><blockquote>${esc(text)}</blockquote></div></section>`:'';}
