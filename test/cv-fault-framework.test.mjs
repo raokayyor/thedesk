@@ -813,3 +813,11 @@ console.log('strong-CV, route and PDF tests pass');
       if (own.source !== 'own' || !/^I captained/.test(own.frame[1].text) || /undefined/.test(JSON.stringify(own))) throw new Error('own example framework: ' + JSON.stringify(own.frame[1])); } }
   if (!frameworkFor('', 'ib', 'teamwork', { own: 'x '.repeat(60) }).error) throw new Error('own example length limit');
   console.log('ok - different examples (CV or own)'); }
+{ const { suggestAddToCv } = await import('../lib/member-interview.mjs'); const { addCvLine } = await import('../lib/cv-template-check.mjs'); const { overallScore } = await import('../lib/cv-fault-framework.mjs'); const fs = await import('fs');
+  const cv = fs.readFileSync(new URL('./stress/s31-zara-coventry-retail.txt', import.meta.url), 'utf8');
+  const s = suggestAddToCv('captained my college netball team through our first season in the league', 'Last year at Coventry I captained my college netball team in our first season in the league. My part was picking the team and running training twice a week. When two players fell out I sat them down and agreed new positions. As a result we finished 3rd of 10 teams. That is exactly what working on a deal team needs.', 'teamwork');
+  if (!s || /which finished/.test(s.line)) throw new Error('add-to-CV line keeps the subject: ' + s?.line);
+  if (suggestAddToCv('helped out', 'I helped out.', 'teamwork')) throw new Error('weak answers are not suggested for the CV');
+  const a = addCvLine(cv, s.line); if (!a.added || !/- Captained my college netball/.test(a.text)) throw new Error('line added to the CV');
+  if (overallScore(a.text, { route: 'ib' }).score < overallScore(cv, { route: 'ib' }).score) throw new Error('adding a strong line never lowers the score');
+  console.log('ok - add to CV from interview'); }
