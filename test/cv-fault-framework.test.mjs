@@ -642,3 +642,29 @@ console.log('strong-CV, route and PDF tests pass');
   if (none.competencies.some(c => c.answer.builtFromCv) || none.whyRoute || none.cvQuestion) throw new Error('no CV → plans only, nothing invented');
   console.log('ok - member interview');
 }
+// ---------- deep review writing quality (4 Dec, Codex found glued answers: "Helped with the work; Built…") ----------
+{
+  const fs = await import('fs');
+  const { rewriteLine, writingCheck } = await import('../lib/cv-rewrite.mjs');
+  const { deepReview, applyAnswers } = await import('../lib/deep-review.mjs');
+  const a = rewriteLine('Helped with the work', { did: 'Helped with the work; Built Excel valuation models for four UK retailers', changed: 'which improved; Reduced weekly reporting time by two hours' });
+  if (a.after !== 'Built Excel valuation models for four UK retailers, which reduced weekly reporting time by two hours.') throw new Error('vague first answer must be replaced, not glued: ' + a.after);
+  if (!a.dropped.includes('Helped with the work')) throw new Error('dropped answers are reported');
+  const b = rewriteLine('Assisted the team', { did: ['helped out', 'Built a tracker for 40 client accounts'], changed: ['it improved', 'cut late payments by 15%'] });
+  if (b.after !== 'Built a tracker for 40 client accounts, which cut late payments by 15%.') throw new Error('arrays of answers: ' + b.after);
+  const c = rewriteLine('Responsible for stock checks', { did: 'counted stock for the menswear floor every Sunday', who: '2,000 items a week', changed: 'cut stock errors by 15%' });
+  if ((c.after.match(/\bfor\b/g) || []).length > 1) throw new Error('one "for" only: ' + c.after);
+  for (const bad of ['Helped with the work; Built models.', 'Built models, which improved; Reduced time by 2 hours.', 'Built a model which improved.', 'Built a model. Presented it.', 'Built the the model for 4 clients.'])
+    if (writingCheck(bad).ok) throw new Error('writing check must reject: ' + bad);
+  if (!writingCheck('Built a tracker for 40 client accounts, which cut late payments by 15%.').ok) throw new Error('clean line must pass');
+  // fuzz: vague first answers + good follow-ups on every line of every stress CV → every KEPT line passes the writing check
+  const d = new URL('./stress/', import.meta.url);
+  for (const f of fs.readdirSync(d).filter(x => x.endsWith('.txt'))) {
+    const t = fs.readFileSync(new URL(f, d), 'utf8'); const r = deepReview(t, { route: 'ib' }); const ans = {};
+    r.lines.forEach((L, i) => { ans[L.id] = { did: ['Helped with the work', `Built a tracker for ${10 + i} client accounts`], who: 'the operations team', changed: ['which improved', `Reduced weekly reporting time by ${i % 5 + 2} hours`] }; });
+    const out = applyAnswers(t, ans, { route: 'ib' });
+    for (const x of out.results.filter(x => x.kept)) { const q = writingCheck(x.after); if (!q.ok) throw new Error(`kept a badly written line (${f}): ${x.after} ${JSON.stringify(q.issues)}`); }
+    if (out.scoreAfter < out.scoreBefore) throw new Error('score can never go down: ' + f);
+  }
+  console.log('ok - deep review writing quality');
+}
