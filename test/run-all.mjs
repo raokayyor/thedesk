@@ -1,4 +1,4 @@
-// The Desk · every required check in one command: `node test/run-all.mjs`. Exit 0 only if all five pass.
+// The Desk · every required check in one command: `node test/run-all.mjs`. Exit 0 only if all six pass.
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
@@ -9,6 +9,7 @@ const CHECKS = [
   ['Stress (bullet styles)', ['test/stress/run-stress.mjs', '--ci']],
   ['Held-out CVs (must be 100%)', ['test/bank/run-heldout.mjs', '--ci']],
   ['THE SWEEP (layouts + the bar)', ['test/sweep/run-sweep.mjs', '--ci']],
+  ['PROBE SWEEP (every question, every line)', ['test/probe-sweep/run-probe-sweep.mjs', '--ci']],
 ];
 let failed = 0;
 for (const [name, args] of CHECKS) {

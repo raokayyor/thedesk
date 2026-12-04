@@ -314,15 +314,15 @@ function memberDesk(){
 }
 function render(){
   headerBits();dashboardSidebar();document.body.classList.toggle('dashboard-explore',!!D.explore);if(D.explore)document.getElementById('dailyQuestion')?.remove();
-  const name=D.explore?'':D.profile.firstName;
-  const greeting=D.explore?'Explore The Desk':greet()+(name?', '+name:'')+'.';
+  const name=ME?.firstName||'';
+  const greeting=D.explore?'Explore The Desk':name?'Welcome, '+name:'Welcome back';
   const target=[D.profile.targetFirm,D.profile.targetDivision||D.profile.targetSector,D.profile.programme].filter(Boolean).join(' · ');
   app.innerHTML=`${D.testFixture?'<div class="notice">Synthetic test account · no payment or email was sent. Use sign-up for a real student account.</div>':''}${qp.get('signed_in')?'<div class="notice">You’re signed in. Your desk is now saved to your account.</div>':''}${qp.get('link')==='expired'?'<div class="notice">That sign-in link has expired or was already used. Ask for a new one below.</div>':''}
     <div class="entry-intro" style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px"><div>${D.explore?'':'<div class="kicker">'+(D.member?'MEMBER':'FREE TRIAL')+'</div>'}<h1>${esc(greeting)}</h1>${D.explore?'<p class="explore-phone-tagline">Your personal finance careers coach.</p>':''}${D.explore?'<p class="explore-personalisation">Your free assessment unlocks personalised fixes.</p>':''}${D.member?'<p class="member-progress-greeting">You’re '+(D.prep?.completed||0)+' of '+(D.prep?.total||0)+' fixes in.</p>':''}</div></div>
     ${!D.member&&!D.explore&&(!D.signedIn||D.report)?`<div class="entry-account-actions" style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:12px 0 20px">${!D.signedIn&&!D.report?'<a class="btn hot" href="/assessment-start.html">Get my free assessment</a><a class="btn ghost" href="/signin.html">Log in</a>':''}</div>`:''}
     <div class="dashboard-desktop-detail tier-dashboard-main">${!D.member&&qp.has('assessment')?'<div class="notice" role="status">Your free assessment is ready. Your score and result are saved below.</div>':''}${memberDesk()}</div>`;
 
-  bind();if(D.explore){loadExploreDeadline();loadNews();}document.dispatchEvent(new Event('desk:render'));if(!D.explore&&(D.member||D.report)&&matchMedia('(min-width:600px)').matches){loadNews();loadCommunityActivity();bindSnapshot();}
+  bind();if(D.signedIn)import('/account-first-name-ui.js').then(m=>m.firstNameForm(app,{prompt:true}));if(D.explore){loadExploreDeadline();loadNews();}document.dispatchEvent(new Event('desk:render'));if(!D.explore&&(D.member||D.report)&&matchMedia('(min-width:600px)').matches){loadNews();loadCommunityActivity();bindSnapshot();}
   if(location.hash){const t=document.querySelector(location.hash);if(t)t.scrollIntoView()}
 }
 let PROGS=null;

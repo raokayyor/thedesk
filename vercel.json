@@ -56,6 +56,9 @@
     },
     "api/desk-home.js": {
       "includeFiles": "samples/amelia-report-v3-preview.json"
+    },
+    "api/member-tools.js": {
+      "includeFiles": "data/firm-interview-packs.json"
     }
   },
   "crons": [

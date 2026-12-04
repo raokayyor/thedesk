@@ -1,3 +1,4 @@
+import {accountFirstName} from '../lib/account-first-name.mjs';
 import {siteOrigin} from '../lib/site-url.mjs';
 import authHandler from './auth.js';
 import { timingSafeEqual } from 'node:crypto';
@@ -36,13 +37,15 @@ export default async function handler(req, res) {
     if (req.method === 'GET') {
       const account = await A.currentAccount(req);
       const s = await A.ownerSummary(await A.principal(req, res));
-      return res.json({ signedIn: !!account, email: account ? account.email : '', emailReady: !!(process.env.RESEND_API_KEY && process.env.EMAIL_FROM), ...s,
+      return res.json({ signedIn: !!account, email: account ? account.email : '', firstName:account?.first_name||'',firstNamePrompt:!!account&&!account.first_name&&!account.first_name_asked_at, emailReady: !!(process.env.RESEND_API_KEY && process.env.EMAIL_FROM), ...s,
         call: s.paid && process.env.CALL_URL ? { url: process.env.CALL_URL, label: process.env.CALL_LABEL || 'Book your free 5-minute call with a practitioner' } : null,
         options: { stages: O.STAGES, outcomes: O.OUTCOMES, think: O.THINK, answer: O.ANSWER, retakes: O.RETAKES } });
     }
     if (req.method !== 'POST') return res.status(405).end();
     if (!sameOrigin(req, res)) return;
     const b = req.body || {};
+    if(['set-first-name','first-name-prompt-seen'].includes(b.action)){const account=await A.currentAccount(req);if(!account)return res.status(401).json({error:'Sign in to update your account.'});if(b.action==='first-name-prompt-seen'){await sql().query('UPDATE desk_accounts SET first_name_asked_at=coalesce(first_name_asked_at,now()) WHERE id=$1',[account.id]);return res.json({success:true})}let name;try{name=accountFirstName(b.firstName)}catch(e){return res.status(400).json({error:e.message})}await sql().query('UPDATE desk_accounts SET first_name=$2,first_name_asked_at=coalesce(first_name_asked_at,now()) WHERE id=$1',[account.id,name]);return res.json({success:true,firstName:name});}
+
     if (String(b.action || '').startsWith('staff-')) {
       if (!staffOk(req)) return res.status(401).json({ error: 'Staff access required.' });
       // Sign-in link without email, for testing before Resend is set up.
