@@ -832,5 +832,10 @@ console.log('strong-CV, route and PDF tests pass');
   console.log('ok - transcription (mocked)'); }
 { const { memberInterview } = await import('../lib/member-interview.mjs'); const fs = await import('fs');
   const r = memberInterview(fs.readFileSync(new URL('./stress/s30-aarav-stacked.txt', import.meta.url), 'utf8'), 'ib');
-  if (r.competencies.some(c => c.spoken !== c.question)) throw new Error('spoken = the plain question (no names)');
-  console.log('ok - spoken questions are plain'); }
+  if (r.competencies.some(c => c.spoken !== c.question)) throw new Error('no typed name → plain questions (never guessed from the CV)');
+  const { cleanFirstName } = await import('../lib/member-interview.mjs');
+  const n = memberInterview(fs.readFileSync(new URL('./stress/s30-aarav-stacked.txt', import.meta.url), 'utf8'), 'ib', { name: 'aarav patel' });
+  const named = n.competencies.filter(c => /Aarav/.test(c.spoken)).length; if (named < 3 || named > 4) throw new Error('typed name used every other question: ' + named);
+  if (n.competencies.some(c => /Aarav/.test(c.question))) throw new Error('screen shows the plain question');
+  for (const bad of ['', '123', 'x', '<script>', 'a'.repeat(30)]) if (cleanFirstName(bad)) throw new Error('bad typed name rejected: ' + bad);
+  console.log('ok - first name from the typed profile only'); }
