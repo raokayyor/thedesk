@@ -783,3 +783,16 @@ console.log('strong-CV, route and PDF tests pass');
   for (const f of ['UBS', 'Barclays', '', 'Schroders']) { const s = hirevueSession(cv, { route: 'ib', firm: f }); if (s.questions.length !== s.format.n || s.questions.some(q => !q.draft && !q.plan)) throw new Error('HireVue session: ' + f); }
   if (hirevueSession('', { firm: 'UBS' }).questions.some(q => q.draft)) throw new Error('no CV → plans only');
   console.log('ok - follow-ups + HireVue'); }
+// ---------- STAR+ and "what this question is really asking" (4 Dec) ----------
+{ const { markAnswer } = await import('../lib/competency-rubric.mjs'); const { INTENT, intentFor } = await import('../lib/question-intent.mjs');
+  const { memberInterview } = await import('../lib/member-interview.mjs'); const { hirevueSession } = await import('../lib/hirevue-set.mjs'); const { applicationSet } = await import('../lib/member-applications.mjs');
+  const fs = await import('fs'); const cv = fs.readFileSync(new URL('./stress/s30-aarav-stacked.txt', import.meta.url), 'utf8');
+  const linkOnly = 'During my first year at Leeds, our society team of 4 had a week to pitch a stock. My part was the valuation, so I built the comparables in Excel. When we disagreed I suggested we test both cases. We placed 2nd of 12 teams. That is exactly what an analyst on a deal team has to do.';
+  if (!markAnswer(linkOnly, 'teamwork').rows.find(r => r.key === 'learned').score) throw new Error('STAR+: linking to the job earns the +');
+  if (markAnswer(linkOnly, 'teamwork').rows.find(r => r.key === 'learned').label !== '+ Link it to the job') throw new Error('+ label');
+  const mi = memberInterview(cv, 'ib'); if (mi.competencies.some(c => !c.really?.text) || !mi.whyRoute.really || !mi.cvQuestion.really) throw new Error('every interview question says what it is really asking');
+  if (hirevueSession(cv, { route: 'ib', firm: 'Goldman Sachs' }).questions.some(q => !q.really)) throw new Error('HireVue: really');
+  if (applicationSet(cv, { route: 'ib', firm: 'KPMG' }).questions.some(q => !q.really)) throw new Error('applications: really');
+  for (const v of Object.values(INTENT)) { if (v.by) throw new Error('no intent attributed until approved'); if (v.text.split(/\s+/).length > 32) throw new Error('keep it short'); }
+  if (intentFor('teamwork').from !== 'From the team') throw new Error('unapproved = From the team');
+  console.log('ok - STAR+ and really-asking'); }
