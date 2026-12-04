@@ -693,3 +693,50 @@ console.log('strong-CV, route and PDF tests pass');
   if (!a.sections.at(-1).entries[0].bullets.some(b => /^Interests:/.test(b))) throw new Error('keep the student\'s own labels');
   console.log('ok - CV template');
 }
+// ---------- super template: boxes, layout notes, fills, missing truth (4 Dec) ----------
+{
+  const fs = await import('fs');
+  const { templateCheck, layoutCheck, fillSlots, missingTruth, slotQuestions, TYPOS } = await import('../lib/cv-template-check.mjs');
+  const { applyAnswers } = await import('../lib/deep-review.mjs');
+  const d = new URL('./stress/', import.meta.url);
+  for (const f of fs.readdirSync(d).filter(x => x.endsWith('.txt'))) {
+    const t = fs.readFileSync(new URL(f, d), 'utf8');
+    for (const route of ['ib', 'big4', 'markets']) {
+      const c = templateCheck(t, { route }); if (!(c.boxes >= 12 && c.pct >= 0 && c.pct <= 100)) throw new Error('template check shape: ' + f);
+      if (c.missing.some(m => m.weight < 1 || !m.because)) throw new Error('every missing box has a reason');
+      const mt = missingTruth(t, { route }); if (!mt.q || !mt.you || /undefined/.test(mt.you + mt.help)) throw new Error('missing truth: ' + f + ' ' + mt.you);
+      if (slotQuestions(t, { route }).some(q => !q.ask || !q.because)) throw new Error('slot questions need ask + because');
+    }
+    const z = applyAnswers(t, { slots: {} }, { route: 'ib' }); if (z.scoreAfter !== z.scoreBefore) throw new Error('empty slots change nothing');
+  }
+  const m = fs.readFileSync(new URL('s33-megan-exeter-accounting.txt', d), 'utf8');
+  const f = fillSlots(m, { linkedin: 'linkedin.com/in/megan-hughes', modules: 'Financial Accounting, Audit & Assurance', 'roleDates:Exeter Netball Club': 'Sept 2024 – Present', grade: 'banana', linkedin2: 'x' });
+  if (!f.applied.includes('linkedin') || !f.rejected.some(r => r.key === 'grade')) throw new Error('fills validated: ' + JSON.stringify(f));
+  if (templateCheck(f.text, { route: 'big4' }).pct <= templateCheck(m, { route: 'big4' }).pct) throw new Error('filling boxes raises completeness');
+  if (fillSlots(m, { linkedin: 'not a link' }).applied.length) throw new Error('LinkedIn must be a linkedin.com/in/ address');
+  const added = f.text.split('\n').filter(l => !m.includes(l.trim()) && l.trim());
+  for (const l of added) if (!/linkedin\.com\/in\/megan-hughes|Financial Accounting, Audit & Assurance|Sept 2024 – Present/.test(l)) throw new Error('a fill added something the student did not write: ' + l);
+  if (!layoutCheck('I recieved an award\n- a.\n- b').notes.some(n => n.key === 'typos')) throw new Error('typo check');
+  if (TYPOS.some(([b, g]) => b === g)) throw new Error('typo list sane');
+  if (!layoutCheck('x', { kind: 'pdf', pages: 2, producer: 'Canva', links: [] }).notes.some(n => n.key === 'design-tool')) throw new Error('pdf: design tool');
+  if (!layoutCheck('x', { kind: 'docx', documentXml: '<w:drawing></w:drawing><w:txbxContent>', appXml: '<Pages>2</Pages>' }).notes.filter(n => ['photo', 'textbox', 'pages'].includes(n.key)).length === 3) throw new Error('docx checks');
+  console.log('ok - super template');
+}
+{ const { layoutCheck } = await import('../lib/cv-template-check.mjs');
+  if (!layoutCheck('x', { kind: 'docx', documentXml: '<w:color w:val="1F4E79"/>' }).notes.some(n => n.key === 'colour')) throw new Error('colour check');
+  if (layoutCheck('x', { kind: 'docx', documentXml: '<w:color w:val="000000"/>' }).notes.some(n => n.key === 'colour')) throw new Error('black is fine');
+  console.log('ok - layout: colour'); }
+// ---------- tips: the human layer (4 Dec) ----------
+{ const { TIPS, tipFor } = await import('../lib/cv-tips.mjs'); const { SLOTS } = await import('../lib/cv-template-check.mjs'); const { LINE_FAULTS } = await import('../lib/cv-fault-framework.mjs');
+  const { APPROVED_QUOTES } = await import('../lib/practitioners.mjs');
+  const LAYOUT = ['order','profile','bullet-long','bullets-many','photo','columns','textbox','colour','design-tool','pages','length','linkedin','linkedin-link','align','dates','typos','headings'];
+  for (const t of TIPS) {
+    for (const on of t.on) { const [k, v] = on.split(':');
+      if (k === 'slot' && !SLOTS[v]) throw new Error('tip trigger has no slot: ' + on);
+      if (k === 'fault' && !LINE_FAULTS.some(f => f.id === v)) throw new Error('tip trigger has no fault: ' + on);
+      if (k === 'layout' && !LAYOUT.includes(v)) throw new Error('tip trigger has no layout note: ' + on); }
+    if (t.by && !(APPROVED_QUOTES.includes?.(t.by) || APPROVED_QUOTES[t.by])) throw new Error('a tip is attributed to someone who has not approved it: ' + t.id);
+    if (t.text.split(/\s+/).length > 32) throw new Error('tips stay short: ' + t.id);
+  }
+  if (tipFor('slot:linkedin').from !== 'Tip from the team') throw new Error('unapproved tips carry no name');
+  console.log('ok - tips'); }
