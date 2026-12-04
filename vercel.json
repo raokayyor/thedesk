@@ -1,4 +1,11 @@
 {
+  "git": {
+    "deploymentEnabled": {
+      "codex/sidebar-consistency": true,
+      "codex/framework-safe-release": false,
+      "codex/free-live-practice": false
+    }
+  },
   "functions": {
     "api/legacy-entry.js": {
       "includeFiles": "*.html"
