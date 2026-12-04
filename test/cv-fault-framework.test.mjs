@@ -885,3 +885,7 @@ console.log('strong-CV, route and PDF tests pass');
       if (/(virtual|insight|spring|society|club)[^?]* job worth/i.test(x)) throw new Error('not a job: ' + x); } }
   if (suggestedQuestions('', { route: 'ib' }).length !== 3) throw new Error('no CV → 3 general questions');
   console.log('ok - ask the team suggestions'); }
+{ const { askTeam } = await import('../lib/ask-team.mjs'); const fs = await import('fs'); const d = new URL('./stress/', import.meta.url);
+  for (const f of fs.readdirSync(d).filter(x => x.endsWith('.txt'))) { const a = askTeam(fs.readFileSync(new URL(f, d), 'utf8'), { route: 'ib' });
+    if (a.questions.some(q => !q.offer?.line || !/£(89|349)/.test(q.offer.price) || !q.offer.href)) throw new Error('every question has a matching offer: ' + f); }
+  console.log('ok - ask the team offers'); }
