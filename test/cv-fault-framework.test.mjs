@@ -866,7 +866,7 @@ console.log('strong-CV, route and PDF tests pass');
   for (const [n, k] of [['Barclays', 'barclays'], ['gs', 'gs'], ['Goldman Sachs', 'gs'], ['PwC', 'pwc'], ['j.p. morgan', 'jpm']]) if (resolveFirm(n)?.key !== k) throw new Error('resolve ' + n);
   for (const f of firmList()) { const r = firmInterview(cv, 'ib', { firm: f.label });
     if (!r.firm || r.firmQuestions.length < 2 || r.firmQuestions.length > 3 || r.competencies.length !== 6) throw new Error('firm set: ' + f.label);
-    if (!/not .*confirmed questions/i.test(r.firmNote)) throw new Error('firm questions are labelled as our view');
+    if (!/aren’t .*confirmed questions/i.test(r.firmNote)) throw new Error('firm questions are labelled as our view');
     if (r.firmQuestions.some(q => !q.really || (!q.draft && !q.plan))) throw new Error('every firm question has really + draft/plan: ' + f.label); }
   const none = firmInterview(cv, 'ib', { firm: 'McKinsey' }); if (none.firm || !/don’t have an interview pack/.test(none.firmNote)) throw new Error('unknown firm → standard set, said honestly');
   console.log('ok - firm interviews'); }
