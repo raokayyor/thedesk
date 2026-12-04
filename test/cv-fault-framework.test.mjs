@@ -870,3 +870,10 @@ console.log('strong-CV, route and PDF tests pass');
     if (r.firmQuestions.some(q => !q.really || (!q.draft && !q.plan))) throw new Error('every firm question has really + draft/plan: ' + f.label); }
   const none = firmInterview(cv, 'ib', { firm: 'McKinsey' }); if (none.firm || !/don’t have an interview pack/.test(none.firmNote)) throw new Error('unknown firm → standard set, said honestly');
   console.log('ok - firm interviews'); }
+{ const { tagLive, liveChips, markAnswer } = await import('../lib/competency-rubric.mjs');
+  const t = 'In my first year at Leeds, our trading society had a week to pitch a UK retail stock. My part was the valuation. I built the comparables in Excel and checked every multiple with our analyst lead. When two of us disagreed on the price I suggested we test both cases. As a result we placed 2nd of 12 teams. That is exactly what a deal team needs.';
+  const tags = tagLive(t).map(x => x.tag).join(''); if (tags !== 'STAAR+') throw new Error('live tags: ' + tags);
+  if (liveChips(t).some(c => !c.ok)) throw new Error('all chips on a full answer');
+  if (markAnswer(t, 'teamwork').score < 9) throw new Error('chips and grade agree');
+  if (liveChips('I like teams.').some(c => c.ok)) throw new Error('no chips for nothing');
+  console.log('ok - live STAR+ tags'); }
