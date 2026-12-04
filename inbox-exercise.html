@@ -42,7 +42,7 @@ textarea{min-height:120px;resize:vertical}
 .meter{display:flex;gap:4px;margin:4px 0}.meter i{flex:1;height:8px;border-radius:4px;background:var(--soft)}.meter i.f{background:var(--accent)}
 @media (max-width:900px){.box{grid-template-columns:1fr}.reader{position:static}}
 </style>
-</head>
+<link rel="stylesheet" href="/laptop-hint.css"></head>
 <body><header style="max-width:1120px;margin:auto;padding:18px 20px;font:13px Figtree,Arial,sans-serif"><a href="/my.html" style="color:inherit">← My Desk</a></header>
 <main>
   <section id="s-intro" class="card" style="display:flex;flex-direction:column;gap:10px">
@@ -126,5 +126,5 @@ textarea{min-height:120px;resize:vertical}
   $('again').addEventListener('click', () => { $('s-res').hidden = true; $('s-intro').hidden = false; window.scrollTo(0, 0); });
 })();
 </script>
-</body>
+<script type="module" src="/laptop-hint.js"></script></body>
 </html>
