@@ -932,3 +932,14 @@ console.log('strong-CV, route and PDF tests pass');
   if (!r.rows.find(x => x.key === 'result').score) throw new Error('committee voted to add Tesco = a result');
   if (/answer to give first time/.test(r.line)) throw new Error('fixed line overclaims');
   console.log('ok - decision results + honest fixed line'); }
+// Technical questions: concept, breakdown, a way to answer it. Never STAR, never the case question's points.
+{ const { technicalAnswer, TECHNICAL_ANSWERS } = await import('../lib/technical-answers.mjs');
+  const bank = (await import('fs')).readFileSync(new URL('../interview-bank.js', import.meta.url), 'utf8');
+  const routes = [...bank.matchAll(/^\s*(\w+):\{label:'[^']+',case:/gm)].map(m => m[1]);
+  for (const r of routes) for (const w of ['technical', 'stretch']) {
+    const t = technicalAnswer(r, w); if (!t) throw new Error('no technical answer for ' + r + '/' + w);
+    if (!t.concept.text || t.breakdown.points.length < 3 || t.answer.text.split(/\s+/).length < 30 || t.star !== false) throw new Error('thin technical answer ' + r + '/' + w);
+    if (/strategic reason|funding, assumptions/i.test(JSON.stringify(t))) throw new Error('case points leaked into ' + r); }
+  const ib = technicalAnswer('ibd', 'stretch'); if (!/250/.test(ib.answer.text) || !/250/.test(ib.breakdown.points[0])) throw new Error('EV bridge maths');
+  if (!/80,000/.test(technicalAnswer('risk', 'stretch').answer.text) || !/25%/.test(technicalAnswer('asset', 'stretch').answer.text)) throw new Error('stretch maths');
+  console.log(`ok - technical answers (${routes.length} routes × 2)`); }
