@@ -28,6 +28,7 @@ const RULES = [
   ['counts helping as a thing', (l, q) => /How many (?!customers|people|students|staff|colleagues|families|members|pupils|children|residents|clients)\w+ did you (help|assist|support)\b/i.test(q.ask)],
   ['asks a food bank about money', (l, q) => /food ?bank|donations|parcels/i.test(l) && !/fundrais|raised|£/i.test(l) && /raised/i.test(q.ask)],
   ['"start with a verb" when it already does', (l, q) => /^(attend|sort|complete|help|work|serve|answer|check|update|prepare|run|manage|organise|deliver|handle|process|train|tutor|write|create|plan|[a-z]+ed)\b/i.test(l) && /Start with a verb/.test(q.ask)],
+  ['events question on a non-event line', (l, q) => !/\battend(ed|ing|s)?\b|careers|events?|webinar|networking/i.test(l) && /what you learned/i.test(q.ask)],
   ['asks a skills line for a result', (l, q, sec) => /skills|interests/.test(sec || '') && q.key === 'changed'],
 ];
 const fails = {}; let n = 0, specific = 0; const examples = {};
