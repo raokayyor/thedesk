@@ -766,3 +766,20 @@ console.log('strong-CV, route and PDF tests pass');
   if (m.rows.some(r => r.evidence && r.evidence.split(/\s+/).length > 30)) throw new Error('spoken evidence must be split into ideas');
   if (markAnswer('I am a great team player and I thrive in collaborative environments. In a group project we divided tasks and communicated effectively and delivered on time.', 'teamwork').score !== 0) throw new Error('the generic AI answer scores 0');
   console.log('ok - marking spoken + generic answers'); }
+// ---------- competency follow-ups + HireVue sessions (4 Dec) ----------
+{ const { followUp, markWithFollowUp, STRETCH } = await import('../lib/follow-ups.mjs'); const { hirevueSession } = await import('../lib/hirevue-set.mjs');
+  const { memberInterview } = await import('../lib/member-interview.mjs'); const fs = await import('fs');
+  const we = followUp('At uni we had a group project. We split the work, we met every week, we presented to the lecturer and we got a good mark. It went really well.', 'teamwork');
+  if (!/“we” \d+ times/.test(we.question)) throw new Error('we-heavy answer → the we follow-up: ' + we.question);
+  const strong = 'During my first year at Leeds, our trading society team of 4 had one week to pitch a UK retail stock. My part was the valuation, so I built the comparables in Excel and checked every multiple with our analyst lead. When two of us disagreed on the target price, I suggested we test both cases and present the range. As a result we placed 2nd of 12 teams. I learned that showing your working ends arguments faster than opinions.';
+  if (followUp(strong, 'teamwork').kind !== 'stretch' || !STRETCH.teamwork.includes(followUp(strong, 'teamwork').question)) throw new Error('strong → stretch question');
+  if (followUp(strong, 'teamwork').question !== followUp(strong, 'teamwork').question) throw new Error('deterministic');
+  const nn = 'During my first year at Leeds our society team of 4 pitched a retail stock. My part was the valuation, so I built the comparables in Excel. I suggested we test two cases when we disagreed. We did well in the end. I learned to show my working.';
+  const w = markWithFollowUp(nn, 'We placed 2nd out of 12 teams.', 'teamwork'); if (!w.fixed || w.after <= w.before) throw new Error('answering the follow-up must fix the row: ' + JSON.stringify(w.followUp));
+  for (const c of ['leadership', 'teamwork', 'communication', 'commercial', 'analytical', 'drive']) if (!followUp('I did some stuff.', c).question) throw new Error('every competency has a follow-up');
+  const cv = fs.readFileSync(new URL('./stress/s30-aarav-stacked.txt', import.meta.url), 'utf8');
+  if (memberInterview(cv, 'ib').competencies.some(c => c.likely?.length !== 2)) throw new Error('two likely follow-ups per competency');
+  const gs = hirevueSession(cv, { route: 'ib', firm: 'Goldman Sachs' }); if (gs.questions.length !== 6 || gs.format.answer !== 90 || gs.questions[0].confidence !== 'reported') throw new Error('GS HireVue format');
+  for (const f of ['UBS', 'Barclays', '', 'Schroders']) { const s = hirevueSession(cv, { route: 'ib', firm: f }); if (s.questions.length !== s.format.n || s.questions.some(q => !q.draft && !q.plan)) throw new Error('HireVue session: ' + f); }
+  if (hirevueSession('', { firm: 'UBS' }).questions.some(q => q.draft)) throw new Error('no CV → plans only');
+  console.log('ok - follow-ups + HireVue'); }
