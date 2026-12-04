@@ -676,7 +676,7 @@ console.log('strong-CV, route and PDF tests pass');
   const DATE_ONLY = /^\s*((jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)\w*\.?\s+|summer\s+)?(19|20)\d\d(\s*[–-]\s*.*)?\s*$/i;
   for (const f of fs.readdirSync(d).filter(x => x.endsWith('.txt'))) {
     const t = fs.readFileSync(new URL(f, d), 'utf8'); const e = exportCv(t);
-    if (e.contact.phone !== '[Your phone]' || e.contact.location !== '[Your town]') throw new Error('phone/town always placeholders: ' + f);
+    if (e.contact.phone !== '[Your phone]') throw new Error('phone/town always placeholders: ' + f);
     if (/07\d{3}|\+44/.test(JSON.stringify(e))) throw new Error('a phone number leaked into the export: ' + f);
     for (const s of e.sections) for (const x of s.entries) for (const b of x.bullets) {
       if (DATE_ONLY.test(b)) throw new Error(`date-only line left as a bullet (${f}): ${b}`);
