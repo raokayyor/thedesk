@@ -155,7 +155,7 @@ select,input,textarea,button{font-family:inherit;font-size:14px}select{line-heig
     <div class="controls"><button class="btn hot" type="button" id="again">Try again</button><a class="btn ghost" href="/assessment-centre.html">Back to assessment centres</a></div>
   </section>
 </main>
-<link rel="stylesheet" href="/group-taster.css?v=20261203-intro-role-choice"><script src="/group-taster-ui.js?v=20261203-intro-role-choice"></script><script src="/group-case-bank.js"></script><script src="/group-updates.js"></script><script src="/group-roles.js"></script><script src="/interview-teaser-transcript.js?v=20261203-caption-input"></script>
+<link rel="stylesheet" href="/group-taster.css?v=20261204-your-position"><script src="/group-taster-ui.js?v=20261204-your-position"></script><script src="/group-case-bank.js"></script><script src="/group-updates.js"></script><script src="/group-roles.js"></script><script src="/interview-teaser-transcript.js?v=20261203-caption-input"></script>
 <script>
 (() => {
   const $ = id => document.getElementById(id);
@@ -270,8 +270,8 @@ select,input,textarea,button{font-family:inherit;font-size:14px}select{line-heig
     if(run!==generation||ended)return;
     if(freeTaster&&r.status===402){window.DeskFreeMode?.complete();finishFreeTaster();return;}if (r.status === 402) { setBusy(false); $('roomMsg').innerHTML = 'Group practice is part of membership. <a href="/signup.html?plan=member">See membership</a>'; return; }
     if (!r.ok) { setBusy(false, r.j.error || 'Couldn’t reach the others. Say something to carry on.'); return; }
-    for (const t of r.j.turns || []) { if (ended||run!==generation) break; if(normal&&t.speaker===head){queueCursor++;} directedSpeaker=t.addressedTo&&t.addressedTo!=='you'?t.addressedTo:null;userFloor=t.addressedTo==='you'||reason==='news'||(chair==='you'&&normal&&queueCursor%2===0); addLine(t.speaker, t.text); await speak(t.speaker, t.text);if(floorRequested&&!ended&&run===generation){await yieldFloor(t.speaker);return;}if(pendingNews&&reason!=='news'&&!ended&&run===generation){setBusy(false);await chairNews();return;} }
-    if(run!==generation||ended)return;if(floorRequested){await yieldFloor(chair==='you'?'dominic':chair);return;}if(pendingNews){setBusy(false);await chairNews();return;}lastActivity = Date.now(); setBusy(false,userFloor?(chair==='you'?'Your turn as chair: respond with your view or guide the group’s next step. Speak or type, then Send contribution.':'The chair has invited you. Speak or type, then Send contribution.'):directedSpeaker?NAMES[directedSpeaker]+' is next to answer. You can interrupt to speak next.':'The group will continue. Click Interrupt to take the next turn.');speaking(userFloor?'you':null);if(userFloor&&autoMic)await startMic();
+    for (const t of r.j.turns || []) { if (ended||run!==generation) break; if(normal&&t.speaker===head){queueCursor++;} directedSpeaker=t.addressedTo&&t.addressedTo!=='you'?t.addressedTo:null;userFloor=t.addressedTo==='you'||reason==='news'||(chair==='you'&&normal&&queueCursor%2===0); addLine(t.speaker, t.text); await speak(t.speaker, t.text);if(floorRequested&&!ended&&run===generation){await yieldFloor(t.speaker);return;}if(freeTaster){userFloor=true;directedSpeaker=null;break;}if(pendingNews&&reason!=='news'&&!ended&&run===generation){setBusy(false);await chairNews();return;} }
+    if(run!==generation||ended)return;if(floorRequested){await yieldFloor(chair==='you'?'dominic':chair);return;}if(pendingNews){setBusy(false);await chairNews();return;}lastActivity = Date.now(); setBusy(false,freeTaster&&userFloor?'Your turn. Respond to that point or add your evidence. Speak or type, then Send contribution.':userFloor?(chair==='you'?'Your turn as chair: respond with your view or guide the group’s next step. Speak or type, then Send contribution.':'The chair has invited you. Speak or type, then Send contribution.'):directedSpeaker?NAMES[directedSpeaker]+' is next to answer. You can interrupt to speak next.':'The group will continue. Click Interrupt to take the next turn.');speaking(userFloor?'you':null);if(userFloor&&autoMic)await startMic();
   }
 
   $('start').addEventListener('click', async () => {
@@ -288,13 +288,14 @@ select,input,textarea,button{font-family:inherit;font-size:14px}select{line-heig
       if (left === 120) $('roomMsg').textContent = 'Two minutes left: time to land a recommendation.';
       if (left <= 0) finish();
       // If the candidate goes quiet for 30 seconds, the others carry on (like a real group).
-      if(!busy&&!ended&&Date.now()-lastActivity>(userFloor?(chair==='you'?25000:18000):2000)&&!$('say').value.trim()) {if(capture){clearTimeout(capture.timeout);capture.live?.cancel();capture.recorder.stop();capture.stream.getTracks().forEach(t=>t.stop());capture=null;listening=false;$('mic').textContent='Use microphone';$('mic').classList.remove('rec');}}
-      if (!busy && !listening && !ended && Date.now() - lastActivity > (userFloor?(chair==='you'?25000:18000):2000) && !$('say').value.trim()) { lastActivity = Date.now(); aiTurn('silence'); }
+      if(!(freeTaster&&userFloor)&&!busy&&!ended&&Date.now()-lastActivity>(userFloor?(chair==='you'?25000:18000):2000)&&!$('say').value.trim()) {if(capture){clearTimeout(capture.timeout);capture.live?.cancel();capture.recorder.stop();capture.stream.getTracks().forEach(t=>t.stop());capture=null;listening=false;$('mic').textContent='Use microphone';$('mic').classList.remove('rec');}}
+      if (!(freeTaster&&userFloor) && !busy && !listening && !ended && Date.now() - lastActivity > (userFloor?(chair==='you'?25000:18000):2000) && !$('say').value.trim()) { lastActivity = Date.now(); aiTurn('silence'); }
     }, 1000);
     window.scrollTo(0, 0);
     if(chair==='you'){setBusy(false,'You are chair. Open with your own initial recommendation and reasoning, suggest a structure, then invite someone in.');if(autoMic)await startMic();}else aiTurn('start');
   });
 
+  if(freeTaster&&window.DeskGroupTaster)window.DeskGroupTaster.passFloor=async()=>{if(busy||ended||paused)return;if(listening)await stopMic();if($('say').value.trim()){setBusy(false,'Send your contribution first, or clear it before passing the floor.');return;}userFloor=false;directedSpeaker=null;await aiTurn('continue');};
   async function yieldFloor(speaker='dominic'){
     userFloor=true;floorRequested=false;setBusy(true,'The speaker is handing over to '+candidateName+'…');const line=candidateName+', go ahead.';addLine(speaker,line);await speak(speaker,line);if(ended)return;lastActivity=Date.now();setBusy(false,'Your turn, '+candidateName+'. Speak or type, then Send contribution.');speaking('you');if(autoMic&&!listening)await startMic();$('say').focus();floorResolve?.();floorResolve=null;
   }
@@ -329,7 +330,7 @@ select,input,textarea,button{font-family:inherit;font-size:14px}select{line-heig
   async function stopMic(){
     if(!capture)return;const c=capture;clearTimeout(c.timeout);capture=null;listening=false;$('mic').textContent='Use microphone';$('mic').classList.remove('rec');setBusy(true,'Finishing your transcript…');
     const blob=await new Promise(resolve=>{c.recorder.onstop=()=>resolve(new Blob(c.parts,{type:c.recorder.mimeType}));c.recorder.stop();});
-    try{let text=await c.live?.finish();if(!text){const audio=await new Promise(resolve=>{const r=new FileReader();r.onload=()=>resolve(r.result.split(',')[1]);r.readAsDataURL(blob);});const r=await fetch('/api/interview-transcribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({audio,mimeType:blob.type.split(';')[0]}),signal:AbortSignal.timeout(60000)});const d=await r.json();if(!r.ok)throw Error(d.error||'Transcription unavailable.');text=d.text;}$('say').value=(c.base+' '+(text||'')).trim();setBusy(false,'Review your words, then click Send contribution.');}catch(e){setBusy(false,e.message+' You can type or correct your contribution.');}finally{c.stream.getTracks().forEach(t=>t.stop());c.live?.cancel();speaking(null);lastActivity=Date.now();}
+    try{let text=await c.live?.finish();if(!text){const audio=await new Promise(resolve=>{const r=new FileReader();r.onload=()=>resolve(r.result.split(',')[1]);r.readAsDataURL(blob);});const r=await fetch('/api/interview-transcribe-legacy',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({audio,mimeType:blob.type.split(';')[0]}),signal:AbortSignal.timeout(60000)});const d=await r.json();if(!r.ok)throw Error(d.error||'Transcription unavailable.');text=d.text;}$('say').value=(c.base+' '+(text||'')).trim();setBusy(false,'Review your words, then click Send contribution.');}catch(e){setBusy(false,e.message+' You can type or correct your contribution.');}finally{c.stream.getTracks().forEach(t=>t.stop());c.live?.cancel();speaking(null);lastActivity=Date.now();}
   }
   async function startMic(){
     if(listening){await stopMic();return;}if(busy||ended||paused)return;

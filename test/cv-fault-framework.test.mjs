@@ -924,3 +924,11 @@ console.log('strong-CV, route and PDF tests pass');
   if (jobs[1].org !== 'Northside Community Trust' || jobs[1].bullets.some(b => /\|/.test(b))) throw new Error('Daniel: Northside entry');
   if (dan.sections[0].entries[0].title !== 'BSc Business Management' || dan.sections[0].entries[0].dates !== '2024 – 2027') throw new Error('Daniel: education');
   console.log(`ok - round trip (stress all, generated ${g}/400, Daniel)`); }
+// Live walkthrough 4 Dec: a decision the committee took is a result; "fixed" must not claim the whole answer is right.
+{ const { markWithFollowUp } = await import('../lib/follow-ups.mjs');
+  const a = "At the Leeds Trading and Investment Society we were a team of four researching UK retail stocks. We split the sector and we built models in Excel. I looked at Tesco and Sainsbury's margins. We presented our pitch to the committee and it went well.";
+  const b = "I owned the Tesco model. I rebuilt the margin forecast from the annual report and found Tesco's operating margin was 4.1% against Sainsbury's 3.2%. I wrote the valuation slide and presented it, and the committee voted to add Tesco to the fund.";
+  const r = markWithFollowUp(a, b, 'teamwork');
+  if (!r.rows.find(x => x.key === 'result').score) throw new Error('committee voted to add Tesco = a result');
+  if (/answer to give first time/.test(r.line)) throw new Error('fixed line overclaims');
+  console.log('ok - decision results + honest fixed line'); }
