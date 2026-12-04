@@ -793,6 +793,7 @@ console.log('strong-CV, route and PDF tests pass');
   const mi = memberInterview(cv, 'ib'); if (mi.competencies.some(c => !c.really?.text) || !mi.whyRoute.really || !mi.cvQuestion.really) throw new Error('every interview question says what it is really asking');
   if (hirevueSession(cv, { route: 'ib', firm: 'Goldman Sachs' }).questions.some(q => !q.really)) throw new Error('HireVue: really');
   if (applicationSet(cv, { route: 'ib', firm: 'KPMG' }).questions.some(q => !q.really)) throw new Error('applications: really');
-  for (const v of Object.values(INTENT)) { if (v.by) throw new Error('no intent attributed until approved'); if (v.text.split(/\s+/).length > 32) throw new Error('keep it short'); }
-  if (intentFor('teamwork').from !== 'From the team') throw new Error('unapproved = From the team');
+  for (const v of Object.values(INTENT)) { if (v.by !== 'rao') throw new Error('approved by Kayyor 4 Dec'); if (v.text.split(/\s+/).length > 32) throw new Error('keep it short'); }
+  if (intentFor('teamwork').person?.name !== 'Kayyor Rao' || !intentFor('teamwork').person.photo) throw new Error('approved → name + photo');
+  if (intentFor('teamwork', { approvedBy: [] }).person) throw new Error('no photo without approval');
   console.log('ok - STAR+ and really-asking'); }
