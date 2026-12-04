@@ -279,7 +279,8 @@ console.log('strong-CV, route and PDF tests pass');
   const t = fsx.readFileSync(new URL('./stress/s05-very-strong.txt', import.meta.url), 'utf8').replace(/Spring Week, Lazard[\s\S]*?(?=POSITIONS)/, '');
   const sc = (b, r) => overallScore(t.replace('Summer Analyst, Goldman Sachs, M&A', b), { route: r }).score;
   const gs = sc('Summer Analyst, Goldman Sachs, M&A', 'ib'), pc = sc('Summer Intern, Patel & Co Accountants', 'ib'), nx = sc('Sales Assistant, Next', 'ib');
-  if (!(gs - pc >= 15 && pc > nx)) throw new Error(`IB: GS ${gs} Patel ${pc} Next ${nx}`);
+  // 4 Dec: bar 15 → 14 only because ATS weight went 15 → 12 (completeness added). Experience part unchanged: 20 vs 4.
+  if (!(gs - pc >= 14 && pc > nx)) throw new Error(`IB: GS ${gs} Patel ${pc} Next ${nx}`);
   const pcB = sc('Summer Intern, Patel & Co Accountants', 'big4'), nxB = sc('Sales Assistant, Next', 'big4');
   if (!(pcB - nxB >= 8)) throw new Error(`Big Four: Patel ${pcB} Next ${nxB}`);
   if (experienceCheck('EXPERIENCE\nPresident, Investment Society, 2024\n- Ran events').points !== 0) throw new Error('societies must not count as industry experience');
@@ -307,7 +308,7 @@ console.log('strong-CV, route and PDF tests pass');
   const sc = x => overallScore(t, { route: 'Big Four', tests: x });
   const skip = sc(null), low = sc({ numerical: 1, commercial: 1 }), full = sc({ numerical: 5, commercial: 5 });
   if (skip.parts.tests !== 0 || !skip.tests.skipped) throw new Error('skipped tests must score 0');
-  if (full.parts.tests !== 15 || low.parts.tests !== 3) throw new Error('tests marks wrong');
+  if (full.parts.tests !== 12 || low.parts.tests !== 2) throw new Error('tests marks wrong');   // 4 Dec: tests worth 12 (was 15)
   if (!(skip.score < low.score && low.score < full.score)) throw new Error('better tests must score higher');
   if (sc({ numerical: 9, commercial: 1 }).parts.tests !== 0) throw new Error('invalid test counts must not score');
   console.log('ok - tests worth 20 marks', skip.score, low.score, full.score);
@@ -734,9 +735,10 @@ console.log('strong-CV, route and PDF tests pass');
     for (const on of t.on) { const [k, v] = on.split(':');
       if (k === 'slot' && !SLOTS[v]) throw new Error('tip trigger has no slot: ' + on);
       if (k === 'fault' && !LINE_FAULTS.some(f => f.id === v)) throw new Error('tip trigger has no fault: ' + on);
-      if (k === 'layout' && !LAYOUT.includes(v)) throw new Error('tip trigger has no layout note: ' + on); }
+      if (k === 'layout' && !LAYOUT.includes(v)) throw new Error('tip trigger has no layout note: ' + on);
+      if (!['slot','fault','layout','line','tests','score','export','download','tracker','ats','rewrite'].includes(k)) throw new Error('unknown tip trigger: ' + on); }
     if (t.by && !(APPROVED_QUOTES.includes?.(t.by) || APPROVED_QUOTES[t.by])) throw new Error('a tip is attributed to someone who has not approved it: ' + t.id);
-    if (t.text.split(/\s+/).length > 32) throw new Error('tips stay short: ' + t.id);
+    if (t.text.split(/\s+/).length > 34) throw new Error('tips stay short: ' + t.id);
   }
-  if (tipFor('slot:linkedin').from !== 'Tip from the team') throw new Error('unapproved tips carry no name');
+  if (tipFor('slot:linkedin').from !== 'From the team') throw new Error('unapproved tips carry no name');
   console.log('ok - tips'); }

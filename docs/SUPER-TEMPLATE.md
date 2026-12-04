@@ -18,6 +18,7 @@ Rules below are either **taken** (with where they're enforced) or **rejected** (
 | S4 | Calibre CV Big Four guide (web, 4 Dec) | Accountability over membership, typos, CV ↔ form consistency, Big Four volunteering |
 | S5 | AI overview: Big Four audit CV (4 Dec) | Relevant modules, bullet formula. Its firm cut-off claims are unsourced and unused |
 | S6 | Investment banker's CV video transcript (4 Dec) | Two filters (software, then a person), 10–15s first read, all-black text, one point per bullet, defensible numbers, no profile for students |
+| S7 | Student spring-week video transcript (4 Dec) | Send a PDF and keep the Word file, show selectivity ("1 of 40"), compare with the team, applications reviewed as they arrive, test practice, use firm values in judgement tests. "Use ChatGPT to find a template": rejected, we give them the template |
 
 ## Layout: `lib/cv-template.mjs` (`exportCv`, `renderCvHtml`)
 
@@ -70,5 +71,5 @@ The boxes are: email, phone (detected only, never stored or filled), LinkedIn, g
 
 There are 23 short tips, each tied to a box, layout note or line fault, so a tip always explains something on this student's CV.
 
-- A tip shows **no name** ("Tip from the team") until a practitioner has approved its wording. Then set `by: 'rao'` and it shows Kayyor Rao.
+- A tip shows **no name** ("From the team") until a practitioner has approved its wording. Then set `by: 'rao'` and it shows Kayyor Rao.
 - No tip is ever attributed to someone who hasn't approved it.
