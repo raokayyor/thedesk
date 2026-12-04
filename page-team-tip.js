@@ -1,0 +1,3 @@
+import {triggerTipMarkup} from './team-tip.js';
+function mount(){const main=document.querySelector('main');if(!main||main.querySelector('[data-page-team-tip]'))return;const isTracker=location.pathname.includes('tracker'),sjt=new URLSearchParams(location.search).get('type')==='sjt';const html=triggerTipMarkup(isTracker?'tracker':sjt?'tests:sjt':'tests');if(!html)return;const box=document.createElement('div');box.dataset.pageTeamTip='';box.innerHTML=html;const heading=main.querySelector('h1');if(heading)heading.after(box);else main.prepend(box)}
+mount();new MutationObserver(mount).observe(document.body,{childList:true,subtree:true});

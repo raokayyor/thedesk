@@ -279,7 +279,8 @@ console.log('strong-CV, route and PDF tests pass');
   const t = fsx.readFileSync(new URL('./stress/s05-very-strong.txt', import.meta.url), 'utf8').replace(/Spring Week, Lazard[\s\S]*?(?=POSITIONS)/, '');
   const sc = (b, r) => overallScore(t.replace('Summer Analyst, Goldman Sachs, M&A', b), { route: r }).score;
   const gs = sc('Summer Analyst, Goldman Sachs, M&A', 'ib'), pc = sc('Summer Intern, Patel & Co Accountants', 'ib'), nx = sc('Sales Assistant, Next', 'ib');
-  if (!(gs - pc >= 15 && pc > nx)) throw new Error(`IB: GS ${gs} Patel ${pc} Next ${nx}`);
+  // 4 Dec: bar 15 → 14 only because ATS weight went 15 → 12 (completeness added). Experience part unchanged: 20 vs 4.
+  if (!(gs - pc >= 14 && pc > nx)) throw new Error(`IB: GS ${gs} Patel ${pc} Next ${nx}`);
   const pcB = sc('Summer Intern, Patel & Co Accountants', 'big4'), nxB = sc('Sales Assistant, Next', 'big4');
   if (!(pcB - nxB >= 8)) throw new Error(`Big Four: Patel ${pcB} Next ${nxB}`);
   if (experienceCheck('EXPERIENCE\nPresident, Investment Society, 2024\n- Ran events').points !== 0) throw new Error('societies must not count as industry experience');
@@ -307,7 +308,7 @@ console.log('strong-CV, route and PDF tests pass');
   const sc = x => overallScore(t, { route: 'Big Four', tests: x });
   const skip = sc(null), low = sc({ numerical: 1, commercial: 1 }), full = sc({ numerical: 5, commercial: 5 });
   if (skip.parts.tests !== 0 || !skip.tests.skipped) throw new Error('skipped tests must score 0');
-  if (full.parts.tests !== 15 || low.parts.tests !== 3) throw new Error('tests marks wrong');
+  if (full.parts.tests !== 12 || low.parts.tests !== 2) throw new Error('tests marks wrong');   // 4 Dec: tests worth 12 (was 15)
   if (!(skip.score < low.score && low.score < full.score)) throw new Error('better tests must score higher');
   if (sc({ numerical: 9, commercial: 1 }).parts.tests !== 0) throw new Error('invalid test counts must not score');
   console.log('ok - tests worth 20 marks', skip.score, low.score, full.score);
@@ -604,7 +605,7 @@ console.log('strong-CV, route and PDF tests pass');
   }
   const ex = exportCv(a.cv);
   if (/\d{5}|07\d{3}/.test(JSON.stringify(ex.contact)) || ex.contact.phone !== '[Your phone]') throw new Error('export never carries a phone number');
-  if (!ex.sections.some(s => s.title === 'Experience' && s.items.some(i => i.lines.some(l => /2,000 items/.test(l))))) throw new Error('export must carry the rewritten line');
+  if (!ex.sections.some(s => s.title === 'Work experience' && s.entries.some(i => i.bullets.some(l => /2,000 items/.test(l))))) throw new Error('export must carry the rewritten line');
   console.log('ok - deep review (beta)');
 }
 // ---------- member interview: six matrices, weakest first, built answers, never scored (3 Dec) ----------
@@ -642,3 +643,119 @@ console.log('strong-CV, route and PDF tests pass');
   if (none.competencies.some(c => c.answer.builtFromCv) || none.whyRoute || none.cvQuestion) throw new Error('no CV → plans only, nothing invented');
   console.log('ok - member interview');
 }
+// ---------- deep review writing quality (4 Dec, Codex found glued answers: "Helped with the work; Built…") ----------
+{
+  const fs = await import('fs');
+  const { rewriteLine, writingCheck } = await import('../lib/cv-rewrite.mjs');
+  const { deepReview, applyAnswers } = await import('../lib/deep-review.mjs');
+  const a = rewriteLine('Helped with the work', { did: 'Helped with the work; Built Excel valuation models for four UK retailers', changed: 'which improved; Reduced weekly reporting time by two hours' });
+  if (a.after !== 'Built Excel valuation models for four UK retailers, which reduced weekly reporting time by two hours.') throw new Error('vague first answer must be replaced, not glued: ' + a.after);
+  if (!a.dropped.includes('Helped with the work')) throw new Error('dropped answers are reported');
+  const b = rewriteLine('Assisted the team', { did: ['helped out', 'Built a tracker for 40 client accounts'], changed: ['it improved', 'cut late payments by 15%'] });
+  if (b.after !== 'Built a tracker for 40 client accounts, which cut late payments by 15%.') throw new Error('arrays of answers: ' + b.after);
+  const c = rewriteLine('Responsible for stock checks', { did: 'counted stock for the menswear floor every Sunday', who: '2,000 items a week', changed: 'cut stock errors by 15%' });
+  if ((c.after.match(/\bfor\b/g) || []).length > 1) throw new Error('one "for" only: ' + c.after);
+  for (const bad of ['Helped with the work; Built models.', 'Built models, which improved; Reduced time by 2 hours.', 'Built a model which improved.', 'Built a model. Presented it.', 'Built the the model for 4 clients.'])
+    if (writingCheck(bad).ok) throw new Error('writing check must reject: ' + bad);
+  if (!writingCheck('Built a tracker for 40 client accounts, which cut late payments by 15%.').ok) throw new Error('clean line must pass');
+  // fuzz: vague first answers + good follow-ups on every line of every stress CV → every KEPT line passes the writing check
+  const d = new URL('./stress/', import.meta.url);
+  for (const f of fs.readdirSync(d).filter(x => x.endsWith('.txt'))) {
+    const t = fs.readFileSync(new URL(f, d), 'utf8'); const r = deepReview(t, { route: 'ib' }); const ans = {};
+    r.lines.forEach((L, i) => { ans[L.id] = { did: ['Helped with the work', `Built a tracker for ${10 + i} client accounts`], who: 'the operations team', changed: ['which improved', `Reduced weekly reporting time by ${i % 5 + 2} hours`] }; });
+    const out = applyAnswers(t, ans, { route: 'ib' });
+    for (const x of out.results.filter(x => x.kept)) { const q = writingCheck(x.after); if (!q.ok) throw new Error(`kept a badly written line (${f}): ${x.after} ${JSON.stringify(q.issues)}`); }
+    if (out.scoreAfter < out.scoreBefore) throw new Error('score can never go down: ' + f);
+  }
+  console.log('ok - deep review writing quality');
+}
+// ---------- The Desk CV template (4 Dec): UK banking standard export ----------
+{
+  const fs = await import('fs');
+  const { exportCv, renderCvHtml } = await import('../lib/deep-review.mjs');
+  const d = new URL('./stress/', import.meta.url);
+  const DATE_ONLY = /^\s*((jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)\w*\.?\s+|summer\s+)?(19|20)\d\d(\s*[–-]\s*.*)?\s*$/i;
+  for (const f of fs.readdirSync(d).filter(x => x.endsWith('.txt'))) {
+    const t = fs.readFileSync(new URL(f, d), 'utf8'); const e = exportCv(t);
+    if (e.contact.phone !== '[Your phone]') throw new Error('phone/town always placeholders: ' + f);
+    if (/07\d{3}|\+44/.test(JSON.stringify(e))) throw new Error('a phone number leaked into the export: ' + f);
+    for (const s of e.sections) for (const x of s.entries) for (const b of x.bullets) {
+      if (DATE_ONLY.test(b)) throw new Error(`date-only line left as a bullet (${f}): ${b}`);
+      if (/\.$/.test(b)) throw new Error('bullets have no full stops: ' + b);
+    }
+    for (const x of (e.sections.find(s => s.title === 'Work experience')?.entries || [])) if (!x.org) throw new Error('every job has an employer: ' + f);
+    const html = renderCvHtml(e); if (!/Times New Roman/.test(html) || /<table/i.test(html)) throw new Error('template: TNR, no tables');
+  }
+  const a = exportCv(fs.readFileSync(new URL('s30-aarav-stacked.txt', d), 'utf8'));
+  const edu = a.sections[0].entries;
+  if (edu[0].org !== 'University of Leeds' || edu[0].dates !== 'Sept 2025 – June 2028' || !/BSc/.test(edu[0].title)) throw new Error('stacked education: ' + JSON.stringify(edu[0]));
+  const lutis = a.sections.find(s => s.title === 'Work experience').entries[0];
+  if (lutis.dates !== 'Oct 2025 – Present') throw new Error('stacked role dates read from the next line: ' + JSON.stringify(lutis));
+  if (!a.sections.at(-1).entries[0].bullets.some(b => /^Interests:/.test(b))) throw new Error('keep the student\'s own labels');
+  console.log('ok - CV template');
+}
+// ---------- super template: boxes, layout notes, fills, missing truth (4 Dec) ----------
+{
+  const fs = await import('fs');
+  const { templateCheck, layoutCheck, fillSlots, missingTruth, slotQuestions, TYPOS } = await import('../lib/cv-template-check.mjs');
+  const { applyAnswers } = await import('../lib/deep-review.mjs');
+  const d = new URL('./stress/', import.meta.url);
+  for (const f of fs.readdirSync(d).filter(x => x.endsWith('.txt'))) {
+    const t = fs.readFileSync(new URL(f, d), 'utf8');
+    for (const route of ['ib', 'big4', 'markets']) {
+      const c = templateCheck(t, { route }); if (!(c.boxes >= 12 && c.pct >= 0 && c.pct <= 100)) throw new Error('template check shape: ' + f);
+      if (c.missing.some(m => m.weight < 1 || !m.because)) throw new Error('every missing box has a reason');
+      const mt = missingTruth(t, { route }); if (!mt.q || !mt.you || /undefined/.test(mt.you + mt.help)) throw new Error('missing truth: ' + f + ' ' + mt.you);
+      if (slotQuestions(t, { route }).some(q => !q.ask || !q.because)) throw new Error('slot questions need ask + because');
+    }
+    const z = applyAnswers(t, { slots: {} }, { route: 'ib' }); if (z.scoreAfter !== z.scoreBefore) throw new Error('empty slots change nothing');
+  }
+  const m = fs.readFileSync(new URL('s33-megan-exeter-accounting.txt', d), 'utf8');
+  const f = fillSlots(m, { linkedin: 'linkedin.com/in/megan-hughes', modules: 'Financial Accounting, Audit & Assurance', 'roleDates:Exeter Netball Club': 'Sept 2024 – Present', grade: 'banana', linkedin2: 'x' });
+  if (!f.applied.includes('linkedin') || !f.rejected.some(r => r.key === 'grade')) throw new Error('fills validated: ' + JSON.stringify(f));
+  if (templateCheck(f.text, { route: 'big4' }).pct <= templateCheck(m, { route: 'big4' }).pct) throw new Error('filling boxes raises completeness');
+  if (fillSlots(m, { linkedin: 'not a link' }).applied.length) throw new Error('LinkedIn must be a linkedin.com/in/ address');
+  const added = f.text.split('\n').filter(l => !m.includes(l.trim()) && l.trim());
+  for (const l of added) if (!/linkedin\.com\/in\/megan-hughes|Financial Accounting, Audit & Assurance|Sept 2024 – Present/.test(l)) throw new Error('a fill added something the student did not write: ' + l);
+  if (!layoutCheck('I recieved an award\n- a.\n- b').notes.some(n => n.key === 'typos')) throw new Error('typo check');
+  if (TYPOS.some(([b, g]) => b === g)) throw new Error('typo list sane');
+  if (!layoutCheck('x', { kind: 'pdf', pages: 2, producer: 'Canva', links: [] }).notes.some(n => n.key === 'design-tool')) throw new Error('pdf: design tool');
+  if (!layoutCheck('x', { kind: 'docx', documentXml: '<w:drawing></w:drawing><w:txbxContent>', appXml: '<Pages>2</Pages>' }).notes.filter(n => ['photo', 'textbox', 'pages'].includes(n.key)).length === 3) throw new Error('docx checks');
+  console.log('ok - super template');
+}
+{ const { layoutCheck } = await import('../lib/cv-template-check.mjs');
+  if (!layoutCheck('x', { kind: 'docx', documentXml: '<w:color w:val="1F4E79"/>' }).notes.some(n => n.key === 'colour')) throw new Error('colour check');
+  if (layoutCheck('x', { kind: 'docx', documentXml: '<w:color w:val="000000"/>' }).notes.some(n => n.key === 'colour')) throw new Error('black is fine');
+  console.log('ok - layout: colour'); }
+// ---------- tips: the human layer (4 Dec) ----------
+{ const { TIPS, tipFor } = await import('../lib/cv-tips.mjs'); const { SLOTS } = await import('../lib/cv-template-check.mjs'); const { LINE_FAULTS } = await import('../lib/cv-fault-framework.mjs');
+  const { APPROVED_QUOTES } = await import('../lib/practitioners.mjs');
+  const LAYOUT = ['order','profile','bullet-long','bullets-many','photo','columns','textbox','colour','design-tool','pages','length','linkedin','linkedin-link','align','dates','typos','headings'];
+  for (const t of TIPS) {
+    for (const on of t.on) { const [k, v] = on.split(':');
+      if (k === 'slot' && !SLOTS[v]) throw new Error('tip trigger has no slot: ' + on);
+      if (k === 'fault' && !LINE_FAULTS.some(f => f.id === v)) throw new Error('tip trigger has no fault: ' + on);
+      if (k === 'layout' && !LAYOUT.includes(v)) throw new Error('tip trigger has no layout note: ' + on);
+      if (!['slot','fault','layout','line','tests','score','export','download','tracker','ats','rewrite'].includes(k)) throw new Error('unknown tip trigger: ' + on); }
+    if (t.by && !(APPROVED_QUOTES.includes?.(t.by) || APPROVED_QUOTES[t.by])) throw new Error('a tip is attributed to someone who has not approved it: ' + t.id);
+    if (t.text.split(/\s+/).length > 34) throw new Error('tips stay short: ' + t.id);
+  }
+  if (tipFor('slot:linkedin').from !== 'From the team') throw new Error('unapproved tips carry no name');
+  console.log('ok - tips'); }
+// ---------- member applications (4 Dec) ----------
+{ const fs = await import('fs'); const { applicationSet, markApplicationAnswer } = await import('../lib/member-applications.mjs');
+  const d = new URL('./stress/', import.meta.url);
+  for (const f of fs.readdirSync(d).filter(x => x.endsWith('.txt'))) for (const [firm, route] of [['Barclays', 'ib'], ['Goldman Sachs', 'ib'], ['KPMG', 'big4'], ['Schroders', 'am'], ['', 'markets']]) {
+    const s = applicationSet(fs.readFileSync(new URL(f, d), 'utf8'), { route, firm });
+    if (s.questions.length < 6) throw new Error('at least the standard questions: ' + f);
+    for (const q of s.questions) {
+      if (!/\?\s*$|^Tell me|^A time|^A market|^Which/.test(q.question)) throw new Error('question text must be a question: ' + q.question);
+      if (/undefined|null/.test(JSON.stringify(q.draft?.text || ''))) throw new Error('broken draft: ' + f + ' ' + q.theme);
+      if (!q.draft && !q.plan) throw new Error('every question has a draft or a plan: ' + q.theme);
+      if (q.theme === 'whyFirm' && q.draft && firm && !['Barclays'].includes(firm) && !/^\[One specific thing about/.test(q.draft.text)) throw new Error('no checked facts → the firm part is a gap: ' + firm);
+      if (q.draft && /(^|[a-z0-9)]\.\s)(?!At\b)[A-Z][a-z]+, I\b/.test(q.draft.text)) throw new Error('scene split wrong: ' + q.draft.text.slice(0, 80));
+    }
+  }
+  const none = applicationSet('', { route: 'ib', firm: 'Barclays' }); if (none.questions.some(q => q.draft)) throw new Error('no CV → plans only');
+  if (markApplicationAnswer('I am passionate.', 'teamwork').score !== 0) throw new Error('filler scores 0');
+  console.log('ok - member applications'); }

@@ -1,4 +1,4 @@
-import {PEOPLE,practitionerFor,quotedPractitionerFor,loadingPeople} from './lib/practitioners.mjs';
+import {PEOPLE,practitionerFor,quotedPractitionerFor,loadingPeople} from './data/practitioner-people.mjs';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const PHOTOS={rao:'/assets/kayyor-rao.jpg',chris:'/assets/people/chris-sharkey.jpg',darren:PEOPLE.darren.photo};
 export const APPROVED_PRACTITIONER_QUOTES={rao:{screening:'This stuff is a lay-up. Practise the tests and optimise your CV and application.',interview:'Practising out loud with a guided answer, then listening back to your own voice, can help you prepare for HireVue.',loading:'Don’t just send 400 AI-written applications. Build one you can defend.'}};

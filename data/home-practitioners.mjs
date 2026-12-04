@@ -1,4 +1,4 @@
-import {PEOPLE} from '../lib/practitioners.mjs';
+import {PEOPLE} from './practitioner-people.mjs';
 
 // The Desk: firm logos shown next to practitioners' career history ("previously at").
 // Reuses the bank logos we already hold; any firm without a logo falls back to its name as text.

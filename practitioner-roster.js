@@ -1,4 +1,4 @@
-import {PEOPLE} from './lib/practitioners.mjs';
+import {PEOPLE} from './data/practitioner-people.mjs';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const keys=['rao','peter','neil','chris','darren','amy'];
 for(const root of document.querySelectorAll('[data-practitioner-person]')){const p=PEOPLE[root.dataset.practitionerPerson];if(!p)continue;root.innerHTML='<div class="av"><img src="'+esc(p.photo)+'" alt="'+esc(p.name)+'" style="width:100%;height:100%;object-fit:cover;border-radius:50%"></div><div><h3>'+esc(p.name)+'</h3><div class="yrs">'+esc(p.role)+'</div><div class="firms">'+esc(p.firms.join(' · '))+'</div></div>';}

@@ -27,3 +27,4 @@ body.check-journey .score-pages .score-kicker{font:600 26px/1.12 "EB Garamond",G
 .score-up-to .score-reach-track{position:relative;overflow:visible;margin-top:31px;margin-bottom:17px}.score-shortlist-marker{z-index:2}
 
 body.check-journey .score-pages .score-kicker{font:600 26px/1.12 "EB Garamond",Georgia,serif;text-transform:none;letter-spacing:0}
+body.check-journey:has(#score_2:not([hidden])){padding-bottom:0}

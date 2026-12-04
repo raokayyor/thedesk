@@ -19,7 +19,7 @@ export function mergeFollowUps(answers, details) {
     const detail = String(details[key] || '').trim();
     if (!detail) continue;
     const original = String(merged[key] || '').trim();
-    merged[key] = original && !unknown.test(original) && original.toLowerCase() !== detail.toLowerCase() ? original.replace(/[.;]\s*$/, '') + '; ' + detail : detail;
+    merged[key] = detail;
   }
   return merged;
 }

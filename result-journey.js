@@ -1,3 +1,4 @@
+import {readLayoutNotes,mergeLayoutNotes} from './cv-layout-session.mjs';
 import {scorePagesMarkup} from './score-pages.js?v=20261203-final-ui';
 import {routePractitioner,practitionerPortrait} from './practitioner-display.js?v=20261202-routes';
 import {homeTruthsMarkup} from './home-truths-story.js?v=20261203-final-ui';
@@ -37,6 +38,7 @@ export function testScoreLine(score,section='numerical'){
 }
 const testMeter=score=>Number.isInteger(score)?`<div class="test-score-meter ${score===5?'complete':score>=3?'near':'low'}" role="img" aria-label="${score} of 5 answers correct">${Array.from({length:5},(_,i)=>`<span class="${i<score?'filled':''}"></span>`).join('')}</div><small class="test-missed">${score===5?'All 5 correct':(5-score)+' answer'+(score===4?'':'s')+' missed'}</small>`:'';
 export function journeyMarkup(e,id){
+ const missing=e.homeTruths?.items?.find(t=>t.q==='Is anything missing from my CV?');if(missing)missing.layout=mergeLayoutNotes(readLayoutNotes(id),missing.layout||[]);
  const practitioner=routePractitioner(e.route,id);
  const personal=title=>e.firstName?esc(e.firstName)+', your '+title:title.toUpperCase();
  const strong=e.mode==='strong',t=e.teaser,L=e.lineCount,tests=e.tests,total=tests?tests.numerical+tests.commercial:null;

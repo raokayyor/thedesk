@@ -1,5 +1,5 @@
 import {MEMBERSHIP_PLANS,MEMBER_PAYMENT_TERMS} from './data/membership-plans.mjs';
-import {PEOPLE,TEAM_ROW} from './lib/practitioners.mjs';
+import {PEOPLE,TEAM_ROW} from './data/practitioner-people.mjs';
 import {RECURRING_AMA} from './data/recurring-ama.mjs';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export function membershipTeamMarkup(){const years=TEAM_ROW.map(k=>Number(PEOPLE[k].role.match(/(\d+)\+?\s*years/)?.[1])).filter(Boolean);return '<div class="membership-faces">'+TEAM_ROW.map(k=>{const p=PEOPLE[k],photo=p.photo||(k==='rao'?'/assets/kayyor-rao.jpg':null);return photo?'<img src="'+esc(photo)+'" alt="'+esc(p.name)+'">':'<span title="'+esc(p.name)+'" aria-label="'+esc(p.name)+'">'+esc(p.name.split(' ').map(w=>w[0]).join(''))+'</span>';}).join('')+'</div><p>'+Math.min(...years)+' to '+Math.max(...years)+' years each in banking, markets, asset management, audit and HR.</p>';}

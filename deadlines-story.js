@@ -1,4 +1,4 @@
-import {PEOPLE,TEAM_ROW} from './lib/practitioners.mjs';
+import {PEOPLE,TEAM_ROW} from './data/practitioner-people.mjs';
 import {RECURRING_AMA} from './data/recurring-ama.mjs';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=s=>new Date(s+'T12:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',timeZone:'Europe/London'});

@@ -1,0 +1,4 @@
+const key=id=>'desk-cv-layout:'+id;
+export function saveLayoutNotes(id,notes,store=globalThis.sessionStorage){if(!/^[a-f0-9]{48}$/.test(id||''))return;const value=(notes||[]).slice(0,20).map(n=>({key:String(n.key||''),sev:String(n.sev||''),say:String(n.say||'').slice(0,600),fix:String(n.fix||'').slice(0,600)}));try{store.setItem(key(id),JSON.stringify({at:Date.now(),notes:value}))}catch{}}
+export function readLayoutNotes(id,store=globalThis.sessionStorage){try{const value=JSON.parse(store.getItem(key(id))||'null');return value&&Date.now()-value.at<6*3600000&&Array.isArray(value.notes)?value.notes:[]}catch{return[]}}
+export function mergeLayoutNotes(...sets){const seen=new Set(),rank={high:3,mid:2,low:1};return sets.flat().filter(n=>n&&typeof n.say==='string'&&!seen.has(n.key)&&seen.add(n.key)).sort((a,b)=>(rank[b.sev]||0)-(rank[a.sev]||0))}

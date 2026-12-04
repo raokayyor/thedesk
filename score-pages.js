@@ -1,4 +1,4 @@
-import {PEOPLE} from './lib/practitioners.mjs';
+import {PEOPLE} from './data/practitioner-people.mjs';
 import {FIRM_LOGOS} from './data/home-practitioners.mjs';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // Keep off until Rao confirms the firm list and BGC paperwork.
