@@ -889,3 +889,16 @@ console.log('strong-CV, route and PDF tests pass');
   for (const f of fs.readdirSync(d).filter(x => x.endsWith('.txt'))) { const a = askTeam(fs.readFileSync(new URL(f, d), 'utf8'), { route: 'ib' });
     if (a.questions.some(q => !q.offer?.line || !/£(89|349)/.test(q.offer.price) || !q.offer.href)) throw new Error('every question has a matching offer: ' + f); }
   console.log('ok - ask the team offers'); }
+// ---------- line-specific probes (4 Dec, "it highlights Tesco but it means nothing") ----------
+{ const { deepReview } = await import('../lib/deep-review.mjs'); const { probeFor } = await import('../lib/line-probes.mjs'); const fs = await import('fs');
+  const d = new URL('./stress/', import.meta.url); let specific = 0, total = 0;
+  for (const f of fs.readdirSync(d).filter(x => x.endsWith('.txt'))) for (const l of deepReview(fs.readFileSync(new URL(f, d), 'utf8'), { route: 'ib' }).lines) {
+    if (!/^Needs: |^Nearly there/.test(l.needs)) throw new Error('needs line: ' + l.needs);
+    if (/^other$/i.test(l.role)) throw new Error('"Other" is not a place');
+    for (const q of l.questions) { total++; if (/undefined|null|\s\?|\b(\w+) \1\b/i.test(q.ask) || q.ask.split(/\s+/).length > 32) throw new Error(`probe shape (${f}): ${q.ask}`);
+      const words = l.text.toLowerCase().match(/[a-z]{4,}/g) || []; if (words.some(w => q.ask.toLowerCase().includes(w)) || /customers|students|members|items|files|companies|players|posts/.test(q.ask)) specific++; } }
+  if (specific / total < 0.6) throw new Error(`most probes must be about the line itself: ${specific}/${total}`);
+  if (probeFor('who', '', 'Worked on the tills during busy weekends').ask.includes('tills did')) throw new Error('never count the place');
+  if (!/students/.test(probeFor('who', '', 'Tutored GCSE maths students').ask)) throw new Error('head noun');
+  if (!/with social media/.test(probeFor('changed', '', 'Helped with social media for the society').ask)) throw new Error('keep their wording');
+  console.log(`ok - line probes (${specific}/${total} about the line)`); }
