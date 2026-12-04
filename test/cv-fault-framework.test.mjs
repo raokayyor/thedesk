@@ -742,3 +742,20 @@ console.log('strong-CV, route and PDF tests pass');
   }
   if (tipFor('slot:linkedin').from !== 'From the team') throw new Error('unapproved tips carry no name');
   console.log('ok - tips'); }
+// ---------- member applications (4 Dec) ----------
+{ const fs = await import('fs'); const { applicationSet, markApplicationAnswer } = await import('../lib/member-applications.mjs');
+  const d = new URL('./stress/', import.meta.url);
+  for (const f of fs.readdirSync(d).filter(x => x.endsWith('.txt'))) for (const [firm, route] of [['Barclays', 'ib'], ['Goldman Sachs', 'ib'], ['KPMG', 'big4'], ['Schroders', 'am'], ['', 'markets']]) {
+    const s = applicationSet(fs.readFileSync(new URL(f, d), 'utf8'), { route, firm });
+    if (s.questions.length < 6) throw new Error('at least the standard questions: ' + f);
+    for (const q of s.questions) {
+      if (!/\?\s*$|^Tell me|^A time|^A market|^Which/.test(q.question)) throw new Error('question text must be a question: ' + q.question);
+      if (/undefined|null/.test(JSON.stringify(q.draft?.text || ''))) throw new Error('broken draft: ' + f + ' ' + q.theme);
+      if (!q.draft && !q.plan) throw new Error('every question has a draft or a plan: ' + q.theme);
+      if (q.theme === 'whyFirm' && q.draft && firm && !['Barclays'].includes(firm) && !/^\[One specific thing about/.test(q.draft.text)) throw new Error('no checked facts → the firm part is a gap: ' + firm);
+      if (q.draft && /(^|[a-z0-9)]\.\s)(?!At\b)[A-Z][a-z]+, I\b/.test(q.draft.text)) throw new Error('scene split wrong: ' + q.draft.text.slice(0, 80));
+    }
+  }
+  const none = applicationSet('', { route: 'ib', firm: 'Barclays' }); if (none.questions.some(q => q.draft)) throw new Error('no CV → plans only');
+  if (markApplicationAnswer('I am passionate.', 'teamwork').score !== 0) throw new Error('filler scores 0');
+  console.log('ok - member applications'); }
