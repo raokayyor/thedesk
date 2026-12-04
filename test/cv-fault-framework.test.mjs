@@ -943,3 +943,9 @@ console.log('strong-CV, route and PDF tests pass');
   const ib = technicalAnswer('ibd', 'stretch'); if (!/250/.test(ib.answer.text) || !/250/.test(ib.breakdown.points[0])) throw new Error('EV bridge maths');
   if (!/80,000/.test(technicalAnswer('risk', 'stretch').answer.text) || !/25%/.test(technicalAnswer('asset', 'stretch').answer.text)) throw new Error('stretch maths');
   console.log(`ok - technical answers (${routes.length} routes × 2)`); }
+// Firm insight: 4 points for every firm pack; "From the team" until Kayyor approves.
+{ const { firmInsight, FIRM_INSIGHT } = await import('../lib/firm-insight.mjs');
+  const packs = JSON.parse((await import('fs')).readFileSync(new URL('../data/firm-interview-packs.json', import.meta.url), 'utf8'));
+  for (const k of Object.keys(packs.firms || packs)) { const i = firmInsight(k); if (!i || i.points.length !== 4) throw new Error('firm insight missing for ' + k);
+    if (!FIRM_INSIGHT[k].approved && i.person) throw new Error('unapproved insight attributed to Kayyor: ' + k); }
+  console.log('ok - firm insight (17 firms)'); }
