@@ -797,3 +797,9 @@ console.log('strong-CV, route and PDF tests pass');
   if (intentFor('teamwork').person?.name !== 'Kayyor Rao' || !intentFor('teamwork').person.photo) throw new Error('approved → name + photo');
   if (intentFor('teamwork', { approvedBy: [] }).person) throw new Error('no photo without approval');
   console.log('ok - STAR+ and really-asking'); }
+{ const { memberInterview, FRAME_NOTE } = await import('../lib/member-interview.mjs'); const fs = await import('fs');
+  const d = new URL('./stress/', import.meta.url);
+  for (const f of fs.readdirSync(d).filter(x => x.endsWith('.txt'))) for (const c of memberInterview(fs.readFileSync(new URL(f, d), 'utf8'), 'ib').competencies) {
+    if (c.answer.builtFromCv && (c.answer.frame?.length !== 4 || c.answer.frame.some(x => !x.text) || c.answer.note !== FRAME_NOTE)) throw new Error('framework in 4 STAR+ parts: ' + f);
+    if (!c.answer.builtFromCv && !/STAR\+/.test(c.answer.label)) throw new Error('no CV line → how to answer (STAR+)'); }
+  console.log('ok - framework, not a script'); }
