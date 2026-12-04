@@ -3,3 +3,7 @@
 test/fixtures/pdf-*.txt whitespace=-blank-at-eol
 test/fixtures/*.txt text eol=lf
 test/stress/*.txt text eol=lf
+
+# Exact upstream engine copies: preserve supplied bytes on Windows.
+lib/*.mjs -text
+test/** -text
