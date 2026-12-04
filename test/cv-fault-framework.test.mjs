@@ -759,3 +759,10 @@ console.log('strong-CV, route and PDF tests pass');
   const none = applicationSet('', { route: 'ib', firm: 'Barclays' }); if (none.questions.some(q => q.draft)) throw new Error('no CV → plans only');
   if (markApplicationAnswer('I am passionate.', 'teamwork').score !== 0) throw new Error('filler scores 0');
   console.log('ok - member applications'); }
+// ---------- marking real answers: spoken (unpunctuated) and the generic "AI" answer (4 Dec) ----------
+{ const { markAnswer } = await import('../lib/competency-rubric.mjs');
+  const spoken = 'so during my first year at leeds our trading society team of four had one week to pitch a uk retail stock my part was the valuation so i built the comparables in excel and checked every multiple with our analyst lead when two of us disagreed on the target price i suggested we test both cases and present the range as a result we placed second out of twelve teams i learned that showing your working ends arguments faster than opinions';
+  const m = markAnswer(spoken, 'teamwork'); if (m.score !== 10) throw new Error('spoken strong answer must score 10: ' + m.score);
+  if (m.rows.some(r => r.evidence && r.evidence.split(/\s+/).length > 30)) throw new Error('spoken evidence must be split into ideas');
+  if (markAnswer('I am a great team player and I thrive in collaborative environments. In a group project we divided tasks and communicated effectively and delivered on time.', 'teamwork').score !== 0) throw new Error('the generic AI answer scores 0');
+  console.log('ok - marking spoken + generic answers'); }
