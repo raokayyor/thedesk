@@ -830,12 +830,7 @@ console.log('strong-CV, route and PDF tests pass');
   if (seen.opt.body.get('model_id') !== 'scribe_v2' || seen.opt.body.get('tag_audio_events') !== 'false' || !seen.opt.body.get('file')) throw new Error('form fields');
   for (const [buf, mime] of [[Buffer.alloc(10), 'audio/webm'], [Buffer.alloc(5000), 'video/mp4'], [Buffer.alloc(9_000_000), 'audio/webm']]) { let threw = false; try { await transcribeAnswer(buf, mime, { fetcher }); } catch { threw = true; } if (!threw) throw new Error('guards: ' + mime + ' ' + buf.length); }
   console.log('ok - transcription (mocked)'); }
-{ const { memberInterview, spokenQuestion, firstName } = await import('../lib/member-interview.mjs'); const { hirevueSession } = await import('../lib/hirevue-set.mjs'); const fs = await import('fs');
-  const cv = fs.readFileSync(new URL('./stress/s30-aarav-stacked.txt', import.meta.url), 'utf8');
-  const r = memberInterview(cv, 'ib'); const named = r.competencies.filter(c => /Aarav/.test(c.spoken)).length;
-  if (named < 3 || named > 4) throw new Error('name in roughly every other question: ' + named);
-  if (r.competencies.some(c => /Aarav/.test(c.question))) throw new Error('the screen shows the plain question');
-  if (hirevueSession(cv, { route: 'ib', firm: 'UBS' }).questions.some(q => /Aarav/.test(JSON.stringify(q)))) throw new Error('HireVue never uses the name');
-  if (firstName('CURRICULUM VITAE\nx') !== null || firstName('123 Main St\n') !== null) throw new Error('bad names are skipped');
-  if (spokenQuestion('Tell me about X.', null) !== 'Tell me about X.') throw new Error('no name → plain');
-  console.log('ok - first name in live mode'); }
+{ const { memberInterview } = await import('../lib/member-interview.mjs'); const fs = await import('fs');
+  const r = memberInterview(fs.readFileSync(new URL('./stress/s30-aarav-stacked.txt', import.meta.url), 'utf8'), 'ib');
+  if (r.competencies.some(c => c.spoken !== c.question)) throw new Error('spoken = the plain question (no names)');
+  console.log('ok - spoken questions are plain'); }
