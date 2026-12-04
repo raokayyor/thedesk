@@ -26,6 +26,11 @@ export const LINE_BANK = [
   'Built a DCF model for a FTSE 100 company', 'Wrote a stock pitch on Tesco for the society',
   // social media / marketing
   'Helped with social media for the society', 'Created content for the cafe Instagram page', 'Managed the newsletter for the charity',
+  // Daniel's CV (4 Dec): present tense, helper + person + verb, food bank donations, careers events
+  'Complete stock checks across 6 aisles and report missing items to the shift supervisor', 'Help customers find products and answer questions during weekend shifts',
+  'Work on the tills and support colleagues when the store is busy', 'Updated attendance records in Excel and checked forms for missing information',
+  'Helped staff prepare documents and respond to routine enquiries', 'Attend careers talks and employer events to learn about graduate opportunities',
+  'Sort donations and help prepare food parcels during a monthly volunteering shift',
   // misc
   'Worked part time while studying', 'Babysat for local families', 'Delivered leaflets for a local business', 'Helped my parents run the family shop',
 ];

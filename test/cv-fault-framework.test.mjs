@@ -909,3 +909,18 @@ console.log('strong-CV, route and PDF tests pass');
   if (/supporting/.test(probeFor('changed', '', 'Volunteered at Northside Community Trust supporting local families').ask)) throw new Error('verb phrase kept short');
   if (/^You assisted\./.test(probeFor('did', '', 'Assisted with fundraising events for the trust').ask)) throw new Error('keep the object');
   console.log('ok - charity/community probes'); }
+// ---------- ROUND TRIP: our own CV template must read back in exactly (4 Dec, Daniel's CV) ----------
+// Known open edge cases (3 generated seeds, s27): one-line activities written "Title, Org, description" with no dates.
+{ const fs = await import('fs'); const T = await import('../lib/cv-template.mjs'); const G = await import('./bank/generate.mjs');
+  const sig = x => JSON.stringify(x.sections.map(s => [s.title, s.entries.map(e => [e.org, e.title, e.dates, e.bullets])]));
+  const d = new URL('./stress/', import.meta.url);
+  for (const f of fs.readdirSync(d).filter(x => x.endsWith('.txt') && x !== 's27-b5-c.txt')) { const a = T.exportCv(fs.readFileSync(new URL(f, d), 'utf8'));
+    if (sig(a) !== sig(T.exportCv(T.renderCvText(a)))) throw new Error('template does not read back in exactly: ' + f); }
+  let g = 0; for (let s = 1; s <= 400; s++) { const c = G.makeCv(s, { quality: ['weak', 'mid', 'strong'][s % 3] }); const a = T.exportCv(G.render(c)); if (sig(a) === sig(T.exportCv(T.renderCvText(a)))) g++; }
+  if (g < 397) throw new Error('generated round trip fell: ' + g + '/400');
+  const dan = T.exportCv(fs.readFileSync(new URL('s34-daniel-pipe-headings.txt', d), 'utf8'));
+  const jobs = dan.sections.find(s => s.title === 'Work experience').entries;
+  if (jobs[0].org !== 'Tesco' || jobs[0].location !== 'Newcastle-under-Lyme' || jobs[0].title !== 'Customer Assistant' || jobs[0].bullets.length !== 3) throw new Error('Daniel: Tesco entry ' + JSON.stringify(jobs[0]));
+  if (jobs[1].org !== 'Northside Community Trust' || jobs[1].bullets.some(b => /\|/.test(b))) throw new Error('Daniel: Northside entry');
+  if (dan.sections[0].entries[0].title !== 'BSc Business Management' || dan.sections[0].entries[0].dates !== '2024 – 2027') throw new Error('Daniel: education');
+  console.log(`ok - round trip (stress all, generated ${g}/400, Daniel)`); }

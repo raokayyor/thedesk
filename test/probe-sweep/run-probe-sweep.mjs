@@ -25,10 +25,14 @@ const RULES = [
   ['no question mark', (l, q) => !/\?/.test(q.ask)],
   ['reason too long or unfinished', (l, q) => q.because.split(/\s+/).length > 14 || !/[.]$/.test(q.because)],
   ['starts lower-case', (l, q) => !/^[A-Z“]/.test(q.ask)],
+  ['counts helping as a thing', (l, q) => /How many (?!customers|people|students|staff|colleagues|families|members|pupils|children|residents|clients)\w+ did you (help|assist|support)\b/i.test(q.ask)],
+  ['asks a food bank about money', (l, q) => /food ?bank|donations|parcels/i.test(l) && !/fundrais|raised|£/i.test(l) && /raised/i.test(q.ask)],
+  ['"start with a verb" when it already does', (l, q) => /^(attend|sort|complete|help|work|serve|answer|check|update|prepare|run|manage|organise|deliver|handle|process|train|tutor|write|create|plan|[a-z]+ed)\b/i.test(l) && /Start with a verb/.test(q.ask)],
+  ['asks a skills line for a result', (l, q, sec) => /skills|interests/.test(sec || '') && q.key === 'changed'],
 ];
 const fails = {}; let n = 0, specific = 0; const examples = {};
-const check = (line, q) => { n++;
-  for (const [name, bad] of RULES) if (bad(line, q)) { fails[name] = (fails[name] || 0) + 1; (examples[name] ||= []).length < 3 && examples[name].push(`${line}  →  ${q.ask}`); }
+const check = (line, q, sec) => { n++;
+  for (const [name, bad] of RULES) if (bad(line, q, sec)) { fails[name] = (fails[name] || 0) + 1; (examples[name] ||= []).length < 3 && examples[name].push(`${line}  →  ${q.ask}`); }
   const words = line.toLowerCase().match(/[a-z]{4,}/g) || []; if (words.some(w => q.ask.toLowerCase().includes(w)) || /customers|students|members|items|files|companies|players|posts|families|raised|orders/.test(q.ask)) specific++; };
 // 1) the line bank: all three question types, plus determinism
 for (const line of LINE_BANK) for (const [key, fault] of [['did', 'duty_not_achievement'], ['did', 'weak_verb'], ['who', 'no_number'], ['changed', 'no_outcome']]) {
@@ -38,7 +42,7 @@ for (const line of LINE_BANK) for (const [key, fault] of [['did', 'duty_not_achi
 // 2) real deep-review output on generated + stress + held-out CVs
 const cvs = []; for (let s = 1; s <= 400; s++) { const c = makeCv(s, { quality: ['weak', 'mid', 'strong'][s % 3] }); cvs.push({ text: render(c), route: c.route }); }
 const sd = new URL('../stress/', import.meta.url); for (const f of fs.readdirSync(sd).filter(x => x.endsWith('.txt'))) cvs.push({ text: fs.readFileSync(new URL(f, sd), 'utf8'), route: 'ib' });
-for (const cv of cvs) for (const l of deepReview(cv.text, { route: cv.route }).lines) for (const q of l.questions) check(l.text, q);
+for (const cv of cvs) for (const l of deepReview(cv.text, { route: cv.route }).lines) for (const q of l.questions) check(l.text, q, l.section);
 const ratio = specific / n; const total = Object.values(fails).reduce((a, b) => a + b, 0);
 console.log(`Probe sweep: ${n} questions, ${(ratio * 100).toFixed(0)}% about the line itself, ${total} rule failures.`);
 for (const [k, v] of Object.entries(fails)) console.log(`  ✗ ${k}: ${v}${examples[k] ? '\n      e.g. ' + examples[k].join('\n      e.g. ') : ''}`);
