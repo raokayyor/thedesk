@@ -877,3 +877,11 @@ console.log('strong-CV, route and PDF tests pass');
   if (markAnswer(t, 'teamwork').score < 9) throw new Error('chips and grade agree');
   if (liveChips('I like teams.').some(c => c.ok)) throw new Error('no chips for nothing');
   console.log('ok - live STAR+ tags'); }
+// ---------- ask the team: suggested questions from their result (4 Dec) ----------
+{ const { suggestedQuestions } = await import('../lib/ask-team.mjs'); const fs = await import('fs'); const d = new URL('./stress/', import.meta.url);
+  for (const f of fs.readdirSync(d).filter(x => x.endsWith('.txt'))) for (const route of ['ib', 'big4']) { const q = suggestedQuestions(fs.readFileSync(new URL(f, d), 'utf8'), { route });
+    if (q.length < 2 || q.length > 3 || new Set(q).size !== q.length) throw new Error('2–3 distinct questions: ' + f);
+    for (const x of q) { if (!/\?$/.test(x) || /undefined|null|\bjob job\b/.test(x) || x.split(/\s+/).length > 18) throw new Error(`question shape (${f}): ${x}`);
+      if (/(virtual|insight|spring|society|club)[^?]* job worth/i.test(x)) throw new Error('not a job: ' + x); } }
+  if (suggestedQuestions('', { route: 'ib' }).length !== 3) throw new Error('no CV → 3 general questions');
+  console.log('ok - ask the team suggestions'); }
