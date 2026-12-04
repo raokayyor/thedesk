@@ -1,0 +1,277 @@
+{
+ "date": "2026-12-04",
+ "generatedAt": "2026-12-04T08:55:00Z",
+ "headline": "Future sells B2B arm to cut debt as AI jitters hit Asia",
+ "summary3": [
+  "Rates: traders price **83%** odds of a Bank rate rise on **17 December**.",
+  "**FTSE 100** closed at a record **10,926.52**; **Kospi** fell as much as **5.3%**.",
+  "**Future** sells its B2B arm to **Stagwell** for **$74m**, **4.2x** EBITDA."
+ ],
+ "roundup": [
+  {
+   "tag": "UK rates",
+   "text": "Traders priced an **83%** chance of a quarter-point Bank of England rise on **17 December**, with the Fed deciding on **9 December**. November's UK services PMI was revised up to **53.3**, beating the **52** forecast.",
+   "sources": [
+    "https://finimize.com/content/pound-slides-as-the-dollar-flexes-and-the-boe-looms",
+    "https://www.investing.com/news/stock-market-news/ftse-100-today-stocks-up-after-record-close-above-feb-peak-miners-lead-5063587"
+   ]
+  },
+  {
+   "tag": "FTSE",
+   "text": "The **FTSE 100** edged up **0.02%** to a record **10,926.52**, led by **Fresnillo** (**+4.4%**) as gold jumped and **GSK** (**+3.7%**) after a **J.P. Morgan** upgrade. Futures were down **0.04%** before today's open.",
+   "sources": [
+    "https://www.byteseu.com/2566808/",
+    "https://www.investing.com/news/stock-market-news/ftse-100-today-stocks-up-after-record-close-above-feb-peak-miners-lead-5063587"
+   ]
+  },
+  {
+   "tag": "US overnight",
+   "text": "The **S&P 500** rose **0.06%** to **7,405.98** and the **Nasdaq** **0.34%**, while the **Dow** fell **0.20%**. A report that **OpenAI** is running nearly **20%** below internal revenue expectations then sent the **Kospi** down as much as **5.3%**.",
+   "sources": [
+    "https://www.nbcpalmsprings.com/business-finance-and-tech/2026/12/03/wall-street-closes-mixed-as-dow-falls-100-points-nasdaq-gains",
+    "https://www.byteseu.com/2566808/",
+    "https://investinglive.com/stocks/openai-revenue-concerns-add-to-the-jitters-in-asia-trading/"
+   ]
+  },
+  {
+   "tag": "UK prices",
+   "text": "Sterling slipped to about **$1.2968**, near a 20-month low, as the dollar firmed. **Brent** fell **1.91%** to **$93.52**, a small relief for fuel costs.",
+   "sources": [
+    "https://finimize.com/content/pound-slides-as-the-dollar-flexes-and-the-boe-looms",
+    "https://www.investing.com/news/stock-market-news/ftse-100-today-stocks-up-after-record-close-above-feb-peak-miners-lead-5063587"
+   ]
+  },
+  {
+   "tag": "Deal",
+   "text": "**Future** agreed to sell its B2B division, including **ITPro** and **SmartBrief**, to **Stagwell** for **$74m** (**£57m**), or **4.2x** its **£13.5m** EBITDA. It also booked a **£264.7m** impairment, and the shares were **5%** lower in early trading.",
+   "sources": [
+    "https://businesscloud.co.uk/news/future-plc-sells-b2b-division-for-57m-as-it-swings-to-huge-loss/",
+    "https://www.asktraders.com/analysis/future-sells-b2b-arm-to-stagwell-for-74m/",
+    "https://investegate.co.uk/announcement/rns/future--futr/2026-full-year-results-/9906196"
+   ]
+  }
+ ],
+ "macro": "UK services are still growing, so the Bank looks more likely to raise rates than cut them. That should support sterling against a strong dollar, but it keeps borrowing dear for indebted companies and households into the new year.",
+ "takeaway": {
+  "everyday": "If the Bank raises rates on 17 December, mortgages and business loans stay expensive into 2027. Future's results also show falling search traffic squeezing the ad-funded websites many people read every day.",
+  "nuance": "Future is selling B2B for 4.2x EBITDA, which isn't generous, but look at who it's really serving: lenders. With net debt at 1.7x EBITDA and UK rates likely heading higher, cash to cut debt is worth more than holding out for a better price. The bigger admission is the £264.7m impairment: I'd read it as saying search-driven brands are worth less than Future paid for them.",
+  "divisions": [
+   {
+    "division": "M&A",
+    "why": "Future's $74m B2B carve-out to Stagwell pays sell-side and buy-side advisory fees, mostly on completion, expected in January 2027."
+   },
+   {
+    "division": "DCM",
+    "why": "Future will use the proceeds to cut gross debt; debt bankers earn fees when leveraged companies repay or refinance facilities."
+   },
+   {
+    "division": "Restructuring",
+    "why": "Reports that credit insurers are reducing cover on Vistry are the early warning signs restructuring teams track in housebuilding."
+   },
+   {
+    "division": "Sales & Trading",
+    "why": "83% priced odds of a Bank rise, a 5.3% Kospi slide and gold's jump gave rates, FX and equity desks client volume."
+   }
+  ]
+ },
+ "deal": {
+  "name": "Stagwell / Future (B2B division)",
+  "status": "announced",
+  "value": "$74m (£57m) cash, paid in three instalments",
+  "advisers": [],
+  "source": "https://businesscloud.co.uk/news/future-plc-sells-b2b-division-for-57m-as-it-swings-to-huge-loss/"
+ },
+ "pitch": "I've been following Future, the publisher behind brands like ITPro, which on Thursday agreed to sell its B2B division to Stagwell for $74m, about £57m. That's 4.2 times the division's £13.5m of EBITDA, which isn't a rich price, but the cash goes towards cutting debt, which is now 1.7 times EBITDA. Future also booked a £264.7m impairment as falling search traffic hit revenue, and the shares fell 5% in early trading. What makes it interesting is the macro backdrop. Traders price an 83% chance the Bank of England raises rates on 17 December, so borrowing is getting dearer just as Future's earnings come under pressure. For me it shows a wider pattern: when rates rise, companies sell non-core units to pay down debt, which creates carve-out work for M&A teams. I'll be watching whether other UK media groups do the same.",
+ "followUp": {
+  "q": "Why would a company accept a low multiple for a division?",
+  "a": "If its own leverage is rising and borrowing is getting dearer, turning a slower-growing unit into cash to repay debt can be worth more than waiting for a better price. A low multiple can also reflect weak growth, so the buyer won't pay much for future earnings."
+ },
+ "firmMentions": [
+  {
+   "firm": "J.P. Morgan",
+   "line": "J.P. Morgan upgraded GSK to Neutral from Underweight and lifted its target to 1,850p; GSK shares rose 3.7%.",
+   "source": "https://www.investing.com/news/stock-market-news/ftse-100-today-stocks-up-after-record-close-above-feb-peak-miners-lead-5063587"
+  },
+  {
+   "firm": "Citi",
+   "line": "Citi downgraded AB InBev and Remy Cointreau to Neutral, cut European insurance to Underweight and upgraded tech to Overweight.",
+   "source": "https://stocknow.ai/en/breaking-news/kfs04fkr6gofjf677glo4m7h/newsquawk-daily-european-equity-opening-news-4th-december-2026"
+  }
+ ],
+ "concepts": [
+  {
+   "topic": "EV/EBITDA",
+   "keys": [
+    "ev/ebitda",
+    "ev / ebitda",
+    "ebitda multiple",
+    "enterprise value",
+    "ev / ebitda valuation",
+    "valuation multiples",
+    "trading multiples"
+   ],
+   "line": "Stagwell pays $74m (£57m) for Future's B2B arm, 4.2x its £13.5m FY26 adjusted EBITDA: a low multiple for a slower-growing unit.",
+   "source": "https://businesscloud.co.uk/news/future-plc-sells-b2b-division-for-57m-as-it-swings-to-huge-loss/"
+  },
+  {
+   "topic": "Leverage (net debt/EBITDA)",
+   "keys": [
+    "leverage",
+    "net debt",
+    "net debt/ebitda",
+    "net debt / ebitda",
+    "gearing",
+    "debt",
+    "capital structure",
+    "balance sheet"
+   ],
+   "line": "Future's net debt rose to £292.0m, taking leverage to 1.7x EBITDA from 1.3x; the B2B proceeds go towards cutting gross debt.",
+   "source": "https://www.asktraders.com/analysis/future-sells-b2b-arm-to-stagwell-for-74m/"
+  },
+  {
+   "topic": "Goodwill impairment",
+   "keys": [
+    "goodwill",
+    "impairment",
+    "goodwill impairment",
+    "intangible assets",
+    "write-down",
+    "writedown",
+    "accounting"
+   ],
+   "line": "Future wrote down £264.7m of goodwill, turning £180.1m of adjusted EBITDA into a £231.1m pre-tax loss.",
+   "source": "https://www.asktraders.com/analysis/future-sells-b2b-arm-to-stagwell-for-74m/"
+  },
+  {
+   "topic": "Interest rates and currencies",
+   "keys": [
+    "interest rates",
+    "bank rate",
+    "base rate",
+    "monetary policy",
+    "fx",
+    "exchange rates",
+    "currency",
+    "sterling"
+   ],
+   "line": "Markets price an 83% chance of a 17 December rise, yet sterling sits near $1.2968 because a strong dollar outweighs it.",
+   "source": "https://finimize.com/content/pound-slides-as-the-dollar-flexes-and-the-boe-looms"
+  }
+ ],
+ "sectors": [
+  {
+   "sector": "media",
+   "keys": [
+    "media",
+    "publishing",
+    "journalism",
+    "advertising",
+    "marketing",
+    "digital marketing",
+    "content",
+    "social media",
+    "magazine"
+   ],
+   "line": "Future sold its B2B arm and wrote down £264.7m as search declines hit revenue, down 4% to £710.4m."
+  },
+  {
+   "sector": "tech",
+   "keys": [
+    "tech",
+    "technology",
+    "software",
+    "semiconductors",
+    "chips",
+    "ai",
+    "data",
+    "coding",
+    "it support"
+   ],
+   "line": "A report that OpenAI trails its revenue targets sent the Kospi down as much as 5.3%, hitting chipmakers like Samsung and SK Hynix."
+  },
+  {
+   "sector": "mining",
+   "keys": [
+    "mining",
+    "metals",
+    "gold",
+    "commodities",
+    "geology",
+    "resources"
+   ],
+   "line": "Fresnillo rose 4.4% as gold jumped about 2.9%, helping keep the FTSE 100 at a record."
+  },
+  {
+   "sector": "pharma",
+   "keys": [
+    "pharma",
+    "pharmaceutical",
+    "healthcare",
+    "biotech",
+    "pharmacy",
+    "laboratory",
+    "science"
+   ],
+   "line": "GSK rose 3.7% after J.P. Morgan upgraded it and raised its target to 1,850p."
+  },
+  {
+   "sector": "housebuilding",
+   "keys": [
+    "housebuilding",
+    "construction",
+    "property",
+    "building site",
+    "real estate",
+    "estate agent",
+    "surveying",
+    "mortgage"
+   ],
+   "line": "Credit insurers are reported to be reducing cover on Vistry, which could tighten payment terms for its suppliers."
+  }
+ ],
+ "routeAngles": {
+  "ib": "Future's $74m B2B carve-out at 4.2x EBITDA shows how leveraged companies sell non-core units to repay debt. Expect more carve-outs as rates rise.",
+  "markets": "Rates desks price 83% odds of a 17 December rise while sterling sits near a 20-month low. Equity desks saw the Kospi fall as much as 5.3% on OpenAI revenue worries.",
+  "am": "The FTSE 100 hit a record on gold and defensive names even as AI-linked tech sold off in Asia, a reminder of how sector mix drives index returns.",
+  "big4": "Future's £264.7m goodwill impairment is a classic audit judgement: testing whether brands still justify their carrying value when search traffic falls.",
+  "consulting": "Future is simplifying to focus on consumer brands. A consultant would ask which brands can grow without search traffic, and where to cut costs."
+ },
+ "sources": [
+  {
+   "title": "Pound slides as the dollar flexes and the BoE looms (Finimize)",
+   "url": "https://finimize.com/content/pound-slides-as-the-dollar-flexes-and-the-boe-looms"
+  },
+  {
+   "title": "FTSE 100: Stocks flat despite rise in mining stocks (Investing.com)",
+   "url": "https://www.investing.com/news/stock-market-news/ftse-100-today-stocks-up-after-record-close-above-feb-peak-miners-lead-5063587"
+  },
+  {
+   "title": "Markets Live: London faces cautious opening as Asian technology stocks tumble (Proactive via Bytes Europe)",
+   "url": "https://www.byteseu.com/2566808/"
+  },
+  {
+   "title": "Wall Street closes mixed as Dow falls 100 points, Nasdaq gains (CNN Newsource via NBC Palm Springs)",
+   "url": "https://www.nbcpalmsprings.com/business-finance-and-tech/2026/12/03/wall-street-closes-mixed-as-dow-falls-100-points-nasdaq-gains"
+  },
+  {
+   "title": "OpenAI revenue concerns add to the jitters in Asia trading (investingLive)",
+   "url": "https://investinglive.com/stocks/openai-revenue-concerns-add-to-the-jitters-in-asia-trading/"
+  },
+  {
+   "title": "Newsquawk Daily European Equity Opening News, 4 December 2026 (StockNow)",
+   "url": "https://stocknow.ai/en/breaking-news/kfs04fkr6gofjf677glo4m7h/newsquawk-daily-european-equity-opening-news-4th-december-2026"
+  },
+  {
+   "title": "Future plc sells B2B division for £57m as it swings to huge loss (BusinessCloud)",
+   "url": "https://businesscloud.co.uk/news/future-plc-sells-b2b-division-for-57m-as-it-swings-to-huge-loss/"
+  },
+  {
+   "title": "Future sells B2B arm to Stagwell for $74m (AskTraders)",
+   "url": "https://www.asktraders.com/analysis/future-sells-b2b-arm-to-stagwell-for-74m/"
+  },
+  {
+   "title": "Future plc: 2026 Full Year Results (RNS via Investegate)",
+   "url": "https://investegate.co.uk/announcement/rns/future--futr/2026-full-year-results-/9906196"
+  }
+ ]
+}

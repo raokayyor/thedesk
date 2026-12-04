@@ -1,309 +1,277 @@
 {
- "date": "2026-12-03",
- "generatedAt": "2026-12-03T08:45:00Z",
- "headline": "FTSE hits a record as Berkeley's profit warning floors housebuilders",
+ "date": "2026-12-04",
+ "generatedAt": "2026-12-04T08:55:00Z",
+ "headline": "Future sells B2B arm to cut debt as AI jitters hit Asia",
  "summary3": [
-  "Rates: Bank Rate **4%**; over **80%** odds of a rise on **17 December**.",
-  "**FTSE 100** closed at a record **10,924.10**; **Berkeley** fell **10%** on a warning.",
-  "**Shionogi** buys UK biotech **F2G** for **$800m** upfront plus milestones."
+  "Rates: traders price **83%** odds of a Bank rate rise on **17 December**.",
+  "**FTSE 100** closed at a record **10,926.52**; **Kospi** fell as much as **5.3%**.",
+  "**Future** sells its B2B arm to **Stagwell** for **$74m**, **4.2x** EBITDA."
  ],
  "roundup": [
   {
    "tag": "UK rates",
-   "text": "Bank Rate is **4%** and the OIS curve prices **more than 80%** odds of a quarter-point rise on **17 December**. October CPI was **3.6%**, and **Catherine Mann** is arguing for a bigger **50bp** move.",
+   "text": "Traders priced an **83%** chance of a quarter-point Bank of England rise on **17 December**, with the Fed deciding on **9 December**. November's UK services PMI was revised up to **53.3**, beating the **52** forecast.",
    "sources": [
-    "https://www.fxbrokertrust.com/insights/mann-backs-50bp-hike-as-boe-division-weighs-on-the-pound",
-    "https://www.tradingnews.com/news/pound-clings-to-13028-above-a-20-month-low-13130-usd-upside-target-rests-on-a-boe-hike"
+    "https://finimize.com/content/pound-slides-as-the-dollar-flexes-and-the-boe-looms",
+    "https://www.investing.com/news/stock-market-news/ftse-100-today-stocks-up-after-record-close-above-feb-peak-miners-lead-5063587"
    ]
   },
   {
    "tag": "FTSE",
-   "text": "The **FTSE 100** rose **1.3%** to a record close of **10,924.10** and the **FTSE 250** **0.2%** to **24,259.63**, with **Shell** and **BP** higher and **Aberdeen** up **4.3%** on a **£200m** buyback. Futures point to a flat-to-lower open at about **10,921.60**.",
+   "text": "The **FTSE 100** edged up **0.02%** to a record **10,926.52**, led by **Fresnillo** (**+4.4%**) as gold jumped and **GSK** (**+3.7%**) after a **J.P. Morgan** upgrade. Futures were down **0.04%** before today's open.",
    "sources": [
-    "https://www.aol.co.uk/articles/ftse-100-achieves-record-close-171634000.html",
-    "https://www.share-talk.com/ftse-100-set-for-cautious-open-after-record-high-as-nvidia-falls-3/"
-   ]
-  },
-  {
-   "tag": "UK prices",
-   "text": "**Berkeley** now targets profit of about **£265m**, down more than **40%**, as reservations fell **25%** over three months and prices run about **2%** below plan. Shares fell as much as **31%** before closing **10%** lower, and **Peel Hunt** cut them to Hold.",
-   "sources": [
-    "https://www.irishnews.com/news/uk/berkeley-sends-housebuilder-shares-tumbling-as-it-warns-over-profits-XJK7UJAS6ZOYLHRTGOHM7XN2ZU/",
-    "https://www.aol.co.uk/articles/ftse-100-achieves-record-close-171634000.html",
-    "https://stocknow.ai/en/breaking-news/k6ak2m8p6200lcwc3weeekv5/additional-european-equity-news-3rd-december-2026"
+    "https://www.byteseu.com/2566808/",
+    "https://www.investing.com/news/stock-market-news/ftse-100-today-stocks-up-after-record-close-above-feb-peak-miners-lead-5063587"
    ]
   },
   {
    "tag": "US overnight",
-   "text": "The **Dow** rose **0.6%** but the **Nasdaq** fell **0.5%**, as **Nvidia** dropped **3%** before a Senate hearing on chips diverted to China. **Brent** is at **$94.85** this morning.",
+   "text": "The **S&P 500** rose **0.06%** to **7,405.98** and the **Nasdaq** **0.34%**, while the **Dow** fell **0.20%**. A report that **OpenAI** is running nearly **20%** below internal revenue expectations then sent the **Kospi** down as much as **5.3%**.",
    "sources": [
-    "https://www.share-talk.com/ftse-100-set-for-cautious-open-after-record-high-as-nvidia-falls-3/"
+    "https://www.nbcpalmsprings.com/business-finance-and-tech/2026/12/03/wall-street-closes-mixed-as-dow-falls-100-points-nasdaq-gains",
+    "https://www.byteseu.com/2566808/",
+    "https://investinglive.com/stocks/openai-revenue-concerns-add-to-the-jitters-in-asia-trading/"
+   ]
+  },
+  {
+   "tag": "UK prices",
+   "text": "Sterling slipped to about **$1.2968**, near a 20-month low, as the dollar firmed. **Brent** fell **1.91%** to **$93.52**, a small relief for fuel costs.",
+   "sources": [
+    "https://finimize.com/content/pound-slides-as-the-dollar-flexes-and-the-boe-looms",
+    "https://www.investing.com/news/stock-market-news/ftse-100-today-stocks-up-after-record-close-above-feb-peak-miners-lead-5063587"
    ]
   },
   {
    "tag": "Deal",
-   "text": "**Shionogi** agreed to buy Cheshire-based **F2G** for **$800m** upfront plus up to **$750m** in milestones, taking full rights to antifungal drug **olorofim**. Completion is targeted for January 2027.",
+   "text": "**Future** agreed to sell its B2B division, including **ITPro** and **SmartBrief**, to **Stagwell** for **$74m** (**£57m**), or **4.2x** its **£13.5m** EBITDA. It also booked a **£264.7m** impairment, and the shares were **5%** lower in early trading.",
    "sources": [
-    "https://europepharmatoday.com/news/shionogi-f2g-olorofim-acquisition-december-2026"
+    "https://businesscloud.co.uk/news/future-plc-sells-b2b-division-for-57m-as-it-swings-to-huge-loss/",
+    "https://www.asktraders.com/analysis/future-sells-b2b-arm-to-stagwell-for-74m/",
+    "https://investegate.co.uk/announcement/rns/future--futr/2026-full-year-results-/9906196"
    ]
   }
  ],
- "macro": "Inflation is still well above target, so the Bank looks set to keep borrowing dear. That splits the market: global oil and mining giants carry the FTSE to records, while UK housebuilders, which live on affordable mortgages, take the hit.",
+ "macro": "UK services are still growing, so the Bank looks more likely to raise rates than cut them. That should support sterling against a strong dollar, but it keeps borrowing dear for indebted companies and households into the new year.",
  "takeaway": {
-  "everyday": "Higher rates have reached the housing market: Berkeley says buyers are holding back and its prices are about 2% below plan. If the Bank raises rates on 17 December, mortgages stay expensive and first-time buyers stay squeezed.",
-  "nuance": "A record FTSE and a housebuilder crash on the same day aren't a contradiction. The FTSE 100 is mostly oil, mining and consumer giants earning abroad, so UK rates barely touch them; Berkeley lives on UK mortgage costs. The twist is Aberdeen: it sold half its Standard Life stake and is spending the cash on its own shares, which I'd read as saying its own stock is cheaper.",
+  "everyday": "If the Bank raises rates on 17 December, mortgages and business loans stay expensive into 2027. Future's results also show falling search traffic squeezing the ad-funded websites many people read every day.",
+  "nuance": "Future is selling B2B for 4.2x EBITDA, which isn't generous, but look at who it's really serving: lenders. With net debt at 1.7x EBITDA and UK rates likely heading higher, cash to cut debt is worth more than holding out for a better price. The bigger admission is the £264.7m impairment: I'd read it as saying search-driven brands are worth less than Future paid for them.",
   "divisions": [
    {
     "division": "M&A",
-    "why": "Shionogi's F2G purchase and Altria's possible Imperial Brands bid pay advisory fees mainly on completion; milestone payments help bridge price gaps."
-   },
-   {
-    "division": "ECM",
-    "why": "Aberdeen's £200m buyback, funded by its Standard Life placing, earns execution fees for Citi, which buys the shares in the market."
+    "why": "Future's $74m B2B carve-out to Stagwell pays sell-side and buy-side advisory fees, mostly on completion, expected in January 2027."
    },
    {
     "division": "DCM",
-    "why": "Aberdeen redeems £210m of AT1 bonds on 14 December; banks earn fees when issuers retire or refinance capital securities."
+    "why": "Future will use the proceeds to cut gross debt; debt bankers earn fees when leveraged companies repay or refinance facilities."
+   },
+   {
+    "division": "Restructuring",
+    "why": "Reports that credit insurers are reducing cover on Vistry are the early warning signs restructuring teams track in housebuilding."
    },
    {
     "division": "Sales & Trading",
-    "why": "Rate-rise pricing, Nvidia's 3% fall and Berkeley's slump gave rates and equity desks volatility and client volume."
+    "why": "83% priced odds of a Bank rise, a 5.3% Kospi slide and gold's jump gave rates, FX and equity desks client volume."
    }
   ]
  },
  "deal": {
-  "name": "Shionogi / F2G",
+  "name": "Stagwell / Future (B2B division)",
   "status": "announced",
-  "value": "$800m upfront plus up to $750m in milestones",
+  "value": "$74m (£57m) cash, paid in three instalments",
   "advisers": [],
-  "source": "https://europepharmatoday.com/news/shionogi-f2g-olorofim-acquisition-december-2026"
+  "source": "https://businesscloud.co.uk/news/future-plc-sells-b2b-division-for-57m-as-it-swings-to-huge-loss/"
  },
- "pitch": "I've been following Berkeley's profit warning on Wednesday. The London housebuilder now expects profit of around £265m this year, down more than 40%, because sales reservations fell about 25% in three months. The shares fell as much as 31% before closing 10% lower. What struck me is that the FTSE 100 closed at a record the same day. That tells you the index is dominated by global oil and mining companies, while domestic housebuilders are directly exposed to UK rates. And rates are the macro link: Bank Rate is 4%, inflation was 3.6% in October, and markets price more than an 80% chance of another rise on 17 December. So for me it shows how monetary policy flows straight through to mortgage costs and buyer confidence, and I'll be watching whether other builders follow Berkeley in cutting investment.",
+ "pitch": "I've been following Future, the publisher behind brands like ITPro, which on Thursday agreed to sell its B2B division to Stagwell for $74m, about £57m. That's 4.2 times the division's £13.5m of EBITDA, which isn't a rich price, but the cash goes towards cutting debt, which is now 1.7 times EBITDA. Future also booked a £264.7m impairment as falling search traffic hit revenue, and the shares fell 5% in early trading. What makes it interesting is the macro backdrop. Traders price an 83% chance the Bank of England raises rates on 17 December, so borrowing is getting dearer just as Future's earnings come under pressure. For me it shows a wider pattern: when rates rise, companies sell non-core units to pay down debt, which creates carve-out work for M&A teams. I'll be watching whether other UK media groups do the same.",
  "followUp": {
-  "q": "Why would a housebuilder's profit fall much faster than its sales?",
-  "a": "Housebuilders carry heavy fixed costs in land, staff and sites already under way, so a drop in sales hits profit disproportionately: that is operating leverage. Berkeley is also selling about 2% below planned prices, and that discount comes straight off the margin."
+  "q": "Why would a company accept a low multiple for a division?",
+  "a": "If its own leverage is rising and borrowing is getting dearer, turning a slower-growing unit into cash to repay debt can be worth more than waiting for a better price. A low multiple can also reflect weak growth, so the buyer won't pay much for future earnings."
  },
  "firmMentions": [
   {
+   "firm": "J.P. Morgan",
+   "line": "J.P. Morgan upgraded GSK to Neutral from Underweight and lifted its target to 1,850p; GSK shares rose 3.7%.",
+   "source": "https://www.investing.com/news/stock-market-news/ftse-100-today-stocks-up-after-record-close-above-feb-peak-miners-lead-5063587"
+  },
+  {
    "firm": "Citi",
-   "line": "Citi is executing Aberdeen's buyback of up to £200m as riskless principal, running from 3 December to May 2027.",
-   "source": "https://kalkinemedia.com/uk/news/announcements/aberdeen-group-plc-abdn-unveils-200m-share-buyback-funded-by-standard-life-stake-liquidation"
-  },
-  {
-   "firm": "Deutsche Bank",
-   "line": "Deutsche Bank started coverage of insurer Admiral with a Buy rating.",
-   "source": "https://stocknow.ai/en/breaking-news/k6ak2m8p6200lcwc3weeekv5/additional-european-equity-news-3rd-december-2026"
-  },
-  {
-   "firm": "Goldman Sachs",
-   "line": "Goldman Sachs reiterated Buy ratings on argenx and L'Oréal.",
-   "source": "https://stocknow.ai/en/breaking-news/k6ak2m8p6200lcwc3weeekv5/additional-european-equity-news-3rd-december-2026"
-  },
-  {
-   "firm": "M&G",
-   "line": "M&G named Duncan Russell as its new chief financial officer.",
-   "source": "https://stocknow.ai/en/breaking-news/k6ak2m8p6200lcwc3weeekv5/additional-european-equity-news-3rd-december-2026"
-  },
-  {
-   "firm": "Legal & General",
-   "line": "Legal & General Investment Management lifted its Imperial Brands holding to 1.48% as Altria weighs a possible cash offer.",
-   "source": "https://ad-hoc-news.de/boerse/news/unternehmensnachrichten/imperial-brands-draws-rival-suitors-as-fund-giants-reveal-stakes/70583414"
-  },
-  {
-   "firm": "Fidelity",
-   "line": "Fidelity's FMR and FIL together disclosed 8.14% of Imperial Brands; Altria must firm up or walk away by 24 December.",
-   "source": "https://ad-hoc-news.de/boerse/news/unternehmensnachrichten/imperial-brands-draws-rival-suitors-as-fund-giants-reveal-stakes/70583414"
-  },
-  {
-   "firm": "EY",
-   "line": "EY forecasts UK GDP growth of 1.6% in 2026 and 1.2% in 2027, with inflation peaking at 4.3%.",
-   "source": "https://cpa.co.uk/uk-business-news-today-2-december-2026-economy-markets-insolvencies/"
+   "line": "Citi downgraded AB InBev and Remy Cointreau to Neutral, cut European insurance to Underweight and upgraded tech to Overweight.",
+   "source": "https://stocknow.ai/en/breaking-news/kfs04fkr6gofjf677glo4m7h/newsquawk-daily-european-equity-opening-news-4th-december-2026"
   }
  ],
  "concepts": [
   {
-   "topic": "Operating leverage",
+   "topic": "EV/EBITDA",
    "keys": [
-    "operating leverage",
-    "fixed costs",
-    "profit warning",
-    "margins",
-    "operating margin",
-    "earnings",
-    "profitability"
+    "ev/ebitda",
+    "ev / ebitda",
+    "ebitda multiple",
+    "enterprise value",
+    "ev / ebitda valuation",
+    "valuation multiples",
+    "trading multiples"
    ],
-   "line": "Berkeley's reservations fell 25% in three months, yet profit is guided down more than 40% to about £265m: fixed costs magnify a sales slowdown.",
-   "source": "https://www.irishnews.com/news/uk/berkeley-sends-housebuilder-shares-tumbling-as-it-warns-over-profits-XJK7UJAS6ZOYLHRTGOHM7XN2ZU/"
+   "line": "Stagwell pays $74m (£57m) for Future's B2B arm, 4.2x its £13.5m FY26 adjusted EBITDA: a low multiple for a slower-growing unit.",
+   "source": "https://businesscloud.co.uk/news/future-plc-sells-b2b-division-for-57m-as-it-swings-to-huge-loss/"
   },
   {
-   "topic": "Share buybacks",
+   "topic": "Leverage (net debt/EBITDA)",
    "keys": [
-    "share buyback",
-    "buyback",
-    "share repurchase",
-    "return of capital",
-    "capital return",
-    "eps accretion",
-    "capital allocation"
+    "leverage",
+    "net debt",
+    "net debt/ebitda",
+    "net debt / ebitda",
+    "gearing",
+    "debt",
+    "capital structure",
+    "balance sheet"
    ],
-   "line": "Aberdeen will buy back up to £200m of its shares, funded by about £430m raised selling half its Standard Life stake; bought shares are cancelled.",
-   "source": "https://kalkinemedia.com/uk/news/announcements/aberdeen-group-plc-abdn-unveils-200m-share-buyback-funded-by-standard-life-stake-liquidation"
+   "line": "Future's net debt rose to £292.0m, taking leverage to 1.7x EBITDA from 1.3x; the B2B proceeds go towards cutting gross debt.",
+   "source": "https://www.asktraders.com/analysis/future-sells-b2b-arm-to-stagwell-for-74m/"
   },
   {
-   "topic": "Inflation and interest rates",
+   "topic": "Goodwill impairment",
    "keys": [
-    "inflation",
+    "goodwill",
+    "impairment",
+    "goodwill impairment",
+    "intangible assets",
+    "write-down",
+    "writedown",
+    "accounting"
+   ],
+   "line": "Future wrote down £264.7m of goodwill, turning £180.1m of adjusted EBITDA into a £231.1m pre-tax loss.",
+   "source": "https://www.asktraders.com/analysis/future-sells-b2b-arm-to-stagwell-for-74m/"
+  },
+  {
+   "topic": "Interest rates and currencies",
+   "keys": [
     "interest rates",
     "bank rate",
     "base rate",
     "monetary policy",
-    "cpi",
-    "real interest rate",
-    "mortgage rates"
+    "fx",
+    "exchange rates",
+    "currency",
+    "sterling"
    ],
-   "line": "With CPI at 3.6% and Bank Rate at 4%, real rates are barely positive, so markets price over 80% odds of a rise on 17 December.",
-   "source": "https://www.fxbrokertrust.com/insights/mann-backs-50bp-hike-as-boe-division-weighs-on-the-pound"
-  },
-  {
-   "topic": "Contingent consideration (earn-outs)",
-   "keys": [
-    "earn-out",
-    "earnout",
-    "contingent consideration",
-    "milestone payments",
-    "deal structure",
-    "m&a",
-    "acquisition",
-    "valuation"
-   ],
-   "line": "Shionogi pays $800m upfront for F2G plus up to $750m tied to FDA approval and US sales, so sellers share the drug's risk.",
-   "source": "https://europepharmatoday.com/news/shionogi-f2g-olorofim-acquisition-december-2026"
+   "line": "Markets price an 83% chance of a 17 December rise, yet sterling sits near $1.2968 because a strong dollar outweighs it.",
+   "source": "https://finimize.com/content/pound-slides-as-the-dollar-flexes-and-the-boe-looms"
   }
  ],
  "sectors": [
   {
-   "sector": "housebuilding",
+   "sector": "media",
    "keys": [
-    "housebuilding",
-    "property",
-    "construction",
-    "estate agent",
-    "mortgage",
-    "real estate",
-    "surveying",
-    "building site"
+    "media",
+    "publishing",
+    "journalism",
+    "advertising",
+    "marketing",
+    "digital marketing",
+    "content",
+    "social media",
+    "magazine"
    ],
-   "line": "Berkeley cut its profit target as reservations fell 25% in three months; Barratt Redrow also fell and builders are trimming investment."
+   "line": "Future sold its B2B arm and wrote down £264.7m as search declines hit revenue, down 4% to £710.4m."
   },
   {
-   "sector": "financial services",
+   "sector": "tech",
    "keys": [
-    "financial services",
-    "investment",
-    "wealth management",
-    "asset management",
-    "pensions",
-    "banking",
-    "finance",
-    "customer service"
+    "tech",
+    "technology",
+    "software",
+    "semiconductors",
+    "chips",
+    "ai",
+    "data",
+    "coding",
+    "it support"
    ],
-   "line": "AJ Bell added a record 152,000 net customers and reached £126bn of assets, while Aberdeen returns up to £200m to shareholders."
+   "line": "A report that OpenAI trails its revenue targets sent the Kospi down as much as 5.3%, hitting chipmakers like Samsung and SK Hynix."
+  },
+  {
+   "sector": "mining",
+   "keys": [
+    "mining",
+    "metals",
+    "gold",
+    "commodities",
+    "geology",
+    "resources"
+   ],
+   "line": "Fresnillo rose 4.4% as gold jumped about 2.9%, helping keep the FTSE 100 at a record."
   },
   {
    "sector": "pharma",
    "keys": [
     "pharma",
     "pharmaceutical",
-    "biotech",
     "healthcare",
+    "biotech",
+    "pharmacy",
     "laboratory",
-    "science",
-    "research",
-    "pharmacy"
+    "science"
    ],
-   "line": "Japan's Shionogi is buying Cheshire biotech F2G for $800m upfront, showing UK drug developers remain targets for overseas buyers."
+   "line": "GSK rose 3.7% after J.P. Morgan upgraded it and raised its target to 1,850p."
   },
   {
-   "sector": "energy",
+   "sector": "housebuilding",
    "keys": [
-    "energy",
-    "oil",
-    "gas",
-    "mining",
-    "commodities",
-    "metals",
-    "geology"
+    "housebuilding",
+    "construction",
+    "property",
+    "building site",
+    "real estate",
+    "estate agent",
+    "surveying",
+    "mortgage"
    ],
-   "line": "Shell, BP and Antofagasta rose as commodity strength helped carry the FTSE 100 to a record close."
-  },
-  {
-   "sector": "transport",
-   "keys": [
-    "transport",
-    "rail",
-    "train",
-    "engineering",
-    "manufacturing",
-    "logistics"
-   ],
-   "line": "Alstom won an order for 149 new Southeastern trains, work that flows to UK rail suppliers and engineers."
+   "line": "Credit insurers are reported to be reducing cover on Vistry, which could tighten payment terms for its suppliers."
   }
  ],
  "routeAngles": {
-  "ib": "Shionogi's F2G deal shows milestone payments bridging a biotech valuation gap. Altria has until 24 December to firm up or drop a possible Imperial Brands bid.",
-  "markets": "Rates desks price more than 80% odds of a 17 December rise, while equities split: a record FTSE 100 alongside Berkeley's 10% fall and Nvidia's 3% drop.",
-  "am": "AJ Bell added a record 152,000 net customers and £126bn of assets. Aberdeen is recycling Standard Life sale proceeds into a £200m buyback.",
-  "big4": "EY forecasts UK growth of 1.6% this year. Berkeley's warning raises audit questions on land and work-in-progress values when house prices soften.",
-  "consulting": "Berkeley is cutting work-in-progress investment as sales slow. A consultant would ask which sites to pause to protect cash without starving the future pipeline."
+  "ib": "Future's $74m B2B carve-out at 4.2x EBITDA shows how leveraged companies sell non-core units to repay debt. Expect more carve-outs as rates rise.",
+  "markets": "Rates desks price 83% odds of a 17 December rise while sterling sits near a 20-month low. Equity desks saw the Kospi fall as much as 5.3% on OpenAI revenue worries.",
+  "am": "The FTSE 100 hit a record on gold and defensive names even as AI-linked tech sold off in Asia, a reminder of how sector mix drives index returns.",
+  "big4": "Future's £264.7m goodwill impairment is a classic audit judgement: testing whether brands still justify their carrying value when search traffic falls.",
+  "consulting": "Future is simplifying to focus on consumer brands. A consultant would ask which brands can grow without search traffic, and where to cut costs."
  },
  "sources": [
   {
-   "title": "FTSE 100 achieves record close but New York remains mixed (Evening Standard / Alliance News via AOL)",
-   "url": "https://www.aol.co.uk/articles/ftse-100-achieves-record-close-171634000.html"
+   "title": "Pound slides as the dollar flexes and the BoE looms (Finimize)",
+   "url": "https://finimize.com/content/pound-slides-as-the-dollar-flexes-and-the-boe-looms"
   },
   {
-   "title": "FTSE 100 set for cautious open after record high as Nvidia falls 3% (Share Talk)",
-   "url": "https://www.share-talk.com/ftse-100-set-for-cautious-open-after-record-high-as-nvidia-falls-3/"
+   "title": "FTSE 100: Stocks flat despite rise in mining stocks (Investing.com)",
+   "url": "https://www.investing.com/news/stock-market-news/ftse-100-today-stocks-up-after-record-close-above-feb-peak-miners-lead-5063587"
   },
   {
-   "title": "Berkeley sends housebuilder shares tumbling as it warns over profits (PA via Irish News)",
-   "url": "https://www.irishnews.com/news/uk/berkeley-sends-housebuilder-shares-tumbling-as-it-warns-over-profits-XJK7UJAS6ZOYLHRTGOHM7XN2ZU/"
+   "title": "Markets Live: London faces cautious opening as Asian technology stocks tumble (Proactive via Bytes Europe)",
+   "url": "https://www.byteseu.com/2566808/"
   },
   {
-   "title": "Mann backs 50bp hike as BoE division weighs on the pound (FX Broker Trust)",
-   "url": "https://www.fxbrokertrust.com/insights/mann-backs-50bp-hike-as-boe-division-weighs-on-the-pound"
+   "title": "Wall Street closes mixed as Dow falls 100 points, Nasdaq gains (CNN Newsource via NBC Palm Springs)",
+   "url": "https://www.nbcpalmsprings.com/business-finance-and-tech/2026/12/03/wall-street-closes-mixed-as-dow-falls-100-points-nasdaq-gains"
   },
   {
-   "title": "Pound clings to 1.3028 on BoE hike odds (TradingNews)",
-   "url": "https://www.tradingnews.com/news/pound-clings-to-13028-above-a-20-month-low-13130-usd-upside-target-rests-on-a-boe-hike"
+   "title": "OpenAI revenue concerns add to the jitters in Asia trading (investingLive)",
+   "url": "https://investinglive.com/stocks/openai-revenue-concerns-add-to-the-jitters-in-asia-trading/"
   },
   {
-   "title": "Shionogi agrees to buy F2G for olorofim rights (Europe Pharma Today)",
-   "url": "https://europepharmatoday.com/news/shionogi-f2g-olorofim-acquisition-december-2026"
+   "title": "Newsquawk Daily European Equity Opening News, 4 December 2026 (StockNow)",
+   "url": "https://stocknow.ai/en/breaking-news/kfs04fkr6gofjf677glo4m7h/newsquawk-daily-european-equity-opening-news-4th-december-2026"
   },
   {
-   "title": "Aberdeen unveils £200m share buyback (Kalkine Media)",
-   "url": "https://kalkinemedia.com/uk/news/announcements/aberdeen-group-plc-abdn-unveils-200m-share-buyback-funded-by-standard-life-stake-liquidation"
+   "title": "Future plc sells B2B division for £57m as it swings to huge loss (BusinessCloud)",
+   "url": "https://businesscloud.co.uk/news/future-plc-sells-b2b-division-for-57m-as-it-swings-to-huge-loss/"
   },
   {
-   "title": "Aberdeen launches share buyback programme for up to £200m (Investment Week)",
-   "url": "https://www.investmentweek.co.uk/news/4539903/aberdeen-launches-share-buyback-programme-200m"
+   "title": "Future sells B2B arm to Stagwell for $74m (AskTraders)",
+   "url": "https://www.asktraders.com/analysis/future-sells-b2b-arm-to-stagwell-for-74m/"
   },
   {
-   "title": "AJ Bell FY 2026 slides: profit up 18%, record 152k customers added (Investing.com)",
-   "url": "https://www.investing.com/news/company-news/aj-bell-fy-2026-slides-profit-up-18-record-152k-customers-added-93CH-5063563"
-  },
-  {
-   "title": "Additional European equity news, 3 December 2026 (Newsquawk via StockNow)",
-   "url": "https://stocknow.ai/en/breaking-news/k6ak2m8p6200lcwc3weeekv5/additional-european-equity-news-3rd-december-2026"
-  },
-  {
-   "title": "Imperial Brands draws rival suitors as fund giants reveal stakes (ad-hoc-news)",
-   "url": "https://ad-hoc-news.de/boerse/news/unternehmensnachrichten/imperial-brands-draws-rival-suitors-as-fund-giants-reveal-stakes/70583414"
-  },
-  {
-   "title": "UK business news today, 2 December 2026 (CPA)",
-   "url": "https://cpa.co.uk/uk-business-news-today-2-december-2026-economy-markets-insolvencies/"
+   "title": "Future plc: 2026 Full Year Results (RNS via Investegate)",
+   "url": "https://investegate.co.uk/announcement/rns/future--futr/2026-full-year-results-/9906196"
   }
  ]
 }
