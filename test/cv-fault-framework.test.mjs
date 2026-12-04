@@ -803,3 +803,13 @@ console.log('strong-CV, route and PDF tests pass');
     if (c.answer.builtFromCv && (c.answer.frame?.length !== 4 || c.answer.frame.some(x => !x.text) || c.answer.note !== FRAME_NOTE)) throw new Error('framework in 4 STAR+ parts: ' + f);
     if (!c.answer.builtFromCv && !/STAR\+/.test(c.answer.label)) throw new Error('no CV line → how to answer (STAR+)'); }
   console.log('ok - framework, not a script'); }
+{ const { exampleOptions, frameworkFor, memberInterview } = await import('../lib/member-interview.mjs'); const fs = await import('fs');
+  const d = new URL('./stress/', import.meta.url);
+  for (const f of fs.readdirSync(d).filter(x => x.endsWith('.txt'))) { const cv = fs.readFileSync(new URL(f, d), 'utf8'); const mi = memberInterview(cv, 'ib');
+    for (const c of mi.competencies) { const cur = c.answer.proofLine || null; const opts = exampleOptions(cv, c.competency, { exclude: cur });
+      if (cur && opts.some(o => o.text.replace(/\.$/, '') === cur.replace(/\.$/, ''))) throw new Error('other examples exclude the current one: ' + f);
+      for (const o of opts) { const fw = frameworkFor(cv, 'ib', c.competency, { line: o.text }); if (fw.error || fw.frame.length !== 4 || /undefined/.test(JSON.stringify(fw))) throw new Error(`framework from a chosen line (${f}, ${c.competency}): ${o.text}`); }
+      const own = frameworkFor(cv, 'ib', c.competency, { own: 'captained my college hockey team through a relegation season' });
+      if (own.source !== 'own' || !/^I captained/.test(own.frame[1].text) || /undefined/.test(JSON.stringify(own))) throw new Error('own example framework: ' + JSON.stringify(own.frame[1])); } }
+  if (!frameworkFor('', 'ib', 'teamwork', { own: 'x '.repeat(60) }).error) throw new Error('own example length limit');
+  console.log('ok - different examples (CV or own)'); }
