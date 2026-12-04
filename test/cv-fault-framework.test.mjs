@@ -847,3 +847,15 @@ console.log('strong-CV, route and PDF tests pass');
   if (!editFramework(fw.frame, { A: 'word '.repeat(80) }, 'teamwork').error) throw new Error('length limit');
   const f = freeInterviewQuestion(cv, 'ib'); if (!/STAR\+ framework/.test(f.locked.label) || f.locked.frame?.length < 3) throw new Error('free locked box names the STAR+ framework');
   console.log('ok - editable framework + free lock'); }
+// ---------- framework prompts while answering (4 Dec) ----------
+{ const { frameworkFor, promptsFor, showPrompts, memberInterview } = await import('../lib/member-interview.mjs'); const fs = await import('fs');
+  const d = new URL('./stress/', import.meta.url);
+  for (const f of fs.readdirSync(d).filter(x => x.endsWith('.txt'))) { const cv = fs.readFileSync(new URL(f, d), 'utf8');
+    for (const c of memberInterview(cv, 'ib').competencies) { const fw = frameworkFor(cv, 'ib', c.competency); if (fw.error) continue;
+      const src = fw.frame.map(x => x.text).join(' ').toLowerCase();
+      for (const p of promptsFor(fw.frame)) { if (p.empty) continue;
+        if (p.prompt.split(/\s+/).length > 9) throw new Error(`prompts stay short (${f} ${c.competency}): ${p.prompt}`);
+        for (const w of p.prompt.toLowerCase().replace(/ · /g, ' ').split(/\s+/)) if (w && !src.includes(w)) throw new Error(`prompt word not from their framework (${f}): ${w}`);
+        if (/\b(and|or|but)$/i.test(p.prompt)) throw new Error('no dangling conjunction: ' + p.prompt); } } }
+  if (showPrompts({ mode: 'real' }) || !showPrompts({ attempt: 1 }) || showPrompts({ attempt: 2 }) || !showPrompts({ attempt: 2, toggle: true })) throw new Error('prompt rules');
+  console.log('ok - framework prompts'); }
