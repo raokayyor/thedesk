@@ -3,7 +3,7 @@ import path from 'node:path';
 await import('./check-free-framework.mjs');
 const root=process.cwd(),out=path.join(root,'.site');
 await fs.mkdir(out,{recursive:true});
-const serverOnlyEngines=new Set(['lib/member-interview.mjs','lib/deep-review.mjs','lib/cv-rewrite.mjs','lib/member-applications.mjs','lib/hirevue-set.mjs','lib/firm-interview.mjs']);for(const rel of serverOnlyEngines)await fs.rm(path.join(out,rel),{force:true});
+const serverOnlyEngines=new Set(['lib/member-interview.mjs','lib/deep-review.mjs','lib/cv-rewrite.mjs','lib/member-applications.mjs','lib/hirevue-set.mjs','lib/firm-interview.mjs','lib/technical-answers.mjs','lib/firm-insight.mjs']);for(const rel of serverOnlyEngines)await fs.rm(path.join(out,rel),{force:true});
 const excluded=new Set(['.git','.site','.vercel','node_modules','outputs','docs','design','test','tests','scripts','api','server','knowledge','.github']);
 for(const name of await fs.readdir(root)){
  if(excluded.has(name)||name.startsWith('.env')||name.endsWith('.md')||name.endsWith('.log')||name.startsWith('live-engine-'))continue;
