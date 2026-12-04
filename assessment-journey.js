@@ -2,7 +2,7 @@
 (()=>{
 const positions={c:0,n:0},roots={c:'commercialQuiz',n:'numericalQuiz'},key='desk-free-assessment-v2';
 let current=1,entered=Date.now(),restoring=false;
-const ownerReady=fetch('/api/assessment-owner',{method:'POST',credentials:'same-origin'}).then(r=>{if(!r.ok)throw Error('Could not prepare your assessment. Please refresh and try again.');});ownerReady.catch(()=>{});
+const ownerReady=fetch('/api/assessment-owner',{method:'POST',credentials:'same-origin',signal:AbortSignal.timeout(15000)}).then(r=>{if(!r.ok)throw Error('Could not prepare your assessment. Please refresh and try again.');});ownerReady.catch(()=>{});
 function track(event,data={}){ownerReady.then(()=>fetch('/api/assessment-event',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({event,...data}),keepalive:true})).catch(()=>{});window.dispatchEvent(new CustomEvent('desk:analytics',{detail:{event,...data}}));if(typeof window.gtag==='function')window.gtag('event',event,data);}
 function save(){if(restoring)return;try{const fields={};document.querySelectorAll('.step input[id]:not([type=file]),.step select,.step textarea').forEach(e=>{fields[e.id]=e.type==='checkbox'?e.checked:e.id==='cvText'?(window.DeskMinimiseCv?.(e.value)||''):e.value});const answers={};document.querySelectorAll('.q input:checked').forEach(e=>answers[e.name]=e.value);localStorage.setItem(key,JSON.stringify({fields,answers,positions,cvReceipt:window.deskCvExtractionReceipt||null,testsSkipped:window.deskTestsSkipped===true,step:current,savedAt:Date.now()}))}catch{}}
 function phaseFor(n){return n===1?1:n===2?2:[4,5,8].includes(n)?4:3;}

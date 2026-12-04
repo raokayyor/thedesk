@@ -34,6 +34,15 @@ function assessmentInput(cvOnly=false){
 // Start the evidence review while the student completes the ten questions.
 function prepareCvAssessment(){return null;}
 function cancelAssessmentPreparation(){assessmentPreparation?.controller.abort();assessmentPreparation=null;}
+function assessmentWait(promise, signal){
+ return new Promise((resolve,reject)=>{
+  const cleanup=()=>signal.removeEventListener('abort',aborted);
+  const aborted=()=>{cleanup();reject(new DOMException('Request cancelled','AbortError'))};
+  if(signal.aborted)return aborted();
+  signal.addEventListener('abort',aborted,{once:true});
+  Promise.resolve(promise).then(value=>{cleanup();resolve(value)},error=>{cleanup();reject(error)});
+ });
+}
 function prepareAssessment(){
  let input;try{input=assessmentInput()}catch{return null}
  const key=JSON.stringify(input);
@@ -44,11 +53,11 @@ function prepareAssessment(){
  task.promise=(async()=>{
   const timeout=setTimeout(()=>controller.abort(),120000);
   try{
-   await window.deskAssessmentJourney?.ready;
-   const cvKey=JSON.stringify(assessmentInput(true));if(cvPreparation?.key===cvKey)await cvPreparation.promise;
+   await assessmentWait(window.deskAssessmentJourney?.ready,controller.signal);
+   const cvKey=JSON.stringify(assessmentInput(true));if(cvPreparation?.key===cvKey)await assessmentWait(cvPreparation.promise,controller.signal);
    if(controller.signal.aborted)throw new DOMException('Request cancelled','AbortError');
-   const r=await fetch('/api/analyse-mot',{method:'POST',signal:controller.signal,headers:{'Content-Type':'application/json'},body:JSON.stringify({...input,progressId})});
-   const result=await r.json().catch(()=>null);
+   const r=await assessmentWait(fetch('/api/analyse-mot',{method:'POST',signal:controller.signal,headers:{'Content-Type':'application/json'},body:JSON.stringify({...input,progressId})}),controller.signal);
+   const result=await assessmentWait(r.json(),controller.signal).catch(error=>{if(error.name==='AbortError')throw error;return null});
    if(!r.ok||!result?.success)throw Error(result?.error||'The assessment service could not finish. Your CV and answers are still here; please try again.');
    task.state='ready';return {result};
   }catch(error){task.state='failed';return {error}}finally{clearTimeout(timeout)}
@@ -61,7 +70,7 @@ async function submitAssessment(){
  window.deskAssessmentJourney?.track('step_completed',{step:4});if(cvMethod==='paste')window.deskAssessmentJourney?.track('cv_pasted');btn.disabled=true;btn.textContent='Assessing your application…';status.textContent='Checking your evidence, ATS readiness and test answers.';
  window.assessmentLoading.watch?.(task.progressId);window.deskTestScore=skipped?null:score('c',commercial)+score('n',numerical);window.assessmentLoading.show(input.profile.targetSector);
  try{const outcome=await task.promise;if(outcome.error)throw outcome.error;const j=outcome.result;if(window.deskCvLayoutNotes?.length){const {saveLayoutNotes}=await import('./cv-layout-session.mjs');saveLayoutNotes(j.id,window.deskCvLayoutNotes)}
-try{localStorage.setItem('desk-pending-result',JSON.stringify({id:j.id,savedAt:Date.now(),preparationGoals:(document.getElementById('preparationGoal')?.value||'').split(',').filter(Boolean)}));}catch{}window.deskAssessmentJourney?.clear();window.deskAssessmentJourney?.track('result_opened');if(j.entry?.application?.firm){try{await fetch('/api/why-firm-rewrite',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({assessmentId:j.id,firm:j.entry.application.firm}),signal:AbortSignal.timeout(70000)});}catch{}}await window.assessmentLoading.complete();if(j.next){const next=new URL(j.next,location.origin);if(next.origin===location.origin&&['/deep-assessment.html','/result-final-design.html'].includes(next.pathname)){const returnTo=new URLSearchParams(location.search).get('return');if(returnTo)next.searchParams.set('return',returnTo);location.assign(next.pathname+next.search);return}}let member=false;try{const access=await fetch('/api/membership',{credentials:'same-origin',cache:'no-store',signal:AbortSignal.timeout(6000)});if(access.ok)member=(await access.json()).member===true;}catch{}const back=new URLSearchParams(location.search).get('return');location.href=(member?'/deep-assessment.html?id=':'/result-final-design.html?id=')+encodeURIComponent(j.id)+(back?'&return='+encodeURIComponent(back):'');}catch(e){if(window.assessmentLoading.fail)window.assessmentLoading.fail(e.name==='AbortError'?'The service took longer than expected. Please retry using your saved answers.':e.message);else window.assessmentLoading.hide();status.setAttribute('role','alert');status.textContent=e.name==='AbortError'?'The assessment took too long. Your CV and answers are still here. Please try again.':e.message;btn.disabled=false;btn.textContent=skipped?'Build my CV review →':'Build my assessment →';}
+try{localStorage.setItem('desk-pending-result',JSON.stringify({id:j.id,savedAt:Date.now(),preparationGoals:(document.getElementById('preparationGoal')?.value||'').split(',').filter(Boolean)}));}catch{}window.deskAssessmentJourney?.clear();window.deskAssessmentJourney?.track('result_opened');await Promise.race([Promise.resolve().then(()=>window.assessmentLoading.complete()).catch(()=>{}),new Promise(resolve=>setTimeout(resolve,1000))]);if(j.next){const next=new URL(j.next,location.origin);if(next.origin===location.origin&&['/deep-assessment.html','/result-final-design.html'].includes(next.pathname)){const returnTo=new URLSearchParams(location.search).get('return');if(returnTo)next.searchParams.set('return',returnTo);location.assign(next.pathname+next.search);return}}let member=false;try{const access=await fetch('/api/membership',{credentials:'same-origin',cache:'no-store',signal:AbortSignal.timeout(6000)});if(access.ok)member=(await access.json()).member===true;}catch{}const back=new URLSearchParams(location.search).get('return');location.href=(member?'/deep-assessment.html?id=':'/result-final-design.html?id=')+encodeURIComponent(j.id)+(back?'&return='+encodeURIComponent(back):'');}catch(e){if(window.assessmentLoading.fail)window.assessmentLoading.fail(e.name==='AbortError'?'The service took longer than expected. Please retry using your saved answers.':e.message);else window.assessmentLoading.hide();status.setAttribute('role','alert');status.textContent=e.name==='AbortError'?'The assessment took too long. Your CV and answers are still here. Please try again.':e.message;btn.disabled=false;btn.textContent=skipped?'Build my CV review →':'Build my assessment →';}
 }
 
 for(const button of document.querySelectorAll('.preparation-option'))button.addEventListener('click',()=>{const field=document.getElementById('preparationGoal');const selected=new Set(field.value.split(',').filter(Boolean));if(selected.has(button.dataset.goal))selected.delete(button.dataset.goal);else selected.add(button.dataset.goal);field.value=[...selected].join(',');field.dispatchEvent(new Event('change',{bubbles:true}));});
