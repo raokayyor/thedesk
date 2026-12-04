@@ -31,6 +31,11 @@ export const LINE_BANK = [
   'Work on the tills and support colleagues when the store is busy', 'Updated attendance records in Excel and checked forms for missing information',
   'Helped staff prepare documents and respond to routine enquiries', 'Attend careers talks and employer events to learn about graduate opportunities',
   'Sort donations and help prepare food parcels during a monthly volunteering shift',
+  // 4 Dec run (Aarav, Megan, Oliver, Zara)
+  'Worked in a team to research UK retail stocks and present pitches to the committee', 'Worked well with colleagues to hit store targets and maintain high customer service',
+  'Completed modules on audit, consulting, and deals, learning how PwC advises clients', 'Completed tasks on data analytics and forensic technology',
+  'Helped prepare 15 personal tax returns, checking figures against bank statements', 'Drafted 12 pages of the information memorandum and screened 60 potential buyers',
+  'Member of the Coventry University Finance Society', 'Volunteer at local food bank',
   // misc
   'Worked part time while studying', 'Babysat for local families', 'Delivered leaflets for a local business', 'Helped my parents run the family shop',
 ];

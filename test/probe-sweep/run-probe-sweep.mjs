@@ -29,6 +29,12 @@ const RULES = [
   ['asks a food bank about money', (l, q) => /food ?bank|donations|parcels/i.test(l) && !/fundrais|raised|£/i.test(l) && /raised/i.test(q.ask)],
   ['"start with a verb" when it already does', (l, q) => /^(attend|sort|complete|help|work|serve|answer|check|update|prepare|run|manage|organise|deliver|handle|process|train|tutor|write|create|plan|[a-z]+ed)\b/i.test(l) && /Start with a verb/.test(q.ask)],
   ['events question on a non-event line', (l, q) => !/\battend(ed|ing|s)?\b|careers|events?|webinar|networking/i.test(l) && /what you learned/i.test(q.ask)],
+  ['finance line treated as a shop', (l, q) => /research|pitch|valuation|stocks? pitch|committee|model|memorandum|analysis|investment/i.test(l) && /tills|cash up|transactions/i.test(q.ask)],
+  ['adverb read as the thing you did', (l, q) => /\byou (worked|helped|did) (well|closely|hard|effectively)\b/i.test(q.ask)],
+  ['noun read as a verb ("responsible for stock")', (l, q) => /^responsible\b/i.test(l) && /(did you|because you) (?!actually)\w+/i.test(q.ask) && !/your work on/i.test(q.ask)],
+  ['phrase cut short', (l, q) => { const m = q.ask.match(/because you (.+?)\?/); if (!m) return false; const last = m[1].split(/\s+/).pop().toLowerCase(); const w = l.toLowerCase().replace(/[,;]/g, ' ').split(/\s+/); const i = w.lastIndexOf(last); return i >= 0 && w[i + 1] && /^[a-z]{4,}$/.test(w[i + 1]) && !/^(and|with|for|from|into|during|while|across|when|that|which|before|after|including|against|using|through|under|over|then|whilst|alongside|\w+ing)$/.test(w[i + 1]) && /^(the|of|a|an)$/.test(w[i - 1] || '') ; }],
+  ['society member asked about money', (l, q) => /^member of/i.test(l) && /raised/i.test(q.ask)],
+  ['programme asked about a pitch or report', (l, q) => /virtual|forage|modules|completed tasks|spring|insight/i.test(l) && /pitch or report/i.test(q.ask)],
   ['asks a skills line for a result', (l, q, sec) => /skills|interests/.test(sec || '') && q.key === 'changed'],
 ];
 const fails = {}; let n = 0, specific = 0; const examples = {};
