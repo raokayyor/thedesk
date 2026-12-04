@@ -604,7 +604,7 @@ console.log('strong-CV, route and PDF tests pass');
   }
   const ex = exportCv(a.cv);
   if (/\d{5}|07\d{3}/.test(JSON.stringify(ex.contact)) || ex.contact.phone !== '[Your phone]') throw new Error('export never carries a phone number');
-  if (!ex.sections.some(s => s.title === 'Experience' && s.items.some(i => i.lines.some(l => /2,000 items/.test(l))))) throw new Error('export must carry the rewritten line');
+  if (!ex.sections.some(s => s.title === 'Work experience' && s.entries.some(i => i.bullets.some(l => /2,000 items/.test(l))))) throw new Error('export must carry the rewritten line');
   console.log('ok - deep review (beta)');
 }
 // ---------- member interview: six matrices, weakest first, built answers, never scored (3 Dec) ----------
@@ -667,4 +667,29 @@ console.log('strong-CV, route and PDF tests pass');
     if (out.scoreAfter < out.scoreBefore) throw new Error('score can never go down: ' + f);
   }
   console.log('ok - deep review writing quality');
+}
+// ---------- The Desk CV template (4 Dec): UK banking standard export ----------
+{
+  const fs = await import('fs');
+  const { exportCv, renderCvHtml } = await import('../lib/deep-review.mjs');
+  const d = new URL('./stress/', import.meta.url);
+  const DATE_ONLY = /^\s*((jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)\w*\.?\s+|summer\s+)?(19|20)\d\d(\s*[–-]\s*.*)?\s*$/i;
+  for (const f of fs.readdirSync(d).filter(x => x.endsWith('.txt'))) {
+    const t = fs.readFileSync(new URL(f, d), 'utf8'); const e = exportCv(t);
+    if (e.contact.phone !== '[Your phone]' || e.contact.location !== '[Your town]') throw new Error('phone/town always placeholders: ' + f);
+    if (/07\d{3}|\+44/.test(JSON.stringify(e))) throw new Error('a phone number leaked into the export: ' + f);
+    for (const s of e.sections) for (const x of s.entries) for (const b of x.bullets) {
+      if (DATE_ONLY.test(b)) throw new Error(`date-only line left as a bullet (${f}): ${b}`);
+      if (/\.$/.test(b)) throw new Error('bullets have no full stops: ' + b);
+    }
+    for (const x of (e.sections.find(s => s.title === 'Work experience')?.entries || [])) if (!x.org) throw new Error('every job has an employer: ' + f);
+    const html = renderCvHtml(e); if (!/Times New Roman/.test(html) || /<table/i.test(html)) throw new Error('template: TNR, no tables');
+  }
+  const a = exportCv(fs.readFileSync(new URL('s30-aarav-stacked.txt', d), 'utf8'));
+  const edu = a.sections[0].entries;
+  if (edu[0].org !== 'University of Leeds' || edu[0].dates !== 'Sept 2025 – June 2028' || !/BSc/.test(edu[0].title)) throw new Error('stacked education: ' + JSON.stringify(edu[0]));
+  const lutis = a.sections.find(s => s.title === 'Work experience').entries[0];
+  if (lutis.dates !== 'Oct 2025 – Present') throw new Error('stacked role dates read from the next line: ' + JSON.stringify(lutis));
+  if (!a.sections.at(-1).entries[0].bullets.some(b => /^Interests:/.test(b))) throw new Error('keep the student\'s own labels');
+  console.log('ok - CV template');
 }
