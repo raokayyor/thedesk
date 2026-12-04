@@ -949,3 +949,27 @@ console.log('strong-CV, route and PDF tests pass');
   for (const k of Object.keys(packs.firms || packs)) { const i = firmInsight(k); if (!i || i.points.length !== 4) throw new Error('firm insight missing for ' + k);
     if (!FIRM_INSIGHT[k].approved && i.person) throw new Error('unapproved insight attributed to Kayyor: ' + k); }
   console.log('ok - firm insight (17 firms)'); }
+// 4 Dec walkthrough: each question uses the line that suits it, and the question screen is a 4-step STAR+ builder.
+{ const { memberInterview, starSteps, editFramework, promptsFor } = await import('../lib/member-interview.mjs');
+  const cv = `Aarav Patel
+EDUCATION
+University of Leeds
+BSc (Hons) Economics | Sept 2025 – June 2028
+WORK EXPERIENCE
+Leeds University Trading & Investment Society
+Equity Research Analyst | Oct 2025 – Present
+• Worked in a team to research UK retail stocks and present pitches to the committee
+• Used Excel to build basic financial models and look at company valuation multiples
+Sainsbury's Local | Headingley
+Customer & Trading Assistant
+• Served customers on tills, restocked shelves, and helped with store closing duties during busy shifts`;
+  const r = memberInterview(cv, 'ibd', { name: 'Aarav' });
+  const an = r.competencies.find(c => c.competency === 'analytical');
+  if (!/Excel/.test(an.answer.proofLine || '')) throw new Error('analytical should use the Excel line: ' + an.answer.proofLine);
+  if (/tills/.test(r.competencies.find(c => c.competency === 'communication').answer.proofLine || '')) throw new Error('communication should not use the tills line');
+  const s = starSteps(an); if (s.steps.length !== 4 || s.steps.some(x => !x.ask)) throw new Error('4 steps, each with a question');
+  const R = s.steps.find(x => x.step === 'R'); if (R.draft || !R.placeholder) throw new Error('result step: empty box with a hint, not a bracket in the box');
+  const built = editFramework(an.answer.frame, { R: 'My model showed Tesco’s margin was 4.1% against 3.2% at Sainsbury’s, and the committee voted to add Tesco to the fund.' }, 'analytical');
+  if (!/voted to add Tesco/.test(built.text) || built.stillEmpty.length) throw new Error('builder must join the steps');
+  if (promptsFor(built.frame).some(p => p.empty)) throw new Error('answer guide after building has no gaps');
+  console.log('ok - question fit + STAR+ step builder'); }
