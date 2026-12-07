@@ -1009,3 +1009,42 @@ Maintained 12 hours per week of customer-facing work alongside a full university
   const d = rewriteLine('Served customers on tills during busy shifts.', { who: 'About 150 customers a shift', changed: 'My till had no cash discrepancies in 6 months' });
   if (/\bmy\b/i.test(d.after)) throw new Error('no "my" in a CV line: ' + d.after);
   console.log('ok - live deep review rewrites (7 Dec)'); }
+// 7 Dec: CV fix session: a line at a time, preview as you type, saved straight into the working CV, resumable JSON.
+{ const S = await import('../lib/cv-session.mjs');
+  const cv = `Aarav Patel
+EDUCATION
+University of Leeds
+BSc (Hons) Economics | Sept 2025 – June 2028
+WORK EXPERIENCE
+Leeds University Trading & Investment Society
+Equity Research Analyst | Oct 2025 – Present
+• Used Excel to build basic financial models and look at company valuation multiples
+• Worked in a team to research UK retail stocks and present pitches to the committee`;
+  let s = S.startSession(cv, { route: 'ibd' }); const first = S.nextStep(s); if (first.kind !== 'line') throw new Error('starts with a line');
+  const id = first.id; const p = S.previewLine(s, id, { did: 'I built the comparable-company table for 3 retailers' }); if (!p.display || !/\[/.test(p.display)) throw new Error('preview shows the line forming, with the gap');
+  const r = S.saveLine(JSON.parse(JSON.stringify(s)), id, { did: 'I built the comparable-company table for 3 retailers', changed: 'the committee voted to add Tesco to the fund' });
+  if (!r.result.kept || !S.workingCv(r.session).includes(r.result.after) || r.session.score < s.score) throw new Error('saved line goes into the working CV at once');
+  if (S.nextStep(r.session).id === id) throw new Error('moves on after saving');
+  const u = S.undoLine(r.session, id); if (!S.workingCv(u).includes('Used Excel to build basic financial models')) throw new Error('undo puts the original back');
+  console.log('ok - CV fix session'); }
+// 7 Dec: CV tailor: same facts, different firm filters; never adds or rewords a line.
+{ const { tailorCv, compareTailors, LENSES } = await import('../lib/cv-tailor.mjs');
+  const cv = `Aarav Patel
+WORK EXPERIENCE
+Leeds University Trading & Investment Society
+Equity Research Analyst | Oct 2025 – Present
+• Covered the grocers and presented the Tesco pitch (4 companies); the committee added Tesco to the fund
+• Built the comparable-company table and calculated EV/EBITDA for each retailer (3 models)
+Sainsbury's Local | Headingley
+• Trained 2 new starters on the tills
+• Served about 150 customers a shift; the till had no cash discrepancies in 6 months
+SKILLS & INTERESTS
+Technical Skills: Excel
+Languages: Gujarati (fluent)`;
+  for (const k of Object.keys(LENSES)) { const t = tailorCv(cv, { firm: k }); const a = t.cv.split('\n').filter(Boolean).sort().join('|'), b = cv.split('\n').filter(Boolean).sort().join('|');
+    if (a !== b) throw new Error('tailor must only reorder lines: ' + k); if (LENSES[k].approved === false && t.insight.person) throw new Error('unapproved lens under Kayyor: ' + k); }
+  const gs = tailorCv(cv, { firm: 'Goldman Sachs' }), ro = tailorCv(cv, { firm: 'Rothschild & Co' }), hs = tailorCv(cv, { firm: 'HSBC' });
+  if (!/^• Built the comparable-company/m.test(ro.cv.split('Equity Research Analyst')[1])) throw new Error('Rothschild leads with the valuation line');
+  if (hs.cv.indexOf('Languages') > hs.cv.indexOf('Technical Skills')) throw new Error('HSBC moves languages up');
+  if (!compareTailors(cv, 'gs', 'ey')) throw new Error('compare works');
+  console.log('ok - CV tailor (' + Object.keys(LENSES).length + ' firms)'); }
