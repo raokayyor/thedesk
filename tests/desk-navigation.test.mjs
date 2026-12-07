@@ -5,7 +5,7 @@ const C=globalThis.DeskNavigationCore;
 test('five groups retain free previews and route members to owned tools',()=>{
  assert.deepEqual(C.groups.map(g=>g.label),['Desk','Practise','CV','Community','More']);
  const d={member:true,report:{url:'/fullcycle.html?id='+'a'.repeat(48)},interviewUrl:'/interview-start.html?id='+'a'.repeat(48)};
- assert.equal(C.href('report',d),d.report.url);assert.equal(C.href('interview',d),'/interview-start.html');
+ assert.equal(C.href('report',d),d.report.url);assert.equal(C.href('interview',d),'/interview.html?mode=member');
  assert.equal(C.href('group',{}),'/group-exercise.html?trial=1');assert.equal(C.href('group',d),'/group-exercise.html');
  assert.equal(C.href('library',{}),'/library.html?trial=1');assert.equal(C.href('tracker',{}),'/tracker.html');
  assert.equal(C.href('report',{report:{url:'https://evil.example'}}),'/fullcycle.html?sample=amelia');
@@ -19,5 +19,5 @@ test('firm packs follow the nearest active tracker firm ahead of the profile',()
  assert.equal(C.href('firms',{...d,applications:[{firm:'Expired',stage:'Unsuccessful'}]}),'/firm-interview-guides.html');
 });
 
-test('CV opens the owned report at its CV fixes, or the unfinished deep assessment',()=>{assert.equal(C.href('cv',{member:true}),'/cv-editor.html');});
+test('CV opens the owned report at its CV fixes, or the unfinished deep assessment',()=>{assert.equal(C.href('cv',{member:true}),'/cv.html?mode=deep');});
 

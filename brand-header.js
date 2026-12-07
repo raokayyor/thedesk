@@ -2,6 +2,7 @@
 (()=>{
  const label='Finance career coach';
  function brand(link){
+  link.setAttribute('href','/');
   if(link.classList.contains('desk-wordmark'))return;
   const name=document.createElement('span');name.className='desk-wordmark-name';
   while(link.firstChild)name.append(link.firstChild);
@@ -9,6 +10,7 @@
   link.append(name,tagline);link.classList.add('desk-wordmark');link.href='/';
  }
  function refresh(){
+  document.querySelectorAll('a.desk-wordmark,a.desk-side-logo').forEach(link=>link.setAttribute('href','/'));
   document.querySelectorAll('header a,.top>a.logo,.top>a.brand').forEach(link=>{if(/^The\s+Desk$/i.test(link.textContent.trim()))brand(link);});
   document.querySelectorAll('.loading-brand').forEach(header=>{
    let link=header.querySelector('a.desk-wordmark');if(link)return;
