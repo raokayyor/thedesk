@@ -1,0 +1,310 @@
+{
+ "date": "2026-12-07",
+ "generatedAt": "2026-12-07T08:45:00Z",
+ "headline": "FTSE pauses after 11,000 as Nvidia slide hits US tech",
+ "summary3": [
+  "Rates: Bank Rate at **4.00%**; next decision **17 December**, Pill flags more rises.",
+  "**FTSE 100** set to open **0.4%** lower after Friday's record **10,976.26** close.",
+  "**Fadel** backs increased **52p** Mosaic offer over a rival non-binding **66p** proposal."
+ ],
+ "roundup": [
+  {
+   "tag": "UK rates",
+   "text": "Bank Rate sits at **4.00%** after November's rise, with the next decision on **17 December**. Chief economist **Huw Pill** told the Sunday Times rates are nearing an appropriate level but more rises may be needed.",
+   "sources": [
+    "https://www.share-talk.com/ftse-100-set-to-fall-from-record-high-as-nvidia-sell-off-deepens/",
+    "https://www.newsworlddaily.com/business/bank-of-england-december-rate-decision-preview/"
+   ]
+  },
+  {
+   "tag": "FTSE",
+   "text": "The **FTSE 100** closed Friday at a record **10,976.26** (**+0.5%**) after briefly topping **11,000**, as healthcare and staples offset the tech rout; the **FTSE 250** rose **0.4%** to **24,476.71**. Futures point to a **0.4%** lower open today.",
+   "sources": [
+    "https://www.brecorder.com/news/40452388/ftse-100-scales-all-time-high-as-defensive-stocks-cushion-ai-led-global-tech-rout",
+    "https://www.share-talk.com/ftse-100-set-to-fall-from-record-high-as-nvidia-sell-off-deepens/",
+    "https://www.marketscreener.com/news/uk-stocks-factors-to-watch-on-december-7-ce7851d2d080ff24",
+    "https://finimize.com/content/ftse-100-steps-back-after-breaking-11000"
+   ]
+  },
+  {
+   "tag": "US overnight",
+   "text": "On Friday the **S&P 500** fell **1.47%** to **7,297.07**, the **Nasdaq** **2.37%** and the **Dow** **0.77%**. **Nvidia** dropped **7.8%** after disclosing material weaknesses in its financial controls, while US payrolls fell by **6,000** against a **90,000** gain forecast.",
+   "sources": [
+    "https://www.riotimesonline.com/global-economy-briefing-december-7-2026/",
+    "https://www.brecorder.com/news/40452388/ftse-100-scales-all-time-high-as-defensive-stocks-cushion-ai-led-global-tech-rout",
+    "https://www.share-talk.com/ftse-100-set-to-fall-from-record-high-as-nvidia-sell-off-deepens/"
+   ]
+  },
+  {
+   "tag": "UK prices",
+   "text": "The Fed is expected to raise rates on Wednesday, and the US **10-year** yield is **5.03%**. Sterling is at **$1.2989**, near a 20-month low, and **Brent** is **$92.93**.",
+   "sources": [
+    "https://www.riotimesonline.com/global-economy-briefing-december-7-2026/",
+    "https://www.share-talk.com/ftse-100-set-to-fall-from-record-high-as-nvidia-sell-off-deepens/",
+    "https://www.brecorder.com/news/40452388/ftse-100-scales-all-time-high-as-defensive-stocks-cushion-ai-led-global-tech-rout"
+   ]
+  },
+  {
+   "tag": "Deal",
+   "text": "**Fadel Partners'** special committee backs an increased **52p** cash offer from Mosaic Software Group's **Fantastic Holdings**, up from **45p** and worth about **£10.5m**. It prefers this to a rival non-binding **66p** proposal, citing execution certainty, with support from holders of about **88.6%**.",
+   "sources": [
+    "https://www.tipranks.com/news/company-announcements/fadel-announces-increased-52-pence-cash-acquisition-offer",
+    "https://squawknews.com/news/1019861-fadel-partners-committee-recommends-revised-mosaic-offer"
+   ]
+  }
+ ],
+ "macro": "Weak US jobs would normally argue for cheaper money, yet the Fed is still expected to raise rates and the Bank of England may follow. Higher-for-longer pushes investors out of pricey tech towards steady FTSE earners, while a weak pound flatters overseas profits.",
+ "takeaway": {
+  "everyday": "If rates stay high, mortgages and business loans stay dear into 2027. Retailers told PwC they expect a flat Christmas, and a weak pound makes imported goods and holidays abroad cost more.",
+  "nuance": "Why would a board pick 52p over 66p? Because a non-binding proposal isn't money. Mosaic already has voting support from about 88.6% of shares, so its deal is close to locked; the rival needs a firm, financed offer to matter. I'd read the bump from 45p as the price of shutting the door: Mosaic pays a bit more for certainty, and minorities get certain cash over a bigger maybe.",
+  "divisions": [
+   {
+    "division": "M&A",
+    "why": "Fadel's special committee needs advice on weighing a firm 52p offer against a non-binding 66p proposal; sell-side and buy-side fees are paid mostly on completion."
+   },
+   {
+    "division": "Sales & Trading",
+    "why": "Nvidia's 7.8% fall and a 2.37% Nasdaq drop pushed clients to rebalance, earning equity desks commissions and spread."
+   },
+   {
+    "division": "DCM",
+    "why": "With the US 10-year yield at 5.03% before Wednesday's Fed decision, debt bankers advise issuers on timing; fees come from underwriting new bonds."
+   },
+   {
+    "division": "ECM",
+    "why": "Nvidia's control weaknesses show how governance can hit valuations; I'd expect ECM teams to face tougher investor questions on AI-linked listings."
+   }
+  ]
+ },
+ "deal": {
+  "name": "Mosaic Software Group (Fantastic Holdings) / Fadel Partners",
+  "status": "announced",
+  "value": "£10.5m (52p per share, fully diluted), raised from 45p",
+  "advisers": [],
+  "source": "https://www.tipranks.com/news/company-announcements/fadel-announces-increased-52-pence-cash-acquisition-offer"
+ },
+ "pitch": "I've been following the split between London and Wall Street. On Friday the FTSE 100 closed at a record 10,976.26 after briefly topping 11,000, while the Nasdaq fell 2.37% as Nvidia dropped 7.8% after disclosing weaknesses in its financial controls. The macro backdrop is rates. The Fed is expected to raise rates on Wednesday even after US payrolls fell by 6,000, and the Bank of England sits at 4.00% ahead of its 17 December decision. Higher rates make investors favour steady earners over expensive tech, and the FTSE is full of those. On the deal side, Fadel's board this morning backed an increased 52p offer from Mosaic over a rival non-binding 66p proposal, citing execution certainty. I think that's the wider lesson: when money is dear, a deal that will actually complete can be worth more than a bigger headline number.",
+ "followUp": {
+  "q": "Why might a board recommend a lower offer than a rival's?",
+  "a": "A firm offer with funding and voting support behind it is far more likely to complete than a non-binding proposal that could fall away in due diligence. Directors weigh deliverability as well as price, so a certain 52p can beat an uncertain 66p."
+ },
+ "firmMentions": [
+  {
+   "firm": "Morgan Stanley",
+   "line": "Morgan Stanley upgraded Centrica to Overweight from Equal Weight.",
+   "source": "https://stocknow.ai/en/breaking-news/f3q3hooqc39p7ry77n6b3itr/newsquawk-daily-european-equity-opening-news-7th-december-2026"
+  },
+  {
+   "firm": "Goldman Sachs",
+   "line": "Goldman Sachs downgraded Alcon to Neutral from Buy.",
+   "source": "https://stocknow.ai/en/breaking-news/f3q3hooqc39p7ry77n6b3itr/newsquawk-daily-european-equity-opening-news-7th-december-2026"
+  },
+  {
+   "firm": "Bank of America",
+   "line": "BofA downgraded Commerzbank to Neutral from Buy.",
+   "source": "https://stocknow.ai/en/breaking-news/f3q3hooqc39p7ry77n6b3itr/newsquawk-daily-european-equity-opening-news-7th-december-2026"
+  },
+  {
+   "firm": "Citi",
+   "line": "Citi named Diageo and British American Tobacco among its top European beverage and tobacco picks for 2027; both shares rose.",
+   "source": "https://www.brecorder.com/news/40452388/ftse-100-scales-all-time-high-as-defensive-stocks-cushion-ai-led-global-tech-rout"
+  },
+  {
+   "firm": "HSBC",
+   "line": "HSBC fell 1.1% on Friday as UK banks lagged, and was down 1.0% in Hong Kong this morning.",
+   "source": "https://www.brecorder.com/news/40452388/ftse-100-scales-all-time-high-as-defensive-stocks-cushion-ai-led-global-tech-rout"
+  },
+  {
+   "firm": "KPMG",
+   "line": "The KPMG/REC jobs report showed hiring cooling again in November, with the permanent salaries index easing to 53.0 from 54.1.",
+   "source": "https://www.share-talk.com/ftse-100-set-to-fall-from-record-high-as-nvidia-sell-off-deepens/"
+  },
+  {
+   "firm": "PwC",
+   "line": "Retailers told PwC they are bracing for a flat Christmas as disposable incomes and confidence weaken.",
+   "source": "https://finimize.com/content/ftse-100-steps-back-after-breaking-11000"
+  }
+ ],
+ "concepts": [
+  {
+   "topic": "Takeover premium",
+   "keys": [
+    "takeover premium",
+    "control premium",
+    "bid premium",
+    "premium",
+    "m&a",
+    "takeover",
+    "offer price",
+    "vwap"
+   ],
+   "line": "Mosaic's 52p for Fadel is about a 116.7% premium to the 19 November close and 126.1% to the three-month VWAP.",
+   "source": "https://www.tipranks.com/news/company-announcements/fadel-announces-increased-52-pence-cash-acquisition-offer"
+  },
+  {
+   "topic": "Deal certainty vs price",
+   "keys": [
+    "deal certainty",
+    "execution risk",
+    "non-binding offer",
+    "firm offer",
+    "competing bid",
+    "merger arbitrage",
+    "merger arbitrage spread",
+    "risk arbitrage",
+    "irrevocable undertakings"
+   ],
+   "line": "Fadel's committee prefers a firm 52p, backed by about 88.6% voting support, over a non-binding 66p proposal that may never become a firm offer.",
+   "source": "https://www.tipranks.com/news/company-announcements/fadel-announces-increased-52-pence-cash-acquisition-offer"
+  },
+  {
+   "topic": "Interest rates and bond yields",
+   "keys": [
+    "interest rates",
+    "bond yields",
+    "yields",
+    "treasury yields",
+    "gilts",
+    "monetary policy",
+    "bank rate",
+    "fed funds",
+    "fixed income"
+   ],
+   "line": "US payrolls fell 6,000, yet the Fed is still expected to raise rates on Wednesday and the 10-year Treasury yield is 5.03%.",
+   "source": "https://www.share-talk.com/ftse-100-set-to-fall-from-record-high-as-nvidia-sell-off-deepens/"
+  },
+  {
+   "topic": "Sector rotation (growth vs defensive)",
+   "keys": [
+    "sector rotation",
+    "defensive stocks",
+    "growth vs value",
+    "growth stocks",
+    "value stocks",
+    "equity markets",
+    "stock market",
+    "index composition"
+   ],
+   "line": "The FTSE 100 rose 0.5% to a record on Friday as healthcare and staples gained, while the Nasdaq fell 2.37% on tech.",
+   "source": "https://www.brecorder.com/news/40452388/ftse-100-scales-all-time-high-as-defensive-stocks-cushion-ai-led-global-tech-rout"
+  }
+ ],
+ "sectors": [
+  {
+   "sector": "tech",
+   "keys": [
+    "tech",
+    "technology",
+    "software",
+    "semiconductors",
+    "chips",
+    "ai",
+    "data",
+    "coding",
+    "it support"
+   ],
+   "line": "Nvidia fell 7.8% after flagging weaknesses in its financial controls, dragging the Nasdaq down 2.37% and hitting AI-linked stocks."
+  },
+  {
+   "sector": "pharma",
+   "keys": [
+    "pharma",
+    "pharmaceutical",
+    "healthcare",
+    "biotech",
+    "pharmacy",
+    "laboratory",
+    "science",
+    "nhs"
+   ],
+   "line": "AstraZeneca rose 1.5% on Friday as investors sheltered in healthcare, helping the FTSE 100 to a record close."
+  },
+  {
+   "sector": "media",
+   "keys": [
+    "media",
+    "advertising",
+    "marketing",
+    "digital marketing",
+    "agency",
+    "publishing",
+    "social media",
+    "content"
+   ],
+   "line": "WPP jumped 4.6% on a report that YouTube may let advertisers buy its ads through outside ad tech firms."
+  },
+  {
+   "sector": "energy",
+   "keys": [
+    "energy",
+    "oil",
+    "gas",
+    "utilities",
+    "renewables",
+    "power",
+    "petroleum",
+    "engineering"
+   ],
+   "line": "Morgan Stanley upgraded Centrica and RBC upgraded Shell, with Brent at $92.93 a barrel."
+  },
+  {
+   "sector": "retail",
+   "keys": [
+    "retail",
+    "shop",
+    "store",
+    "supermarket",
+    "sales assistant",
+    "till",
+    "customers",
+    "fashion"
+   ],
+   "line": "Retailers told PwC they expect a flat Christmas, and Marks & Spencer was among Friday's biggest FTSE 100 fallers."
+  }
+ ],
+ "routeAngles": {
+  "ib": "Fadel shows a board choosing a firm 52p over a non-binding 66p. Advisers earn their fee by judging deliverability, not just price.",
+  "markets": "Desks face a busy week: the Fed is expected to raise rates on Wednesday despite payrolls falling 6,000, with the 10-year yield at 5.03%.",
+  "am": "The FTSE 100's record came from healthcare and staples while the Nasdaq fell 2.37%, a live lesson in how sector mix drives index returns.",
+  "big4": "Nvidia's disclosure of material weaknesses in financial controls is exactly what auditors test; KPMG's jobs report also showed hiring cooling.",
+  "consulting": "Retailers told PwC they expect a flat Christmas. A consultant would ask where to cut costs and which customers still have money to spend."
+ },
+ "sources": [
+  {
+   "title": "FTSE 100 set to fall from record high as Nvidia sell-off deepens (Share Talk)",
+   "url": "https://www.share-talk.com/ftse-100-set-to-fall-from-record-high-as-nvidia-sell-off-deepens/"
+  },
+  {
+   "title": "FTSE 100 scales all-time high as defensive stocks cushion AI-led global tech rout (Reuters via Business Recorder)",
+   "url": "https://www.brecorder.com/news/40452388/ftse-100-scales-all-time-high-as-defensive-stocks-cushion-ai-led-global-tech-rout"
+  },
+  {
+   "title": "UK stocks: factors to watch on December 7 (Reuters via MarketScreener)",
+   "url": "https://www.marketscreener.com/news/uk-stocks-factors-to-watch-on-december-7-ce7851d2d080ff24"
+  },
+  {
+   "title": "FTSE 100 steps back after breaking 11,000 (Finimize)",
+   "url": "https://finimize.com/content/ftse-100-steps-back-after-breaking-11000"
+  },
+  {
+   "title": "Global economy briefing, 7 December 2026 (Rio Times)",
+   "url": "https://www.riotimesonline.com/global-economy-briefing-december-7-2026/"
+  },
+  {
+   "title": "Bank of England December rate decision preview (News World Daily)",
+   "url": "https://www.newsworlddaily.com/business/bank-of-england-december-rate-decision-preview/"
+  },
+  {
+   "title": "Newsquawk Daily European Equity Opening News, 7 December 2026 (StockNow)",
+   "url": "https://stocknow.ai/en/breaking-news/f3q3hooqc39p7ry77n6b3itr/newsquawk-daily-european-equity-opening-news-7th-december-2026"
+  },
+  {
+   "title": "Fadel announces increased 52-pence cash acquisition offer (TipRanks)",
+   "url": "https://www.tipranks.com/news/company-announcements/fadel-announces-increased-52-pence-cash-acquisition-offer"
+  },
+  {
+   "title": "Fadel Partners committee recommends revised Mosaic offer (SquawkNews)",
+   "url": "https://squawknews.com/news/1019861-fadel-partners-committee-recommends-revised-mosaic-offer"
+  }
+ ]
+}

@@ -1,179 +1,195 @@
 {
- "date": "2026-12-04",
- "generatedAt": "2026-12-04T08:55:00Z",
- "headline": "Future sells B2B arm to cut debt as AI jitters hit Asia",
+ "date": "2026-12-07",
+ "generatedAt": "2026-12-07T08:45:00Z",
+ "headline": "FTSE pauses after 11,000 as Nvidia slide hits US tech",
  "summary3": [
-  "Rates: traders price **83%** odds of a Bank rate rise on **17 December**.",
-  "**FTSE 100** closed at a record **10,926.52**; **Kospi** fell as much as **5.3%**.",
-  "**Future** sells its B2B arm to **Stagwell** for **$74m**, **4.2x** EBITDA."
+  "Rates: Bank Rate at **4.00%**; next decision **17 December**, Pill flags more rises.",
+  "**FTSE 100** set to open **0.4%** lower after Friday's record **10,976.26** close.",
+  "**Fadel** backs increased **52p** Mosaic offer over a rival non-binding **66p** proposal."
  ],
  "roundup": [
   {
    "tag": "UK rates",
-   "text": "Traders priced an **83%** chance of a quarter-point Bank of England rise on **17 December**, with the Fed deciding on **9 December**. November's UK services PMI was revised up to **53.3**, beating the **52** forecast.",
+   "text": "Bank Rate sits at **4.00%** after November's rise, with the next decision on **17 December**. Chief economist **Huw Pill** told the Sunday Times rates are nearing an appropriate level but more rises may be needed.",
    "sources": [
-    "https://finimize.com/content/pound-slides-as-the-dollar-flexes-and-the-boe-looms",
-    "https://www.investing.com/news/stock-market-news/ftse-100-today-stocks-up-after-record-close-above-feb-peak-miners-lead-5063587"
+    "https://www.share-talk.com/ftse-100-set-to-fall-from-record-high-as-nvidia-sell-off-deepens/",
+    "https://www.newsworlddaily.com/business/bank-of-england-december-rate-decision-preview/"
    ]
   },
   {
    "tag": "FTSE",
-   "text": "The **FTSE 100** edged up **0.02%** to a record **10,926.52**, led by **Fresnillo** (**+4.4%**) as gold jumped and **GSK** (**+3.7%**) after a **J.P. Morgan** upgrade. Futures were down **0.04%** before today's open.",
+   "text": "The **FTSE 100** closed Friday at a record **10,976.26** (**+0.5%**) after briefly topping **11,000**, as healthcare and staples offset the tech rout; the **FTSE 250** rose **0.4%** to **24,476.71**. Futures point to a **0.4%** lower open today.",
    "sources": [
-    "https://www.byteseu.com/2566808/",
-    "https://www.investing.com/news/stock-market-news/ftse-100-today-stocks-up-after-record-close-above-feb-peak-miners-lead-5063587"
+    "https://www.brecorder.com/news/40452388/ftse-100-scales-all-time-high-as-defensive-stocks-cushion-ai-led-global-tech-rout",
+    "https://www.share-talk.com/ftse-100-set-to-fall-from-record-high-as-nvidia-sell-off-deepens/",
+    "https://www.marketscreener.com/news/uk-stocks-factors-to-watch-on-december-7-ce7851d2d080ff24",
+    "https://finimize.com/content/ftse-100-steps-back-after-breaking-11000"
    ]
   },
   {
    "tag": "US overnight",
-   "text": "The **S&P 500** rose **0.06%** to **7,405.98** and the **Nasdaq** **0.34%**, while the **Dow** fell **0.20%**. A report that **OpenAI** is running nearly **20%** below internal revenue expectations then sent the **Kospi** down as much as **5.3%**.",
+   "text": "On Friday the **S&P 500** fell **1.47%** to **7,297.07**, the **Nasdaq** **2.37%** and the **Dow** **0.77%**. **Nvidia** dropped **7.8%** after disclosing material weaknesses in its financial controls, while US payrolls fell by **6,000** against a **90,000** gain forecast.",
    "sources": [
-    "https://www.nbcpalmsprings.com/business-finance-and-tech/2026/12/03/wall-street-closes-mixed-as-dow-falls-100-points-nasdaq-gains",
-    "https://www.byteseu.com/2566808/",
-    "https://investinglive.com/stocks/openai-revenue-concerns-add-to-the-jitters-in-asia-trading/"
+    "https://www.riotimesonline.com/global-economy-briefing-december-7-2026/",
+    "https://www.brecorder.com/news/40452388/ftse-100-scales-all-time-high-as-defensive-stocks-cushion-ai-led-global-tech-rout",
+    "https://www.share-talk.com/ftse-100-set-to-fall-from-record-high-as-nvidia-sell-off-deepens/"
    ]
   },
   {
    "tag": "UK prices",
-   "text": "Sterling slipped to about **$1.2968**, near a 20-month low, as the dollar firmed. **Brent** fell **1.91%** to **$93.52**, a small relief for fuel costs.",
+   "text": "The Fed is expected to raise rates on Wednesday, and the US **10-year** yield is **5.03%**. Sterling is at **$1.2989**, near a 20-month low, and **Brent** is **$92.93**.",
    "sources": [
-    "https://finimize.com/content/pound-slides-as-the-dollar-flexes-and-the-boe-looms",
-    "https://www.investing.com/news/stock-market-news/ftse-100-today-stocks-up-after-record-close-above-feb-peak-miners-lead-5063587"
+    "https://www.riotimesonline.com/global-economy-briefing-december-7-2026/",
+    "https://www.share-talk.com/ftse-100-set-to-fall-from-record-high-as-nvidia-sell-off-deepens/",
+    "https://www.brecorder.com/news/40452388/ftse-100-scales-all-time-high-as-defensive-stocks-cushion-ai-led-global-tech-rout"
    ]
   },
   {
    "tag": "Deal",
-   "text": "**Future** agreed to sell its B2B division, including **ITPro** and **SmartBrief**, to **Stagwell** for **$74m** (**£57m**), or **4.2x** its **£13.5m** EBITDA. It also booked a **£264.7m** impairment, and the shares were **5%** lower in early trading.",
+   "text": "**Fadel Partners'** special committee backs an increased **52p** cash offer from Mosaic Software Group's **Fantastic Holdings**, up from **45p** and worth about **£10.5m**. It prefers this to a rival non-binding **66p** proposal, citing execution certainty, with support from holders of about **88.6%**.",
    "sources": [
-    "https://businesscloud.co.uk/news/future-plc-sells-b2b-division-for-57m-as-it-swings-to-huge-loss/",
-    "https://www.asktraders.com/analysis/future-sells-b2b-arm-to-stagwell-for-74m/",
-    "https://investegate.co.uk/announcement/rns/future--futr/2026-full-year-results-/9906196"
+    "https://www.tipranks.com/news/company-announcements/fadel-announces-increased-52-pence-cash-acquisition-offer",
+    "https://squawknews.com/news/1019861-fadel-partners-committee-recommends-revised-mosaic-offer"
    ]
   }
  ],
- "macro": "UK services are still growing, so the Bank looks more likely to raise rates than cut them. That should support sterling against a strong dollar, but it keeps borrowing dear for indebted companies and households into the new year.",
+ "macro": "Weak US jobs would normally argue for cheaper money, yet the Fed is still expected to raise rates and the Bank of England may follow. Higher-for-longer pushes investors out of pricey tech towards steady FTSE earners, while a weak pound flatters overseas profits.",
  "takeaway": {
-  "everyday": "If the Bank raises rates on 17 December, mortgages and business loans stay expensive into 2027. Future's results also show falling search traffic squeezing the ad-funded websites many people read every day.",
-  "nuance": "Future is selling B2B for 4.2x EBITDA, which isn't generous, but look at who it's really serving: lenders. With net debt at 1.7x EBITDA and UK rates likely heading higher, cash to cut debt is worth more than holding out for a better price. The bigger admission is the £264.7m impairment: I'd read it as saying search-driven brands are worth less than Future paid for them.",
+  "everyday": "If rates stay high, mortgages and business loans stay dear into 2027. Retailers told PwC they expect a flat Christmas, and a weak pound makes imported goods and holidays abroad cost more.",
+  "nuance": "Why would a board pick 52p over 66p? Because a non-binding proposal isn't money. Mosaic already has voting support from about 88.6% of shares, so its deal is close to locked; the rival needs a firm, financed offer to matter. I'd read the bump from 45p as the price of shutting the door: Mosaic pays a bit more for certainty, and minorities get certain cash over a bigger maybe.",
   "divisions": [
    {
     "division": "M&A",
-    "why": "Future's $74m B2B carve-out to Stagwell pays sell-side and buy-side advisory fees, mostly on completion, expected in January 2027."
-   },
-   {
-    "division": "DCM",
-    "why": "Future will use the proceeds to cut gross debt; debt bankers earn fees when leveraged companies repay or refinance facilities."
-   },
-   {
-    "division": "Restructuring",
-    "why": "Reports that credit insurers are reducing cover on Vistry are the early warning signs restructuring teams track in housebuilding."
+    "why": "Fadel's special committee needs advice on weighing a firm 52p offer against a non-binding 66p proposal; sell-side and buy-side fees are paid mostly on completion."
    },
    {
     "division": "Sales & Trading",
-    "why": "83% priced odds of a Bank rise, a 5.3% Kospi slide and gold's jump gave rates, FX and equity desks client volume."
+    "why": "Nvidia's 7.8% fall and a 2.37% Nasdaq drop pushed clients to rebalance, earning equity desks commissions and spread."
+   },
+   {
+    "division": "DCM",
+    "why": "With the US 10-year yield at 5.03% before Wednesday's Fed decision, debt bankers advise issuers on timing; fees come from underwriting new bonds."
+   },
+   {
+    "division": "ECM",
+    "why": "Nvidia's control weaknesses show how governance can hit valuations; I'd expect ECM teams to face tougher investor questions on AI-linked listings."
    }
   ]
  },
  "deal": {
-  "name": "Stagwell / Future (B2B division)",
+  "name": "Mosaic Software Group (Fantastic Holdings) / Fadel Partners",
   "status": "announced",
-  "value": "$74m (£57m) cash, paid in three instalments",
+  "value": "£10.5m (52p per share, fully diluted), raised from 45p",
   "advisers": [],
-  "source": "https://businesscloud.co.uk/news/future-plc-sells-b2b-division-for-57m-as-it-swings-to-huge-loss/"
+  "source": "https://www.tipranks.com/news/company-announcements/fadel-announces-increased-52-pence-cash-acquisition-offer"
  },
- "pitch": "I've been following Future, the publisher behind brands like ITPro, which on Thursday agreed to sell its B2B division to Stagwell for $74m, about £57m. That's 4.2 times the division's £13.5m of EBITDA, which isn't a rich price, but the cash goes towards cutting debt, which is now 1.7 times EBITDA. Future also booked a £264.7m impairment as falling search traffic hit revenue, and the shares fell 5% in early trading. What makes it interesting is the macro backdrop. Traders price an 83% chance the Bank of England raises rates on 17 December, so borrowing is getting dearer just as Future's earnings come under pressure. For me it shows a wider pattern: when rates rise, companies sell non-core units to pay down debt, which creates carve-out work for M&A teams. I'll be watching whether other UK media groups do the same.",
+ "pitch": "I've been following the split between London and Wall Street. On Friday the FTSE 100 closed at a record 10,976.26 after briefly topping 11,000, while the Nasdaq fell 2.37% as Nvidia dropped 7.8% after disclosing weaknesses in its financial controls. The macro backdrop is rates. The Fed is expected to raise rates on Wednesday even after US payrolls fell by 6,000, and the Bank of England sits at 4.00% ahead of its 17 December decision. Higher rates make investors favour steady earners over expensive tech, and the FTSE is full of those. On the deal side, Fadel's board this morning backed an increased 52p offer from Mosaic over a rival non-binding 66p proposal, citing execution certainty. I think that's the wider lesson: when money is dear, a deal that will actually complete can be worth more than a bigger headline number.",
  "followUp": {
-  "q": "Why would a company accept a low multiple for a division?",
-  "a": "If its own leverage is rising and borrowing is getting dearer, turning a slower-growing unit into cash to repay debt can be worth more than waiting for a better price. A low multiple can also reflect weak growth, so the buyer won't pay much for future earnings."
+  "q": "Why might a board recommend a lower offer than a rival's?",
+  "a": "A firm offer with funding and voting support behind it is far more likely to complete than a non-binding proposal that could fall away in due diligence. Directors weigh deliverability as well as price, so a certain 52p can beat an uncertain 66p."
  },
  "firmMentions": [
   {
-   "firm": "J.P. Morgan",
-   "line": "J.P. Morgan upgraded GSK to Neutral from Underweight and lifted its target to 1,850p; GSK shares rose 3.7%.",
-   "source": "https://www.investing.com/news/stock-market-news/ftse-100-today-stocks-up-after-record-close-above-feb-peak-miners-lead-5063587"
+   "firm": "Morgan Stanley",
+   "line": "Morgan Stanley upgraded Centrica to Overweight from Equal Weight.",
+   "source": "https://stocknow.ai/en/breaking-news/f3q3hooqc39p7ry77n6b3itr/newsquawk-daily-european-equity-opening-news-7th-december-2026"
+  },
+  {
+   "firm": "Goldman Sachs",
+   "line": "Goldman Sachs downgraded Alcon to Neutral from Buy.",
+   "source": "https://stocknow.ai/en/breaking-news/f3q3hooqc39p7ry77n6b3itr/newsquawk-daily-european-equity-opening-news-7th-december-2026"
+  },
+  {
+   "firm": "Bank of America",
+   "line": "BofA downgraded Commerzbank to Neutral from Buy.",
+   "source": "https://stocknow.ai/en/breaking-news/f3q3hooqc39p7ry77n6b3itr/newsquawk-daily-european-equity-opening-news-7th-december-2026"
   },
   {
    "firm": "Citi",
-   "line": "Citi downgraded AB InBev and Remy Cointreau to Neutral, cut European insurance to Underweight and upgraded tech to Overweight.",
-   "source": "https://stocknow.ai/en/breaking-news/kfs04fkr6gofjf677glo4m7h/newsquawk-daily-european-equity-opening-news-4th-december-2026"
+   "line": "Citi named Diageo and British American Tobacco among its top European beverage and tobacco picks for 2027; both shares rose.",
+   "source": "https://www.brecorder.com/news/40452388/ftse-100-scales-all-time-high-as-defensive-stocks-cushion-ai-led-global-tech-rout"
+  },
+  {
+   "firm": "HSBC",
+   "line": "HSBC fell 1.1% on Friday as UK banks lagged, and was down 1.0% in Hong Kong this morning.",
+   "source": "https://www.brecorder.com/news/40452388/ftse-100-scales-all-time-high-as-defensive-stocks-cushion-ai-led-global-tech-rout"
+  },
+  {
+   "firm": "KPMG",
+   "line": "The KPMG/REC jobs report showed hiring cooling again in November, with the permanent salaries index easing to 53.0 from 54.1.",
+   "source": "https://www.share-talk.com/ftse-100-set-to-fall-from-record-high-as-nvidia-sell-off-deepens/"
+  },
+  {
+   "firm": "PwC",
+   "line": "Retailers told PwC they are bracing for a flat Christmas as disposable incomes and confidence weaken.",
+   "source": "https://finimize.com/content/ftse-100-steps-back-after-breaking-11000"
   }
  ],
  "concepts": [
   {
-   "topic": "EV/EBITDA",
+   "topic": "Takeover premium",
    "keys": [
-    "ev/ebitda",
-    "ev / ebitda",
-    "ebitda multiple",
-    "enterprise value",
-    "ev / ebitda valuation",
-    "valuation multiples",
-    "trading multiples"
+    "takeover premium",
+    "control premium",
+    "bid premium",
+    "premium",
+    "m&a",
+    "takeover",
+    "offer price",
+    "vwap"
    ],
-   "line": "Stagwell pays $74m (£57m) for Future's B2B arm, 4.2x its £13.5m FY26 adjusted EBITDA: a low multiple for a slower-growing unit.",
-   "source": "https://businesscloud.co.uk/news/future-plc-sells-b2b-division-for-57m-as-it-swings-to-huge-loss/"
+   "line": "Mosaic's 52p for Fadel is about a 116.7% premium to the 19 November close and 126.1% to the three-month VWAP.",
+   "source": "https://www.tipranks.com/news/company-announcements/fadel-announces-increased-52-pence-cash-acquisition-offer"
   },
   {
-   "topic": "Leverage (net debt/EBITDA)",
+   "topic": "Deal certainty vs price",
    "keys": [
-    "leverage",
-    "net debt",
-    "net debt/ebitda",
-    "net debt / ebitda",
-    "gearing",
-    "debt",
-    "capital structure",
-    "balance sheet"
+    "deal certainty",
+    "execution risk",
+    "non-binding offer",
+    "firm offer",
+    "competing bid",
+    "merger arbitrage",
+    "merger arbitrage spread",
+    "risk arbitrage",
+    "irrevocable undertakings"
    ],
-   "line": "Future's net debt rose to £292.0m, taking leverage to 1.7x EBITDA from 1.3x; the B2B proceeds go towards cutting gross debt.",
-   "source": "https://www.asktraders.com/analysis/future-sells-b2b-arm-to-stagwell-for-74m/"
+   "line": "Fadel's committee prefers a firm 52p, backed by about 88.6% voting support, over a non-binding 66p proposal that may never become a firm offer.",
+   "source": "https://www.tipranks.com/news/company-announcements/fadel-announces-increased-52-pence-cash-acquisition-offer"
   },
   {
-   "topic": "Goodwill impairment",
-   "keys": [
-    "goodwill",
-    "impairment",
-    "goodwill impairment",
-    "intangible assets",
-    "write-down",
-    "writedown",
-    "accounting"
-   ],
-   "line": "Future wrote down £264.7m of goodwill, turning £180.1m of adjusted EBITDA into a £231.1m pre-tax loss.",
-   "source": "https://www.asktraders.com/analysis/future-sells-b2b-arm-to-stagwell-for-74m/"
-  },
-  {
-   "topic": "Interest rates and currencies",
+   "topic": "Interest rates and bond yields",
    "keys": [
     "interest rates",
-    "bank rate",
-    "base rate",
+    "bond yields",
+    "yields",
+    "treasury yields",
+    "gilts",
     "monetary policy",
-    "fx",
-    "exchange rates",
-    "currency",
-    "sterling"
+    "bank rate",
+    "fed funds",
+    "fixed income"
    ],
-   "line": "Markets price an 83% chance of a 17 December rise, yet sterling sits near $1.2968 because a strong dollar outweighs it.",
-   "source": "https://finimize.com/content/pound-slides-as-the-dollar-flexes-and-the-boe-looms"
+   "line": "US payrolls fell 6,000, yet the Fed is still expected to raise rates on Wednesday and the 10-year Treasury yield is 5.03%.",
+   "source": "https://www.share-talk.com/ftse-100-set-to-fall-from-record-high-as-nvidia-sell-off-deepens/"
+  },
+  {
+   "topic": "Sector rotation (growth vs defensive)",
+   "keys": [
+    "sector rotation",
+    "defensive stocks",
+    "growth vs value",
+    "growth stocks",
+    "value stocks",
+    "equity markets",
+    "stock market",
+    "index composition"
+   ],
+   "line": "The FTSE 100 rose 0.5% to a record on Friday as healthcare and staples gained, while the Nasdaq fell 2.37% on tech.",
+   "source": "https://www.brecorder.com/news/40452388/ftse-100-scales-all-time-high-as-defensive-stocks-cushion-ai-led-global-tech-rout"
   }
  ],
  "sectors": [
-  {
-   "sector": "media",
-   "keys": [
-    "media",
-    "publishing",
-    "journalism",
-    "advertising",
-    "marketing",
-    "digital marketing",
-    "content",
-    "social media",
-    "magazine"
-   ],
-   "line": "Future sold its B2B arm and wrote down £264.7m as search declines hit revenue, down 4% to £710.4m."
-  },
   {
    "sector": "tech",
    "keys": [
@@ -187,19 +203,7 @@
     "coding",
     "it support"
    ],
-   "line": "A report that OpenAI trails its revenue targets sent the Kospi down as much as 5.3%, hitting chipmakers like Samsung and SK Hynix."
-  },
-  {
-   "sector": "mining",
-   "keys": [
-    "mining",
-    "metals",
-    "gold",
-    "commodities",
-    "geology",
-    "resources"
-   ],
-   "line": "Fresnillo rose 4.4% as gold jumped about 2.9%, helping keep the FTSE 100 at a record."
+   "line": "Nvidia fell 7.8% after flagging weaknesses in its financial controls, dragging the Nasdaq down 2.37% and hitting AI-linked stocks."
   },
   {
    "sector": "pharma",
@@ -210,68 +214,97 @@
     "biotech",
     "pharmacy",
     "laboratory",
-    "science"
+    "science",
+    "nhs"
    ],
-   "line": "GSK rose 3.7% after J.P. Morgan upgraded it and raised its target to 1,850p."
+   "line": "AstraZeneca rose 1.5% on Friday as investors sheltered in healthcare, helping the FTSE 100 to a record close."
   },
   {
-   "sector": "housebuilding",
+   "sector": "media",
    "keys": [
-    "housebuilding",
-    "construction",
-    "property",
-    "building site",
-    "real estate",
-    "estate agent",
-    "surveying",
-    "mortgage"
+    "media",
+    "advertising",
+    "marketing",
+    "digital marketing",
+    "agency",
+    "publishing",
+    "social media",
+    "content"
    ],
-   "line": "Credit insurers are reported to be reducing cover on Vistry, which could tighten payment terms for its suppliers."
+   "line": "WPP jumped 4.6% on a report that YouTube may let advertisers buy its ads through outside ad tech firms."
+  },
+  {
+   "sector": "energy",
+   "keys": [
+    "energy",
+    "oil",
+    "gas",
+    "utilities",
+    "renewables",
+    "power",
+    "petroleum",
+    "engineering"
+   ],
+   "line": "Morgan Stanley upgraded Centrica and RBC upgraded Shell, with Brent at $92.93 a barrel."
+  },
+  {
+   "sector": "retail",
+   "keys": [
+    "retail",
+    "shop",
+    "store",
+    "supermarket",
+    "sales assistant",
+    "till",
+    "customers",
+    "fashion"
+   ],
+   "line": "Retailers told PwC they expect a flat Christmas, and Marks & Spencer was among Friday's biggest FTSE 100 fallers."
   }
  ],
  "routeAngles": {
-  "ib": "Future's $74m B2B carve-out at 4.2x EBITDA shows how leveraged companies sell non-core units to repay debt. Expect more carve-outs as rates rise.",
-  "markets": "Rates desks price 83% odds of a 17 December rise while sterling sits near a 20-month low. Equity desks saw the Kospi fall as much as 5.3% on OpenAI revenue worries.",
-  "am": "The FTSE 100 hit a record on gold and defensive names even as AI-linked tech sold off in Asia, a reminder of how sector mix drives index returns.",
-  "big4": "Future's £264.7m goodwill impairment is a classic audit judgement: testing whether brands still justify their carrying value when search traffic falls.",
-  "consulting": "Future is simplifying to focus on consumer brands. A consultant would ask which brands can grow without search traffic, and where to cut costs."
+  "ib": "Fadel shows a board choosing a firm 52p over a non-binding 66p. Advisers earn their fee by judging deliverability, not just price.",
+  "markets": "Desks face a busy week: the Fed is expected to raise rates on Wednesday despite payrolls falling 6,000, with the 10-year yield at 5.03%.",
+  "am": "The FTSE 100's record came from healthcare and staples while the Nasdaq fell 2.37%, a live lesson in how sector mix drives index returns.",
+  "big4": "Nvidia's disclosure of material weaknesses in financial controls is exactly what auditors test; KPMG's jobs report also showed hiring cooling.",
+  "consulting": "Retailers told PwC they expect a flat Christmas. A consultant would ask where to cut costs and which customers still have money to spend."
  },
  "sources": [
   {
-   "title": "Pound slides as the dollar flexes and the BoE looms (Finimize)",
-   "url": "https://finimize.com/content/pound-slides-as-the-dollar-flexes-and-the-boe-looms"
+   "title": "FTSE 100 set to fall from record high as Nvidia sell-off deepens (Share Talk)",
+   "url": "https://www.share-talk.com/ftse-100-set-to-fall-from-record-high-as-nvidia-sell-off-deepens/"
   },
   {
-   "title": "FTSE 100: Stocks flat despite rise in mining stocks (Investing.com)",
-   "url": "https://www.investing.com/news/stock-market-news/ftse-100-today-stocks-up-after-record-close-above-feb-peak-miners-lead-5063587"
+   "title": "FTSE 100 scales all-time high as defensive stocks cushion AI-led global tech rout (Reuters via Business Recorder)",
+   "url": "https://www.brecorder.com/news/40452388/ftse-100-scales-all-time-high-as-defensive-stocks-cushion-ai-led-global-tech-rout"
   },
   {
-   "title": "Markets Live: London faces cautious opening as Asian technology stocks tumble (Proactive via Bytes Europe)",
-   "url": "https://www.byteseu.com/2566808/"
+   "title": "UK stocks: factors to watch on December 7 (Reuters via MarketScreener)",
+   "url": "https://www.marketscreener.com/news/uk-stocks-factors-to-watch-on-december-7-ce7851d2d080ff24"
   },
   {
-   "title": "Wall Street closes mixed as Dow falls 100 points, Nasdaq gains (CNN Newsource via NBC Palm Springs)",
-   "url": "https://www.nbcpalmsprings.com/business-finance-and-tech/2026/12/03/wall-street-closes-mixed-as-dow-falls-100-points-nasdaq-gains"
+   "title": "FTSE 100 steps back after breaking 11,000 (Finimize)",
+   "url": "https://finimize.com/content/ftse-100-steps-back-after-breaking-11000"
   },
   {
-   "title": "OpenAI revenue concerns add to the jitters in Asia trading (investingLive)",
-   "url": "https://investinglive.com/stocks/openai-revenue-concerns-add-to-the-jitters-in-asia-trading/"
+   "title": "Global economy briefing, 7 December 2026 (Rio Times)",
+   "url": "https://www.riotimesonline.com/global-economy-briefing-december-7-2026/"
   },
   {
-   "title": "Newsquawk Daily European Equity Opening News, 4 December 2026 (StockNow)",
-   "url": "https://stocknow.ai/en/breaking-news/kfs04fkr6gofjf677glo4m7h/newsquawk-daily-european-equity-opening-news-4th-december-2026"
+   "title": "Bank of England December rate decision preview (News World Daily)",
+   "url": "https://www.newsworlddaily.com/business/bank-of-england-december-rate-decision-preview/"
   },
   {
-   "title": "Future plc sells B2B division for £57m as it swings to huge loss (BusinessCloud)",
-   "url": "https://businesscloud.co.uk/news/future-plc-sells-b2b-division-for-57m-as-it-swings-to-huge-loss/"
+   "title": "Newsquawk Daily European Equity Opening News, 7 December 2026 (StockNow)",
+   "url": "https://stocknow.ai/en/breaking-news/f3q3hooqc39p7ry77n6b3itr/newsquawk-daily-european-equity-opening-news-7th-december-2026"
   },
   {
-   "title": "Future sells B2B arm to Stagwell for $74m (AskTraders)",
-   "url": "https://www.asktraders.com/analysis/future-sells-b2b-arm-to-stagwell-for-74m/"
+   "title": "Fadel announces increased 52-pence cash acquisition offer (TipRanks)",
+   "url": "https://www.tipranks.com/news/company-announcements/fadel-announces-increased-52-pence-cash-acquisition-offer"
   },
   {
-   "title": "Future plc: 2026 Full Year Results (RNS via Investegate)",
-   "url": "https://investegate.co.uk/announcement/rns/future--futr/2026-full-year-results-/9906196"
+   "title": "Fadel Partners committee recommends revised Mosaic offer (SquawkNews)",
+   "url": "https://squawknews.com/news/1019861-fadel-partners-committee-recommends-revised-mosaic-offer"
   }
  ]
 }
