@@ -1048,3 +1048,8 @@ Languages: Gujarati (fluent)`;
   if (hs.cv.indexOf('Languages') > hs.cv.indexOf('Technical Skills')) throw new Error('HSBC moves languages up');
   if (!compareTailors(cv, 'gs', 'ey')) throw new Error('compare works');
   console.log('ok - CV tailor (' + Object.keys(LENSES).length + ' firms)'); }
+// 7 Dec: a rewrite never loses the tools/finance terms the original line had (Codex's 43 → 41 case).
+{ const { rewriteLine } = await import('../lib/cv-rewrite.mjs');
+  const r = rewriteLine('Used Excel to build basic financial models and look at company valuation multiples.', { did: 'I built the comparable-company table and calculated EV/EBITDA for each retailer', who: '3 models', changed: 'the committee voted to add Tesco to the fund' });
+  if (!/\bExcel\b/.test(r.after) || !r.quality.ok) throw new Error('Excel must survive the rewrite: ' + r.after);
+  console.log('ok - rewrite keeps the evidence it had'); }
