@@ -991,3 +991,9 @@ Maintained 12 hours per week of customer-facing work alongside a full university
   const ay = s.questions.find(q => q.theme === 'aboutYou').draft.text;
   if (/Modules|Final year|Econometrics\./.test(ay) || !/BSc Economics at the University of Bristol, predicted 2:1/.test(ay)) throw new Error('about you: ' + ay);
   console.log('ok - applications from a messy CV (Amelia)'); }
+// "How to answer this" on every application question; not under Kayyor's name until approved.
+{ const { applicationSet } = await import('../lib/member-applications.mjs'); const { HOW_TO } = await import('../lib/how-to-answer.mjs');
+  const s = applicationSet('Amelia\nEXPERIENCE\nRedcliffe Partners — Intern, 2025\n• Built a model of 12 companies and flagged 4 targets', { route: 'ibd', firm: 'Barclays' });
+  for (const q of s.questions) { if (!q.how || q.how.steps.length !== 3) throw new Error('how to answer missing: ' + q.theme);
+    if (!HOW_TO[q.theme].approved && q.how.person) throw new Error('unapproved how-to under Kayyor: ' + q.theme); }
+  console.log('ok - how to answer this'); }
