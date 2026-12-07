@@ -5,6 +5,12 @@ const routeNames={ib:'Investment banking',markets:'Markets',am:'Asset management
 export function briefingMarkup(b,{route='',id='',story=false}={}){
  const key=story?routeKey(route):(b.personal?.route?.key||routeKey(route)),date=new Date(b.date+'T12:00:00Z').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',timeZone:'Europe/London'});
  const heading=story?'h4':'h1';
+ if(b.access==='free'||Array.isArray(b.stories)&&b.stories.length){
+  const stories=story?b.stories.slice(0,1):b.stories;
+  const intro=`<p class="briefing-kicker">${b.stale?'Latest briefing':'Today'} · ${esc(date)}</p>`;
+  const content=stories.map((item,i)=>`<article class="briefing-major-story"><${i?'h2':heading}>${esc(item.headline)}</${i?'h2':heading}>${[['What happened','what'],['Why it matters','why'],['The interview angle','angle']].map(([label,key])=>`<section class="briefing-explainer"><h5>${label}</h5><p>${bold(item[key])}</p></section>`).join('')}${sourcesMarkup(item.sources||[])}</article>`).join('');
+  return intro+content+(story?`<a class="briefing-open-full" href="/briefing.html?${new URLSearchParams({route:key,from:'result',...(id?{id}:{})})}">Read all today’s stories →</a>`:'');
+ }
  // Restore the original news-first story; retain member-page personalisation.
  if(story){
  const intro=`<p class="briefing-kicker">${b.stale?'Latest briefing':'Today'} · ${esc(date)} · 2-minute read</p><${heading}>${esc(b.headline)}</${heading}>`;

@@ -33,5 +33,23 @@ export function editorialBriefing(input){
   b.routeAngles={am:'The point: compare sector weights before attributing different index returns to investor confidence.'};
   b.followUp=null;
  }
+ b.stories=[];
+ const https=url=>{try{return new URL(url).protocol==='https:';}catch{return false;}};
+ const validStory=story=>story?.sourceChecked===true&&typeof story.headline==='string'&&story.headline.trim()&&['what','why','angle'].every(k=>clean(story[k])&&story[k].trim())&&Array.isArray(story.sources)&&story.sources.length&&story.sources.every(x=>x.title&&https(x.url))&&(!numeric([story.what,story.why,story.angle].join(' '))||story.sources.some(x=>mainSource(x.url)));
+ // Each item carries its own headline and checked explanation. Never infer a story's meaning from another item.
+ if(Array.isArray(input.stories))b.stories=input.stories.filter(validStory).slice(0,3);
+ if(b.stories[0]?.headline!==b.headline)b.stories=[];
+ if(b.date==='2026-12-07'&&b.headline==='FTSE pauses after 11,000 as Nvidia slide hits US tech'){
+  const marketSource={title:'Reuters · FTSE record and sector performance',url:'https://www.brecorder.com/news/amp/40452388'};
+  const bankSource={title:'Bank of England · November decision and next meeting',url:'https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/november-2026/'};
+  b.stories=[
+   {headline:b.headline,what:'London’s main share index hit a record on Friday while technology shares fell elsewhere. Healthcare and everyday consumer goods companies helped the FTSE hold up.',why:'An index is a basket of companies. London’s basket has fewer technology companies than the Nasdaq in the US. That helps explain why the two can move differently. A rising FTSE does not mean every British business is doing well.',angle:'The point: look inside the index before explaining its performance. Ask which types of company drove the move, rather than saying the whole market was strong.',sources:[marketSource]},
+   {headline:'UK interest rates: the next decision is on 17 December',what:'The Bank of England raised Bank Rate to 4% in November. Its next decision is due on 17 December. The next move has not been decided.',why:'Bank Rate influences the cost of borrowing. Higher borrowing costs can make a business delay a new shop, factory or hire. But the effect takes time, and some businesses already have loans at fixed rates.',angle:'The point: explain the link from interest rates to a business decision. For example, a retailer may rethink an expansion if the loan becomes more expensive. Do not treat a forecast as an announced rate change.',sources:[bankSource]},
+   {headline:'Banks missed the FTSE rally',what:'Bank shares fell on Friday even though the wider FTSE rose. HSBC and Standard Chartered were among the fallers.',why:'The headline index adds up many different companies. Gains in one group can hide losses in another. A record index does not tell you how a particular bank performed.',angle:'The point: if asked about a bank, check that bank and its sector. Quoting the FTSE alone will not explain what happened to it.',sources:[marketSource]}
+  ];
+ }
+ if(!b.stories.length&&b.takeaway.nuance){
+  b.stories=[{headline:b.headline,what:(b.summary3||[]).join(' '),why:b.takeaway.nuance,angle:Object.values(b.routeAngles)[0]||b.followUp?.q||'What would need to happen next for this story to affect a business?',sources:b.sources}];
+ }
  return b;
 }

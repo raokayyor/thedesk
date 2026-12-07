@@ -9,3 +9,18 @@
 #app .briefing-dashboard .daily-briefing-tile p{font-size:14px;line-height:1.5;margin:0}
 #app .briefing-dashboard .briefing-read-button{margin-top:auto;align-self:flex-start;white-space:normal}
 @media(max-width:599px){#app .dashboard-updates-grid .briefing-dashboard{padding:22px}#app .briefing-dashboard .daily-briefing-tile{min-height:240px}}
+/* Every major story answers the same three questions, in plain language. */
+.briefing-page main{max-width:680px}
+.briefing-major-story{padding:0 0 24px;margin:0 0 28px;border-bottom:1px solid #ded7cb}
+.briefing-major-story h1,.briefing-major-story h2,.briefing-major-story h4{font:600 30px/1.12 'EB Garamond',Georgia,serif;margin:8px 0 22px;color:#211e18}
+.briefing-explainer{margin:18px 0;padding:0;background:none;border:0;min-height:0}
+.briefing-explainer h5{font:700 11px/1.4 Figtree,Arial,sans-serif;letter-spacing:.06em;color:#6c685e;margin:0 0 7px}
+.briefing-explainer p{font:400 16px/1.65 Figtree,Arial,sans-serif;margin:0;color:#292820}
+.briefing-explainer:last-of-type{border-left:3px solid #39835a;padding-left:14px}
+.briefing-major-story .briefing-sources{font-size:12px;margin-top:20px}
+.briefing-open-full{display:inline-block;font:600 14px Figtree,Arial,sans-serif;margin:8px 0 16px;color:inherit}
+.stories-open .briefing-major-story{margin-bottom:12px;padding-bottom:12px}
+.stories-open .briefing-major-story h4{font-size:27px;color:inherit}
+.stories-open .briefing-explainer{margin:15px 0}
+.stories-open .briefing-explainer p{font-size:14px;line-height:1.5;color:inherit}
+.stories-open .briefing-explainer h5{color:inherit;opacity:.7}
