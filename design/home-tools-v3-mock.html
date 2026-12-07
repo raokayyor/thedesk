@@ -1,0 +1,93 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:#f4f1ec;color:#1f2a2e;font:16px/1.45 Figtree,Arial,sans-serif;display:flex;gap:60px;padding:40px;align-items:flex-start}
+.frame{background:#f4f1ec}
+.desk{width:1160px;padding:56px 64px;border:1px solid #e4ded4;border-radius:10px}
+.phone{width:390px;padding:28px 20px 36px;border:1px solid #e4ded4;border-radius:28px}
+.label{font:600 12px Figtree;color:#8a8f92;letter-spacing:.1em;text-transform:uppercase;margin-bottom:14px}
+.kick{font:700 12px Figtree;letter-spacing:.16em;text-transform:uppercase;color:#c4562a}
+h2{font:500 40px/1.1 "EB Garamond",Georgia,serif;margin:8px 0 6px}
+.sub{color:#5d676b;font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}
+.card{background:#fffdfa;border:1px solid #e4ded4;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none;color:inherit}
+.prev{background:#1f2a2e;color:#f4f1ec;padding:20px 20px 18px;height:150px;display:flex;flex-direction:column;justify-content:space-between}
+.prev small{font:700 10.5px Figtree;letter-spacing:.14em;text-transform:uppercase;color:#9fd3b4}
+.q{font:500 21px/1.2 "EB Garamond",Georgia,serif}
+.score{display:flex;align-items:baseline;gap:8px}.score b{font:600 40px/1 "EB Garamond",serif;color:#ff8a52}.score span{color:#c9d0d2;font-size:14px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}.chips span{border:1px solid #3c4a4f;border-radius:999px;padding:4px 10px;font-size:12.5px;color:#dfe5e6}
+.fix{font-size:13.5px;color:#dfe5e6}.fix s{color:#8f9a9d}.fix i{font-style:normal;color:#9fd3b4}
+.body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
+.body h3{font:600 22px/1.15 "EB Garamond",Georgia,serif}
+.body p{color:#5d676b;font-size:14.5px}
+.meta{font-size:12.5px;color:#8a8f92;margin-top:auto;padding-top:10px;display:flex;justify-content:space-between;align-items:center}
+.go{font:700 14.5px Figtree;color:#c4562a}
+.ex{font-size:10.5px;color:#7f8a8d;letter-spacing:.04em}
+/* phone */
+.phone h2{font-size:32px}
+.list{margin-top:20px;display:flex;flex-direction:column;gap:10px}
+.row{display:grid;grid-template-columns:52px 1fr auto;gap:14px;align-items:center;background:#fffdfa;border:1px solid #e4ded4;border-radius:14px;padding:14px;text-decoration:none;color:inherit}
+.ic{width:52px;height:52px;border-radius:12px;background:#1f2a2e;color:#ff8a52;display:flex;align-items:center;justify-content:center;font:600 20px "EB Garamond",serif}
+.row h3{font:600 19px/1.15 "EB Garamond",Georgia,serif}
+.row p{font-size:13.5px;color:#5d676b}
+.row .arr{color:#c4562a;font-weight:700;font-size:18px}
+.row.first{grid-template-columns:1fr;padding:0;overflow:hidden}
+.row.first .prev{height:auto;gap:14px;padding:18px}
+.row.first .in{padding:14px 16px 16px;display:flex;justify-content:space-between;align-items:center}
+.more{margin-top:14px;display:flex;justify-content:space-between;font-size:14px;color:#5d676b}
+.more a{color:#1f2a2e;font-weight:600}
+</style></head><body>
+
+<div>
+<div class="label">Desktop</div>
+<div class="frame desk">
+  <div class="kick">Free to try</div>
+  <h2>Now see how you'd score.</h2>
+  <div class="sub">Three tools, marked against what interviewers look for.</div>
+  <div class="grid">
+    <a class="card" href="#">
+      <div class="prev"><small>Your CV</small>
+        <div class="fix"><s>Responsible for stock checks</s><br><i>→ what did you actually do?</i></div>
+        <div class="chips"><span>Score</span><span>Where you stand</span><span>Your first fix</span></div></div>
+      <div class="body"><h3>CV check</h3><p>Upload your CV. See your score and the first line to fix.</p>
+        <div class="meta"><span>About 10 min</span><span class="go">Check my CV →</span></div></div>
+    </a>
+    <a class="card" href="#">
+      <div class="prev"><small>The question</small>
+        <div class="q">“Tell me about a time you worked in a team.”</div>
+        <div class="score"><b>?/10</b><span>on camera, 2 minutes</span></div></div>
+      <div class="body"><h3>Interview</h3><p>Answer one real question. Get marked out of 10, line by line.</p>
+        <div class="meta"><span>2 min</span><span class="go">Answer it →</span></div></div>
+    </a>
+    <a class="card" href="#">
+      <div class="prev"><small>Group exercise</small>
+        <div class="q">One brief. Your group. One decision.</div>
+        <div class="chips"><span>Timed</span><span>Live</span><span>Marked</span></div></div>
+      <div class="body"><h3>Assessment centre</h3><p>Join a live group task. See what the assessor saw.</p>
+        <div class="meta"><span>3 min</span><span class="go">Try it →</span></div></div>
+    </a>
+  </div>
+  <div class="more"><span>Members also get tests, firm packs, crib sheets and application help.</span><a href="#">See everything →</a></div>
+</div>
+</div>
+
+<div>
+<div class="label">Phone</div>
+<div class="frame phone">
+  <div class="kick">Free to try</div>
+  <h2>Now see how you'd score.</h2>
+  <div class="list">
+    <a class="row first" href="#">
+      <div class="prev"><small>Your CV</small>
+        <div class="fix"><s>Responsible for stock checks</s><br><i>→ what did you actually do?</i></div></div>
+      <div class="in"><div><h3>CV check</h3><p>Your score and first fix · 10 min</p></div><span class="arr">→</span></div>
+    </a>
+    <a class="row" href="#"><div class="ic">?/10</div><div><h3>Interview</h3><p>One question on camera · 2 min</p></div><span class="arr">→</span></a>
+    <a class="row" href="#"><div class="ic">3:00</div><div><h3>Assessment centre</h3><p>A live group task · 3 min</p></div><span class="arr">→</span></a>
+  </div>
+  <div class="more"><span>Tests, firm packs and more</span><a href="#">See all →</a></div>
+</div>
+</div>
+</body></html>
