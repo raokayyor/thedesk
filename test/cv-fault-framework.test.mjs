@@ -1063,3 +1063,9 @@ Languages: Gujarati (fluent)`;
   if (!(gOthers > iDecided)) throw new Error('"how you got others on board" goes after the action');
   if (c.improved.filter(x => !x.gap).map(x => x.text).join(' ') !== 'Last spring our team had a week to pitch. I decided to take it on. The committee voted to add Tesco to the fund.') throw new Error('their words are untouched');
   console.log('ok - answer coach'); }
+// 7 Dec: master the skills: every sector has 5 skills, each with what / on the job / where to start / how to prove it / tools.
+{ const { masterSkillsFull, sectorList } = await import('../lib/master-skills.mjs');
+  for (const { key } of sectorList()) { const m = masterSkillsFull(key); if (m.skills.length !== 5) throw new Error('5 skills: ' + key);
+    for (const k of m.skills) if (!k.what || !k.onJob || !k.start || !k.prove || !k.tools.every(Boolean)) throw new Error('incomplete skill: ' + key + ' / ' + k.name);
+    if (m.person) throw new Error('not under Kayyor until approved'); }
+  console.log('ok - master the skills (' + sectorList().length + ' sectors)'); }
