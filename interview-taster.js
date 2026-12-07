@@ -1,7 +1,9 @@
+import {createTranscriptReview} from './interview-transcript-review.js';
 import{freeInterviewQuestion}from'./lib/free-interview.mjs';import{markAnswer}from'./lib/competency-rubric.mjs';import{startLocalRecording,transcribeAudioOnly}from'./lib/interview-local-recording.mjs';import{analysisWindow}from'./lib/interview-analysis-window.mjs';
 const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const track=event=>fetch('/api/result-event',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({event,block:'interview_taster'}),keepalive:true}).catch(()=>{});
 let stream=null,local=null,live=null,tick=null,transcript='',playbackUrl='',busy=false,leaving=false,screen='ready',question=freeInterviewQuestion().question;
+const transcriptReview=createTranscriptReview();
 let analysisRun=0,analysisAbort=null;
 function cancelAnalysis(){analysisRun++;analysisAbort?.abort();analysisAbort=null;}
 let questionAudio=null,questionAudioUrl='',voiceAbort=null,voiceRun=0;
@@ -21,15 +23,14 @@ async function ready(){if(busy)return;unlockQuestionVoice();cancelAnalysis();bus
 async function answer(){if(screen!=='think'||busy)return;busy=true;stopQuestionVoice();clearInterval(tick);try{if(!stream?.getAudioTracks().some(t=>t.readyState==='live'))stream=await getMedia();stream.getAudioTracks().forEach(t=>t.enabled=true);transcript='';$('captions').textContent='';$('recordStatus').textContent='';microphoneLevel(0);$('answerDone').disabled=false;local=startLocalRecording(stream);live=window.DeskTeaserTranscript.start(stream,text=>{transcript=text;$('captions').textContent=text;},text=>$('recordStatus').textContent=text,microphoneLevel);$('audioOnly').hidden=stream.getVideoTracks().length>0;$('cameraPreview').hidden=!$('audioOnly').hidden;$('cameraPreview').srcObject=stream;$('cameraPreview').play().catch(()=>{});show('answer');track('interview_record');const start=Date.now();const update=()=>{const elapsed=Math.min(120,Math.floor((Date.now()-start)/1000));$('answerTime').textContent=Math.floor(elapsed/60)+':'+String(elapsed%60).padStart(2,'0');if(elapsed>=120)finish();};tick=setInterval(update,250);update();}catch{clearMedia();show('ready');$('readyStatus').textContent='Recording could not start. Please allow your microphone and try again.';}finally{busy=false;}}
 function renderAnalysis(state,run){
  if(leaving||run!==analysisRun)return;
- const text=state.value?.transcript||'',hasMark=!state.pending&&!state.error&&!!text.trim();
- $('score').hidden=!hasMark;$('rubric').hidden=!hasMark;$('markNote').hidden=!hasMark;$('watchBack').disabled=!playbackUrl;
- if(hasMark){const mark=markAnswer(text,'teamwork');$('score').innerHTML=mark.score+'<small>/'+mark.outOf+'</small>';$('score').classList.toggle('green',mark.score>=7);$('rubric').innerHTML=mark.rows.map(r=>'<div class="rubric-row"><b><span class="'+(r.score?'pass':'fail')+'">'+(r.score?'✓':'✗')+'</span> '+esc(r.label)+'</b>'+(!r.score?'<p>'+esc(r.fix)+'</p>':'')+'</div>').join('');$('markNote').textContent=mark.note;$('markStatus').textContent=state.value.failed?'Transcription was interrupted. This mark uses the words captured before it stopped. Try again for a complete mark.':'';track('interview_marked');}
- else $('markStatus').textContent=state.pending?'Your transcript is taking longer. You can play your recording now; your mark will appear when the words arrive.':'We couldn’t finish transcribing your answer. Play your recording to check the sound, then try again. No mark has been given.';
- $('transcriptDetails').hidden=!hasMark;$('answerTranscript').textContent=hasMark?text:'';show('mark');
+ const review=transcriptReview.receive(state,transcript);$('reviewTranscript').value=review.text;$('markReviewed').disabled=!review.canMark;$('reviewWatchBack').disabled=!playbackUrl;$('reviewWatchBack').textContent=$('watchBack').textContent;
+ $('reviewStatus').textContent=review.pending?'We’re still finishing the transcript. You can correct the words already captured, or wait for the rest.':review.failed?'Some words may be missing. Play your recording and correct the transcript before marking.':review.dirty?'Transcription finished. Your edits have been kept.':'Correct any words we missed, then mark your answer.';
+ show('review');
 }
+function markReviewed(){const text=transcriptReview.confirm();if(!text){$('reviewStatus').textContent='Add your answer to the transcript before marking.';return;}cancelAnalysis();transcript=text;const mark=markAnswer(text,'teamwork');$('score').hidden=false;$('rubric').hidden=false;$('markNote').hidden=false;$('score').innerHTML=mark.score+'<small>/'+mark.outOf+'</small>';$('score').classList.toggle('green',mark.score>=7);$('rubric').innerHTML=mark.rows.map(r=>'<div class="rubric-row"><b><span class="'+(r.score?'pass':'fail')+'">'+(r.score?'✓':'✗')+'</span> '+esc(r.label)+'</b>'+(!r.score?'<p>'+esc(r.fix)+'</p>':'')+'</div>').join('');$('markNote').textContent=mark.note;$('markStatus').textContent='Marked from your reviewed transcript.';$('transcriptDetails').hidden=false;$('answerTranscript').textContent=text;$('watchBack').disabled=!playbackUrl;show('mark');track('interview_marked');}
 async function finish(){
  if(busy||screen!=='answer')return;busy=true;clearInterval(tick);const run=++analysisRun,recording=local,liveCapture=live,recordedStream=stream;analysisAbort=new AbortController();const controller=analysisAbort,signal=controller.signal;const transcriptionDeadline=setTimeout(()=>controller.abort(),60000);
- show('analysing');$('answerDone').disabled=true;$('watchBack').disabled=true;
+ transcriptReview.reset();$('reviewTranscript').value='';show('analysing');$('answerDone').disabled=true;$('watchBack').disabled=true;
  const result=await analysisWindow(async()=>{
   let text=transcript,failed=false;
   try{
@@ -47,4 +48,5 @@ async function finish(){
  if(result.pending)result.completion.then(state=>renderAnalysis(state,run));
 }
 
+$('reviewTranscript').oninput=()=>{const review=transcriptReview.edit($('reviewTranscript').value);$('markReviewed').disabled=!review.canMark;};$('markReviewed').onclick=markReviewed;$('reviewWatchBack').onclick=()=>{if(playbackUrl)$('playback').showModal();};$('reviewRetry').onclick=()=>ready();
 $('listenQuestion').onclick=()=>{unlockQuestionVoice();speakQuestion();};$('startInterview').onclick=ready;$('answerNow').onclick=()=>{window.DeskTeaserTranscript.unlock?.();answer();};$('answerDone').onclick=finish;$('retryInterview').onclick=async()=>{track('interview_retry');if(playbackUrl){URL.revokeObjectURL(playbackUrl);playbackUrl='';$('localPlayback').removeAttribute('src');}await ready();};$('watchBack').onclick=()=>{if(playbackUrl)$('playback').showModal();};$('closePlayback').onclick=()=>{$('localPlayback').pause();$('playback').close();};$('playback').addEventListener('close',()=>$('localPlayback').pause());document.querySelectorAll('[data-interview-lock]').forEach(a=>a.onclick=()=>track('interview_lock_click'));window.addEventListener('pagehide',()=>{leaving=true;cancelAnalysis();stopQuestionVoice();if(questionAudioUrl)URL.revokeObjectURL(questionAudioUrl);clearInterval(tick);clearMedia();if(playbackUrl)URL.revokeObjectURL(playbackUrl);});track('interview_ready');

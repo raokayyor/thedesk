@@ -1,3 +1,4 @@
+import {editorialBriefing} from '../server/briefing-editorial.mjs';
 import {londonDay,validBriefingDate,freeBriefing} from '../lib/daily-briefing.mjs';
 import {principal,isPaidOwner} from '../lib/value-accounts.mjs';
 import {latestBriefing,readBriefingFile} from '../lib/briefing-source.mjs';
@@ -9,7 +10,7 @@ export default async function handler(req,res){
  const today=londonDay(),date=typeof req.query?.date==='string'?req.query.date:'';
  if(date&&(!validBriefingDate(date)||date>today))return res.status(400).json({error:'Choose a valid past or current date.'});
  try{
-  const latest=await latestBriefing('',today);
+  const latest=editorialBriefing(await latestBriefing('',today));
   let row=null;if(req.query?.assessmentId){res.setHeader('Cache-Control','private, no-store');res.setHeader('Vary','Cookie');row=await ownedRecord(req,res,req.query.assessmentId);if(!row)return res.status(404).json({error:'Open your briefing from your saved result.'});}
   const personal=briefing=>row?personaliseBriefing(briefing,briefingStudent(row)):null;
   if(req.query?.view==='member'||req.query?.archive==='1'||date&&date!==latest.date){
@@ -18,8 +19,8 @@ export default async function handler(req,res){
    if(req.query?.archive==='1'){
     const rows=await readBriefingFile('');return res.json({dates:(Array.isArray(rows)?rows:[]).map(r=>r.name?.replace(/\.json$/,'')).filter(s=>validBriefingDate(s)&&s<=today).sort().reverse()});
    }
-   const account=await currentAccount(req);if(!row&&account)row=await latestAssessment(account.id);const briefing=await latestBriefing(date,today);return res.json({...briefing,personal:personal(briefing),member:true});
+   const account=await currentAccount(req);if(!row&&account)row=await latestAssessment(account.id);const briefing=editorialBriefing(await latestBriefing(date,today));return res.json({...briefing,personal:personal(briefing),member:true});
   }
-  if(!row)res.setHeader('Cache-Control','public, s-maxage=900, stale-while-revalidate=3600');return res.json({...freeBriefing(latest),personal:personal(latest)});
+  if(!row)res.setHeader('Cache-Control','public, s-maxage=900, stale-while-revalidate=3600');const preview=freeBriefing(latest);preview.pitchPreview='';preview.dealStatus=undefined;return res.json({...preview,summary3:latest.summary3,personal:row?{greeting:personal(latest)?.greeting}:null});
  }catch{return res.status(503).json({error:'The morning briefing is unavailable right now. Please try again later.'});}
 }
