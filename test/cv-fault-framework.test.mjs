@@ -1053,3 +1053,29 @@ Languages: Gujarati (fluent)`;
   const r = rewriteLine('Used Excel to build basic financial models and look at company valuation multiples.', { did: 'I built the comparable-company table and calculated EV/EBITDA for each retailer', who: '3 models', changed: 'the committee voted to add Tesco to the fund' });
   if (!/\bExcel\b/.test(r.after) || !r.quality.ok) throw new Error('Excel must survive the rewrite: ' + r.after);
   console.log('ok - rewrite keeps the evidence it had'); }
+// 7 Dec: answer coach: their answer, with each missing piece marked where it belongs, and one question to get it.
+{ const { coachAnswer } = await import('../lib/answer-coach.mjs'); const { markAnswer } = await import('../lib/competency-rubric.mjs');
+  const full = "Last spring at the Leeds Trading and Investment Society our team had a week to pitch a UK grocer to the committee. Our lead dropped out two days before, so I decided to take it on. I split the four companies between the three of us, built the Tesco model myself and ran a practice session the night before. The committee voted to add Tesco to the fund. It taught me that leading means making the call when nobody else will, and that matters on a deal team when deadlines move.";
+  if (markAnswer(full, 'leadership').score !== 10) throw new Error('splitting the work between the team = bringing others with you');
+  const c = coachAnswer('Last spring our team had a week to pitch. I decided to take it on. The committee voted to add Tesco to the fund.', 'leadership');
+  const gaps = c.improved.filter(x => x.gap); if (!gaps.length || !c.next || !c.next.ask) throw new Error('coach marks the gaps and asks one question');
+  const iDecided = c.improved.findIndex(x => /I decided/.test(x.text)), gOthers = c.improved.findIndex(x => x.key === 'others');
+  if (!(gOthers > iDecided)) throw new Error('"how you got others on board" goes after the action');
+  if (c.improved.filter(x => !x.gap).map(x => x.text).join(' ') !== 'Last spring our team had a week to pitch. I decided to take it on. The committee voted to add Tesco to the fund.') throw new Error('their words are untouched');
+  console.log('ok - answer coach'); }
+// 7 Dec: master the skills: every sector has 5 skills, each with what / on the job / where to start / how to prove it / tools.
+{ const { masterSkillsFull, sectorList } = await import('../lib/master-skills.mjs');
+  for (const { key } of sectorList()) { const m = masterSkillsFull(key); if (m.skills.length !== 5) throw new Error('5 skills: ' + key);
+    for (const k of m.skills) if (!k.what || !k.onJob || !k.start || !k.prove || !k.tools.every(Boolean)) throw new Error('incomplete skill: ' + key + ' / ' + k.name);
+    if (m.person) throw new Error('not under Kayyor until approved'); }
+  console.log('ok - master the skills (' + sectorList().length + ' sectors)'); }
+// 7 Dec: learning hub: every sector has skills and terms; every term has plain meaning, example and an interview line.
+{ const { learningHub, HUB_SECTORS, findTerm } = await import('../lib/learning-hub.mjs');
+  for (const { key } of HUB_SECTORS) { const h = learningHub(key); if (!h || !h.label || !h.focus) throw new Error('hub sector: ' + key);
+    if (h.skills.length !== 5) throw new Error('5 skills: ' + key); if (!h.terms.length) throw new Error('terms: ' + key);
+    for (const t of h.terms) if (!t.plain || !t.example || !t.say) throw new Error('incomplete term: ' + t.term); }
+  if (!findTerm('SONIA').length || !findTerm('locked box').length) throw new Error('search');
+  console.log('ok - learning hub (' + HUB_SECTORS.length + ' sectors, ' + HUB_SECTORS.reduce((n, s) => n + learningHub(s.key).terms.length, 0) + ' terms)'); }
+{ const { learningHub } = await import('../lib/learning-hub.mjs'); const h = learningHub('ib');
+  if (!h.help || h.help.options.length !== 3 || !h.help.options.some(o => /£99/.test(o.label))) throw new Error('1:1 offer on the hub');
+  console.log('ok - hub 1:1 offer'); }
