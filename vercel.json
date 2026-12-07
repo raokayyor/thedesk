@@ -65,7 +65,7 @@
       "includeFiles": "samples/amelia-report-v3-preview.json"
     },
     "api/member-tools.js": {
-      "includeFiles": "data/firm-interview-packs.json"
+      "includeFiles": "{data/firm-interview-packs.json,samples/amelia-report.json}"
     }
   },
   "crons": [
