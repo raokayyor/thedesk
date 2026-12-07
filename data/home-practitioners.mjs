@@ -15,5 +15,6 @@ export const PRACTITIONERS = [
   { init: 'PC', name: 'Peter Cheley', area: 'Banking & asset management · 30 years', firms: ['Société Générale', 'J.P. Morgan', 'BGC'] },
   { init: 'NR', name: 'Neil Robertson', area: 'Banking · 30 years', firms: ['UBS', 'Knight', 'Stifel'] },
   { key: 'darren', init: 'DW', name: PEOPLE.darren.name, area: PEOPLE.darren.role, firms: PEOPLE.darren.firms, photo: PEOPLE.darren.photo },
-  { init: 'CS', name: 'Chris Sharkey', area: 'Big 4 & insurance · 20+ years', firms: ['EY', 'Lancashire Insurance'] }
+  { init: 'CS', name: 'Chris Sharkey', area: 'Big 4 & insurance · 20+ years', firms: ['EY', 'Lancashire Insurance'] },
+  { key:'vikram',init:'VR',name:PEOPLE.vikram.name,area:PEOPLE.vikram.role,firms:PEOPLE.vikram.firms,photo:PEOPLE.vikram.photo,linkedin:PEOPLE.vikram.linkedin }
 ];
