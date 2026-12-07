@@ -1,3 +1,4 @@
+import {writingCheck} from '../lib/cv-rewrite.mjs';
 import {applicationRoute} from '../application-route.mjs';
 import {applicationTrial} from '../server/application-trial.mjs';
 import {firmInsight} from '../lib/firm-insight.mjs';
@@ -38,6 +39,6 @@ if(b.action==='feedback'){const text=k=>String(b[k]||'').slice(0,k==='comment'?2
 const cv=typeof b.cv==='string'&&b.cv.length<=90000?minimiseCv(b.cv):original;
 if(b.action==='review-add-line'){if(typeof b.line!=='string'||b.line.split(/\s+/).length>40)return res.status(400).json({error:'Use a short CV line.'});const added=addCvLine(original,b.line);return res.json({cv:added.text,review:reviewFor(added.text),added:added.added});}
 if(b.action==='review')return res.json({cv,route,review:reviewFor(cv)});
-if(b.action==='apply'){if(!b.answers||typeof b.answers!=='object'||Array.isArray(b.answers)||JSON.stringify(b.answers).length>90000)return res.status(400).json({error:'Your answers are too long.'});const result=applyAnswers(cv,b.answers,{route}),before=scoreFor(cv),after=scoreFor(result.cv);return res.json({...result,scoreBefore:before.score,scoreAfter:after.score,partsBefore:before.parts,partsAfter:after.parts,completenessBefore:before.completeness,completenessAfter:after.completeness});}
+if(b.action==='apply'){if(!b.answers||typeof b.answers!=='object'||Array.isArray(b.answers)||JSON.stringify(b.answers).length>90000)return res.status(400).json({error:'Your answers are too long.'});const result=applyAnswers(cv,b.answers,{route}),before=scoreFor(cv),after=scoreFor(result.cv);return res.json({...result,results:result.results.map(r=>({...r,quality:r.after?writingCheck(r.after,b.answers[r.id]||{}):null})),scoreBefore:before.score,scoreAfter:after.score,partsBefore:before.parts,partsAfter:after.parts,completenessBefore:before.completeness,completenessAfter:after.completeness});}
 if(b.action==='export'){if(!['pdf','docx'].includes(b.format))return res.status(400).end();const model=exportCv(cv),out=await cvDocument(model,b.format);res.setHeader('Content-Type',out.type);res.setHeader('Content-Disposition','attachment; filename="My-CV.'+b.format+'"');return res.send(out.bytes);}
 return res.status(400).json({error:'Unknown action.'});}catch(e){if(e.status)return res.status(e.status).json({error:e.message});return apiFailure(res,e);}}
