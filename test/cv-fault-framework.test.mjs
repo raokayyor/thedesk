@@ -973,3 +973,21 @@ Customer & Trading Assistant
   if (!/voted to add Tesco/.test(built.text) || built.stillEmpty.length) throw new Error('builder must join the steps');
   if (promptsFor(built.frame).some(p => p.empty)) throw new Error('answer guide after building has no gaps');
   console.log('ok - question fit + STAR+ step builder'); }
+// 7 Dec, Amelia sample: reviewer notes never reach an answer; the strongest claim (number AND result) is the proof.
+{ const { applicationSet } = await import('../lib/member-applications.mjs');
+  const cv = `Amelia Chen
+EDUCATION
+University of Bristol — BSc Economics, 2023–2026. Final year. Predicted 2:1. Modules: Corporate Finance, Financial Accounting, Econometrics.
+EXPERIENCE
+Redcliffe Partners — Corporate Finance Intern, July–August 2025
+Supported the investment team with research and analysis on potential transactions.
+Applied a recurring-revenue model screen to [CONFIRM: was the brief defined by the team or self-directed?] 12 UK software companies, recording revenue and EBITDA where publicly available in an Excel comparison table; flagged 4 candidates whose business models matched the acquisition brief and presented selection rationale to an associate.
+Pho House — Part-time Team Member, September 2023–present
+Maintained 12 hours per week of customer-facing work alongside a full university timetable [CONFIRM: across how many terms or semesters?]; trained 3 new colleagues on ordering and till procedures; during a busy service, identified a duplicate payment and escalated to the shift lead, supporting the correction process.`;
+  const s = applicationSet(cv, { route: 'ibd', firm: 'Barclays' }); const all = JSON.stringify(s);
+  if (/CONFIRM/.test(all)) throw new Error('reviewer notes leaked into answers');
+  const wf = s.questions.find(q => q.theme === 'whyFirm').draft.text;
+  if (!/12 UK software companies and flagged 4 candidates/.test(wf)) throw new Error('why firm should use the number+result proof: ' + wf);
+  const ay = s.questions.find(q => q.theme === 'aboutYou').draft.text;
+  if (/Modules|Final year|Econometrics\./.test(ay) || !/BSc Economics at the University of Bristol, predicted 2:1/.test(ay)) throw new Error('about you: ' + ay);
+  console.log('ok - applications from a messy CV (Amelia)'); }
