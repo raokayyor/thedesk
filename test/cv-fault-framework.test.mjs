@@ -1027,3 +1027,24 @@ Equity Research Analyst | Oct 2025 – Present
   if (S.nextStep(r.session).id === id) throw new Error('moves on after saving');
   const u = S.undoLine(r.session, id); if (!S.workingCv(u).includes('Used Excel to build basic financial models')) throw new Error('undo puts the original back');
   console.log('ok - CV fix session'); }
+// 7 Dec: CV tailor: same facts, different firm filters; never adds or rewords a line.
+{ const { tailorCv, compareTailors, LENSES } = await import('../lib/cv-tailor.mjs');
+  const cv = `Aarav Patel
+WORK EXPERIENCE
+Leeds University Trading & Investment Society
+Equity Research Analyst | Oct 2025 – Present
+• Covered the grocers and presented the Tesco pitch (4 companies); the committee added Tesco to the fund
+• Built the comparable-company table and calculated EV/EBITDA for each retailer (3 models)
+Sainsbury's Local | Headingley
+• Trained 2 new starters on the tills
+• Served about 150 customers a shift; the till had no cash discrepancies in 6 months
+SKILLS & INTERESTS
+Technical Skills: Excel
+Languages: Gujarati (fluent)`;
+  for (const k of Object.keys(LENSES)) { const t = tailorCv(cv, { firm: k }); const a = t.cv.split('\n').filter(Boolean).sort().join('|'), b = cv.split('\n').filter(Boolean).sort().join('|');
+    if (a !== b) throw new Error('tailor must only reorder lines: ' + k); if (LENSES[k].approved === false && t.insight.person) throw new Error('unapproved lens under Kayyor: ' + k); }
+  const gs = tailorCv(cv, { firm: 'Goldman Sachs' }), ro = tailorCv(cv, { firm: 'Rothschild & Co' }), hs = tailorCv(cv, { firm: 'HSBC' });
+  if (!/^• Built the comparable-company/m.test(ro.cv.split('Equity Research Analyst')[1])) throw new Error('Rothschild leads with the valuation line');
+  if (hs.cv.indexOf('Languages') > hs.cv.indexOf('Technical Skills')) throw new Error('HSBC moves languages up');
+  if (!compareTailors(cv, 'gs', 'ey')) throw new Error('compare works');
+  console.log('ok - CV tailor (' + Object.keys(LENSES).length + ' firms)'); }
