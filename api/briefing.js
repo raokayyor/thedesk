@@ -21,8 +21,10 @@ export default async function handler(req,res){
    }
    const account=await currentAccount(req);if(!row&&account)row=await latestAssessment(account.id);const briefing=editorialBriefing(await latestBriefing(date,today));return res.json({...briefing,personal:personal(briefing),member:true});
   }
-  if(!row)res.setHeader('Cache-Control','public, s-maxage=900, stale-while-revalidate=3600');
+  const member=req.query?.view==='member'&&await isPaidOwner(await principal(req,res));
+  if(member||req.query?.view==='member'){res.setHeader('Cache-Control','private, no-store');res.setHeader('Vary','Cookie');}
+  else if(!row)res.setHeader('Cache-Control','public, s-maxage=900, stale-while-revalidate=3600');
   // Current daily edition is free for now. Private assessment context stays ownership-checked.
-  return res.json({date:latest.date,headline:latest.headline,stale:!!latest.stale,stories:latest.stories,summary3:latest.summary3,macro:latest.macro,takeaway:{nuance:latest.takeaway.nuance},routeAngles:latest.routeAngles,sources:latest.sources,access:'free',member:false,personal:row?personal(latest):null});
+  return res.json({date:latest.date,headline:latest.headline,stale:!!latest.stale,stories:latest.stories,summary3:latest.summary3,macro:latest.macro,takeaway:{nuance:latest.takeaway.nuance},routeAngles:latest.routeAngles,sources:latest.sources,access:'free',member:!!member,...(member&&latest.dealTakeaway?{dealTakeaway:latest.dealTakeaway}:{}),personal:row?personal(latest):null});
  }catch{return res.status(503).json({error:'The morning briefing is unavailable right now. Please try again later.'});}
 }

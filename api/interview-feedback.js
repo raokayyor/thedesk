@@ -32,7 +32,7 @@ import { isPaidOwner, useQuota, quotaLeft, saveItem, clientKey, principal, count
 import { FEEDBACK_SCHEMA, schemaForFramework, feedbackPrompt, validateFeedback, validInput, FREE_PER_DAY, FREE_PER_WEEK, PAID_PER_DAY } from '../server/legacy-interview-feedback.mjs';
 
 // POST { question, kind, transcript, seconds, firm, role, cv, followUpOf? } → model feedback plus a follow-up question.
-// GET → how many feedbacks are left today. Free: FREE_PER_DAY a day. Full Cycle: PAID_PER_DAY.
+// GET → how many feedbacks are left today. Free: FREE_PER_DAY a day. Member: PAID_PER_DAY.
 export const maxDuration = 120;
 const MODEL = process.env.INTERVIEW_MODEL || process.env.FULL_CYCLE_MODEL || 'claude-sonnet-4-6';
 

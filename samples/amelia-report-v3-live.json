@@ -5,7 +5,7 @@
   "reportVersion": "full-cycle-v3",
   "provenance": {
     "assessment": "Live free assessment endpoint, fictional Amelia CV, 3/5 numerical and 3/5 commercial/technical.",
-    "report": "Live Full Cycle v3 endpoint after a Stripe test-mode payment. No hand-written draft answers added.",
+    "report": "Live Member v3 endpoint after a Stripe test-mode payment. No hand-written draft answers added.",
     "payment": "Stripe sandbox only; no real charge.",
     "validation": "Revalidated with the corrected contract. Incomplete rewrite reverted to source; unsupported leadership narrative withheld. No new candidate facts or model answers added."
   },
@@ -161,7 +161,7 @@
         "Which specific IBD teams or product groups are open to graduate applicants in this cycle — check the Barclays careers site for the current vacancy listing."
       ]
     },
-    "paidTitle": "Amelia Chen — Barclays IBD Graduate Programme, Full Cycle Report",
+    "paidTitle": "Amelia Chen — Barclays IBD Graduate Programme, Member Report",
     "profileWarnings": [],
     "executiveVerdict": {
       "summary": "You score 66/100 (Borderline), needing 9 more points to reach competitive band. Your Redcliffe Partners acquisition screen and LVMH DCF show genuine hands-on analytical work at the right level. Three gaps hold you back: the LVMH valuation states no investment view, leaving your judgement invisible; your competency score of 13/25 is the single largest drag; and your technical gaps in WACC, free cash flow and numerical accuracy will surface in Barclays' online assessments. All three are fixable before submission.",

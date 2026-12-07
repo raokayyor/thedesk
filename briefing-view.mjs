@@ -9,7 +9,7 @@ export function briefingMarkup(b,{route='',id='',story=false}={}){
   const stories=story?b.stories.slice(0,1):b.stories;
   const intro=`<p class="briefing-kicker">${b.stale?'Latest briefing':'Today'} · ${esc(date)}</p>`;
   const content=stories.map((item,i)=>`<article class="briefing-major-story"><${i?'h2':heading}>${esc(item.headline)}</${i?'h2':heading}>${[['What happened','what'],['Why it matters','why'],['The interview angle','angle']].map(([label,key])=>`<section class="briefing-explainer"><h5>${label}</h5><p>${bold(item[key])}</p></section>`).join('')}${sourcesMarkup(item.sources||[])}</article>`).join('');
-  return intro+content+(story?`<a class="briefing-open-full" href="/briefing.html?${new URLSearchParams({route:key,from:'result',...(id?{id}:{})})}">Read all today’s stories →</a>`:'');
+  return intro+content+(!story&&b.member&&b.dealTakeaway?`<section class="briefing-angle briefing-member-deal"><p class="briefing-kicker">Members’ section</p><h2>${esc(b.dealTakeaway.heading)}</h2><p>${bold(b.dealTakeaway.text)}</p>${sourcesMarkup([{title:'Official announcement',url:b.dealTakeaway.source}])}</section>`:'')+(story?`<a class="briefing-open-full" href="/briefing.html?${new URLSearchParams({route:key,from:'result',...(id?{id}:{})})}">Read all today’s stories →</a>`:'');
  }
  // Restore the original news-first story; retain member-page personalisation.
  if(story){

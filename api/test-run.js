@@ -1,6 +1,6 @@
 import {siteOrigin} from '../lib/site-url.mjs';
 import {upsertAccount,startSession,linkAssessment} from '../lib/accounts.mjs';
-// Staff-only test runner: runs the free assessment and the paid Full Cycle report
+// Staff-only test runner: runs the free assessment and the paid Member report
 // for the fictional personas in samples/test-personas.json, so staff can compare
 // what a student gets free against what they get for £89 for the year.
 //
@@ -10,7 +10,7 @@ import {upsertAccount,startSession,linkAssessment} from '../lib/accounts.mjs';
 // POST {action:'rate', batch, personaKey, rating:1-5, notes}
 //
 // Test records are written to desk_assessments under a fixed test owner and marked paid
-// so the real Full Cycle handler can run. They are tagged input.testRun=true.
+// so the real Member handler can run. They are tagged input.testRun=true.
 import { createRequire } from 'node:module';
 import { timingSafeEqual, createHash } from 'node:crypto';
 import { sql, initStore } from '../lib/report-store.mjs';
@@ -130,7 +130,7 @@ export default async function handler(req, res) {
       const { answers, questionBankId } = answersFor(p);
       out = await invoke(analyse, req, { consent: true, cv: { text: p.cv }, profile: p.profile, answers, questionBankId });
       if (out.status === 200 && out.data?.id) {
-        // Mark as a paid test record so the real Full Cycle handler can run on it.
+        // Mark as a paid test record so the real Member handler can run on it.
         await sql().query(`UPDATE desk_assessments SET paid_at=now(), input=input||'{"testRun":true}'::jsonb WHERE id=$1 AND owner_hash=$2`, [out.data.id, createHash('sha256').update(TEST_OWNER).digest('hex')]);
         const full = (await sql().query('SELECT result FROM desk_assessments WHERE id=$1', [out.data.id]))[0]?.result || null;
         await sql().query(`UPDATE desk_test_runs SET assessment_id=$3, free=$4::jsonb, report='{}', errors=errors-'free', timings=jsonb_set(timings,'{free}',to_jsonb($5::int)), updated_at=now() WHERE batch=$1 AND persona_key=$2`,

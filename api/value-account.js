@@ -8,7 +8,7 @@ import * as O from '../lib/outcomes.mjs';
 
 // One endpoint for sign-in, My Desk and the post-interview form.
 // GET  ?verify=<token>            sign-in link from the email → signs this device in → redirect
-// GET  ?view=me                   the student's assessments, saved practice, and (Full Cycle) the call link
+// GET  ?view=me                   the student's assessments, saved practice, and (Member) the call link
 // GET  ?view=formats | proof      public: confirmed HireVue formats per firm, approved quotes and counts
 // GET  ?view=staff-outcomes&status=   staff (Authorization: Bearer PRACTITIONER_SUPPORT_KEY)
 // POST { action: request | signout | delete-item | outcome }

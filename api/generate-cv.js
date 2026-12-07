@@ -8,7 +8,7 @@ export default async function handler(req,res) {
   if(!sameOrigin(req,res))return;
   try {
     const row=await ownedRecord(req,res,req.body?.assessmentId);
-    if(!row||!await fullCycleAccess(row))return res.status(402).json({error:'Full Cycle purchase required.'});
+    if(!row||!await fullCycleAccess(row))return res.status(402).json({error:'Member purchase required.'});
     const deep=await deepFor(row);if(deep?.status!=='complete')return res.status(428).json({error:'Complete your CV follow-up questions first.',next:'/deep-assessment.html?id='+row.id});
     if(!row.report.repair)return res.status(409).json({error:'Prepare your repair report first.'});
     const cv=buildRepairedCv({...row.input,evidenceSource:evidenceText(row,deep),paid:row.report.repair});

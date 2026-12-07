@@ -4,7 +4,7 @@
   "reportVersion": "full-cycle-live-flow",
   "provenance": {
     "assessment": "Live free assessment engine using a fictional CV and test answers",
-    "report": "Live paid Full Cycle engine following a verified sandbox payment"
+    "report": "Live paid Member engine following a verified sandbox payment"
   },
   "profile": {
     "name": "Amelia Chen",
@@ -331,7 +331,7 @@
     ]
   },
   "paid": {
-    "paidTitle": "Amelia Chen — Barclays Investment Banking / IBD Summer Internship: Full Cycle Application Repair Report",
+    "paidTitle": "Amelia Chen — Barclays Investment Banking / IBD Summer Internship: Member Application Repair Report",
     "executiveVerdict": {
       "summary": "Amelia scores 71/100 (Borderline band) with a solid technical foundation: a real corporate finance internship at Redcliffe Partners, a DCF/trading-comps LVMH project, and confirmed Excel modelling skills. The profile is credible for a final-year Bristol Economics student. Key drags are a weak leadership data point (only peer training at Pho House), four missed quiz concepts that are standard IBD interview topics, two missing ATS keywords, and acquisition-screen bullets that close on disclaimers rather than analytical insight. All three gaps are fixable before a typical summer internship deadline.",
       "submitAdvice": "Before submitting: (1) close all four quiz gaps — equity dilution, strategic buyer, net debt, percentage fall — by drilling worked answers aloud; (2) add 'due diligence' and 'mergers and acquisitions' to the CV only where genuinely supported by your Redcliffe work; (3) secure or name a leadership data point beyond peer training. No score outcome or offer is guaranteed by any of these actions.",

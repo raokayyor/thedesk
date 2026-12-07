@@ -281,6 +281,16 @@
       "source": "/book-call.html",
       "destination": "/one-to-one.html",
       "permanent": false
+    },
+    {
+      "source": "/join.html",
+      "destination": "/signup.html?plan=member",
+      "permanent": true
+    },
+    {
+      "source": "/join",
+      "destination": "/signup.html?plan=member",
+      "permanent": true
     }
   ],
   "proxy": {
