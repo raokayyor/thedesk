@@ -146,7 +146,8 @@ console.log('strong-CV, route and PDF tests pass');
   console.log('ats tests pass'); }
 // Why-firm: assembled answer always passes the rubric; generic answers score low; nothing invented.
 { const { buildWhyFirm, gradeWhyFirm } = await import('../lib/why-firm-answer.mjs');
-  const j = buildWhyFirm(pdfJ, 'barclays'); assert.ok(j.grade.checks.filter(c => c.id !== 'proof').every(c => c.got === c.max) && j.words <= 90, 'template passes rubric (all but proof full marks)');
+  const j = buildWhyFirm(pdfJ, 'barclays'); assert.ok(j.grade.checks.filter(c => !['proof', 'own_research', 'answers_angle'].includes(c.id)).every(c => c.got === c.max) && j.words <= 90, 'template passes the parts it can');
+  assert.equal(j.grade.checks.find(c => c.id === 'own_research').got, 0, '7 Dec: our template can never fake the student’s own research');
   assert.ok(!/helped with|great British|global reach|always wanted/i.test(j.answer), 'no weak or generic wording');
   assert.ok(j.answer.includes('Patel & Co'), 'proof from CV');
   assert.ok(gradeWhyFirm("Barclays is a great British bank with global reach and I've always wanted to work in banking.", 'barclays', pdfJ).score <= 3, 'generic answer scores low');
