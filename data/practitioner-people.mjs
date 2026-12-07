@@ -1,4 +1,13 @@
 import {PEOPLE as BASE} from '../lib/practitioners.mjs';
 export * from '../lib/practitioners.mjs';
-// Presentation-only, owner-supplied profiles/photos. Assessment engines remain exact upstream copies.
-export const PEOPLE={...BASE,darren:{...BASE.darren,photo:'/assets/people/darren-weston.jpg'},vikram:{name:'Vikram Ravi',role:'Audit, Risk & Accountancy · CFO · 20+ years’ experience',specialties:['Audit','Risk','Accountancy'],firms:[],photo:'/assets/people/vikram-ravi.jpg',linkedin:'https://uk.linkedin.com/in/vravi29'}};
+// Public presentation details from Rao and the existing site. Never infer a firm's name.
+export const PEOPLE={
+ ...BASE,
+ rao:{...BASE.rao,role:'Banking & Markets · 20+ years’ experience',firms:['UBS','Commerzbank','Aurel BGC','Knight','Stifel'],photo:'/assets/kayyor-rao.jpg',linkedin:'https://www.linkedin.com/in/kayyor-rao-b46141409/',about:'Founder of The Desk. Leads the readiness framework and the investment banking route.'},
+ peter:{...BASE.peter,firms:['Société Générale','J.P. Morgan','BGC'],about:'30 years in banking and asset management. Leads The Desk’s framework for those routes.'},
+ neil:{...BASE.neil,role:'Banking & Markets · 30 years’ experience',firms:['UBS','Knight','Stifel'],about:'30 years across banking and markets, including roles at UBS, Knight and Stifel.'},
+ chris:{...BASE.chris,firms:['EY','Lancashire Insurance'],photo:'/assets/people/chris-sharkey.jpg',about:'More than 20 years working across audit, accounting and insurance.'},
+ darren:{...BASE.darren,role:'Banking, Markets & Asset Management · 20 years’ experience',photo:'/assets/people/darren-weston.jpg',about:'Portfolio manager at 1OAK Capital, with previous credit-trading experience at Nomura.'},
+ vikram:{name:'Vikram Ravi',role:'Audit, Risk & Accountancy · CFO · 20+ years’ experience',specialties:['Audit','Risk','Accountancy'],firms:['BMO','RBC','Standard Chartered','EY','BDO'],photo:'/assets/people/vikram-ravi.jpg',linkedin:'https://uk.linkedin.com/in/vravi29',about:'A CFO with more than 20 years’ experience, covering audit, risk and accountancy.'}
+};
+export const PRACTITIONER_KEYS=['rao','peter','neil','chris','darren','vikram'];

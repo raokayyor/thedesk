@@ -10,11 +10,4 @@ export const FIRM_LOGOS = {
   'UBS': '/assets/practitioner-firms/ubs.svg', 'Commerzbank': '/assets/practitioner-firms/commerzbank.svg', 'Aurel BGC': '/assets/practitioner-firms/bgc-mark.svg', 'BGC': '/assets/practitioner-firms/bgc-mark.svg', 'Société Générale': '/assets/practitioner-firms/socgen.svg',
   'Knight': '/assets/practitioner-firms/knight.svg', 'Stifel': '/assets/practitioner-firms/stifel.svg', 'EY': '/assets/practitioner-firms/ey.svg', 'Lancashire Insurance': '/assets/practitioner-firms/lancashire.png'
 };
-export const PRACTITIONERS = [
-  { init: 'KR', name: 'Kayyor Rao', area: 'Banking & Markets · 20+ years', linkedin: 'https://www.linkedin.com/in/kayyor-rao-b46141409/', firms: ['UBS', 'Commerzbank', 'Aurel BGC', 'Knight', 'Stifel'], photo: '/assets/kayyor-rao.jpg' },
-  { init: 'PC', name: 'Peter Cheley', area: 'Banking & asset management · 30 years', firms: ['Société Générale', 'J.P. Morgan', 'BGC'] },
-  { init: 'NR', name: 'Neil Robertson', area: 'Banking · 30 years', firms: ['UBS', 'Knight', 'Stifel'] },
-  { key: 'darren', init: 'DW', name: PEOPLE.darren.name, area: PEOPLE.darren.role, firms: PEOPLE.darren.firms, photo: PEOPLE.darren.photo },
-  { init: 'CS', name: 'Chris Sharkey', area: 'Big 4 & insurance · 20+ years', firms: ['EY', 'Lancashire Insurance'] },
-  { key:'vikram',init:'VR',name:PEOPLE.vikram.name,area:PEOPLE.vikram.role,firms:PEOPLE.vikram.firms,photo:PEOPLE.vikram.photo,linkedin:PEOPLE.vikram.linkedin }
-];
+export const PRACTITIONERS=['rao','peter','neil','darren','chris','vikram'].map(key=>{const p=PEOPLE[key];return {key,init:p.name.split(/\s+/).map(x=>x[0]).join(''),name:p.name,area:p.role,firms:p.firms||[],photo:p.photo,linkedin:p.linkedin};});
