@@ -20,7 +20,7 @@ window.DeskSession.then(d=>{if(location.pathname==='/try.html'){if(d?.signedIn){
  const target=d.member?'/my.html':d.report?.url||'/assessment-start.html',label=d.member?'Back to My Desk':d.report?.url?'See my result':'Start my free assessment';document.body.dataset.homeTarget=target;
  document.querySelectorAll('.hero-review-note,.hero-privacy').forEach(el=>{el.hidden=true;el.style.display='none';});
  if(d.member){document.body.classList.add('homepage-member');const pricing=document.getElementById('homepagePricing');if(pricing){pricing.removeAttribute('aria-labelledby');pricing.setAttribute('aria-label','Member daily question');pricing.innerHTML='<p class="signed-in-member-line"><a href="/interview.html?ready=1&daily=1">You’re a member. Today’s question is ready →</a></p>';}document.querySelectorAll('.final,.mobile-sticky-cta,.phone-pricing-links').forEach(el=>{el.hidden=true;el.style.display='none';});}
- document.querySelectorAll('a[href*="assessment-start"]').forEach(a=>{if(!d.member&&!d.report?.url)return;a.textContent=a.closest('#phoneScoreBar')?'Start →':label;a.href=target;});const bar=document.querySelector('#phoneScoreBar>span');if(bar)bar.textContent=d.member?'Your Desk':d.report?.url?'Your saved result':'Free assessment · 10 mins';
+ document.querySelectorAll('a[href*="assessment-start"]').forEach(a=>{if(a.closest('#tools')||!d.member&&!d.report?.url)return;a.textContent=a.closest('#phoneScoreBar')?'Start →':label;a.href=target;});const bar=document.querySelector('#phoneScoreBar>span');if(bar)bar.textContent=d.member?'Your Desk':d.report?.url?'Your saved result':'Free assessment · 10 mins';
  }
 
  document.querySelectorAll('a[href*="signup.html?plan=member"]').forEach(a=>{a.href=upgrade();});
@@ -33,7 +33,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('a');if(!a||!a.hr
 // Late-rendered tool upsells must preserve the same return as static pricing links.
 document.addEventListener('click',e=>{const a=e.target.closest('a');if(!a||!sessionIdentity?.signedIn)return;const u=new URL(a.href,location.href);if(u.origin===location.origin&&u.pathname==='/signup.html'&&!['free','plus','coaching','single','society'].includes(u.searchParams.get('plan')))a.href=upgrade();},true);
 
-document.addEventListener('click',e=>{const a=e.target.closest('a');if(!a||!sessionIdentity?.signedIn||!['/','/index.html'].includes(location.pathname))return;if(new URL(a.href,location.href).pathname==='/assessment-start.html'){e.preventDefault();location.assign(sessionIdentity.member?'/my.html':sessionIdentity.report?.url||'/assessment-start.html');}},true);
+document.addEventListener('click',e=>{const a=e.target.closest('a');if(!a||a.closest('#tools')||!sessionIdentity?.signedIn||!['/','/index.html'].includes(location.pathname))return;if(new URL(a.href,location.href).pathname==='/assessment-start.html'){e.preventDefault();location.assign(sessionIdentity.member?'/my.html':sessionIdentity.report?.url||'/assessment-start.html');}},true);
 
 
 if(!['/','/index.html','/assessment.html','/assessment-start.html'].includes(location.pathname)&&!document.querySelector('script[src="/explore-prompt.js"]')){const script=document.createElement('script');script.src='/explore-prompt.js';document.head.append(script);}
