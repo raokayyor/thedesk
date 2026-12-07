@@ -1071,11 +1071,26 @@ Languages: Gujarati (fluent)`;
   console.log('ok - master the skills (' + sectorList().length + ' sectors)'); }
 // 7 Dec: learning hub: every sector has skills and terms; every term has plain meaning, example and an interview line.
 { const { learningHub, HUB_SECTORS, findTerm } = await import('../lib/learning-hub.mjs');
-  for (const { key } of HUB_SECTORS) { const h = learningHub(key); if (!h || !h.label || !h.focus) throw new Error('hub sector: ' + key);
+  for (const { key } of HUB_SECTORS) { const h = learningHub(key, { member: true }); if (!h || !h.label || !h.focus) throw new Error('hub sector: ' + key);
     if (h.skills.length !== 5) throw new Error('5 skills: ' + key); if (!h.terms.length) throw new Error('terms: ' + key);
     for (const t of h.terms) if (!t.plain || !t.example || !t.say) throw new Error('incomplete term: ' + t.term); }
   if (!findTerm('SONIA').length || !findTerm('locked box').length) throw new Error('search');
-  console.log('ok - learning hub (' + HUB_SECTORS.length + ' sectors, ' + HUB_SECTORS.reduce((n, s) => n + learningHub(s.key).terms.length, 0) + ' terms)'); }
+  console.log('ok - learning hub (' + HUB_SECTORS.length + ' sectors, ' + HUB_SECTORS.reduce((n, s) => n + learningHub(s.key, { member: true }).terms.length, 0) + ' terms)'); }
 { const { learningHub } = await import('../lib/learning-hub.mjs'); const h = learningHub('ib');
   if (!h.help || h.help.options.length !== 3 || !h.help.options.some(o => /£99/.test(o.label))) throw new Error('1:1 offer on the hub');
   console.log('ok - hub 1:1 offer'); }
+// 7 Dec: hub terms as interview questions, marked out of 5, with the model shown after.
+{ const { hubQuestions, markHubAnswer, HUB_SECTORS } = await import('../lib/learning-hub.mjs');
+  for (const { key } of HUB_SECTORS) { const qs = hubQuestions(key, { count: 5 }); if (!qs.length || qs.some(q => !/\?|\.$/.test(q.question))) throw new Error('questions for ' + key); }
+  const q = hubQuestions('ib', { ids: ['ib-0'] })[0]; if (!/difference between Enterprise value and equity value/i.test(q.question)) throw new Error(q.question);
+  const good = markHubAnswer('ib-0', 'Enterprise value is the value of the whole business to everyone who funds it, lenders and shareholders. Equity value is just the shareholders’ part. For example shares worth £80m plus £30m debt minus £10m cash gives an EV of £100m. It matters because EV is used with EBITDA to compare companies with different debt.');
+  const weak = markHubAnswer('ib-0', 'It is about value.');
+  if (good.score < 4 || weak.score > 1) throw new Error('hub marking: ' + good.score + ' / ' + weak.score);
+  console.log('ok - hub interview questions'); }
+// 7 Dec: one free concept per sector; the rest locked (title only) unless a member.
+{ const { learningHub, HUB_SECTORS } = await import('../lib/learning-hub.mjs');
+  for (const { key } of HUB_SECTORS) { const f = learningHub(key), m = learningHub(key, { member: true });
+    if (f.terms.filter(t => !t.locked).length !== 1 || f.terms.slice(1).some(t => t.plain || t.say)) throw new Error('free = one term in full: ' + key);
+    if (f.skills.filter(s => !s.locked).length !== 1 || !f.unlock) throw new Error('free = one skill + unlock: ' + key);
+    if (m.terms.some(t => t.locked) || m.unlock) throw new Error('members see everything: ' + key); }
+  console.log('ok - hub free vs member'); }
