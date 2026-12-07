@@ -998,3 +998,14 @@ Maintained 12 hours per week of customer-facing work alongside a full university
   for (const q of s.questions) { if (!q.how || q.how.steps.length !== 3) throw new Error('how to answer missing: ' + q.theme);
     if (!HOW_TO[q.theme].approved && q.how.person) throw new Error('unapproved how-to under Kayyor: ' + q.theme); }
   console.log('ok - how to answer this'); }
+// 7 Dec live deep review (Aarav): the student's own answer replaces a weak line; long rewrites are cut, not abandoned; "I wrote…" is an action.
+{ const { rewriteLine } = await import('../lib/cv-rewrite.mjs');
+  const a = rewriteLine('Worked in a team to research UK retail stocks and present pitches to the committee.', { did: 'I covered the grocers and presented the Tesco pitch', who: '4 companies', changed: 'The committee added Tesco to the fund' });
+  if (/^Worked/.test(a.after) || !/Covered the grocers and presented the Tesco pitch \(4 companies\)/.test(a.after)) throw new Error('own answer must replace the weak line: ' + a.after);
+  const b = rewriteLine('Used Excel to build basic financial models and look at company valuation multiples.', { did: 'I built the comparable-company table and calculated EV/EBITDA for each retailer', who: '3 models, for Tesco, Sainsbury’s and Marks & Spencer', changed: 'The society used my Tesco model in its pitch, and the committee voted to add Tesco to the fund' });
+  if (!b.quality.ok || !/\(3 models\)/.test(b.after) || !/voted to add Tesco/.test(b.after)) throw new Error('long rewrite must be cut to action + outcome: ' + b.after);
+  const c = rewriteLine('Completed modules on audit, consulting, and deals, learning how PwC advises clients.', { who: '4 modules: audit, consulting, deals and tax, each with a short case task', changed: 'I wrote a 2-page memo on a mid-size retailer’s audit risks' });
+  if (/which wrote|; I wrote/.test(c.after) || !/and wrote a 2-page memo/.test(c.after)) throw new Error('"I wrote" is a second action: ' + c.after);
+  const d = rewriteLine('Served customers on tills during busy shifts.', { who: 'About 150 customers a shift', changed: 'My till had no cash discrepancies in 6 months' });
+  if (/\bmy\b/i.test(d.after)) throw new Error('no "my" in a CV line: ' + d.after);
+  console.log('ok - live deep review rewrites (7 Dec)'); }
