@@ -1,5 +1,5 @@
 import {editorialBriefing} from '../server/briefing-editorial.mjs';
-import {londonDay,validBriefingDate,freeBriefing} from '../lib/daily-briefing.mjs';
+import {londonDay,validBriefingDate} from '../lib/daily-briefing.mjs';
 import {principal,isPaidOwner} from '../lib/value-accounts.mjs';
 import {latestBriefing,readBriefingFile} from '../lib/briefing-source.mjs';
 import {personaliseBriefing,briefingStudent} from '../server/live-briefing-personal.mjs';
@@ -21,6 +21,6 @@ export default async function handler(req,res){
    }
    const account=await currentAccount(req);if(!row&&account)row=await latestAssessment(account.id);const briefing=editorialBriefing(await latestBriefing(date,today));return res.json({...briefing,personal:personal(briefing),member:true});
   }
-  if(!row)res.setHeader('Cache-Control','public, s-maxage=900, stale-while-revalidate=3600');const preview=freeBriefing(latest);preview.pitchPreview='';preview.dealStatus=undefined;return res.json({...preview,summary3:latest.summary3,personal:row?{greeting:personal(latest)?.greeting}:null});
+  if(!row)res.setHeader('Cache-Control','public, s-maxage=900, stale-while-revalidate=3600');const preview={date:latest.date,headline:latest.headline,stale:!!latest.stale,summary3:latest.summary3,macro:latest.macro,takeaway:{nuance:latest.takeaway.nuance},routeAngles:latest.routeAngles,pitchPreview:'',sources:latest.sources,member:false};return res.json({...preview,summary3:latest.summary3,personal:row?{greeting:personal(latest)?.greeting}:null});
  }catch{return res.status(503).json({error:'The morning briefing is unavailable right now. Please try again later.'});}
 }
