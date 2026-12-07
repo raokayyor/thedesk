@@ -146,7 +146,8 @@ console.log('strong-CV, route and PDF tests pass');
   console.log('ats tests pass'); }
 // Why-firm: assembled answer always passes the rubric; generic answers score low; nothing invented.
 { const { buildWhyFirm, gradeWhyFirm } = await import('../lib/why-firm-answer.mjs');
-  const j = buildWhyFirm(pdfJ, 'barclays'); assert.ok(j.grade.checks.filter(c => c.id !== 'proof').every(c => c.got === c.max) && j.words <= 90, 'template passes rubric (all but proof full marks)');
+  const j = buildWhyFirm(pdfJ, 'barclays'); assert.ok(j.grade.checks.filter(c => !['proof', 'own_research', 'answers_angle'].includes(c.id)).every(c => c.got === c.max) && j.words <= 90, 'template passes the parts it can');
+  assert.equal(j.grade.checks.find(c => c.id === 'own_research').got, 0, '7 Dec: our template can never fake the student’s own research');
   assert.ok(!/helped with|great British|global reach|always wanted/i.test(j.answer), 'no weak or generic wording');
   assert.ok(j.answer.includes('Patel & Co'), 'proof from CV');
   assert.ok(gradeWhyFirm("Barclays is a great British bank with global reach and I've always wanted to work in banking.", 'barclays', pdfJ).score <= 3, 'generic answer scores low');
@@ -991,3 +992,9 @@ Maintained 12 hours per week of customer-facing work alongside a full university
   const ay = s.questions.find(q => q.theme === 'aboutYou').draft.text;
   if (/Modules|Final year|Econometrics\./.test(ay) || !/BSc Economics at the University of Bristol, predicted 2:1/.test(ay)) throw new Error('about you: ' + ay);
   console.log('ok - applications from a messy CV (Amelia)'); }
+// "How to answer this" on every application question; not under Kayyor's name until approved.
+{ const { applicationSet } = await import('../lib/member-applications.mjs'); const { HOW_TO } = await import('../lib/how-to-answer.mjs');
+  const s = applicationSet('Amelia\nEXPERIENCE\nRedcliffe Partners — Intern, 2025\n• Built a model of 12 companies and flagged 4 targets', { route: 'ibd', firm: 'Barclays' });
+  for (const q of s.questions) { if (!q.how || q.how.steps.length !== 3) throw new Error('how to answer missing: ' + q.theme);
+    if (!HOW_TO[q.theme].approved && q.how.person) throw new Error('unapproved how-to under Kayyor: ' + q.theme); }
+  console.log('ok - how to answer this'); }
