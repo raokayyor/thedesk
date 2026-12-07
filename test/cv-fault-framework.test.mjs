@@ -1069,3 +1069,13 @@ Languages: Gujarati (fluent)`;
     for (const k of m.skills) if (!k.what || !k.onJob || !k.start || !k.prove || !k.tools.every(Boolean)) throw new Error('incomplete skill: ' + key + ' / ' + k.name);
     if (m.person) throw new Error('not under Kayyor until approved'); }
   console.log('ok - master the skills (' + sectorList().length + ' sectors)'); }
+// 7 Dec: learning hub: every sector has skills and terms; every term has plain meaning, example and an interview line.
+{ const { learningHub, HUB_SECTORS, findTerm } = await import('../lib/learning-hub.mjs');
+  for (const { key } of HUB_SECTORS) { const h = learningHub(key); if (!h || !h.label || !h.focus) throw new Error('hub sector: ' + key);
+    if (h.skills.length !== 5) throw new Error('5 skills: ' + key); if (!h.terms.length) throw new Error('terms: ' + key);
+    for (const t of h.terms) if (!t.plain || !t.example || !t.say) throw new Error('incomplete term: ' + t.term); }
+  if (!findTerm('SONIA').length || !findTerm('locked box').length) throw new Error('search');
+  console.log('ok - learning hub (' + HUB_SECTORS.length + ' sectors, ' + HUB_SECTORS.reduce((n, s) => n + learningHub(s.key).terms.length, 0) + ' terms)'); }
+{ const { learningHub } = await import('../lib/learning-hub.mjs'); const h = learningHub('ib');
+  if (!h.help || h.help.options.length !== 3 || !h.help.options.some(o => /£99/.test(o.label))) throw new Error('1:1 offer on the hub');
+  console.log('ok - hub 1:1 offer'); }
