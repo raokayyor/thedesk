@@ -15,7 +15,8 @@ export default async function handler(req,res){
   if(!ownerHash&&!account)return res.status(401).json({success:false,error:'Sign in to load your saved CV.'});
   let row;
   if(account){
-   if(id){if(await accountOwnsAssessment(account.id,id))row=(await sql().query('SELECT id,input,result,owner_hash FROM desk_assessments WHERE id=$1 LIMIT 1',[id]))[0];}
+   if(account.ownerTestProfile)row=await latestAssessment(account.id);
+   else if(id){if(await accountOwnsAssessment(account.id,id))row=(await sql().query('SELECT id,input,result,owner_hash FROM desk_assessments WHERE id=$1 LIMIT 1',[id]))[0];}
    else row=await latestAssessment(account.id);
   }
   if(!row&&ownerHash){const rows=id?await sql().query('SELECT id,input,result,owner_hash FROM desk_assessments WHERE owner_hash=$1 AND id=$2 LIMIT 1',[ownerHash,id]):await sql().query('SELECT id,input,result,owner_hash FROM desk_assessments WHERE owner_hash=$1 ORDER BY created_at DESC,id DESC LIMIT 1',[ownerHash]);row=rows[0];}

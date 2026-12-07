@@ -25,5 +25,6 @@ export default async function handler(req,res){res.setHeader('Cache-Control','pr
  else if(!['interview','application','cv','case','inbox','group'].includes(key))html=html.replace('</head>','<link rel="stylesheet" href="/trial-mode.css"></head>').replace('</body>','<script type="module" src="/trial-carryover.js"></script></body>');
  if(['tests','aptitude','tracker'].includes(key))html=html.replace('</head>','<link rel="stylesheet" href="/team-tip.css"></head>').replace('</body>','<script type="module" src="/page-team-tip.js"></script></body>');
   html=html.replace(/(<link rel="canonical" href=")[^"]+("s*>)/,'$1'+siteUrl('/'+file)+'$2').replace(/(<meta property="og:url" content=")[^"]+("s*>)/,'$1'+siteUrl('/'+file)+'$2');
+ if(account?.email?.toLowerCase()==='kayyor.rao@thedeskfinance.co.uk')html=html.replace('</body>','<script type="module" src="/owner-profile-ui.js"></script></body>');
  res.setHeader('Content-Type','text/html; charset=utf-8');return req.method==='HEAD'?res.end():res.send(html);
  }catch(error){return apiFailure(res,error)}}

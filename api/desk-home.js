@@ -1,3 +1,4 @@
+import {ownerItemScope} from '../server/owner-test-profiles.mjs';
 import {cleanUniName} from '../lib/cv-fault-framework.mjs';
 import {savedCheckHome} from '../lib/saved-check-home.mjs';
 import {savedCheckLanding,latestOwnedCheck} from '../lib/check-destination.mjs';
@@ -134,11 +135,11 @@ function cleanShortlist(list) {
   return out;
 }
 async function getShortlist(p) {
-  const r = (await sql().query(`SELECT id::text, data FROM desk_value_items WHERE principal=$1 AND kind='shortlist' ORDER BY created_at DESC LIMIT 1`, [p]))[0];
+  const r = (await sql().query(`SELECT id::text, data FROM desk_value_items WHERE principal=$1 AND kind='shortlist' AND coalesce(data->>'_ownerTestAssessmentId','')=$2 ORDER BY created_at DESC LIMIT 1`, [p,await ownerItemScope(p)]))[0];
   return r ? { id: r.id, list: cleanShortlist(r.data.list) } : { id: null, list: {} };
 }
 async function items(p, kinds, limit = 200) {
-  return sql().query(`SELECT id::text, kind, data, created_at AS "createdAt" FROM desk_value_items WHERE principal=$1 AND kind = ANY($2) ORDER BY created_at DESC LIMIT ${limit}`, [p, kinds]);
+  return sql().query(`SELECT id::text, kind, data, created_at AS "createdAt" FROM desk_value_items WHERE principal=$1 AND kind = ANY($2) AND coalesce(data->>'_ownerTestAssessmentId','')=$3 ORDER BY created_at DESC LIMIT ${limit}`, [p, kinds,await ownerItemScope(p)]);
 }
 
 export default async function handler(req, res) {
@@ -217,7 +218,7 @@ export default async function handler(req, res) {
       const fromTracker = Object.entries(short.list).map(([k, v]) => { const x = byKey[k]; const [firm, ...rest] = k.split('|'); return { id: 't:' + k, source: 'tracker', firm: x?.firm || firm, programme: x?.name || rest.join('|'), stage: v.stage, deadline: x?.closes || '', rolling: !!x?.rolling, url: x?.url || '' }; });
       const applications = [...fromTracker, ...apps.map(a => {const live=byKey[a.data.firm+'|'+a.data.programme];return {id:a.id,source:'manual',...a.data,...(live?{deadline:live.closes||'',rolling:!!live.rolling,url:live.url||a.data.url}:{}),createdAt:a.createdAt};})].sort((x, y) => String(x.deadline || '9999').localeCompare(String(y.deadline || '9999')));
 
-      const profile = withTargets({... (signupSaved||{}),...(latest?.profile||{})},await loadTargets(req,res));
+      const profile = account?.ownerTestProfile?latest?.profile||{}:withTargets({... (signupSaved||{}),...(latest?.profile||{})},await loadTargets(req,res));
       const firms = [...new Set([profile.targetFirm, ...(profile.targetFirms||[]), ...applications.map(a => a.firm)].filter(Boolean))];
       const news = [...new Set(firms.map(newsKeyFor).filter(Boolean))].slice(0, 3).map(key => ({ key, firm: firms.find(f => newsKeyFor(f) === key) }));
       let reference=paidRow||latest;
@@ -305,7 +306,7 @@ export default async function handler(req, res) {
         if (n && !usedNotes.has(n.text)) { a.note = paid ? n : { locked: true, by: n.by, init: n.init }; usedNotes.add(n.text); }   // one note per action, never twice; Saved checks see who has a note, not the note
       }
       return res.json({
-        sessionKey:account?hash('desk-ui:'+account.id).slice(0,24):null,testFixture:signupSaved?.testFixture===true,signedIn: !!account, email: signupSaved?.pilotAccess?'':account?.email || '', emailReady: !!(process.env.RESEND_API_KEY && process.env.EMAIL_FROM),
+        ownerControls:account?.email?.toLowerCase()==='kayyor.rao@thedeskfinance.co.uk',ownerTestProfile:account?.ownerTestProfile||null,sessionKey:account?hash('desk-ui:'+account.id+(account.ownerTestProfile?':'+account.ownerTestProfile.assessmentId:'')).slice(0,24):null,testFixture:signupSaved?.testFixture===true,signedIn: !!account, email: signupSaved?.pilotAccess?'':account?.email || '', emailReady: !!(process.env.RESEND_API_KEY && process.env.EMAIL_FROM),
         routeDeadlines:latest?nextExploreDeadlines(progs,new Date(),{route:profile.targetSector}):[],deep:paid&&latest?{status:deepReady?'complete':'draft',score:deepReady?deep.evaluation.score:null,scope:deepReady?deep.evaluation.scope:null,testChoice:deep?.testChoice}:null,member: paid, accountType:paid?'member':account?'free':'guest',needsAssessment:paid&&!latest,until, profile: { university: cleanUniName(clean(profile.university || signupSaved?.university, 120)), name: clean(profile.name||signupSaved?.name, 80), firstName: '', course:clean(profile.course||signupSaved?.course,120), year:clean(profile.year||signupSaved?.year,40), targetFirm: clean(profile.targetFirm, 80), targetFirms:profile.targetFirms||[], targetSector: clean(profile.targetSector, 80), targetDivision: clean(profile.targetDivision, 80), programme: clean(profile.programme, 80) },
         prep:paid?{...prep,remaining:undefined}:null,
         readiness: deepReady ? {score:deep.evaluation.score,band:band(deep.evaluation.score),source:'deep',change:0,timeline:[]} : now ? { score: now.score, band: band(now.score), source:'free',change: first ? now.score - first.score : 0, timeline: timeline.slice(-6).reverse() } : null,

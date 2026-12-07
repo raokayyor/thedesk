@@ -29,6 +29,7 @@ if(!document.querySelector('script[data-testing-analytics]')){const tracker=docu
   new MutationObserver(syncVisibility).observe(document.body,{attributes:true,attributeFilter:['class','hidden'],subtree:true});document.addEventListener('desk:render',syncVisibility);syncVisibility();
  }
  function draw(){
+  if(data.ownerControls)import('/owner-profile-ui.js');
   const C=window.DeskNavigationCore,p=new URLSearchParams(location.search),active=location.pathname==='/desk-section.html'?p.get('view'):C.groupFor(location.pathname);
   root.innerHTML='<a class="desk-side-logo" href="/">The Desk</a><div class="desk-groups">'+C.groups.map(g=>{const url=g.id==='desk'?'/my.html':g.id==='cv'?C.href('cv',data):g.id==='assessment'?'/assessment-centre.html':'/desk-section.html?view='+g.id;return '<section class="desk-nav-group"><a class="desk-group-link" href="'+url+'"'+(active===g.id?' aria-current="page"':'')+'>'+icon(g.icon)+'<span>'+(g.id==='desk'?'My Desk':g.label)+'</span>'+(g.id==='community'&&data.community?.unread>0?'<i class="desk-reply-dot" aria-label="New replies"></i>':'')+'</a><div class="desk-group-items">'+g.items.map(([key,title])=>'<a '+''+'href="'+esc(C.href(key,data))+'">'+esc(title)+''+'</a>').join('')+'</div></section>';}).join('')+'</div>';
   if(location.pathname==='/my.html'){

@@ -1,7 +1,7 @@
 import {applicationRoute,applicationRouteKeys} from './application-route.mjs';
 import {esc,markMarkup,questionMarkup} from './application-answer-view.mjs';
 const root=document.getElementById('applicationTool'),params=new URLSearchParams(location.search),routes={ibd:'Investment banking',markets:'Markets',am:'Asset management',big4:'Audit and accounting',consulting:'Consulting',unsure:'Not sure yet'};
-let trial=document.body.dataset.applicationsTrial==='1'||params.get('trial')==='1',firm=params.get('firm')||'Barclays',route='',model,request=0;
+let trial=document.body.dataset.applicationsTrial==='1'||params.get('trial')==='1',firm=params.get('firm')||'',route='',model,request=0;
 const count=text=>(String(text||'').match(/\S+/g)||[]).length;
 async function load(){if(trial)firm='Barclays';else route=applicationRoute(firm,route);const id=++request;const query=new URLSearchParams({tool:'applications',firm,...(trial?{trial:'1'}:{}),...(!trial&&route?{route}:{})});const res=await fetch('/api/member-tools?'+query,{credentials:'same-origin',cache:trial?'default':'no-store',signal:AbortSignal.timeout(30000)});const data=await res.json();if(!res.ok){if(!trial&&[401,402].includes(res.status)){trial=true;return load();}throw Error(data.error||'Your questions could not load.');}if(id!==request)return false;if(!Array.isArray(data.questions))throw Error('The questions could not be read. Please try again.');model=data;firm=data.firm||firm;route=data.route==='ib'?'ibd':data.route||route;return true;}
 function error(e){root.innerHTML='<h1>Application answers.</h1><p role="alert">'+esc(e.message)+'</p><button type="button" id="retryApplications">Try again</button>';document.getElementById('retryApplications').onclick=init;}
