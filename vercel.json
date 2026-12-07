@@ -17,6 +17,12 @@
     },
     "api/test-run.js": {
       "maxDuration": 300
+    },
+    "api/interview-transcribe.js": {
+      "maxDuration": 90
+    },
+    "api/interview-voice.js": {
+      "maxDuration": 30
     }
   }
 }
