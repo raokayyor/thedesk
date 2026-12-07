@@ -4,3 +4,5 @@
 .application-locked{color:inherit;text-decoration:none}.application-locked:hover,.application-locked:focus-visible{background:#211f1a}.application-locked:focus-visible{outline:2px solid #edc464;outline-offset:4px}#applicationSell{scroll-margin-top:24px}
 
 .application-last-marks{margin:14px 0 20px;font:400 13px/1.55 Figtree,sans-serif;color:#e6c17b}.application-last-marks b{font-weight:600}.application-last-marks ul{margin:8px 0 0;padding-left:20px}.application-last-marks li{margin:6px 0}
+
+.application-how{display:flex;gap:12px;padding:18px;border:1px solid #484237;border-radius:10px;margin:18px 0;background:#1b1c19}.application-how img{flex:none;border-radius:50%;object-fit:cover}.application-how h3{font:600 14px/1.4 Figtree,sans-serif;color:#e6c17b;margin:0 0 9px}.application-how ol{font:400 14px/1.6 Figtree,sans-serif;margin:0 0 9px;padding-left:21px}.application-how li{padding-left:3px;margin:7px 0}.application-how small{font:400 11px/1.4 Figtree,sans-serif;color:#b7b0a3}.application-firm option:disabled{color:#8a8985}.application-source{font-size:12px}
