@@ -1009,3 +1009,21 @@ Maintained 12 hours per week of customer-facing work alongside a full university
   const d = rewriteLine('Served customers on tills during busy shifts.', { who: 'About 150 customers a shift', changed: 'My till had no cash discrepancies in 6 months' });
   if (/\bmy\b/i.test(d.after)) throw new Error('no "my" in a CV line: ' + d.after);
   console.log('ok - live deep review rewrites (7 Dec)'); }
+// 7 Dec: CV fix session: a line at a time, preview as you type, saved straight into the working CV, resumable JSON.
+{ const S = await import('../lib/cv-session.mjs');
+  const cv = `Aarav Patel
+EDUCATION
+University of Leeds
+BSc (Hons) Economics | Sept 2025 – June 2028
+WORK EXPERIENCE
+Leeds University Trading & Investment Society
+Equity Research Analyst | Oct 2025 – Present
+• Used Excel to build basic financial models and look at company valuation multiples
+• Worked in a team to research UK retail stocks and present pitches to the committee`;
+  let s = S.startSession(cv, { route: 'ibd' }); const first = S.nextStep(s); if (first.kind !== 'line') throw new Error('starts with a line');
+  const id = first.id; const p = S.previewLine(s, id, { did: 'I built the comparable-company table for 3 retailers' }); if (!p.display || !/\[/.test(p.display)) throw new Error('preview shows the line forming, with the gap');
+  const r = S.saveLine(JSON.parse(JSON.stringify(s)), id, { did: 'I built the comparable-company table for 3 retailers', changed: 'the committee voted to add Tesco to the fund' });
+  if (!r.result.kept || !S.workingCv(r.session).includes(r.result.after) || r.session.score < s.score) throw new Error('saved line goes into the working CV at once');
+  if (S.nextStep(r.session).id === id) throw new Error('moves on after saving');
+  const u = S.undoLine(r.session, id); if (!S.workingCv(u).includes('Used Excel to build basic financial models')) throw new Error('undo puts the original back');
+  console.log('ok - CV fix session'); }
