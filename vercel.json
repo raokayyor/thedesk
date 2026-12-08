@@ -72,6 +72,9 @@
     },
     "api/learn-video.js": {
       "includeFiles": "video/{dcf,wacc,terminal-value,bonds-rates,ebitda,pe-ratio,three-statements,rate-rise,three-ways,previews/*}.mp4"
+    },
+    "api/firm-guides.js": {
+      "includeFiles": "{interview-bank.js,interview-firm-packs.js,firm-review-packs.js}"
     }
   },
   "crons": [

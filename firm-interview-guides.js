@@ -1,11 +1,11 @@
 import {firmGuidePractitioner} from './data/firm-guide-practitioner.mjs';
-(()=>{
-const bank=window.DeskInterviewBank,$=id=>document.getElementById(id);
+(async()=>{
+const $=id=>document.getElementById(id);let data;try{const r=await fetch('/api/firm-guides',{credentials:'same-origin',cache:'no-store',signal:AbortSignal.timeout(12000)});if(!r.ok)throw Error();data=await r.json();}catch{$('firmGuide').innerHTML='<p>Firm guides could not load. Please refresh to try again.</p>';return;}const bank={...data,resolveFirm:value=>Object.keys(data.firms).find(k=>[k,data.firms[k].label,...(data.firms[k].aliases||[])].some(x=>x.toLowerCase()===String(value).toLowerCase()))};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const params=new URLSearchParams(location.search);
-const firmKeys=Object.keys(bank.firmPacks);
+const firmKeys=Object.keys(bank.firms);
 let firm=bank.resolveFirm(params.get('firm')||'')||firmKeys[0];
-if(!bank.firmPacks[firm])firm=firmKeys[0];
+if(!bank.firms[firm])firm=firmKeys[0];
 let role=params.get('role');
 const kinds={cv:'Your experience',technical:'Technical',motivation:'Motivation',commercial:'Commercial',case:'Case',competency:'Competency'};
 const techLink=q=>{const t=window.DeskTechnicalExamples?.find?.(q);return t?` <a class="dc-link" href="/learn.html?topic=${esc(t.id)}#technicals">How to answer: ${esc(t.title)} →</a>`:'';};
@@ -19,9 +19,9 @@ function draw(){
  const f=bank.firms[firm],pack=bank.firmPacks[firm],review=bank.reviewPacks?.[firm],roles=f.roles;
  if(!roles.includes(role))role=roles[0];
  const r=bank.roles[role]||{label:role},person=firmGuidePractitioner(f.label,role);
- chips($('firmChips'),firmKeys.map(k=>[k,bank.firms[k].label]),firm,pickFirm);
+ chips($('firmChips'),firmKeys.map(k=>[k,bank.firms[k].label+(bank.free.includes(k)?' · Free':bank.member?'':' 🔒')]),firm,pickFirm);
  chips($('roleChips'),roles.map(k=>[k,bank.roles[k]?.label||k]),role,pickRole);
- sync();document.title=f.label+' firm pack | The Desk';
+ sync();document.title=f.label+' firm pack | The Desk';if(!pack){$('firmGuide').innerHTML='<section class="fp-card fp-locked"><div aria-hidden="true" class="fp-blur"><h2>'+esc(f.label)+'</h2><p>What they look for · Know before you go</p><p>Interview preparation and practice questions</p></div><div class="fp-unlock"><h2>'+esc(f.label)+' firm pack</h2><p>Members get every firm pack, role-specific practice and 1:1 practitioner options.</p><a class="dc-btn" href="/signup.html?plan=member">Unlock every firm pack →</a><p>Try BlackRock or UBS free.</p></div></section>';return;}
  const firmQs=(pack.qs||[]).filter(q=>!q.roles||q.roles.includes(role));
  const roleQs=[['Technical',r.technical],['Case',r.case],['Stretch',r.stretch]].filter(([,q])=>q);
  const qItem=(kind,q,body)=>`<details><summary><span><span class="fp-kind">${esc(kind)}</span>${esc(q)}</span></summary>${body}</details>`;
