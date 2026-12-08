@@ -1113,13 +1113,19 @@ Languages: Gujarati (fluent)`;
   for (const k of Object.keys(CONCEPT_NAMES)) { const p = conceptPractice(k, { count: 10, seed: 7 }); if (!p || p.count < 8) throw new Error('practice for ' + k); }
   if (practiceForTerm('ib-1', { seed: 3 }).name !== 'DCF') throw new Error('DCF term → DCF practice');
   console.log('ok - concept practice'); }
-// 8 Dec: common interview questions per concept (WACC etc.), marked /5.
+// 8 Dec: common interview questions per concept (WACC etc.), marked /5. v2: content + sentence-level marking.
 { const { conceptQuestions, markConceptAnswer, CONCEPT_QUESTIONS, conceptsWithQuestions } = await import('../lib/concept-questions.mjs');
+  const { WRONG, GOOD, SALAD } = await import('../tests/concept-answers-adversarial.mjs');
   if (conceptsWithQuestions().length !== 10) throw new Error('questions for all 10 core concepts');
   const f = conceptQuestions('ib-2'), m = conceptQuestions('ib-2', { member: true });
-  if (f.title !== 'Common interview questions on WACC' || f.items.filter(x => !x.locked).length !== 1 || f.items.slice(1).some(x => x.a || x.trap) || !f.unlock) throw new Error('free: first answer only');
-  if (m.items.some(x => x.locked) || m.unlock) throw new Error('members: all answers');
-  if (/goldman|barclays|jpm|asked at/i.test(JSON.stringify(CONCEPT_QUESTIONS))) throw new Error('never claim a firm asks it');
-  for (const [c, l] of Object.entries(CONCEPT_QUESTIONS)) l.forEach((x, i) => { if (markConceptAnswer(`${c}.q${i + 1}`, x.a).score < 4) throw new Error('model answer should mark well: ' + c + i); });
-  if (markConceptAnswer('core-0.q4', 'Terminal value goes up because the rate is higher').score > 1) throw new Error('wrong answer marks low');
-  console.log('ok - concept interview questions'); }
+  if (f.title !== 'Common interview questions on WACC' || f.items.filter(x => !x.locked).length !== 1 || f.items.slice(1).some(x => x.a || x.trap || x.explain) || !f.unlock) throw new Error('free: first question only');
+  if (m.items.some(x => x.locked || !x.say || !x.explain || !x.example || !x.alt?.length || !x.errors?.length || !x.follow?.length)) throw new Error('members: full content per question');
+  if (/goldman|barclays|jpm|asked at/i.test(JSON.stringify(Object.values(CONCEPT_QUESTIONS).flat().map(x => [x.q, x.say, x.explain, x.example, x.alt])))) throw new Error('never claim a firm asks it');
+  for (const [c, l] of Object.entries(CONCEPT_QUESTIONS)) l.forEach((x, i) => { const id = `${c}.q${i + 1}`;
+    for (const t of [x.say, ...x.alt]) { const r = markConceptAnswer(id, t); if (r.score < 4 || r.errors.length) throw new Error('model/alt answer should mark well: ' + id); } });
+  for (const [id, list] of Object.entries(WRONG)) for (const t of list) { const r = markConceptAnswer(id, t); if (r.score > 2 || !r.errors.length || !r.feedback.some(f => f.kind === 'fix' && f.said)) throw new Error('wrong answer must mark low and quote the student: ' + id); }
+  for (const [id, t] of Object.entries(GOOD)) { const r = markConceptAnswer(id, t); if (r.score < 4 || r.errors.length) throw new Error('good paraphrase should mark well: ' + id); }
+  for (const [id, t] of Object.entries(SALAD)) if (markConceptAnswer(id, t).score > 3) throw new Error('keyword salad must not score 4+: ' + id);
+  if (markConceptAnswer('ib-2.q1', 'cost of equity, CAPM, beta, after tax, weights, market values').score > 2) throw new Error('a list of terms is not an answer');
+  if (markConceptAnswer('ib-3.q5', 'You do not record it as a cost on the income statement. Inventory goes up and cash goes down through working capital.').errors.length) throw new Error('negated error is not an error');
+  console.log('ok - concept interview questions (adversarial)'); }
