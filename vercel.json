@@ -71,7 +71,7 @@
       "includeFiles": "data/technical.json"
     },
     "api/learn-video.js": {
-      "includeFiles": "video/{dcf,wacc,terminal-value,bonds-rates,ebitda,pe-ratio,three-statements,rate-rise,three-ways}.mp4"
+      "includeFiles": "video/{dcf,wacc,terminal-value,bonds-rates,ebitda,pe-ratio,three-statements,rate-rise,three-ways,previews/*}.mp4"
     }
   },
   "crons": [
