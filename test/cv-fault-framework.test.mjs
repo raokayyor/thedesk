@@ -1113,3 +1113,13 @@ Languages: Gujarati (fluent)`;
   for (const k of Object.keys(CONCEPT_NAMES)) { const p = conceptPractice(k, { count: 10, seed: 7 }); if (!p || p.count < 8) throw new Error('practice for ' + k); }
   if (practiceForTerm('ib-1', { seed: 3 }).name !== 'DCF') throw new Error('DCF term → DCF practice');
   console.log('ok - concept practice'); }
+// 8 Dec: common interview questions per concept (WACC etc.), marked /5.
+{ const { conceptQuestions, markConceptAnswer, CONCEPT_QUESTIONS, conceptsWithQuestions } = await import('../lib/concept-questions.mjs');
+  if (conceptsWithQuestions().length !== 10) throw new Error('questions for all 10 core concepts');
+  const f = conceptQuestions('ib-2'), m = conceptQuestions('ib-2', { member: true });
+  if (f.title !== 'Common interview questions on WACC' || f.items.filter(x => !x.locked).length !== 1 || f.items.slice(1).some(x => x.a || x.trap) || !f.unlock) throw new Error('free: first answer only');
+  if (m.items.some(x => x.locked) || m.unlock) throw new Error('members: all answers');
+  if (/goldman|barclays|jpm|asked at/i.test(JSON.stringify(CONCEPT_QUESTIONS))) throw new Error('never claim a firm asks it');
+  for (const [c, l] of Object.entries(CONCEPT_QUESTIONS)) l.forEach((x, i) => { if (markConceptAnswer(`${c}.q${i + 1}`, x.a).score < 4) throw new Error('model answer should mark well: ' + c + i); });
+  if (markConceptAnswer('core-0.q4', 'Terminal value goes up because the rate is higher').score > 1) throw new Error('wrong answer marks low');
+  console.log('ok - concept interview questions'); }
