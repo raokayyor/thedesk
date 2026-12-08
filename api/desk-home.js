@@ -1,3 +1,4 @@
+import {PEOPLE as PUBLIC_PEOPLE,PRACTITIONER_KEYS} from '../data/practitioner-people.mjs';
 import {ownerItemScope} from '../server/owner-test-profiles.mjs';
 import {cleanUniName} from '../lib/cv-fault-framework.mjs';
 import {savedCheckHome} from '../lib/saved-check-home.mjs';
@@ -94,13 +95,8 @@ const publicQ = q => ({ id: q.id, topic: q.topic, question: q.question, options:
 const findQ = (group, id) => bank()[group === 'commercial' ? 'technical' : 'numerical'].find(q => q.id === id);
 
 // The practitioner panel, as presented across the site (fullcycle.html).
-export const PANEL = [
-  { init: 'KR', name: 'Kayyor Rao', role: 'Banking & Markets · MD · 20+ years', firms: 'UBS · Commerzbank · Aurel BGC · Knight · Stifel', routes: ['Investment Banking / IBD', 'Sales & Trading / Markets', 'General Finance'] },
-  { init: 'PC', name: 'Peter Cheley', role: 'Banking & Asset Management · MD · 30 years', firms: 'SocGen · Commerzbank · JPM IM · BGC', routes: ['Asset Management / Investing'] },
-  { init: 'NR', name: 'Neil Robertson', role: 'Banking · MD · 30 years', firms: 'UBS · Knight · Stifel · BGC', routes: ['Sales & Trading / Markets'] },
-  { init: 'JS', name: 'Jim Staples', role: 'Banking · MD · 30 years', firms: 'Barclays · SocGen · BGC', routes: ['Investment Banking / IBD'] },
-  { init: 'CS', name: 'Chris Sharkey', role: 'Big 4 & insurance · MD · 20+ years', firms: 'Lancashire Insurance · EY', routes: ['Accounting / Audit'] }
-];
+const PANEL_ROUTES={rao:['Investment Banking / IBD','Sales & Trading / Markets','General Finance'],peter:['Asset Management / Investing'],neil:['Sales & Trading / Markets'],chris:['Accounting / Audit'],darren:['Sales & Trading / Markets','Asset Management / Investing'],vikram:['Accounting / Audit'],michael:['Investment Banking / IBD','Sales & Trading / Markets'],tareq:['Investment Banking / IBD','Sales & Trading / Markets']};
+export const PANEL=PRACTITIONER_KEYS.map(key=>{const p=PUBLIC_PEOPLE[key];return {init:p.name.split(/\s+/).map(s=>s[0]).join(''),name:p.name,role:p.role,firms:(p.firms||[]).join(' · '),photo:p.photo||null,about:p.about,routes:PANEL_ROUTES[key]||[]};});
 const panelMember = name => PANEL.find(m => m.name === name || m.name.split(' ').includes(name)) || null;
 // Approved practitioner points for this student's firm and route, with who approved them.
 async function practitionerLayer(req, res, profile, paid) {

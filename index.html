@@ -308,7 +308,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 44px;font-size:13px;color
 
 <script type="module">
 // Practitioners: live site keeps them in /data/home-practitioners.mjs; fall back to /data/firm-logos.mjs on the preview branch.
-let mod; try { mod = await import('/data/home-practitioners.mjs?v=20261208-approved-portraits'); } catch (e) { mod = await import('/data/firm-logos.mjs'); }
+let mod; try { mod = await import('/data/home-practitioners.mjs?v=20261208-expanded-team'); } catch (e) { mod = await import('/data/firm-logos.mjs'); }
 const { FIRM_LOGOS, PRACTITIONERS } = mod;
 const esc = s => String(s).replace(/[&<>"]/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[m]));
 // Optical sizing: every logo gets roughly the same visual area, whatever its shape.
