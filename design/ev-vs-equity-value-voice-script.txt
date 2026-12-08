@@ -1,0 +1,8 @@
+Enterprise value vs equity value. In thirty seconds.
+Start with a house. It's worth three hundred thousand pounds. There's a two-hundred-thousand-pound mortgage, and twenty thousand in cash in the safe. Take off the mortgage, add the cash: a hundred and twenty thousand is yours. The house is the enterprise value. What's yours is the equity.
+A company is the same. Enterprise value is the whole business, to everyone who funds it. Equity value is just the shareholders' part.
+So: shares worth eighty million, plus thirty million of debt, minus ten million of cash, gives an enterprise value of a hundred million. Buy the whole company and you take on its debt, but you get its cash.
+Why EV to EBITDA? EBITDA is earned before interest, so it belongs to lenders and shareholders, just like EV. Earnings are after interest, so P/E goes with equity value.
+The follow-up they'll ask: can EV be lower than equity value? Yes, when a company has more cash than debt.
+In the interview, say: enterprise value is what you'd pay for the whole business; you get to equity value by taking off the debt and adding back the cash.
+Now say it out loud on The Desk.
