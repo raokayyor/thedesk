@@ -1,0 +1,7 @@
+Why bond prices fall when rates rise.
+Your bond pays a fixed three percent: three pounds a year on a hundred-pound bond, for ten years. Then rates rise, and new bonds pay four percent. Who wants your three pounds when they can get four?
+So your bond's price falls, to about ninety-two pounds, until three pounds a year plus the hundred back gives a four percent return. Rates up, price down.
+And longer bonds fall more. A two-year bond is only stuck at the old rate for two years. A thirty-year bond is stuck for thirty.
+The follow-up they'll ask: if gilt yields rise, what happens to a pension fund holding long gilts? Their value falls, and long ones fall most. That's duration.
+In the interview, say: a bond's coupons are fixed. When rates rise, new bonds pay more, so the old bond's price has to fall until its yield matches the market.
+Now say it out loud on The Desk.

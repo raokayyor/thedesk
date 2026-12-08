@@ -1,0 +1,7 @@
+WACC, explained simply.
+A company is funded two ways. Shareholders want about ten percent, because they're paid last and take more risk. Lenders want about five percent after tax, because they're paid first, and interest cuts the tax bill.
+Blend them by how much each funds. Sixty percent equity at ten percent, plus forty percent debt at five percent, gives a WACC of eight percent.
+It's the discount rate in a DCF, and it's the hurdle: a project has to earn more than the WACC to create value.
+The follow-up they'll ask: debt is cheaper, so why not borrow more? Because more debt makes the company riskier, so lenders and shareholders both want more, and the WACC starts rising.
+In the interview, say: WACC is the blended return that lenders and shareholders expect, weighted by how much each funds the business.
+Now say it out loud on The Desk.

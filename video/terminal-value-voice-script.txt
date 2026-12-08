@@ -1,0 +1,7 @@
+Terminal value, explained simply.
+A DCF forecasts about five years. But the business doesn't stop after year five. Terminal value is every year after that, squeezed into one number.
+It's usually most of the value. In our example, ninety million from five years of cash, plus two hundred and twenty-two million of terminal value: seventy-one percent of the total.
+There are two ways to work it out. Perpetuity growth: assume the cash grows at about two percent forever. Or an exit multiple: final-year EBITDA times what similar companies trade at.
+The follow-up they'll ask: why can't you use five percent growth forever? Because nothing grows faster than the economy forever.
+In the interview, say: terminal value captures all the years after the forecast. It's usually most of a DCF, so its assumptions matter more than anything else.
+Now say it out loud on The Desk.

@@ -1,0 +1,7 @@
+How the three statements link, with one example.
+The income statement shows profit over the year. The cash flow shows money in and out. The balance sheet is a snapshot of what the company owns and owes.
+Add ten pounds of depreciation. Profit falls by ten before tax, but tax at twenty-five percent saves two pounds fifty, so net income falls seven pounds fifty.
+On the cash flow, start at minus seven fifty and add back the ten, because depreciation isn't cash. Cash goes up two fifty. On the balance sheet, machinery falls ten and cash rises two fifty: assets down seven fifty. Retained earnings down seven fifty. It balances.
+The follow-up they'll ask: why does cash go up when profit goes down? Because depreciation isn't a cash cost, but it cuts the tax bill.
+In the interview, say: net income starts the cash flow statement, the ending cash goes onto the balance sheet, and net income flows into retained earnings.
+Now say it out loud on The Desk.

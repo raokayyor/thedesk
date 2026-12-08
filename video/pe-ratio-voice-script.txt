@@ -1,0 +1,7 @@
+The P/E ratio, explained simply.
+P/E is price divided by earnings: how many pounds investors pay for each pound of yearly profit.
+Take two companies, both making ten million pounds of profit. Company A is valued at a hundred million: a P/E of ten. Company B is valued at three hundred million: a P/E of thirty.
+Why would anyone pay thirty? Because they expect B's profit to grow much faster, or they see it as safer. A high P/E is a bet on the future.
+The follow-up they'll ask: why can't you use P/E for a loss-making company? Because there are no earnings to divide by, so you use EV to revenue or EV to EBITDA instead.
+In the interview, say: P/E is how much investors pay for each pound of profit. A high P/E usually means they expect faster growth.
+Now say it out loud on The Desk.

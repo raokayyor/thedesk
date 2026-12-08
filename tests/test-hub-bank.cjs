@@ -3,7 +3,26 @@ const banks=['numerical','technical'].map(name=>({name,questions:JSON.parse(fs.r
 let checked=0;
 for(const {name,questions} of banks){assert(questions.length>=1032);const ids=new Set();for(const q of questions){assert(!ids.has(q.id));ids.add(q.id);assert.equal(new Set(q.options).size,4);assert(Number.isInteger(q.answer)&&q.answer>=0&&q.answer<4);assert(q.working.length||q.concept.length);if(name==='technical'&&q.source!=='computed')continue;
  const n=[...q.question.replaceAll(',','').matchAll(/\d+(?:\.\d+)?/g)].map(m=>Number(m[0]));let expected;
- switch(q.topic){
+ const up=/\b(rise|rises)\b/.test(q.question)?1:-1;
+ switch(q.conceptKey?('C:'+q.conceptKey+':'+(q.question.match(/^\S+\s+\S+/)||[''])[0]):q.topic){
+ // 8 Dec concept questions (conceptKey), recalculated from the question text
+ case 'C:dcf:What is':expected=/discount factor/.test(q.question)?1/Math.pow(1+n[1]/100,n[0]):n[0]/Math.pow(1+n[2]/100,n[1]);break;
+ case 'C:dcf:A business':expected=n[0]/(1+n[3]/100)+n[1]/Math.pow(1+n[3]/100,2)+n[2]/Math.pow(1+n[3]/100,3);break;
+ case 'C:wacc:A company':expected=/interest/.test(q.question)?n[0]*(1-n[1]/100):(n[0]*n[2]+n[1]*n[3])/100;break;
+ case 'C:wacc:Equity is':expected=(n[0]*n[1]+n[2]*n[3])/(n[0]+n[2]);break;
+ case 'C:terminal:Final-year free':expected=n[0]*(1+n[1]/100)/((n[2]-n[1])/100);break;
+ case 'C:terminal:Final-year EBITDA':expected=n[0]*n[1];break;
+ case 'C:terminal:In a':expected=n[1]/(n[0]+n[1])*100;break;
+ case 'C:bonds:A bond':expected=up*-1*n[0]*n[1];break;
+ case 'C:ebitda:Net profit':expected=n[0]+n[1]+n[2]+n[3];break;
+ case 'C:ebitda:Operating profit':expected=n[0]+n[1];break;
+ case 'C:ebitda:EBITDA is':expected=n[0]*n[1]-n[2];break;
+ case 'C:pe:A share':expected=n[0]/n[1];break;
+ case 'C:pe:Peers trade':expected=n[0]*n[1];break;
+ case 'C:pe:A company':expected=n[1]/n[0];break;
+ case 'C:statements:Depreciation rises':expected=/cash change/.test(q.question)?n[0]*n[1]/100:-n[0]*(1-n[1]/100);break;
+ case 'C:ev:Equity value':expected=n[0]+n[1]-n[2];break;
+ case 'C:ev:EV is':expected=n[0]-n[1]-n[2]+n[3];break;
  case 'Percentage change':expected=(n[1]/n[0]-1)*100;break;
  case 'Margin change in percentage points':expected=(n[3]/n[1]-n[2]/n[0])*100;break;
  case 'Compound annual growth rate':expected=Math.round((Math.pow(n[1]/n[0],1/n[2])-1)*100);break;
