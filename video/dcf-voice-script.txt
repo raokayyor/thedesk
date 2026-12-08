@@ -1,0 +1,8 @@
+DCF valuation, explained simply.
+A hundred pounds next year isn't worth a hundred pounds today. If you could earn ten percent elsewhere, it's worth about ninety-one pounds now. That's discounting.
+A DCF does that for a whole business. Forecast five years of cash flow, then shrink each year back to today. Later cash shrinks more: twenty-eight million in year five is worth about seventeen million today.
+Then add the value of all the years after the forecast. That's the terminal value, and it's usually most of the total. Take off debt and add cash, and you've got the equity value.
+Why it matters: a DCF values a business on its own cash, not on what the market thinks today. But it's only as good as the forecast and the discount rate.
+The follow-up they'll ask: what drives most of a DCF's value? The terminal value, often sixty to eighty percent of it.
+In the interview, say: a DCF values a business as today's value of the cash it will make in future. I forecast the cash flows, add a terminal value, and discount it all back at the WACC.
+Now say it out loud on The Desk.

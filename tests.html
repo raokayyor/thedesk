@@ -42,26 +42,30 @@ const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;'
 const app=document.getElementById('app');
 let T=null,qs=[],ans=[],i=0,started=0,tick=null;
 let SECTION=['numerical','commercial'].includes(new URLSearchParams(location.search).get('section'))?new URLSearchParams(location.search).get('section'):'both';
+const conceptParams=new URLSearchParams(location.search);let CONCEPT=conceptParams.get('concept')||'',TERM=conceptParams.get('term')||'',concepts=[],conceptMember=false;
+const conceptName=()=>concepts.find(c=>c.key===CONCEPT)?.name||'Concept practice';
+const conceptLocked=()=>!!CONCEPT&&!conceptMember&&CONCEPT!=='ev';
 const LABEL={numerical:'Numerical test',commercial:'Commercial & technical test',both:'Mixed test'};
 function intro(){
   const tab=(k,t,d)=>`<button type="button" data-section="${k}" aria-pressed="${SECTION===k}" class="card" style="font:inherit;color:inherit;text-align:left;cursor:pointer;display:block;${SECTION===k?'border-color:var(--ink);box-shadow:0 0 0 2px var(--ink) inset':''}"><b>${t}</b><div class="mute">${d}</div></button>`;
-  app.innerHTML=`<a class="card" href="/practice-tests.html"><b>Choose your firm: reasoning &amp; judgement practice →</b><div class="mute">Situational judgement, verbal, inductive and deductive tests.</div></a><div class="kicker">Tests</div><h1>${esc(LABEL[SECTION])}</h1>
+  app.innerHTML=`<a class="card" href="/practice-tests.html"><b>Choose your firm: reasoning &amp; judgement practice →</b><div class="mute">Situational judgement, verbal, inductive and deductive tests.</div></a><div class="kicker">Tests</div><h1>${esc(CONCEPT?conceptName():LABEL[SECTION])}</h1>
   <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px" class="pick">${tab('numerical','Numerical','10 questions · about 8 min')}${tab('commercial','Commercial & technical','10 questions for your route')}${tab('both','Mixed','5 of each')}</div>
-  <div class="card"><p style="margin:0">${SECTION==='numerical'?'Percentages, ratios, growth, margins and the quick maths banks test online.':SECTION==='commercial'?'Markets, accounting and deal questions for your route: the commercial awareness interviewers probe.':'Five commercial and technical questions for your route, then five numerical.'} New questions each time, from a bank of over 2,000.</p>
-  <ul class="mute" style="margin:12px 0 0;padding-left:18px"><li>The clock is a guide, not a cut-off.</li><li>Your best of your last 3 results in each section counts towards your readiness score.</li><li>Every question you miss comes with the working.</li></ul>
-  <div style="margin-top:18px"><button class="btn hot" id="go">Start the test</button></div><p class="mute" id="err" role="status"></p></div>`;
+  <div class="card"><label for="conceptPicker" style="display:block;font-weight:700;margin-bottom:10px">By concept</label><select id="conceptPicker" style="font:inherit;max-width:100%;width:100%;padding:12px;border:1px solid var(--line);border-radius:8px"><option value="">General tests</option>${concepts.map(c=>`<option value="${esc(c.key)}" ${CONCEPT===c.key?'selected':''} ${!conceptMember&&!c.free?'disabled':''}>${esc(c.name)}${!conceptMember&&!c.free?' · Member':''}</option>`).join('')}</select></div><div class="card"><p style="margin:0">${CONCEPT?'Ten questions on '+esc(conceptName())+'. Check the working, the concept and the common trap after your answers.':SECTION==='numerical'?'Percentages, ratios, growth, margins and the quick maths banks test online.':SECTION==='commercial'?'Markets, accounting and deal questions for your route: the commercial awareness interviewers probe.':'Five commercial and technical questions for your route, then five numerical.'} ${CONCEPT?'':'New questions each time, from a bank of over 2,000.'}</p>
+  <ul class="mute" style="margin:12px 0 0;padding-left:18px"><li>The clock is a guide, not a cut-off.</li>${CONCEPT?'<li>This is learning practice. It does not change your readiness score.</li>':'<li>Your best of your last 3 results in each section counts towards your readiness score.</li>'}<li>Every question you miss comes with the working.</li></ul>
+  <div style="margin-top:18px"><button class="btn hot" id="go" ${conceptLocked()?'disabled':''}>Start the test</button>${conceptLocked()?'<p><a href="/signup.html?plan=member">Unlock every concept with membership →</a></p>':''}</div><p class="mute" id="err" role="status"></p></div>`;
+  if(CONCEPT){app.querySelector('a.card[href="/practice-tests.html"]')?.remove();app.querySelector('.pick')?.remove();}
   document.querySelectorAll('[data-section]').forEach(button=>button.onclick=()=>{
     if(SECTION===button.dataset.section)return;
-    SECTION=button.dataset.section;
-    const url=new URL(location.href);url.searchParams.set('section',SECTION);history.replaceState(null,'',url);
+    SECTION=button.dataset.section;CONCEPT='';TERM='';
+    const url=new URL(location.href);url.searchParams.set('section',SECTION);url.searchParams.delete('concept');url.searchParams.delete('term');history.replaceState(null,'',url);
     intro();
     document.querySelector('[data-section="'+SECTION+'"]').focus();
   });
-  document.getElementById('go').onclick=start;
+  document.getElementById('go').onclick=start;document.getElementById('conceptPicker').onchange=e=>{CONCEPT=e.target.value;TERM='';const u=new URL(location.href);u.searchParams.delete('term');CONCEPT?u.searchParams.set('concept',CONCEPT):u.searchParams.delete('concept');history.replaceState(null,'',u);intro();};
 }
 async function start(){
   const b=document.getElementById('go');b.disabled=true;
-  const r=await fetch('/api/desk-home?view=test&section='+SECTION,{credentials:'same-origin'});const d=await r.json().catch(()=>({}));
+  const r=await fetch(CONCEPT?'/api/concept-practice?'+(TERM?'term='+encodeURIComponent(TERM):'key='+encodeURIComponent(CONCEPT)):'/api/desk-home?view=test&section='+SECTION,{credentials:'same-origin'});const d=await r.json().catch(()=>({}));
   if(!r.ok){b.disabled=false;const next=d.nextAt?` Your next free test opens ${new Date(d.nextAt).toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'short'})}.`:'';document.getElementById('err').innerHTML=esc((d.error||'Couldn’t start a test.')+next)+(d.member===false?' <a href="/my.html">See membership →</a>':'');return}
   T=d;qs=[...d.commercial.map(q=>({...q,g:'commercial'})),...d.numerical.map(q=>({...q,g:'numerical'}))];ans=qs.map(()=>null);i=0;started=Date.now();
   tick=setInterval(()=>{const el=document.getElementById('clock');if(el){const s=Math.floor((Date.now()-started)/1000);el.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}},1000);
@@ -69,7 +73,7 @@ async function start(){
 }
 function show(){
   const q=qs[i];
-  app.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:baseline"><div class="kicker">${q.g==='commercial'?'Commercial & technical':'Numerical'} · Question ${i+1} of ${qs.length}</div><span class="timer mute" id="clock" aria-label="Time taken">0:00</span></div>
+  app.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:baseline"><div class="kicker">${CONCEPT?esc(conceptName()):q.g==='commercial'?'Commercial & technical':'Numerical'} · Question ${i+1} of ${qs.length}</div><span class="timer mute" id="clock" aria-label="Time taken">0:00</span></div>
   <div class="prog" aria-hidden="true">${qs.map((_,k)=>`<i class="${k<i?'done':k===i?'on':''}"></i>`).join('')}</div>
   <div class="card"><div class="mute">${esc(q.topic)}</div><p class="q">${esc(q.question)}</p>
   <div class="opts">${q.options.map((o,k)=>`<button class="opt" data-k="${k}" aria-pressed="${ans[i]===k}">${esc(o)}</button>`).join('')}</div>
@@ -82,18 +86,18 @@ async function finish(){
   clearInterval(tick);const secs=Math.round((Date.now()-started)/1000);
   app.innerHTML='<p class="mute">Marking…</p>';
   const nC=T.commercial.length;const body={action:'test',attemptId:T.attemptId,answers:{commercial:ans.slice(0,nC),numerical:ans.slice(nC)}};
-  const r=await fetch('/api/desk-home',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const d=await r.json().catch(()=>({}));
+  const r=await fetch(CONCEPT?'/api/concept-practice':'/api/desk-home',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const d=await r.json().catch(()=>({}));
   if(!r.ok){app.innerHTML=`<div class="card">${esc(d.error||'Couldn’t mark that test.')} <a href="/tests.html">Start again</a></div>`;return}
   const R=d.readiness,diff=R&&R.previous!=null?R.score-R.previous:null;
-  const wrong=d.review.filter(x=>!x.right);
+  const wrong=CONCEPT?d.review:d.review.filter(x=>!x.right);
   app.innerHTML=`<div class="kicker">Your result</div><h1>${(d.commercial?.correct||0)+(d.numerical?.correct||0)} out of ${(d.commercial?.total||0)+(d.numerical?.total||0)}</h1>
-  <div class="score">${d.commercial?`<div><b>${d.commercial.correct}/${d.commercial.total}</b><span>Commercial</span></div>`:''}${d.numerical?`<div><b>${d.numerical.correct}/${d.numerical.total}</b><span>Numerical</span></div>`:''}<div><b>${R?R.score:'—'}</b><span>Readiness${diff?` (${diff>0?'+':''}${diff})`:''}</span></div></div>
-  <p class="mute" style="margin:0">Took ${Math.floor(secs/60)}:${String(secs%60).padStart(2,'0')}. ${R?(diff>0?'Your readiness score went up.':diff<0?'Your readiness score went down: it counts your best of your last 3 results in each section, so keep practising and take another.':'Your readiness score is unchanged.'):'Take the free assessment to get a readiness score.'}</p>
-  ${wrong.length?`<div class="card"><h2>${wrong.length===1?'The one you missed':'The '+wrong.length+' you missed'}</h2>${wrong.map(x=>`<div class="rev"><div class="mute">${esc(x.topic)}</div><p style="margin:4px 0;font-weight:600">${esc(x.question)}</p><p style="margin:4px 0;font-size:14px"><span class="no">You said:</span> ${esc(x.options[x.chosen])}<br><span class="ok">Answer:</span> ${esc(x.options[x.answer])}</p>${x.working.length?`<ol style="margin:6px 0;padding-left:20px;font-size:14px">${x.working.map(w=>`<li>${esc(w)}</li>`).join('')}</ol>`:''}${x.explanation?`<p class="mute" style="margin:4px 0">${esc(x.explanation)}</p>`:''}${x.trap?`<p class="mute" style="margin:4px 0"><b>Trap:</b> ${esc(x.trap)}</p>`:''}</div>`).join('')}</div>`:'<div class="card">All ten right. Nicely done.</div>'}
-  <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="/my.html">Back to My Desk</a><a class="btn ghost" href="/tests.html?section=${SECTION}">Another ${SECTION==='both'?'test':SECTION+' test'}</a></div>`;
+  <div class="score">${d.commercial?`<div><b>${d.commercial.correct}/${d.commercial.total}</b><span>${CONCEPT?esc(conceptName()):'Commercial'}</span></div>`:''}${d.numerical?`<div><b>${d.numerical.correct}/${d.numerical.total}</b><span>Numerical</span></div>`:''}${CONCEPT?'':`<div><b>${R?R.score:'—'}</b><span>Readiness${diff?` (${diff>0?'+':''}${diff})`:''}</span></div>`}</div>
+  <p class="mute" style="margin:0">Took ${Math.floor(secs/60)}:${String(secs%60).padStart(2,'0')}. ${CONCEPT?'Concept practice: your readiness score is unchanged.':R?(diff>0?'Your readiness score went up.':diff<0?'Your readiness score went down: it counts your best of your last 3 results in each section, so keep practising and take another.':'Your readiness score is unchanged.'):'Take the free assessment to get a readiness score.'}</p>
+  ${wrong.length?`<div class="card"><h2>${CONCEPT?'Working and explanations':wrong.length===1?'The one you missed':'The '+wrong.length+' you missed'}</h2>${wrong.map(x=>`<div class="rev"><div class="mute">${esc(x.topic)}</div><p style="margin:4px 0;font-weight:600">${esc(x.question)}</p><p style="margin:4px 0;font-size:14px"><span class="no">You said:</span> ${esc(x.options[x.chosen])}<br><span class="ok">Answer:</span> ${esc(x.options[x.answer])}</p>${x.working.length?`<ol style="margin:6px 0;padding-left:20px;font-size:14px">${x.working.map(w=>`<li>${esc(w)}</li>`).join('')}</ol>`:''}${x.explanation?`<p class="mute" style="margin:4px 0">${esc(x.explanation)}</p>`:''}${x.trap?`<p class="mute" style="margin:4px 0"><b>Trap:</b> ${esc(x.trap)}</p>`:''}</div>`).join('')}</div>`:'<div class="card">All ten right. Nicely done.</div>'}
+  <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="/my.html">Back to My Desk</a><a class="btn ghost" href="/tests.html?section=${CONCEPT?'commercial&concept='+encodeURIComponent(CONCEPT):SECTION}">Another ${SECTION==='both'?'test':SECTION+' test'}</a></div>`;
   window.scrollTo(0,0);
 }
-intro();
+async function initialiseConcepts(){try{const r=await fetch('/api/concept-practice?view=concepts',{credentials:'same-origin',cache:'no-store',signal:AbortSignal.timeout(8000)}),d=await r.json();if(r.ok){concepts=d.concepts;conceptMember=d.member;if(TERM)CONCEPT=concepts.find(c=>c.term===TERM)?.key||'';}}catch{}intro();}initialiseConcepts();
 </script>
 <script type="module" src="/page-team-tip.js"></script></body>
 </html>

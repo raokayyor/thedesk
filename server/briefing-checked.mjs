@@ -1,0 +1,3 @@
+import {editorialBriefing} from './briefing-editorial.mjs';
+import {latestBriefing} from '../lib/briefing-source.mjs';
+export async function checkedBriefing({today,load=latestBriefing}={}){const current=editorialBriefing(await load('',today));if(current.stories?.length)return current;const dates=Array.from({length:7},(_,i)=>new Date(Date.parse(today+'T12:00Z')-(i+1)*86400000).toISOString().slice(0,10));const candidates=await Promise.all(dates.map(async date=>{try{const b=editorialBriefing(await load(date,today));return b.stories?.length?{...b,stale:true}:null;}catch{return null;}}));const checked=candidates.find(Boolean);if(checked)return checked;throw Error('No checked briefing is available yet.');}

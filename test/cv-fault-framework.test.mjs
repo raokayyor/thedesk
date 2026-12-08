@@ -1108,3 +1108,8 @@ Languages: Gujarati (fluent)`;
   const h = cheatSheetHtml('core', { member: true }); if (!h || (h.match(/<section>/g) || []).length !== 10 || !/@page\{size:A4/.test(h)) throw new Error('core cheat sheet: 10 concepts on A4');
   if (!cheatSheetHtml('ib', { member: true })) throw new Error('sector cheat sheet');
   console.log('ok - cheat sheets'); }
+// 8 Dec: practice questions per concept (DCF, WACC…), from the commercial bank.
+{ const { conceptPractice, practiceForTerm, CONCEPT_NAMES } = await import('../lib/concept-practice.mjs');
+  for (const k of Object.keys(CONCEPT_NAMES)) { const p = conceptPractice(k, { count: 10, seed: 7 }); if (!p || p.count < 8) throw new Error('practice for ' + k); }
+  if (practiceForTerm('ib-1', { seed: 3 }).name !== 'DCF') throw new Error('DCF term → DCF practice');
+  console.log('ok - concept practice'); }

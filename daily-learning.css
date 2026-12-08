@@ -1,0 +1,10 @@
+.daily-learning-row{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:18px 0}.daily-learning-row>.card{margin:0!important;padding:22px;min-width:0}.daily-learn-tile{display:flex;flex-direction:column;color:inherit;text-decoration:none}.daily-learn-tile h2{font:600 28px/1.15 'EB Garamond',Georgia;margin:10px 0 14px}.daily-learn-tile p{color:#5d676b;line-height:1.5;margin:0 0 18px}.daily-learn-preview{background:#202d31;color:#f4f1ec;border-radius:8px;padding:18px;font:500 21px 'EB Garamond',Georgia;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto}.daily-learn-preview span{color:#e89660}.daily-learn-link{font:700 14px Figtree,Arial;margin-top:18px;text-decoration:underline;text-underline-offset:4px}.daily-learn-tile:focus-visible{outline:3px solid #c4562a;outline-offset:3px}@media(max-width:900px){.daily-learning-row{grid-template-columns:1fr}.daily-learning-row>.card{padding:20px}.daily-learn-tile h2{font-size:26px}}
+
+/* Equal dashboard tiles, with the next confirmed session advertised quietly. */
+#app .dashboard-updates-grid{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+#app .dashboard-updates-grid>.live-event-card{margin:0;min-width:0;padding:24px;min-height:298px;align-self:stretch}
+#app .dashboard-updates-grid>.live-event-card>h3{font:600 26px/1.15 'EB Garamond',Georgia,serif}
+#app .dashboard-updates-grid>.live-event-card>.btn{align-self:flex-start;width:auto;margin-top:auto!important}
+.next-workshop{display:flex;flex-direction:column;gap:5px;border-top:1px solid #ded7cb;padding-top:14px;margin-top:4px;text-decoration:none;color:inherit;font:400 12px/1.4 Figtree,Arial,sans-serif}
+.next-workshop strong{font-size:14px;font-weight:600}.next-workshop>span:last-child{color:#5d676b}.next-workshop .kicker{font-size:10px}
+@media(max-width:900px){#app .dashboard-updates-grid{grid-template-columns:1fr}#app .dashboard-updates-grid>.live-event-card{padding:22px}}

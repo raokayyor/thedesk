@@ -1,0 +1,7 @@
+EBITDA, and why people use it.
+Start with net profit and peel back: add back tax, interest, and depreciation and amortisation. That's EBITDA: earnings before interest, tax, depreciation and amortisation.
+Why people use it: it ignores how a company is funded and taxed, so you can compare companies fairly. That's why it goes with enterprise value.
+The catch: EBITDA is not cash. It ignores spending on equipment and the cash tied up in stock and unpaid bills. A company can have big EBITDA and still run out of cash.
+The follow-up they'll ask: is EBITDA the same as cash flow? No. It leaves out capex, working capital, interest and tax.
+In the interview, say: EBITDA lets you compare businesses regardless of how they're funded, but it isn't cash.
+Now say it out loud on The Desk.

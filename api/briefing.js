@@ -1,3 +1,4 @@
+import {checkedBriefing} from '../server/briefing-checked.mjs';
 import {editorialBriefing} from '../server/briefing-editorial.mjs';
 import {londonDay,validBriefingDate} from '../lib/daily-briefing.mjs';
 import {principal,isPaidOwner} from '../lib/value-accounts.mjs';
@@ -10,7 +11,7 @@ export default async function handler(req,res){
  const today=londonDay(),date=typeof req.query?.date==='string'?req.query.date:'';
  if(date&&(!validBriefingDate(date)||date>today))return res.status(400).json({error:'Choose a valid past or current date.'});
  try{
-  const latest=editorialBriefing(await latestBriefing('',today));
+  const latest=await checkedBriefing({today});
   let row=null;if(req.query?.assessmentId){res.setHeader('Cache-Control','private, no-store');res.setHeader('Vary','Cookie');row=await ownedRecord(req,res,req.query.assessmentId);if(!row)return res.status(404).json({error:'Open your briefing from your saved result.'});}
   const personal=briefing=>row?personaliseBriefing(briefing,briefingStudent(row)):null;
   if(req.query?.archive==='1'||date&&date!==latest.date){

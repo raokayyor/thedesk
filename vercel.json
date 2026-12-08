@@ -66,6 +66,9 @@
     },
     "api/member-tools.js": {
       "includeFiles": "{data/firm-interview-packs.json,samples/amelia-report.json}"
+    },
+    "api/concept-practice.js": {
+      "includeFiles": "data/technical.json"
     }
   },
   "crons": [
@@ -192,10 +195,6 @@
     {
       "source": "/your-story.html",
       "destination": "/api/tool-entry?file=your-story.html"
-    },
-    {
-      "source": "/library.html",
-      "destination": "/api/tool-entry?file=library.html"
     },
     {
       "source": "/practitioners.html",

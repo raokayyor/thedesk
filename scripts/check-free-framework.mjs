@@ -1,8 +1,9 @@
 import {spawnSync} from 'node:child_process';
-for(const args of [['test/run-all.mjs'],['--test','tests/score-pages.test.mjs','tests/cv-data-minimisation.test.mjs','tests/result-browser-build.test.mjs']]){
+for(const args of [['test/run-all.mjs'],['tests/test-hub-bank.cjs'],['--test','tests/score-pages.test.mjs','tests/cv-data-minimisation.test.mjs','tests/result-browser-build.test.mjs']]){
  const r=spawnSync(process.execPath,args,{encoding:'utf8'});process.stdout.write(r.stdout||'');process.stderr.write(r.stderr||'');
  if(args[0].includes('run-stress')&&/PROBLEMS:/.test(r.stdout))throw Error('Stress suite reported consistency failures');
  if(r.error||r.status!==0)process.exit(r.status||1);if(args[0]==='test/run-all.mjs'&&!r.stdout.includes('All 6 checks passed'))throw Error('All six framework checks must pass');
+ if(args[0]==='tests/test-hub-bank.cjs'&&JSON.parse(r.stdout.trim()).numericalAnswersRecalculated!==1346)throw Error('The concept bank must recalculate 1346 answers');
  if(args[0].includes('run-heldout')&&!/lines \d+\/\d+ \(100%\), competencies \d+\/\d+ \(100%\)/.test(r.stdout))throw Error('Held-out agreement must be 100%');
 }
 

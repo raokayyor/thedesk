@@ -9,3 +9,5 @@ tests/*
 *.md
 
 !tests/result-browser-build.test.mjs
+
+!tests/test-hub-bank.cjs

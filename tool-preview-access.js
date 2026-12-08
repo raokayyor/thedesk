@@ -4,6 +4,7 @@
  '/application-help.html':'/application-preview.html','/assessment-centre.html':'/assessment-centre-preview.html',
  '/group-exercise.html':'/assessment-centre-preview.html','/ac-crib.html':'/assessment-centre-preview.html','/case-study.html':'/assessment-centre-preview.html','/inbox-exercise.html':'/assessment-centre-preview.html',
  '/tests.html':'/tests-preview.html','/events.html':'/events-preview.html'};
+if(location.pathname==='/tests.html'&&['term','concept'].some(k=>new URLSearchParams(location.search).has(k)))return;
 if(location.pathname==='/events.html')return;const tour=destinations[location.pathname];if(!tour)return;if(location.pathname==='/interview.html'&&new URLSearchParams(location.search).get('daily')==='1')return;if(new URLSearchParams(location.search).has('taster')||location.pathname==='/group-exercise.html'&&['trial','explore'].some(k=>new URLSearchParams(location.search).get(k)==='1'))return;
 if(['/application-help.html','/ac-crib.html','/assessment-centre.html'].includes(location.pathname)&&new URLSearchParams(location.search).get('trial')==='1')return;
 const style=document.createElement('style');style.textContent='html.checking-tool-access body{visibility:hidden}';document.head.append(style);document.documentElement.classList.add('checking-tool-access');
