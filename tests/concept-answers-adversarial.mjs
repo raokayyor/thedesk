@@ -74,3 +74,32 @@ export const SALAD = {
   'markets-2.q1': 'Bonds have a fixed coupon and new bonds come out at market rates, and the price and the yield are both important.',
   'ib-2.q4': 'Debt is cheaper and tax-deductible, there is distress risk, and the cost of equity rises when shareholders worry.',
 };
+// Wrong arithmetic (questions with numbers in them).
+WRONG['ib-3.q3'].push('Net income falls by 10 because of the depreciation, you add back the 10, so cash is up 10, and retained earnings fall so it balances.');
+WRONG['ib-3.q5'].push('Nothing on the income statement. Inventory goes up by 40 and cash goes down by 20 through working capital.');
+WRONG['research-3.q1'].push('Investors pay £20 for every £1 of earnings, which is an earnings yield of 20% over about 20 years.');
+// Codex release review, 8 Dec (contradiction tests).
+WRONG['ib-2.q1'].push('Do not use cost of equity or CAPM. Never use after-tax debt. Do not weight by market values.');
+WRONG['ib-1.q1'].push('Do not forecast free cash flow. Ignore terminal value. Never discount at WACC. Do not calculate equity value per share.');
+WRONG['ib-0.q1'].push('Start from enterprise value, subtract debt and add cash. Ignore leases. Nothing belongs to shareholders.');
+
+// Nine kinds of answer for every question, built from the question itself.
+export const IRRELEVANT = 'I enjoy working with people and I helped run the school charity bake sale every year.';
+// Keyword salad: the answer's own content words, every verb and direction word removed, as a comma list.
+const DROP = new Set('have has had how why where whose a an the and or but so then to of in on at by for from with as is are was were be it its it’s that this these those you your they their we i if when which who what because until while into than more most less very also too both each either neither every any all just only same so-called up down off out over under above below back again first then times plus minus divided add adds added take takes taken subtract subtracts falls fall rises rise goes go gets get gives give makes make keeps keep moves move cuts cut pays pay want wants work works use uses used start starts run runs show shows mean means find look would could can will should may might must need not no never nothing don’t doesn’t isn’t aren’t’d before after higher lower bigger smaller'.split(' '));
+const saladOf = t => { const w = [...new Set(t.toLowerCase().replace(/[^a-z0-9£%&\/ -]/g, ' ').split(/\s+/).filter(x => x.length > 2 && !DROP.has(x)))];
+  const out = []; for (let i = 0; i < w.length; i += 2) out.push(w.slice(i, i + 2).join(' ')); return out.join(', '); };
+const sentences = t => t.split(/(?<=[.!?])\s+/).filter(Boolean);
+export function casesFor(x) {
+  const keyRx = x.points.filter(p => p.key).map(p => p.rx);
+  const partial = keyRx.length ? sentences(x.say).filter(s => !keyRx.some(rx => rx.test(s))).join(' ') : '';
+  const contra = sentences(x.short).map(s => 'Don’t ' + s.replace(/[,;:]/g, '').replace(/^\w/, c => c.toLowerCase())).join(' ');
+  return {
+    full: [x.say], concise: [x.short], paraphrased: x.alt,
+    partial: partial.split(/\s+/).length >= 6 ? [partial] : [],
+    contradictory: [contra], salad: x.listOk ? [] : [saladOf(x.say)],
+    irrelevant: [IRRELEVANT], empty: [''],
+  };
+}
+// Expected score bands per kind.
+export const BANDS = { full: [4, 5], concise: [4, 5], paraphrased: [4, 5], partial: [0, 3], contradictory: [0, 2], salad: [0, 2], irrelevant: [0, 1], empty: [0, 0] };

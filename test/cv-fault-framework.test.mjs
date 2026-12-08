@@ -1121,8 +1121,17 @@ Languages: Gujarati (fluent)`;
   if (f.title !== 'Common interview questions on WACC' || f.items.filter(x => !x.locked).length !== 1 || f.items.slice(1).some(x => x.a || x.trap || x.explain) || !f.unlock) throw new Error('free: first question only');
   if (m.items.some(x => x.locked || !x.say || !x.explain || !x.example || !x.alt?.length || !x.errors?.length || !x.follow?.length)) throw new Error('members: full content per question');
   if (/goldman|barclays|jpm|asked at/i.test(JSON.stringify(Object.values(CONCEPT_QUESTIONS).flat().map(x => [x.q, x.say, x.explain, x.example, x.alt])))) throw new Error('never claim a firm asks it');
+  const { casesFor, BANDS } = await import('../tests/concept-answers-adversarial.mjs');
+  let n = 0; // nine kinds of answer per question: full, concise, paraphrased, partial, contradictory, salad, irrelevant, empty (+ wrong/arithmetic below)
   for (const [c, l] of Object.entries(CONCEPT_QUESTIONS)) l.forEach((x, i) => { const id = `${c}.q${i + 1}`;
-    for (const t of [x.say, ...x.alt]) { const r = markConceptAnswer(id, t); if (r.score < 4 || r.errors.length) throw new Error('model/alt answer should mark well: ' + id); } });
+    if (!x.short || !x.say || !x.explain || !x.example || !x.alt.length || !x.follow.length) throw new Error('full content: ' + id);
+    for (const [kind, list] of Object.entries(casesFor(x))) for (const t of list) { n++; const r = markConceptAnswer(id, t), [lo, hi] = BANDS[kind];
+      if (r.score < lo || r.score > hi) throw new Error(`${kind} answer out of band (${r.score}): ${id}`);
+      if (['full', 'concise', 'paraphrased'].includes(kind) && r.errors.length) throw new Error(`${kind} answer flagged wrong: ${id}`); } });
+  if (n < 350) throw new Error('regression cases missing');
+  const codex = markConceptAnswer('ib-0.q1', 'Start from enterprise value, subtract debt and add cash. Ignore leases. Nothing belongs to shareholders.');
+  if (codex.score > 2 || codex.feedback.some(f => f.kind === 'good' && /Ignore leases|Nothing belongs/.test(f.said || ''))) throw new Error('Codex case: dismissals must not be credited');
+  if (conceptQuestions('ib-2', { member: true }).provenance.reviewer !== null) throw new Error('no reviewer named until reviewed');
   for (const [id, list] of Object.entries(WRONG)) for (const t of list) { const r = markConceptAnswer(id, t); if (r.score > 2 || !r.errors.length || !r.feedback.some(f => f.kind === 'fix' && f.said)) throw new Error('wrong answer must mark low and quote the student: ' + id); }
   for (const [id, t] of Object.entries(GOOD)) { const r = markConceptAnswer(id, t); if (r.score < 4 || r.errors.length) throw new Error('good paraphrase should mark well: ' + id); }
   for (const [id, t] of Object.entries(SALAD)) if (markConceptAnswer(id, t).score > 3) throw new Error('keyword salad must not score 4+: ' + id);
