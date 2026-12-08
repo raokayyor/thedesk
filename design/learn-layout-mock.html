@@ -1,0 +1,72 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:"EB Garamond";font-weight:600;src:url(file:///tmp/fonts/pkg-fontsource-eb-garamond-5.3.1/files/eb-garamond-latin-600-normal.woff)}
+@font-face{font-family:Figtree;font-weight:400;src:url(file:///tmp/fonts/pkg-fontsource-figtree-5.3.1/files/figtree-latin-400-normal.woff)}
+@font-face{font-family:Figtree;font-weight:700;src:url(file:///tmp/fonts/pkg-fontsource-figtree-5.3.1/files/figtree-latin-700-normal.woff)}
+*{box-sizing:border-box;margin:0}body{background:#f4f1ec;color:#1f2a2e;font:15px/1.45 Figtree,Arial;display:flex;gap:40px;padding:30px;align-items:flex-start}
+.lab{font:700 12px Arial;color:#8a8f92;letter-spacing:.1em;margin-bottom:8px}
+.desk{width:1180px;border:1px solid #e4ded4;border-radius:10px;padding:28px 40px;background:#f4f1ec}
+.phone{width:380px;border:1px solid #e4ded4;border-radius:26px;padding:20px 16px;background:#f4f1ec}
+h1{font:600 44px/1.05 "EB Garamond",Georgia}h2{font:600 30px/1.1 "EB Garamond";margin-bottom:4px}
+.k{font:700 11px Figtree;letter-spacing:.16em;color:#c4562a;text-transform:uppercase}
+.hero{display:grid;grid-template-columns:1fr 420px;gap:30px;align-items:end;padding-bottom:18px;border-bottom:1px solid #e4ded4}
+.search{background:#fff;border:1px solid #cfc7bb;border-radius:12px;padding:13px 14px;color:#9aa1a4}
+.nav{display:flex;gap:22px;font-weight:700;font-size:13.5px;padding:12px 0;border-bottom:1px solid #e4ded4;margin-bottom:22px}.nav span:first-child{color:#c4562a}
+.row{display:flex;justify-content:space-between;align-items:end;margin-bottom:12px}.row a{font-weight:700;font-size:13.5px;color:#1f2a2e}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.card{background:#fffdfa;border:1px solid #e4ded4;border-radius:14px;overflow:hidden;position:relative}
+.thumb{height:150px;background-size:cover;background-position:left center;position:relative}
+.thumb .t{position:absolute;right:8px;bottom:8px;background:rgba(31,42,46,.88);color:#fff;font:700 11.5px Figtree;border-radius:99px;padding:3px 8px}
+.thumb .free{position:absolute;left:8px;top:8px;background:#15803d;color:#fff;font:700 10.5px Figtree;border-radius:99px;padding:3px 8px;letter-spacing:.06em}
+.thumb.locked::after{content:"🔒";position:absolute;left:8px;top:8px;background:rgba(255,255,255,.9);border-radius:99px;padding:2px 7px;font-size:12px}
+.card .b{padding:10px 12px 12px}.card h3{font:600 18px/1.15 "EB Garamond"}.card p{font-size:12.5px;color:#5d676b;margin-top:3px;line-height:1.35}
+.card .q{font:700 11.5px Figtree;color:#c4562a;margin-top:6px}
+.sect{display:grid;grid-template-columns:230px 1fr;gap:26px;margin-top:34px}
+.side div{padding:9px 12px;border-radius:10px;font-weight:700;font-size:14px;color:#5d676b}.side .on{background:#1f2a2e;color:#fff}
+.focus{background:#1f2a2e;color:#f4f1ec;border-radius:14px;padding:14px 18px;font:600 19px "EB Garamond"}
+.tabs{display:flex;gap:18px;margin:14px 0 10px;font-weight:700;font-size:14px}.tabs span:first-child{border-bottom:2px solid #c4562a}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.item{background:#fffdfa;border:1px solid #e4ded4;border-radius:12px;padding:11px 14px;display:flex;justify-content:space-between;gap:10px}
+.item b{font:600 17px "EB Garamond"}.item small{display:block;color:#5d676b;font-size:12.5px}.item i{font-style:normal;color:#9aa1a4}
+.band{margin-top:30px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.band .item{flex-direction:column}
+.help{margin-top:30px;background:#e8eef5;border-radius:14px;padding:16px 20px;display:flex;justify-content:space-between;align-items:center}
+.help .opts{display:flex;gap:10px}.help .opts span{background:#fff;border:1px solid #cfd8e3;border-radius:99px;padding:8px 14px;font-weight:700;font-size:13px}
+.ph h1{font-size:32px}.swipe{display:flex;gap:10px;overflow:hidden}.swipe .card{min-width:200px}
+</style></head><body>
+<div><div class="lab">LAPTOP</div><div class="desk">
+ <div class="hero"><div><div class="k">Learn</div><h1>Master the skills and the language.</h1><p style="color:#5d676b;margin-top:6px">Watch it, read it, then say it out loud and get marked.</p></div><div class="search">Search: try WACC, HireVue, “why this firm”</div></div>
+ <div class="nav"><span>Concepts</span><span>Sectors</span><span>Guides</span><span>Brain teasers</span><span>Firms</span></div>
+ <div class="row"><div><div class="k">Start here</div><h2>10 concepts every interview asks</h2></div><a>⇩ Cheat sheet (PDF)</a></div>
+ <div class="grid">
+  <div class="card"><div class="thumb" style="background-image:url(learn/ev.jpg)"><span class="free">FREE</span><span class="t">▶ 1:07</span></div><div class="b"><h3>EV vs equity value</h3><p>The whole business vs the shareholders’ part.</p><div class="q">Practise 10 questions →</div></div></div>
+  <div class="card"><div class="thumb locked" style="background-image:url(learn/dcf.jpg)"><span class="t">▶ 0:37</span></div><div class="b"><h3>DCF</h3><p>Today’s value of future cash.</p><div class="q">10 questions</div></div></div>
+  <div class="card"><div class="thumb locked" style="background-image:url(learn/wacc.jpg)"><span class="t">▶ 0:37</span></div><div class="b"><h3>WACC</h3><p>The blended cost of funding.</p><div class="q">10 questions</div></div></div>
+  <div class="card"><div class="thumb locked" style="background-image:url(learn/terminal-value.jpg)"><span class="t">▶ 0:37</span></div><div class="b"><h3>Terminal value</h3><p>Every year after the forecast.</p><div class="q">10 questions</div></div></div>
+  <div class="card"><div class="thumb locked" style="background-image:url(learn/three-statements.jpg)"><span class="t">▶ 0:37</span></div><div class="b"><h3>The 3 statements</h3><p>How profit, cash and the balance sheet link.</p><div class="q">10 questions</div></div></div>
+  <div class="card"><div class="thumb locked" style="background-image:url(learn/bonds-rates.jpg)"><span class="t">▶ 0:37</span></div><div class="b"><h3>Bonds and rates</h3><p>Why prices fall when rates rise.</p><div class="q">10 questions</div></div></div>
+  <div class="card"><div class="thumb locked" style="background-image:url(learn/ebitda.jpg)"><span class="t">▶ 0:37</span></div><div class="b"><h3>EBITDA</h3><p>Profit before funding and non-cash costs.</p><div class="q">10 questions</div></div></div>
+  <div class="card"><div class="thumb locked" style="background-image:url(learn/pe-ratio.jpg)"><span class="t">▶ 0:37</span></div><div class="b"><h3>P/E ratio</h3><p>Pounds paid per £1 of profit.</p><div class="q">10 questions</div></div></div>
+  <div class="card"><div class="thumb locked" style="background-image:url(learn/rate-rise.jpg)"><span class="t">▶ 0:37</span></div><div class="b"><h3>Rate rises</h3><p>What moves when rates go up.</p></div></div>
+  <div class="card"><div class="thumb locked" style="background-image:url(learn/three-ways.jpg)"><span class="t">▶ 0:37</span></div><div class="b"><h3>3 ways to value</h3><p>Comps, precedents, DCF.</p></div></div>
+ </div>
+ <div class="sect"><div class="side"><div class="k" style="padding:0 12px 8px">By sector</div><div class="on">Investment Banking</div><div>Sales &amp; Trading</div><div>Equity Research</div><div>Asset Management</div><div>Private Equity</div><div>FP&amp;A / Commercial</div><div>Accounting &amp; Audit</div><div>Big Four Deals</div></div>
+  <div><div class="focus">Valuing businesses, analysing deals, and advising companies on buying, selling and raising money.</div>
+   <div class="tabs"><span>Terms 12</span><span style="color:#8a8f92">Skills 5</span><span style="color:#8a8f92">Practise out loud</span><span style="color:#8a8f92;margin-left:auto">⇩ IB cheat sheet</span></div>
+   <div class="two"><div class="item"><div><b>Enterprise value vs equity value</b><small>The whole business vs the shareholders’ part.</small></div><span>▶</span></div>
+    <div class="item"><div><b>DCF</b><small>Today’s value of future cash.</small></div><i>🔒</i></div><div class="item"><div><b>WACC</b><small>The blended cost of funding.</small></div><i>🔒</i></div>
+    <div class="item"><div><b>Trading comps</b><small>What similar listed companies trade at.</small></div><i>🔒</i></div><div class="item"><div><b>Accretion / dilution</b><small>Does the deal raise the buyer’s EPS?</small></div><i>🔒</i></div><div class="item"><div><b>LBO and IRR</b><small>Buying with debt; the yearly return.</small></div><i>🔒</i></div></div>
+   <div style="margin-top:10px;font-weight:700;font-size:13.5px">See all 12 terms ▾ &nbsp;·&nbsp; <span style="color:#c4562a">Unlock every concept →</span></div></div></div>
+ <div class="band"><div class="item"><div class="k">Guides</div><b>Interviews</b><small>HireVue · STAR answers · technicals · assessment centres · questions to ask</small></div><div class="item"><div class="k">Guides</div><b>Applications</b><small>CV rules · “why this firm” · cover letters · when to apply</small></div><div class="item"><div class="k">Guides</div><b>Online tests</b><small>Numerical · situational judgement · logical and verbal</small></div></div>
+ <div class="help"><div><b style="font:600 20px 'EB Garamond'">Want it explained 1:1?</b><div style="color:#5d676b;font-size:13.5px">Talk it through with someone who’s done the job.</div></div><div class="opts"><span>One session · £99</span><span>Member + two 1:1s · £349</span><span>Ask the team</span></div></div>
+</div></div>
+<div><div class="lab">PHONE</div><div class="phone ph">
+ <div class="k">Learn</div><h1>Master the skills and the language.</h1><div class="search" style="margin:12px 0">Search concepts and guides</div>
+ <div class="nav" style="gap:14px;font-size:12.5px"><span>Concepts</span><span>Sectors</span><span>Guides</span><span>Teasers</span></div>
+ <div class="row"><h2 style="font-size:24px">10 core concepts</h2><a style="font-size:12px">⇩ PDF</a></div>
+ <div class="swipe"><div class="card"><div class="thumb" style="background-image:url(learn/ev.jpg);height:200px"><span class="free">FREE</span><span class="t">▶ 1:07</span></div><div class="b"><h3>EV vs equity value</h3><p>The whole business vs the shareholders’ part.</p></div></div><div class="card"><div class="thumb locked" style="background-image:url(learn/dcf.jpg);height:200px"><span class="t">▶ 0:37</span></div><div class="b"><h3>DCF</h3><p>Today’s value of future cash.</p></div></div></div>
+ <div class="k" style="margin:22px 0 8px">By sector</div><div style="display:flex;gap:8px;overflow:hidden"><span style="background:#1f2a2e;color:#fff;border-radius:99px;padding:7px 12px;font-weight:700;font-size:12.5px;white-space:nowrap">Investment Banking</span><span style="border:1px solid #e4ded4;border-radius:99px;padding:7px 12px;font-weight:700;font-size:12.5px;white-space:nowrap">Sales &amp; Trading</span><span style="border:1px solid #e4ded4;border-radius:99px;padding:7px 12px;font-weight:700;font-size:12.5px;white-space:nowrap">Research</span></div>
+ <div class="focus" style="margin-top:12px;font-size:16px">Valuing businesses, analysing deals, and advising companies.</div>
+ <div class="item" style="margin-top:10px"><div><b>EV vs equity value</b><small>The whole business vs the shareholders’ part.</small></div><span>▶</span></div>
+ <div class="item" style="margin-top:8px"><div><b>DCF</b><small>Today’s value of future cash.</small></div><i>🔒</i></div>
+ <div class="item" style="margin-top:8px"><div><b>WACC</b><small>The blended cost of funding.</small></div><i>🔒</i></div>
+</div></div></body></html>
