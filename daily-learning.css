@@ -8,3 +8,5 @@
 .next-workshop{display:flex;flex-direction:column;gap:5px;border-top:1px solid #ded7cb;padding-top:14px;margin-top:4px;text-decoration:none;color:inherit;font:400 12px/1.4 Figtree,Arial,sans-serif}
 .next-workshop strong{font-size:14px;font-weight:600}.next-workshop>span:last-child{color:#5d676b}.next-workshop .kicker{font-size:10px}
 @media(max-width:900px){#app .dashboard-updates-grid{grid-template-columns:1fr}#app .dashboard-updates-grid>.live-event-card{padding:22px}}
+
+#app .briefing-dashboard .briefing-kicker-row .kicker{color:var(--accent,#c4562a)}
