@@ -1,0 +1,300 @@
+{
+ "date": "2026-12-08",
+ "generatedAt": "2026-12-08T08:45:00Z",
+ "headline": "FTSE eyes 11,000 as Black Friday flops and Premier Foods shops abroad",
+ "summary3": [
+  "Rates: Bank Rate **4.00%**; markets price an **85.8%** chance of a December hike.",
+  "**FTSE 100** seen opening **0.3%** higher at **11,004.93** after a record close.",
+  "**Premier Foods** buys Australia's **Openway** for **AUS$165m** (c.**£84m**), **10.0x** EBITDA."
+ ],
+ "roundup": [
+  {
+   "tag": "UK rates",
+   "text": "Bank Rate is **4.00%**, with the next decision on **17 December**. **UBS** now expects a hike to **4.25%** this month, and markets price an **85.8%** chance of one.",
+   "sources": [
+    "https://finance.yahoo.com/economy/policy/articles/ubs-sees-bank-england-raising-113314988.html",
+    "https://www.marketscreener.com/news/ftse-100-concedes-gains-amid-fresh-us-tech-woes-ce7851d3dc8df32c"
+   ]
+  },
+  {
+   "tag": "UK prices",
+   "text": "BRC-KPMG data show total retail sales up just **0.6%** in the four weeks to **28 November**, with non-food down **1.1%**. **Lloyds** says house prices rose **0.2%** in November but are **0.7%** lower on the year.",
+   "sources": [
+    "https://fashionunited.uk/news/retail/uk-clothing-and-footwear-sales-face-subdued-november-as-black-friday-disappoints/2026120891750",
+    "https://uk.finance.yahoo.com/news/uk-shares-close-little-changed-164914174.html"
+   ]
+  },
+  {
+   "tag": "FTSE",
+   "text": "The **FTSE 100** edged up **0.67** points to a record **10,976.93** on Monday; the **FTSE 250** fell **0.2%**. Futures point to a **0.3%** higher open at **11,004.93**.",
+   "sources": [
+    "https://www.share-talk.com/ftse-100-set-to-break-11000-at-open-despite-nvidia-and-tesla-sell-off-as-wall-street-slides/",
+    "https://www.marketscreener.com/news/ftse-100-concedes-gains-amid-fresh-us-tech-woes-ce7851d3dc8df32c"
+   ]
+  },
+  {
+   "tag": "US overnight",
+   "text": "The **S&P 500** fell **1.02%**, the **Nasdaq** **1.49%** and the **Dow** **0.67%**. **Tesla** dropped **10.36%** after merger talks with **SpaceX** ended, and **Nvidia** fell **5.72%** as it delayed its quarterly filing.",
+   "sources": [
+    "https://www.share-talk.com/ftse-100-set-to-break-11000-at-open-despite-nvidia-and-tesla-sell-off-as-wall-street-slides/",
+    "https://thelibraryestate.com/united-states-markets-closing-report-nasdaq-falls-1-5-as-tesla-and-chipmakers-slide-ahead-of-the-fed-dec-7-2026/"
+   ]
+  },
+  {
+   "tag": "Deal",
+   "text": "**Premier Foods** agreed to buy Australia's **Openway Food Group** for **AUS$165m** (c.**£84m**), an implied **10.0x** EV/EBITDA. Openway has c.**£56m** of revenue, and Premier shares rose **4.1%**.",
+   "sources": [
+    "https://www.premierfoods.co.uk/news/openway-acquisition/",
+    "https://uk.finance.yahoo.com/news/premier-foods-agrees-84-million-080203361.html",
+    "https://www.marketscreener.com/news/ftse-100-concedes-gains-amid-fresh-us-tech-woes-ce7851d3dc8df32c"
+   ]
+  }
+ ],
+ "macro": "Rates are heading up, not down: the Fed is expected to hike on Wednesday and markets see the Bank of England following on 17 December. That squeezes shoppers who are already holding back, but favours London's steady, cash-generative companies over pricey US tech.",
+ "takeaway": {
+  "everyday": "Shoppers are prioritising food over treats, so clothing and homeware sellers face a thin Christmas. A December rate rise would keep mortgage and loan costs high, while house prices barely move.",
+  "nuance": "Premier is buying growth it can't find at home. The BRC data show shoppers putting food first, which protects grocery volumes but doesn't make a growth story. Paying 10.0x EBITDA for a brand with double-digit revenue growth, from its own balance sheet rather than new shares, is likely accretive quickly; the 4.1% share rise suggests investors agree. The risk is running a business on the other side of the world.",
+  "divisions": [
+   {
+    "division": "M&A",
+    "why": "Premier's AUS$165m Openway deal is a cross-border bolt-on; buy-side advisers earn a success fee on completion."
+   },
+   {
+    "division": "DCM",
+    "why": "With UBS calling a BoE hike to 4.25%, corporate treasurers will want to lock in debt before borrowing costs rise; fees come from underwriting bonds and loans."
+   },
+   {
+    "division": "Sales & Trading",
+    "why": "Tesla's 10.36% fall and Nvidia's 5.72% drop drove heavy equity and options volumes, earning commissions and spread for flow desks."
+   },
+   {
+    "division": "ECM",
+    "why": "Premier funded Openway from its balance sheet, not new shares; ECM fees come only when firms issue equity, which strong cash flow avoids."
+   }
+  ]
+ },
+ "deal": {
+  "name": "Premier Foods / Openway Food Group",
+  "status": "announced",
+  "value": "AUS$165m (c.£84m), implied 10.0x EV/EBITDA",
+  "advisers": [],
+  "source": "https://www.premierfoods.co.uk/news/openway-acquisition/"
+ },
+ "pitch": "I've been following how weak UK consumer demand is pushing companies to look for growth abroad. This morning the BRC-KPMG data showed retail sales up just 0.6% in the four weeks to 28 November, with non-food down 1.1%, as shoppers put food ahead of treats. At the same time markets price an 85.8% chance the Bank of England raises Bank Rate from 4.00% on 17 December, so consumers aren't getting relief soon. Against that backdrop, Premier Foods agreed yesterday to buy Australia's Openway Food Group for AUS$165 million, about £84 million, at 10.0 times EBITDA, doubling its international business. It's paying from its own balance sheet, and the shares rose 4.1%. What interests me is the logic: when your home market is flat and rates are rising, buying a growing brand overseas with cash can be cheaper than chasing growth at home.",
+ "followUp": {
+  "q": "Why is EV/EBITDA used to value an acquisition like Openway?",
+  "a": "It compares the price for the whole business, debt included, with operating cash profit before financing and accounting choices, so deals with different capital structures can be compared. Premier's 10.0x tells you it is paying ten years of current EBITDA for Openway."
+ },
+ "firmMentions": [
+  {
+   "firm": "UBS",
+   "line": "UBS brought forward its Bank of England call, now expecting a hike to 4.25% in December rather than February.",
+   "source": "https://finance.yahoo.com/economy/policy/articles/ubs-sees-bank-england-raising-113314988.html"
+  },
+  {
+   "firm": "Morgan Stanley",
+   "line": "Morgan Stanley upgraded Centrica to overweight; the shares rose 1.5% on Monday.",
+   "source": "https://www.marketscreener.com/news/ftse-100-concedes-gains-amid-fresh-us-tech-woes-ce7851d3dc8df32c"
+  },
+  {
+   "firm": "J.P. Morgan",
+   "line": "J.P. Morgan named Shell and BP among its preferred European oil and gas picks, lifting Shell on Monday.",
+   "source": "https://www.marketscreener.com/news/ftse-100-near-record-highs-as-energy-stocks-gain-ahead-of-central-bank-decisions-ce7851d3db8bfe2d"
+  },
+  {
+   "firm": "KPMG",
+   "line": "KPMG co-publishes the retail sales monitor; its consumer head said higher rates and energy prices limited spending before Christmas.",
+   "source": "https://fashionunited.uk/news/retail/uk-clothing-and-footwear-sales-face-subdued-november-as-black-friday-disappoints/2026120891750"
+  },
+  {
+   "firm": "Lloyds",
+   "line": "Lloyds' house price index showed a 0.2% rise in November, the first monthly gain since June.",
+   "source": "https://uk.finance.yahoo.com/news/uk-shares-close-little-changed-164914174.html"
+  },
+  {
+   "firm": "HSBC",
+   "line": "HSBC shares rose 0.2% in Hong Kong this morning after UK banks lagged on Monday.",
+   "source": "https://www.share-talk.com/ftse-100-set-to-break-11000-at-open-despite-nvidia-and-tesla-sell-off-as-wall-street-slides/"
+  }
+ ],
+ "concepts": [
+  {
+   "topic": "EV/EBITDA",
+   "keys": [
+    "ev/ebitda",
+    "ev / ebitda",
+    "ebitda multiple",
+    "enterprise value",
+    "ev / ebitda valuation",
+    "valuation multiples",
+    "trading comps",
+    "transaction comps"
+   ],
+   "line": "Premier Foods is paying AUS$165m for Openway, an implied 10.0x EV/EBITDA, for a business with c.£56m of revenue and double-digit growth.",
+   "source": "https://www.premierfoods.co.uk/news/openway-acquisition/"
+  },
+  {
+   "topic": "Interest rate expectations",
+   "keys": [
+    "interest rates",
+    "bank rate",
+    "monetary policy",
+    "rate expectations",
+    "inflation vs rates",
+    "central banks",
+    "bank of england",
+    "fed funds"
+   ],
+   "line": "Bank Rate is 4.00%; UBS expects 4.25% on 17 December and markets price an 85.8% chance of a December hike.",
+   "source": "https://finance.yahoo.com/economy/policy/articles/ubs-sees-bank-england-raising-113314988.html"
+  },
+  {
+   "topic": "Bond yields",
+   "keys": [
+    "bond yields",
+    "yields",
+    "treasury yields",
+    "gilts",
+    "fixed income",
+    "bonds",
+    "yield curve"
+   ],
+   "line": "The US 10-year Treasury yield edged up to 5.01% ahead of a Fed decision where a quarter-point hike is widely expected.",
+   "source": "https://www.marketscreener.com/news/ftse-100-concedes-gains-amid-fresh-us-tech-woes-ce7851d3dc8df32c"
+  },
+  {
+   "topic": "Sector rotation (growth vs defensive)",
+   "keys": [
+    "sector rotation",
+    "defensive stocks",
+    "growth stocks",
+    "value stocks",
+    "growth vs value",
+    "equity markets",
+    "stock market"
+   ],
+   "line": "The FTSE 100 closed at a record 10,976.93 while the Nasdaq fell 1.49% as Tesla and Nvidia slid.",
+   "source": "https://www.share-talk.com/ftse-100-set-to-break-11000-at-open-despite-nvidia-and-tesla-sell-off-as-wall-street-slides/"
+  }
+ ],
+ "sectors": [
+  {
+   "sector": "retail",
+   "keys": [
+    "retail",
+    "shop",
+    "store",
+    "supermarket",
+    "sales assistant",
+    "till",
+    "customers",
+    "fashion",
+    "clothing"
+   ],
+   "line": "Total retail sales rose only 0.6% in November and non-food fell 1.1% as Black Friday failed to lift spending."
+  },
+  {
+   "sector": "food and consumer goods",
+   "keys": [
+    "food",
+    "fmcg",
+    "consumer goods",
+    "grocery",
+    "brand",
+    "manufacturing",
+    "factory",
+    "kitchen",
+    "catering"
+   ],
+   "line": "Premier Foods is buying Openway, owner of Table of Plenty and Red Tractor, to double its international business."
+  },
+  {
+   "sector": "tech",
+   "keys": [
+    "tech",
+    "technology",
+    "software",
+    "semiconductors",
+    "chips",
+    "ai",
+    "data",
+    "coding",
+    "it support"
+   ],
+   "line": "Nvidia fell 5.72% on its delayed filing and Tesla 10.36%, dragging the Nasdaq down 1.49%."
+  },
+  {
+   "sector": "property",
+   "keys": [
+    "property",
+    "housebuilding",
+    "estate agent",
+    "lettings",
+    "mortgage",
+    "construction",
+    "real estate",
+    "surveying"
+   ],
+   "line": "House prices rose 0.2% in November per Lloyds, but sit 0.7% lower on the year; Barratt Redrow rose."
+  },
+  {
+   "sector": "energy",
+   "keys": [
+    "energy",
+    "oil",
+    "gas",
+    "utilities",
+    "renewables",
+    "power",
+    "petroleum",
+    "engineering"
+   ],
+   "line": "Morgan Stanley upgraded Centrica; Brent slipped below $90 to $89.61 this morning."
+  }
+ ],
+ "routeAngles": {
+  "ib": "Premier Foods' 10.0x EV/EBITDA for Openway is a clean case study: know how a bolt-on is valued and why paying cash avoids diluting shareholders.",
+  "markets": "Desks face a Fed decision on Wednesday and an 85.8% chance of a BoE hike on 17 December; rate traders will be busy.",
+  "am": "A record FTSE 100 alongside a 1.49% Nasdaq fall shows why fund managers weigh sector mix and valuation, not just index headlines.",
+  "big4": "KPMG co-publishes the retail sales monitor. Nvidia's delayed quarterly filing shows why audit and control work matters to markets.",
+  "consulting": "With non-food sales down 1.1%, a consultant would ask retailers where to cut costs and how to win the shoppers still spending online."
+ },
+ "sources": [
+  {
+   "title": "FTSE 100 set to break 11,000 at open despite Nvidia and Tesla sell-off as Wall Street slides (Share Talk)",
+   "url": "https://www.share-talk.com/ftse-100-set-to-break-11000-at-open-despite-nvidia-and-tesla-sell-off-as-wall-street-slides/"
+  },
+  {
+   "title": "FTSE 100 concedes gains amid fresh US tech woes (Alliance News via MarketScreener)",
+   "url": "https://www.marketscreener.com/news/ftse-100-concedes-gains-amid-fresh-us-tech-woes-ce7851d3dc8df32c"
+  },
+  {
+   "title": "FTSE 100 near record highs as energy stocks gain ahead of central bank decisions (Reuters via MarketScreener)",
+   "url": "https://www.marketscreener.com/news/ftse-100-near-record-highs-as-energy-stocks-gain-ahead-of-central-bank-decisions-ce7851d3db8bfe2d"
+  },
+  {
+   "title": "UK shares close little changed amid renewed tech concerns (MT Newswires via Yahoo Finance)",
+   "url": "https://uk.finance.yahoo.com/news/uk-shares-close-little-changed-164914174.html"
+  },
+  {
+   "title": "UBS sees Bank of England raising rates in December (Reuters via Yahoo Finance)",
+   "url": "https://finance.yahoo.com/economy/policy/articles/ubs-sees-bank-england-raising-113314988.html"
+  },
+  {
+   "title": "UK clothing and footwear sales face subdued November as Black Friday disappoints (FashionUnited)",
+   "url": "https://fashionunited.uk/news/retail/uk-clothing-and-footwear-sales-face-subdued-november-as-black-friday-disappoints/2026120891750"
+  },
+  {
+   "title": "US markets closing report, 7 December 2026 (The Library)",
+   "url": "https://thelibraryestate.com/united-states-markets-closing-report-nasdaq-falls-1-5-as-tesla-and-chipmakers-slide-ahead-of-the-fed-dec-7-2026/"
+  },
+  {
+   "title": "Acquisition of Openway Food Group (Premier Foods)",
+   "url": "https://www.premierfoods.co.uk/news/openway-acquisition/"
+  },
+  {
+   "title": "Premier Foods agrees £84 million acquisition of Australian food group Openway (Yahoo Finance)",
+   "url": "https://uk.finance.yahoo.com/news/premier-foods-agrees-84-million-080203361.html"
+  }
+ ]
+}

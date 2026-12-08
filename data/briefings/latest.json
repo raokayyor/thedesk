@@ -1,195 +1,213 @@
 {
- "date": "2026-12-07",
- "generatedAt": "2026-12-07T08:45:00Z",
- "headline": "FTSE pauses after 11,000 as Nvidia slide hits US tech",
+ "date": "2026-12-08",
+ "generatedAt": "2026-12-08T08:45:00Z",
+ "headline": "FTSE eyes 11,000 as Black Friday flops and Premier Foods shops abroad",
  "summary3": [
-  "Rates: Bank Rate at **4.00%**; next decision **17 December**, Pill flags more rises.",
-  "**FTSE 100** set to open **0.4%** lower after Friday's record **10,976.26** close.",
-  "**Fadel** backs increased **52p** Mosaic offer over a rival non-binding **66p** proposal."
+  "Rates: Bank Rate **4.00%**; markets price an **85.8%** chance of a December hike.",
+  "**FTSE 100** seen opening **0.3%** higher at **11,004.93** after a record close.",
+  "**Premier Foods** buys Australia's **Openway** for **AUS$165m** (c.**£84m**), **10.0x** EBITDA."
  ],
  "roundup": [
   {
    "tag": "UK rates",
-   "text": "Bank Rate sits at **4.00%** after November's rise, with the next decision on **17 December**. Chief economist **Huw Pill** told the Sunday Times rates are nearing an appropriate level but more rises may be needed.",
+   "text": "Bank Rate is **4.00%**, with the next decision on **17 December**. **UBS** now expects a hike to **4.25%** this month, and markets price an **85.8%** chance of one.",
    "sources": [
-    "https://www.share-talk.com/ftse-100-set-to-fall-from-record-high-as-nvidia-sell-off-deepens/",
-    "https://www.newsworlddaily.com/business/bank-of-england-december-rate-decision-preview/"
-   ]
-  },
-  {
-   "tag": "FTSE",
-   "text": "The **FTSE 100** closed Friday at a record **10,976.26** (**+0.5%**) after briefly topping **11,000**, as healthcare and staples offset the tech rout; the **FTSE 250** rose **0.4%** to **24,476.71**. Futures point to a **0.4%** lower open today.",
-   "sources": [
-    "https://www.brecorder.com/news/40452388/ftse-100-scales-all-time-high-as-defensive-stocks-cushion-ai-led-global-tech-rout",
-    "https://www.share-talk.com/ftse-100-set-to-fall-from-record-high-as-nvidia-sell-off-deepens/",
-    "https://www.marketscreener.com/news/uk-stocks-factors-to-watch-on-december-7-ce7851d2d080ff24",
-    "https://finimize.com/content/ftse-100-steps-back-after-breaking-11000"
-   ]
-  },
-  {
-   "tag": "US overnight",
-   "text": "On Friday the **S&P 500** fell **1.47%** to **7,297.07**, the **Nasdaq** **2.37%** and the **Dow** **0.77%**. **Nvidia** dropped **7.8%** after disclosing material weaknesses in its financial controls, while US payrolls fell by **6,000** against a **90,000** gain forecast.",
-   "sources": [
-    "https://www.riotimesonline.com/global-economy-briefing-december-7-2026/",
-    "https://www.brecorder.com/news/40452388/ftse-100-scales-all-time-high-as-defensive-stocks-cushion-ai-led-global-tech-rout",
-    "https://www.share-talk.com/ftse-100-set-to-fall-from-record-high-as-nvidia-sell-off-deepens/"
+    "https://finance.yahoo.com/economy/policy/articles/ubs-sees-bank-england-raising-113314988.html",
+    "https://www.marketscreener.com/news/ftse-100-concedes-gains-amid-fresh-us-tech-woes-ce7851d3dc8df32c"
    ]
   },
   {
    "tag": "UK prices",
-   "text": "The Fed is expected to raise rates on Wednesday, and the US **10-year** yield is **5.03%**. Sterling is at **$1.2989**, near a 20-month low, and **Brent** is **$92.93**.",
+   "text": "BRC-KPMG data show total retail sales up just **0.6%** in the four weeks to **28 November**, with non-food down **1.1%**. **Lloyds** says house prices rose **0.2%** in November but are **0.7%** lower on the year.",
    "sources": [
-    "https://www.riotimesonline.com/global-economy-briefing-december-7-2026/",
-    "https://www.share-talk.com/ftse-100-set-to-fall-from-record-high-as-nvidia-sell-off-deepens/",
-    "https://www.brecorder.com/news/40452388/ftse-100-scales-all-time-high-as-defensive-stocks-cushion-ai-led-global-tech-rout"
+    "https://fashionunited.uk/news/retail/uk-clothing-and-footwear-sales-face-subdued-november-as-black-friday-disappoints/2026120891750",
+    "https://uk.finance.yahoo.com/news/uk-shares-close-little-changed-164914174.html"
+   ]
+  },
+  {
+   "tag": "FTSE",
+   "text": "The **FTSE 100** edged up **0.67** points to a record **10,976.93** on Monday; the **FTSE 250** fell **0.2%**. Futures point to a **0.3%** higher open at **11,004.93**.",
+   "sources": [
+    "https://www.share-talk.com/ftse-100-set-to-break-11000-at-open-despite-nvidia-and-tesla-sell-off-as-wall-street-slides/",
+    "https://www.marketscreener.com/news/ftse-100-concedes-gains-amid-fresh-us-tech-woes-ce7851d3dc8df32c"
+   ]
+  },
+  {
+   "tag": "US overnight",
+   "text": "The **S&P 500** fell **1.02%**, the **Nasdaq** **1.49%** and the **Dow** **0.67%**. **Tesla** dropped **10.36%** after merger talks with **SpaceX** ended, and **Nvidia** fell **5.72%** as it delayed its quarterly filing.",
+   "sources": [
+    "https://www.share-talk.com/ftse-100-set-to-break-11000-at-open-despite-nvidia-and-tesla-sell-off-as-wall-street-slides/",
+    "https://thelibraryestate.com/united-states-markets-closing-report-nasdaq-falls-1-5-as-tesla-and-chipmakers-slide-ahead-of-the-fed-dec-7-2026/"
    ]
   },
   {
    "tag": "Deal",
-   "text": "**Fadel Partners'** special committee backs an increased **52p** cash offer from Mosaic Software Group's **Fantastic Holdings**, up from **45p** and worth about **£10.5m**. It prefers this to a rival non-binding **66p** proposal, citing execution certainty, with support from holders of about **88.6%**.",
+   "text": "**Premier Foods** agreed to buy Australia's **Openway Food Group** for **AUS$165m** (c.**£84m**), an implied **10.0x** EV/EBITDA. Openway has c.**£56m** of revenue, and Premier shares rose **4.1%**.",
    "sources": [
-    "https://www.tipranks.com/news/company-announcements/fadel-announces-increased-52-pence-cash-acquisition-offer",
-    "https://squawknews.com/news/1019861-fadel-partners-committee-recommends-revised-mosaic-offer"
+    "https://www.premierfoods.co.uk/news/openway-acquisition/",
+    "https://uk.finance.yahoo.com/news/premier-foods-agrees-84-million-080203361.html",
+    "https://www.marketscreener.com/news/ftse-100-concedes-gains-amid-fresh-us-tech-woes-ce7851d3dc8df32c"
    ]
   }
  ],
- "macro": "Weak US jobs would normally argue for cheaper money, yet the Fed is still expected to raise rates and the Bank of England may follow. Higher-for-longer pushes investors out of pricey tech towards steady FTSE earners, while a weak pound flatters overseas profits.",
+ "macro": "Rates are heading up, not down: the Fed is expected to hike on Wednesday and markets see the Bank of England following on 17 December. That squeezes shoppers who are already holding back, but favours London's steady, cash-generative companies over pricey US tech.",
  "takeaway": {
-  "everyday": "If rates stay high, mortgages and business loans stay dear into 2027. Retailers told PwC they expect a flat Christmas, and a weak pound makes imported goods and holidays abroad cost more.",
-  "nuance": "Why would a board pick 52p over 66p? Because a non-binding proposal isn't money. Mosaic already has voting support from about 88.6% of shares, so its deal is close to locked; the rival needs a firm, financed offer to matter. I'd read the bump from 45p as the price of shutting the door: Mosaic pays a bit more for certainty, and minorities get certain cash over a bigger maybe.",
+  "everyday": "Shoppers are prioritising food over treats, so clothing and homeware sellers face a thin Christmas. A December rate rise would keep mortgage and loan costs high, while house prices barely move.",
+  "nuance": "Premier is buying growth it can't find at home. The BRC data show shoppers putting food first, which protects grocery volumes but doesn't make a growth story. Paying 10.0x EBITDA for a brand with double-digit revenue growth, from its own balance sheet rather than new shares, is likely accretive quickly; the 4.1% share rise suggests investors agree. The risk is running a business on the other side of the world.",
   "divisions": [
    {
     "division": "M&A",
-    "why": "Fadel's special committee needs advice on weighing a firm 52p offer against a non-binding 66p proposal; sell-side and buy-side fees are paid mostly on completion."
-   },
-   {
-    "division": "Sales & Trading",
-    "why": "Nvidia's 7.8% fall and a 2.37% Nasdaq drop pushed clients to rebalance, earning equity desks commissions and spread."
+    "why": "Premier's AUS$165m Openway deal is a cross-border bolt-on; buy-side advisers earn a success fee on completion."
    },
    {
     "division": "DCM",
-    "why": "With the US 10-year yield at 5.03% before Wednesday's Fed decision, debt bankers advise issuers on timing; fees come from underwriting new bonds."
+    "why": "With UBS calling a BoE hike to 4.25%, corporate treasurers will want to lock in debt before borrowing costs rise; fees come from underwriting bonds and loans."
+   },
+   {
+    "division": "Sales & Trading",
+    "why": "Tesla's 10.36% fall and Nvidia's 5.72% drop drove heavy equity and options volumes, earning commissions and spread for flow desks."
    },
    {
     "division": "ECM",
-    "why": "Nvidia's control weaknesses show how governance can hit valuations; I'd expect ECM teams to face tougher investor questions on AI-linked listings."
+    "why": "Premier funded Openway from its balance sheet, not new shares; ECM fees come only when firms issue equity, which strong cash flow avoids."
    }
   ]
  },
  "deal": {
-  "name": "Mosaic Software Group (Fantastic Holdings) / Fadel Partners",
+  "name": "Premier Foods / Openway Food Group",
   "status": "announced",
-  "value": "£10.5m (52p per share, fully diluted), raised from 45p",
+  "value": "AUS$165m (c.£84m), implied 10.0x EV/EBITDA",
   "advisers": [],
-  "source": "https://www.tipranks.com/news/company-announcements/fadel-announces-increased-52-pence-cash-acquisition-offer"
+  "source": "https://www.premierfoods.co.uk/news/openway-acquisition/"
  },
- "pitch": "I've been following the split between London and Wall Street. On Friday the FTSE 100 closed at a record 10,976.26 after briefly topping 11,000, while the Nasdaq fell 2.37% as Nvidia dropped 7.8% after disclosing weaknesses in its financial controls. The macro backdrop is rates. The Fed is expected to raise rates on Wednesday even after US payrolls fell by 6,000, and the Bank of England sits at 4.00% ahead of its 17 December decision. Higher rates make investors favour steady earners over expensive tech, and the FTSE is full of those. On the deal side, Fadel's board this morning backed an increased 52p offer from Mosaic over a rival non-binding 66p proposal, citing execution certainty. I think that's the wider lesson: when money is dear, a deal that will actually complete can be worth more than a bigger headline number.",
+ "pitch": "I've been following how weak UK consumer demand is pushing companies to look for growth abroad. This morning the BRC-KPMG data showed retail sales up just 0.6% in the four weeks to 28 November, with non-food down 1.1%, as shoppers put food ahead of treats. At the same time markets price an 85.8% chance the Bank of England raises Bank Rate from 4.00% on 17 December, so consumers aren't getting relief soon. Against that backdrop, Premier Foods agreed yesterday to buy Australia's Openway Food Group for AUS$165 million, about £84 million, at 10.0 times EBITDA, doubling its international business. It's paying from its own balance sheet, and the shares rose 4.1%. What interests me is the logic: when your home market is flat and rates are rising, buying a growing brand overseas with cash can be cheaper than chasing growth at home.",
  "followUp": {
-  "q": "Why might a board recommend a lower offer than a rival's?",
-  "a": "A firm offer with funding and voting support behind it is far more likely to complete than a non-binding proposal that could fall away in due diligence. Directors weigh deliverability as well as price, so a certain 52p can beat an uncertain 66p."
+  "q": "Why is EV/EBITDA used to value an acquisition like Openway?",
+  "a": "It compares the price for the whole business, debt included, with operating cash profit before financing and accounting choices, so deals with different capital structures can be compared. Premier's 10.0x tells you it is paying ten years of current EBITDA for Openway."
  },
  "firmMentions": [
   {
+   "firm": "UBS",
+   "line": "UBS brought forward its Bank of England call, now expecting a hike to 4.25% in December rather than February.",
+   "source": "https://finance.yahoo.com/economy/policy/articles/ubs-sees-bank-england-raising-113314988.html"
+  },
+  {
    "firm": "Morgan Stanley",
-   "line": "Morgan Stanley upgraded Centrica to Overweight from Equal Weight.",
-   "source": "https://stocknow.ai/en/breaking-news/f3q3hooqc39p7ry77n6b3itr/newsquawk-daily-european-equity-opening-news-7th-december-2026"
+   "line": "Morgan Stanley upgraded Centrica to overweight; the shares rose 1.5% on Monday.",
+   "source": "https://www.marketscreener.com/news/ftse-100-concedes-gains-amid-fresh-us-tech-woes-ce7851d3dc8df32c"
   },
   {
-   "firm": "Goldman Sachs",
-   "line": "Goldman Sachs downgraded Alcon to Neutral from Buy.",
-   "source": "https://stocknow.ai/en/breaking-news/f3q3hooqc39p7ry77n6b3itr/newsquawk-daily-european-equity-opening-news-7th-december-2026"
-  },
-  {
-   "firm": "Bank of America",
-   "line": "BofA downgraded Commerzbank to Neutral from Buy.",
-   "source": "https://stocknow.ai/en/breaking-news/f3q3hooqc39p7ry77n6b3itr/newsquawk-daily-european-equity-opening-news-7th-december-2026"
-  },
-  {
-   "firm": "Citi",
-   "line": "Citi named Diageo and British American Tobacco among its top European beverage and tobacco picks for 2027; both shares rose.",
-   "source": "https://www.brecorder.com/news/40452388/ftse-100-scales-all-time-high-as-defensive-stocks-cushion-ai-led-global-tech-rout"
-  },
-  {
-   "firm": "HSBC",
-   "line": "HSBC fell 1.1% on Friday as UK banks lagged, and was down 1.0% in Hong Kong this morning.",
-   "source": "https://www.brecorder.com/news/40452388/ftse-100-scales-all-time-high-as-defensive-stocks-cushion-ai-led-global-tech-rout"
+   "firm": "J.P. Morgan",
+   "line": "J.P. Morgan named Shell and BP among its preferred European oil and gas picks, lifting Shell on Monday.",
+   "source": "https://www.marketscreener.com/news/ftse-100-near-record-highs-as-energy-stocks-gain-ahead-of-central-bank-decisions-ce7851d3db8bfe2d"
   },
   {
    "firm": "KPMG",
-   "line": "The KPMG/REC jobs report showed hiring cooling again in November, with the permanent salaries index easing to 53.0 from 54.1.",
-   "source": "https://www.share-talk.com/ftse-100-set-to-fall-from-record-high-as-nvidia-sell-off-deepens/"
+   "line": "KPMG co-publishes the retail sales monitor; its consumer head said higher rates and energy prices limited spending before Christmas.",
+   "source": "https://fashionunited.uk/news/retail/uk-clothing-and-footwear-sales-face-subdued-november-as-black-friday-disappoints/2026120891750"
   },
   {
-   "firm": "PwC",
-   "line": "Retailers told PwC they are bracing for a flat Christmas as disposable incomes and confidence weaken.",
-   "source": "https://finimize.com/content/ftse-100-steps-back-after-breaking-11000"
+   "firm": "Lloyds",
+   "line": "Lloyds' house price index showed a 0.2% rise in November, the first monthly gain since June.",
+   "source": "https://uk.finance.yahoo.com/news/uk-shares-close-little-changed-164914174.html"
+  },
+  {
+   "firm": "HSBC",
+   "line": "HSBC shares rose 0.2% in Hong Kong this morning after UK banks lagged on Monday.",
+   "source": "https://www.share-talk.com/ftse-100-set-to-break-11000-at-open-despite-nvidia-and-tesla-sell-off-as-wall-street-slides/"
   }
  ],
  "concepts": [
   {
-   "topic": "Takeover premium",
+   "topic": "EV/EBITDA",
    "keys": [
-    "takeover premium",
-    "control premium",
-    "bid premium",
-    "premium",
-    "m&a",
-    "takeover",
-    "offer price",
-    "vwap"
+    "ev/ebitda",
+    "ev / ebitda",
+    "ebitda multiple",
+    "enterprise value",
+    "ev / ebitda valuation",
+    "valuation multiples",
+    "trading comps",
+    "transaction comps"
    ],
-   "line": "Mosaic's 52p for Fadel is about a 116.7% premium to the 19 November close and 126.1% to the three-month VWAP.",
-   "source": "https://www.tipranks.com/news/company-announcements/fadel-announces-increased-52-pence-cash-acquisition-offer"
+   "line": "Premier Foods is paying AUS$165m for Openway, an implied 10.0x EV/EBITDA, for a business with c.£56m of revenue and double-digit growth.",
+   "source": "https://www.premierfoods.co.uk/news/openway-acquisition/"
   },
   {
-   "topic": "Deal certainty vs price",
-   "keys": [
-    "deal certainty",
-    "execution risk",
-    "non-binding offer",
-    "firm offer",
-    "competing bid",
-    "merger arbitrage",
-    "merger arbitrage spread",
-    "risk arbitrage",
-    "irrevocable undertakings"
-   ],
-   "line": "Fadel's committee prefers a firm 52p, backed by about 88.6% voting support, over a non-binding 66p proposal that may never become a firm offer.",
-   "source": "https://www.tipranks.com/news/company-announcements/fadel-announces-increased-52-pence-cash-acquisition-offer"
-  },
-  {
-   "topic": "Interest rates and bond yields",
+   "topic": "Interest rate expectations",
    "keys": [
     "interest rates",
+    "bank rate",
+    "monetary policy",
+    "rate expectations",
+    "inflation vs rates",
+    "central banks",
+    "bank of england",
+    "fed funds"
+   ],
+   "line": "Bank Rate is 4.00%; UBS expects 4.25% on 17 December and markets price an 85.8% chance of a December hike.",
+   "source": "https://finance.yahoo.com/economy/policy/articles/ubs-sees-bank-england-raising-113314988.html"
+  },
+  {
+   "topic": "Bond yields",
+   "keys": [
     "bond yields",
     "yields",
     "treasury yields",
     "gilts",
-    "monetary policy",
-    "bank rate",
-    "fed funds",
-    "fixed income"
+    "fixed income",
+    "bonds",
+    "yield curve"
    ],
-   "line": "US payrolls fell 6,000, yet the Fed is still expected to raise rates on Wednesday and the 10-year Treasury yield is 5.03%.",
-   "source": "https://www.share-talk.com/ftse-100-set-to-fall-from-record-high-as-nvidia-sell-off-deepens/"
+   "line": "The US 10-year Treasury yield edged up to 5.01% ahead of a Fed decision where a quarter-point hike is widely expected.",
+   "source": "https://www.marketscreener.com/news/ftse-100-concedes-gains-amid-fresh-us-tech-woes-ce7851d3dc8df32c"
   },
   {
    "topic": "Sector rotation (growth vs defensive)",
    "keys": [
     "sector rotation",
     "defensive stocks",
-    "growth vs value",
     "growth stocks",
     "value stocks",
+    "growth vs value",
     "equity markets",
-    "stock market",
-    "index composition"
+    "stock market"
    ],
-   "line": "The FTSE 100 rose 0.5% to a record on Friday as healthcare and staples gained, while the Nasdaq fell 2.37% on tech.",
-   "source": "https://www.brecorder.com/news/40452388/ftse-100-scales-all-time-high-as-defensive-stocks-cushion-ai-led-global-tech-rout"
+   "line": "The FTSE 100 closed at a record 10,976.93 while the Nasdaq fell 1.49% as Tesla and Nvidia slid.",
+   "source": "https://www.share-talk.com/ftse-100-set-to-break-11000-at-open-despite-nvidia-and-tesla-sell-off-as-wall-street-slides/"
   }
  ],
  "sectors": [
+  {
+   "sector": "retail",
+   "keys": [
+    "retail",
+    "shop",
+    "store",
+    "supermarket",
+    "sales assistant",
+    "till",
+    "customers",
+    "fashion",
+    "clothing"
+   ],
+   "line": "Total retail sales rose only 0.6% in November and non-food fell 1.1% as Black Friday failed to lift spending."
+  },
+  {
+   "sector": "food and consumer goods",
+   "keys": [
+    "food",
+    "fmcg",
+    "consumer goods",
+    "grocery",
+    "brand",
+    "manufacturing",
+    "factory",
+    "kitchen",
+    "catering"
+   ],
+   "line": "Premier Foods is buying Openway, owner of Table of Plenty and Red Tractor, to double its international business."
+  },
   {
    "sector": "tech",
    "keys": [
@@ -203,35 +221,21 @@
     "coding",
     "it support"
    ],
-   "line": "Nvidia fell 7.8% after flagging weaknesses in its financial controls, dragging the Nasdaq down 2.37% and hitting AI-linked stocks."
+   "line": "Nvidia fell 5.72% on its delayed filing and Tesla 10.36%, dragging the Nasdaq down 1.49%."
   },
   {
-   "sector": "pharma",
+   "sector": "property",
    "keys": [
-    "pharma",
-    "pharmaceutical",
-    "healthcare",
-    "biotech",
-    "pharmacy",
-    "laboratory",
-    "science",
-    "nhs"
+    "property",
+    "housebuilding",
+    "estate agent",
+    "lettings",
+    "mortgage",
+    "construction",
+    "real estate",
+    "surveying"
    ],
-   "line": "AstraZeneca rose 1.5% on Friday as investors sheltered in healthcare, helping the FTSE 100 to a record close."
-  },
-  {
-   "sector": "media",
-   "keys": [
-    "media",
-    "advertising",
-    "marketing",
-    "digital marketing",
-    "agency",
-    "publishing",
-    "social media",
-    "content"
-   ],
-   "line": "WPP jumped 4.6% on a report that YouTube may let advertisers buy its ads through outside ad tech firms."
+   "line": "House prices rose 0.2% in November per Lloyds, but sit 0.7% lower on the year; Barratt Redrow rose."
   },
   {
    "sector": "energy",
@@ -245,66 +249,52 @@
     "petroleum",
     "engineering"
    ],
-   "line": "Morgan Stanley upgraded Centrica and RBC upgraded Shell, with Brent at $92.93 a barrel."
-  },
-  {
-   "sector": "retail",
-   "keys": [
-    "retail",
-    "shop",
-    "store",
-    "supermarket",
-    "sales assistant",
-    "till",
-    "customers",
-    "fashion"
-   ],
-   "line": "Retailers told PwC they expect a flat Christmas, and Marks & Spencer was among Friday's biggest FTSE 100 fallers."
+   "line": "Morgan Stanley upgraded Centrica; Brent slipped below $90 to $89.61 this morning."
   }
  ],
  "routeAngles": {
-  "ib": "Fadel shows a board choosing a firm 52p over a non-binding 66p. Advisers earn their fee by judging deliverability, not just price.",
-  "markets": "Desks face a busy week: the Fed is expected to raise rates on Wednesday despite payrolls falling 6,000, with the 10-year yield at 5.03%.",
-  "am": "The FTSE 100's record came from healthcare and staples while the Nasdaq fell 2.37%, a live lesson in how sector mix drives index returns.",
-  "big4": "Nvidia's disclosure of material weaknesses in financial controls is exactly what auditors test; KPMG's jobs report also showed hiring cooling.",
-  "consulting": "Retailers told PwC they expect a flat Christmas. A consultant would ask where to cut costs and which customers still have money to spend."
+  "ib": "Premier Foods' 10.0x EV/EBITDA for Openway is a clean case study: know how a bolt-on is valued and why paying cash avoids diluting shareholders.",
+  "markets": "Desks face a Fed decision on Wednesday and an 85.8% chance of a BoE hike on 17 December; rate traders will be busy.",
+  "am": "A record FTSE 100 alongside a 1.49% Nasdaq fall shows why fund managers weigh sector mix and valuation, not just index headlines.",
+  "big4": "KPMG co-publishes the retail sales monitor. Nvidia's delayed quarterly filing shows why audit and control work matters to markets.",
+  "consulting": "With non-food sales down 1.1%, a consultant would ask retailers where to cut costs and how to win the shoppers still spending online."
  },
  "sources": [
   {
-   "title": "FTSE 100 set to fall from record high as Nvidia sell-off deepens (Share Talk)",
-   "url": "https://www.share-talk.com/ftse-100-set-to-fall-from-record-high-as-nvidia-sell-off-deepens/"
+   "title": "FTSE 100 set to break 11,000 at open despite Nvidia and Tesla sell-off as Wall Street slides (Share Talk)",
+   "url": "https://www.share-talk.com/ftse-100-set-to-break-11000-at-open-despite-nvidia-and-tesla-sell-off-as-wall-street-slides/"
   },
   {
-   "title": "FTSE 100 scales all-time high as defensive stocks cushion AI-led global tech rout (Reuters via Business Recorder)",
-   "url": "https://www.brecorder.com/news/40452388/ftse-100-scales-all-time-high-as-defensive-stocks-cushion-ai-led-global-tech-rout"
+   "title": "FTSE 100 concedes gains amid fresh US tech woes (Alliance News via MarketScreener)",
+   "url": "https://www.marketscreener.com/news/ftse-100-concedes-gains-amid-fresh-us-tech-woes-ce7851d3dc8df32c"
   },
   {
-   "title": "UK stocks: factors to watch on December 7 (Reuters via MarketScreener)",
-   "url": "https://www.marketscreener.com/news/uk-stocks-factors-to-watch-on-december-7-ce7851d2d080ff24"
+   "title": "FTSE 100 near record highs as energy stocks gain ahead of central bank decisions (Reuters via MarketScreener)",
+   "url": "https://www.marketscreener.com/news/ftse-100-near-record-highs-as-energy-stocks-gain-ahead-of-central-bank-decisions-ce7851d3db8bfe2d"
   },
   {
-   "title": "FTSE 100 steps back after breaking 11,000 (Finimize)",
-   "url": "https://finimize.com/content/ftse-100-steps-back-after-breaking-11000"
+   "title": "UK shares close little changed amid renewed tech concerns (MT Newswires via Yahoo Finance)",
+   "url": "https://uk.finance.yahoo.com/news/uk-shares-close-little-changed-164914174.html"
   },
   {
-   "title": "Global economy briefing, 7 December 2026 (Rio Times)",
-   "url": "https://www.riotimesonline.com/global-economy-briefing-december-7-2026/"
+   "title": "UBS sees Bank of England raising rates in December (Reuters via Yahoo Finance)",
+   "url": "https://finance.yahoo.com/economy/policy/articles/ubs-sees-bank-england-raising-113314988.html"
   },
   {
-   "title": "Bank of England December rate decision preview (News World Daily)",
-   "url": "https://www.newsworlddaily.com/business/bank-of-england-december-rate-decision-preview/"
+   "title": "UK clothing and footwear sales face subdued November as Black Friday disappoints (FashionUnited)",
+   "url": "https://fashionunited.uk/news/retail/uk-clothing-and-footwear-sales-face-subdued-november-as-black-friday-disappoints/2026120891750"
   },
   {
-   "title": "Newsquawk Daily European Equity Opening News, 7 December 2026 (StockNow)",
-   "url": "https://stocknow.ai/en/breaking-news/f3q3hooqc39p7ry77n6b3itr/newsquawk-daily-european-equity-opening-news-7th-december-2026"
+   "title": "US markets closing report, 7 December 2026 (The Library)",
+   "url": "https://thelibraryestate.com/united-states-markets-closing-report-nasdaq-falls-1-5-as-tesla-and-chipmakers-slide-ahead-of-the-fed-dec-7-2026/"
   },
   {
-   "title": "Fadel announces increased 52-pence cash acquisition offer (TipRanks)",
-   "url": "https://www.tipranks.com/news/company-announcements/fadel-announces-increased-52-pence-cash-acquisition-offer"
+   "title": "Acquisition of Openway Food Group (Premier Foods)",
+   "url": "https://www.premierfoods.co.uk/news/openway-acquisition/"
   },
   {
-   "title": "Fadel Partners committee recommends revised Mosaic offer (SquawkNews)",
-   "url": "https://squawknews.com/news/1019861-fadel-partners-committee-recommends-revised-mosaic-offer"
+   "title": "Premier Foods agrees £84 million acquisition of Australian food group Openway (Yahoo Finance)",
+   "url": "https://uk.finance.yahoo.com/news/premier-foods-agrees-84-million-080203361.html"
   }
  ]
 }
