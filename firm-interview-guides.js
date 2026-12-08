@@ -7,7 +7,7 @@ let firm=bank.resolveFirm(params.get('firm')||'')||firmKeys[0];
 if(!bank.firmPacks[firm])firm=firmKeys[0];
 let role=params.get('role');
 const kinds={cv:'Your experience',technical:'Technical',motivation:'Motivation',commercial:'Commercial',case:'Case',competency:'Competency'};
-const techLink=q=>{const t=window.DeskTechnicalExamples?.find?.(q);return t?` <a class="dc-link" href="/library.html?topic=${esc(t.id)}#technicals">How to answer: ${esc(t.title)} →</a>`:'';};
+const techLink=q=>{const t=window.DeskTechnicalExamples?.find?.(q);return t?` <a class="dc-link" href="/learn.html?topic=${esc(t.id)}#technicals">How to answer: ${esc(t.title)} →</a>`:'';};
 function chips(host,items,current,onPick){
  host.replaceChildren(...items.map(([key,label])=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.setAttribute('aria-pressed',String(key===current));b.onclick=()=>onPick(key);return b;}));
 }
@@ -35,13 +35,13 @@ function draw(){
  <section class="dc-section" style="padding-top:32px"><div class="fp-qhead"><div><div class="dc-k">Practise aloud</div><h2>${esc(f.label)} questions</h2></div><span class="dc-fine">${firmQs.length+roleQs.length} questions · tap for the shape of a good answer</span></div>
  <div class="dc-list fp-list">
  ${firmQs.map(q=>qItem(kinds[q.kind]||'Firm question',q.q,`<p class="fp-shape">${esc(q.guide?.shape||'')}</p><ol>${(q.guide?.points||[]).map(t=>`<li>${esc(t)}</li>`).join('')}</ol>${q.kind==='technical'?`<p>${techLink(q.q)}</p>`:''}`)).join('')}
- ${roleQs.map(([kind,q])=>qItem(r.label+' · '+kind,q,kind==='Technical'?`<p class="fp-shape">Define it → walk through the mechanics → give a quick example.</p><p>${techLink(q)||'<a class="dc-link" href="/library.html#technicals">See the technicals in the library →</a>'}</p>`:`<p class="fp-shape">Clarify the objective → what you’d need to know → options → a reasoned recommendation.</p>`)).join('')}
+ ${roleQs.map(([kind,q])=>qItem(r.label+' · '+kind,q,kind==='Technical'?`<p class="fp-shape">Define it → walk through the mechanics → give a quick example.</p><p>${techLink(q)||'<a class="dc-link" href="/learn.html#concepts">See the technicals in Learn →</a>'}</p>`:`<p class="fp-shape">Clarify the objective → what you’d need to know → options → a reasoned recommendation.</p>`)).join('')}
  </div></section>
  ${pack.cases?.[role]?`<section class="fp-case"><div class="dc-k">Apply your judgement · ${esc(r.label)}</div><h3>${esc(pack.cases[role])}</h3><p>Clarify the objective, identify missing information, compare options and give a reasoned recommendation.</p></section>`:''}
  </div>
  <aside class="fp-side">
  <section class="fp-card fp-cta"><div class="dc-k">Practise this pack</div><h3>${esc(f.label)} · ${esc(r.label)}</h3><p>Answer these on camera. The interview coach uses this pack and your CV, then pushes back like a real interviewer.</p><a class="dc-btn" href="${practise}">Start a ${esc(f.label)} interview →</a><small>Not a member yet? <a href="/interview.html?ready=1&amp;taster=interview&amp;trial=1">Try one free question →</a></small></section>
- <section class="fp-card"><div class="dc-k">Before the interview</div><h3>A 20-minute prep</h3><ol><li>Read the firm’s latest results headline and one recent deal or news story.</li><li>Write one sentence for “why ${esc(f.label)}” that only works for this firm.</li><li>Say two of these questions out loud, timed.</li></ol><a class="dc-btn ghost" href="/library.html">Open the library</a></section>
+ <section class="fp-card"><div class="dc-k">Before the interview</div><h3>A 20-minute prep</h3><ol><li>Read the firm’s latest results headline and one recent deal or news story.</li><li>Write one sentence for “why ${esc(f.label)}” that only works for this firm.</li><li>Say two of these questions out loud, timed.</li></ol><a class="dc-btn ghost" href="/learn.html">Open Learn</a></section>
  </aside></div>`;
 }
 draw();

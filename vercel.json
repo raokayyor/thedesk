@@ -96,6 +96,10 @@
   ],
   "rewrites": [
     {
+      "source": "/cheat-sheet",
+      "destination": "/api/cheat-sheet"
+    },
+    {
       "source": "/data/knowledge/:path*",
       "destination": "/api/knowledge?view=staff"
     },

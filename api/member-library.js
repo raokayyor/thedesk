@@ -6,6 +6,7 @@ const assets={library:['library.html','text/html'],videos:['video-library.html',
 export default async function handler(req,res){
  res.setHeader('Cache-Control','private, no-store');
  if(req.method!=='GET')return res.status(405).end();
+ if(req.query?.asset==='library'){res.setHeader('Location','/learn.html');return res.status(302).end();}
  const asset=assets[req.query?.asset];
  if(!asset)return res.status(404).end();
  try{
