@@ -1094,3 +1094,9 @@ Languages: Gujarati (fluent)`;
     if (f.skills.filter(s => !s.locked).length !== 1 || !f.unlock) throw new Error('free = one skill + unlock: ' + key);
     if (m.terms.some(t => t.locked) || m.unlock) throw new Error('members see everything: ' + key); }
   console.log('ok - hub free vs member'); }
+// 8 Dec: library + hub merged: 10 free core concepts, each answerable as an interview question.
+{ const { coreConcepts, hubQuestions, markHubAnswer } = await import('../lib/learning-hub.mjs');
+  const c = coreConcepts(); if (c.length !== 10 || c.some(x => x.locked || !x.plain || !x.say)) throw new Error('10 free core concepts');
+  if (!c.find(x => x.id === 'ib-0').video) throw new Error('EV concept carries its video');
+  if (!hubQuestions('core', { count: 4 }).length || !markHubAnswer('core-1', 'EBITDA is earnings before interest tax depreciation and amortisation, so it shows operating profit before financing. For example operating profit £40m plus £10m depreciation is £50m. It matters because it lets you compare companies with different debt.')) throw new Error('core terms practisable');
+  console.log('ok - core concepts'); }
