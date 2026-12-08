@@ -174,5 +174,5 @@ if (q.get('from') && firm) { const c = document.getElementById('ctx'); c.style.d
   c.innerHTML = `Coming from your result: <b>${esc(firm)}</b>${score ? `, readiness <b>${esc(score)}</b>` : ''}. Include these details when you send your enquiry.`; }
 </script>
 <script type="module" src="/testimonials.js"></script>
-<script type="module">import {HUB_SECTORS} from '/lib/learning-hub.mjs';const topic=HUB_SECTORS.find(s=>s.key===new URLSearchParams(location.search).get('topic'));if(topic){const c=document.getElementById('ctx');c.style.display='block';c.textContent='Topic: '+topic.label;for(const a of document.querySelectorAll('a[href*="signup.html"]')){const u=new URL(a.href);u.searchParams.set('topic',topic.key);a.href=u.pathname+u.search;}}</script></body>
+<script type="module">import {learningTopic} from '/learning-topic.js';const topic=await learningTopic(new URLSearchParams(location.search).get('topic'));if(topic){const c=document.getElementById('ctx');c.style.display='block';c.textContent='Topic: '+topic.label;for(const a of document.querySelectorAll('a[href*="signup.html"]')){const u=new URL(a.href);u.searchParams.set('topic',topic.key);a.href=u.pathname+u.search;}}</script></body>
 </html>

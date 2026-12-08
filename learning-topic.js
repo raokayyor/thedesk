@@ -1,0 +1,1 @@
+export async function learningTopic(key){if(!key)return null;try{const r=await fetch('/api/learning-hub?view=sectors',{signal:AbortSignal.timeout(6000)}),d=await r.json();return d.sectors?.find(s=>s.key===key)||null;}catch{return null;}}
