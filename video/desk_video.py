@@ -32,8 +32,9 @@ class Video:
 
 # ---------- scene kinds ----------
 def k_title(v, d, t, dur, p):
-    y = 620
-    for i, l in enumerate(p['lines']): text(d, (90, y + i * 125), l, G(600, 108) if i % 2 == 0 or len(p['lines']) < 3 else G(500, 86), ORANGE if l in ('vs', 'and') else INK, ease((t - i * .2) / .35))
+    y = 620; size = 108 if max(len(l) for l in p['lines']) <= 14 else 92      # one size for every title line
+    for i, l in enumerate(p['lines']): text(d, (90, y + i * (size + 18)), l, G(600, size), ORANGE if l in ('vs', 'and') else INK, ease((t - i * .2) / .35))
+    y += len(p['lines']) * (size + 18) - 125
     text(d, (90, y + len(p['lines']) * 125 + 70), p.get('sub', 'Explained simply.'), S(500, 46), MUTE, ease((t - .7) / .35))
 def k_points(v, d, t, dur, p):
     """headline + a list of (kind, text) blocks appearing in turn. kinds: big, small, label, accent, green"""
