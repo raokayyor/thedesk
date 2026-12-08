@@ -2063,3 +2063,5 @@ LIVE b53ac6caab9acebc788b792b2f5890bfdf7275c2 READY dpl_8Wz2tG6KktPZonVf8SFy5dA7
 FINAL LIVE3656bd42f9b30d5de4fee13e49bf567cbcd0add1 READY dpl_3pmLADrcZ19jC9r5ps66HHWTUFNq all5primaryaliasesandSHAverified;remoteAll6+1346passed. All10smoothedSVGcoversexactlivehashes. Corepreview/progressassetsunchangedfromalreadyverifiedb53ac6c:anonymous9preview206/full401/direct404;actualownerprogress0of10(no artificialscorewrites);member360x640/phonefullwidth9:16,15secpreviewpausedoverlay. Separatependinginterviewtranscription/technicalUIworknotstaged. Documentation-onlyclosurefollowingneedsnoproductionredeploy.
 
 8 Dec Learn small layout follow-up: heading now '10 core concepts explained.'; moved By sector heading inside left sidebar so its top aligns with selected-sector h2. Local browser confirmed identical desktop y=1137.796875, no overflow; Learn merge checks 2/2 passed. No lib/engine changes. Production release pending.
+
+LIVE 7c5fc3d5f9c7b9959b2bd6ec98bbdf5a84f8b47d READY dpl_F8NcAkuayKMDyxfoqVCbPjkMTL7k all5primaryaliases/SHA verified. Live Learn HTML confirms explained heading and sector-sidebar alignment. Learn regression 2/2 passed, no engine changes.
