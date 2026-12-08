@@ -1,3 +1,4 @@
+import {firmGuidePractitioner} from './data/firm-guide-practitioner.mjs';
 (()=>{
 const bank=window.DeskInterviewBank,$=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -17,7 +18,7 @@ function pickRole(key){role=key;draw();}
 function draw(){
  const f=bank.firms[firm],pack=bank.firmPacks[firm],review=bank.reviewPacks?.[firm],roles=f.roles;
  if(!roles.includes(role))role=roles[0];
- const r=bank.roles[role]||{label:role};
+ const r=bank.roles[role]||{label:role},person=firmGuidePractitioner(f.label,role);
  chips($('firmChips'),firmKeys.map(k=>[k,bank.firms[k].label]),firm,pickFirm);
  chips($('roleChips'),roles.map(k=>[k,bank.roles[k]?.label||k]),role,pickRole);
  sync();document.title=f.label+' firm pack | The Desk';
@@ -28,6 +29,7 @@ function draw(){
  $('firmGuide').innerHTML=`<div class="fp-layout"><div>
  <section class="fp-card"><div class="fp-head"><div><div class="dc-k">Firm pack</div><h2>${esc(f.label)}</h2><span class="fp-role">${esc(r.label)}</span></div><a class="dc-btn" href="${practise}">Practise ${esc(f.label)} on camera →</a></div>
  <p class="fp-focus">${esc(f.focus)}</p>
+ <section class="fp-practitioner" aria-label="Practitioner help"><img src="${esc(person.photo)}" alt="${esc(person.name)}" width="80" height="80"><div><div class="dc-k">Prepare with a practitioner</div><h3>${esc(person.name)}</h3><p>${esc(person.context)}</p><p class="dc-fine">${esc(person.role)}</p><a class="dc-link" href="${esc(person.href)}">Get 1:1 interview help →</a></div></section>
  <div class="fp-cols"><div><h3>What they look for</h3><ul class="fp-ticks">${(pack.tests||[]).map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>
  <div><h3>Know before you go</h3><ul class="fp-ticks">${(pack.know||[]).map(t=>`<li>${esc(t)}</li>`).join('')||'<li>Check the firm’s current business lines, clients and recent results.</li>'}</ul></div></div>
  <div class="fp-why"><div class="dc-k">Be ready for</div><p><b>${esc(review?.why||pack.why)}</b></p><p>If your answer would still work with another firm’s name in it, it isn’t specific enough.</p></div>
