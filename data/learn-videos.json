@@ -1,0 +1,56 @@
+{
+  "ib-1": {
+    "src": "/api/learn-video?concept=ib-1",
+    "seconds": 65,
+    "poster": "/img/learn/dcf.jpg",
+    "file": "dcf.mp4"
+  },
+  "ib-2": {
+    "src": "/api/learn-video?concept=ib-2",
+    "seconds": 51,
+    "poster": "/img/learn/wacc.jpg",
+    "file": "wacc.mp4"
+  },
+  "core-0": {
+    "src": "/api/learn-video?concept=core-0",
+    "seconds": 51,
+    "poster": "/img/learn/terminal-value.jpg",
+    "file": "terminal-value.mp4"
+  },
+  "ib-3": {
+    "src": "/api/learn-video?concept=ib-3",
+    "seconds": 58,
+    "poster": "/img/learn/three-statements.jpg",
+    "file": "three-statements.mp4"
+  },
+  "markets-2": {
+    "src": "/api/learn-video?concept=markets-2",
+    "seconds": 52,
+    "poster": "/img/learn/bonds-rates.jpg",
+    "file": "bonds-rates.mp4"
+  },
+  "core-1": {
+    "src": "/api/learn-video?concept=core-1",
+    "seconds": 51,
+    "poster": "/img/learn/ebitda.jpg",
+    "file": "ebitda.mp4"
+  },
+  "research-3": {
+    "src": "/api/learn-video?concept=research-3",
+    "seconds": 50,
+    "poster": "/img/learn/pe-ratio.jpg",
+    "file": "pe-ratio.mp4"
+  },
+  "core-2": {
+    "src": "/api/learn-video?concept=core-2",
+    "seconds": 51,
+    "poster": "/img/learn/rate-rise.jpg",
+    "file": "rate-rise.mp4"
+  },
+  "core-3": {
+    "src": "/api/learn-video?concept=core-3",
+    "seconds": 45,
+    "poster": "/img/learn/three-ways.jpg",
+    "file": "three-ways.mp4"
+  }
+}
