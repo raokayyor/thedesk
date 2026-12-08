@@ -6,6 +6,7 @@ import {apiFailure} from '../lib/report-store.mjs';
 export default async function handler(req,res){res.setHeader('Cache-Control','private, no-store');res.setHeader('Vary','Cookie');if(!['GET','HEAD'].includes(req.method))return res.status(405).end();try{
  const file=String(req.query.file||'');let key=TOOL_FILES[file];if(file==='members-only.html')key=({interviews:'interview',assessmentCentres:'assessment',applicationHelp:'application'}[req.query.feature]||req.query.feature);if(!Object.hasOwn(TOOL_LINKS,key))return res.status(404).end();if(!key)return res.status(404).end();
  const account=await currentAccount(req),member=!!account&&(await entitlement(account.id)).active;
+ if(key==='firms'){const html=await readFile(new URL('../firm-interview-guides.html',import.meta.url),'utf8');res.setHeader('Content-Type','text/html; charset=utf-8');return req.method==='HEAD'?res.end():res.send(html);}
  if(TOOL_LINKS[key].public){res.setHeader('Location',TOOL_LINKS[key].path);return res.status(303).end();}
  if(member&&file==='members-only.html'){res.setHeader('Location',TOOL_LINKS[key].full||TOOL_LINKS[key].path);return res.status(303).end();}
  if(!member&&key==='interview'&&req.query.mode!=='member'){const q=new URLSearchParams();for(const k of ['id','assessmentId','testing'])if(typeof req.query[k]==='string')q.set(k,req.query[k]);res.setHeader('Location','/interview-taster.html'+(q.size?'?'+q:''));return res.status(303).end();}
