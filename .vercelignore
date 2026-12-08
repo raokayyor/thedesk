@@ -11,3 +11,4 @@ tests/*
 !tests/result-browser-build.test.mjs
 
 !tests/test-hub-bank.cjs
+!tests/concept-answers-adversarial.mjs
