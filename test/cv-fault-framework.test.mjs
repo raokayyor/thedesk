@@ -1096,7 +1096,15 @@ Languages: Gujarati (fluent)`;
   console.log('ok - hub free vs member'); }
 // 8 Dec: library + hub merged: 10 free core concepts, each answerable as an interview question.
 { const { coreConcepts, hubQuestions, markHubAnswer } = await import('../lib/learning-hub.mjs');
-  const c = coreConcepts(); if (c.length !== 10 || c.some(x => x.locked || !x.plain || !x.say)) throw new Error('10 free core concepts');
+  const c = coreConcepts({ member: true }); if (c.length !== 10 || c.some(x => x.locked || !x.plain || !x.say)) throw new Error('10 core concepts for members');
+  const f = coreConcepts(); if (f.filter(x => !x.locked).length !== 1 || f.slice(1).some(x => x.say || x.example || !x.plain)) throw new Error('free: one concept in full, the rest title + one line');
   if (!c.find(x => x.id === 'ib-0').video) throw new Error('EV concept carries its video');
   if (!hubQuestions('core', { count: 4 }).length || !markHubAnswer('core-1', 'EBITDA is earnings before interest tax depreciation and amortisation, so it shows operating profit before financing. For example operating profit £40m plus £10m depreciation is £50m. It matters because it lets you compare companies with different debt.')) throw new Error('core terms practisable');
   console.log('ok - core concepts'); }
+
+// 8 Dec: cheat sheets: one A4 page, members only, built from the same terms.
+{ const { cheatSheetHtml, cheatSheetData } = await import('../lib/cheat-sheet.mjs');
+  if (!cheatSheetData('core').locked || cheatSheetHtml('core')) throw new Error('cheat sheet is members-only');
+  const h = cheatSheetHtml('core', { member: true }); if (!h || (h.match(/<section>/g) || []).length !== 10 || !/@page\{size:A4/.test(h)) throw new Error('core cheat sheet: 10 concepts on A4');
+  if (!cheatSheetHtml('ib', { member: true })) throw new Error('sector cheat sheet');
+  console.log('ok - cheat sheets'); }
