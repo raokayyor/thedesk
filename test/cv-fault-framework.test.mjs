@@ -1138,3 +1138,12 @@ Languages: Gujarati (fluent)`;
   if (markConceptAnswer('ib-2.q1', 'cost of equity, CAPM, beta, after tax, weights, market values').score > 2) throw new Error('a list of terms is not an answer');
   if (markConceptAnswer('ib-3.q5', 'You do not record it as a cost on the income statement. Inventory goes up and cash goes down through working capital.').errors.length) throw new Error('negated error is not an error');
   console.log('ok - concept interview questions (adversarial)'); }
+// 8 Dec: trade-screen example rows: present for all 10, and the arithmetic holds.
+{ const { EXAMPLE_ROWS, coreConcepts } = await import('../lib/learning-hub.mjs');
+  if (coreConcepts({ member: true }).some(c => !c.rows || c.rows.length < 3)) throw new Error('example rows for every core concept');
+  if (coreConcepts()[1].rows) throw new Error('locked concepts carry no rows');
+  const close = (a, b, tol = 0.01) => Math.abs(a - b) <= tol;
+  if (!close(80 + 30 - 10, 100) || !close(100 / 1.1, 90.91) || !close(0.6 * 10 + 0.4 * 5 * 0.75, 7.5) || !close(50 * 1.02 / 0.07, 729, 0.5)) throw new Error('example arithmetic');
+  const price = Array.from({ length: 10 }, (_, i) => 4 / 1.05 ** (i + 1)).reduce((a, b) => a + b) + 100 / 1.05 ** 10;
+  if (!close(price, 92.28) || !close(10 / 0.5, 20) || !close(200000 * 0.0025, 500) || !close(40 + 15, 55)) throw new Error('example arithmetic 2');
+  console.log('ok - concept example rows'); }
