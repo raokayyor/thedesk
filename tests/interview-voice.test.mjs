@@ -16,3 +16,5 @@ console.log('PASS voice configuration, secret isolation, origin/ownership checks
 
 // General practice speaks only the caller's supplied question; CV access remains protected above.
 r=res();await handler({...request,headers:{origin:'https://desk.test'},body:{text:'Tell me about yourself.'}},r);assert.equal(r.code,200);assert.equal(calls,2);
+
+const originalProvider=globalThis.fetch;let spokenPayload;globalThis.fetch=async(url,opts)=>{spokenPayload=JSON.parse(opts.body).text;return originalProvider(url,opts)};r=res();await handler({...request,headers:{origin:'https://desk.test'},body:{text:'Explain EBITDA, WACC and P/E ratio.'}},r);assert.equal(r.code,200);assert.equal(spokenPayload,'Explain ee bit dah, double you, ay, see, see and pee ee ratio.');console.log('PASS TTS pronunciation reaches provider request; written request unchanged.');

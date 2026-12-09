@@ -1,0 +1,29 @@
+// Curated annual-report drafts for the two free guides. No scoring/framework logic.
+// Sources checked 9 Dec 2026; publish only after practitioner approval.
+const DRAFTS={
+ blackrock:{key:'blackrock',firm:'BlackRock',title:'Annual report, explained',period:'FY2025 · year ended 31 December 2025',approved:false,
+ headline:'Revenue $24.22bn, up 19% · year-end client assets $14.0tn · net inflows $698bn · reported diluted EPS $35.31.',
+ drivers:[
+ {dir:'up',label:'New client money',figure:'$698bn net inflows',why:'Record inflows added to the fee-earning asset base. Keep new client money separate from market gains and acquired assets.'},
+ {dir:'up',label:'Organic base fees',figure:'+9% over the year',why:'New business supported recurring fees. The larger 19% revenue increase also included market effects, acquired businesses and other revenue.'},
+ {dir:'up',label:'Technology and subscriptions',figure:'$1.98bn vs $1.60bn',why:'The annual report shows growth in technology services, alongside the asset-management franchise. This revenue line includes acquired business, so it is not all organic growth.'},
+ {dir:'down',label:'Reported operating income',figure:'$7.05bn, −7%',why:'Acquisition-related noncash expenses and a noncash charitable contribution affected reported results; adjusted operating income instead rose 18%.'}],
+ catch:'Revenue grew, but reported operating profit fell. Adjusted growth removes specified costs: it is useful for comparison, but does not make acquisition costs disappear.',
+ say:'BlackRock brought in a record $698bn of client money in 2025. The story is wider than rising markets: new business, technology and acquisitions all contributed. I would separate organic fee growth from acquired revenue, and ask why reported profit fell while adjusted profit rose.',
+ push:{q:'If assets grow, does that always mean BlackRock has won new business?',a:'No. Market prices and acquisitions can lift assets too. Net inflows identify client money coming in, while fee growth also depends on product mix and when assets arrive.'},
+ byRole:{am:'Connect client flows, investment performance and the fees earned on different products. Have a view on why a client chooses an ETF, active fund or private-market investment.',markets:'Explain how market moves affect client assets and fees. Technology and portfolio-risk tools are another part of the client relationship.',banking:'Understand how acquisitions change reported revenue and costs. Separate organic growth from the contribution of businesses bought.'},
+ sources:[{label:'BlackRock 2025 annual report / Form 10-K',url:'https://www.sec.gov/Archives/edgar/data/2012383/000119312526071966/blk-20251231.htm'},{label:'BlackRock full-year 2025 results',url:'https://www.blackrock.com/corporate/newsroom/media/press-releases/blackrock-reports-fourth-quarter-2025'}],footer:'From The Desk team · BlackRock’s own FY2025 reports · checked 9 Dec 2026'},
+ ubs:{key:'ubs',firm:'UBS',title:'Annual report, explained',period:'FY2025 · year ended 31 December 2025',approved:false,
+ headline:'Net profit $7.8bn, up 53% · reported profit before tax $8.9bn · underlying profit before tax $11.7bn · group invested assets above $7tn.',
+ drivers:[
+ {dir:'up',label:'Global Wealth Management',figure:'Underlying revenue $25.4bn, +7.4%',why:'UBS’s largest division grew. The report links its wealth franchise to global reach and collaboration with the Investment Bank and other divisions.'},
+ {dir:'up',label:'Group invested assets',figure:'Above $7tn, +15%',why:'UBS reported client momentum and high trading activity. Invested assets describe the client franchise, not the bank’s revenue or own balance-sheet assets.'},
+ {dir:'down',label:'Reported operating expenses',figure:'$40.2bn, down about 2.5%',why:'Integration and cost-reduction work helped. Lower expenses supported profitability alongside revenue growth; cumulative savings are not the same as one year’s net benefit.'}],
+ catch:'Reported pre-tax profit was $8.9bn, against $11.7bn underlying. UBS excludes specified items from the underlying measure. Read the reconciliation before assuming integration costs are behind it.',
+ say:'UBS’s profit rose 53% in 2025, with wealth-management growth and lower operating expenses both helping. I would watch whether client growth continues as integration progresses, rather than assume that cumulative cost savings translate directly into extra annual profit.',
+ push:{q:'Why look at reported and underlying profit together?',a:'Underlying profit helps compare the business after specified adjustments. Reported profit includes those costs and other items. The gap matters because integration still has an economic cost, even when management adjusts it out.'},
+ byRole:{am:'Focus on client assets, flows and recurring fees. Global Wealth Management and Asset Management are separate divisions: do not mix their results.',markets:'UBS highlighted high client trading activity across wealth and the Investment Bank. Ask how client activity and financing affect revenues when market conditions change.',banking:'Read the Investment Bank’s own figures before using group growth as evidence about advisory. Integration and wealth management can drive the group story.'},
+ sources:[{label:'UBS Group annual report 2025',url:'https://www.ubs.com/content/dam/assets/cc/investor-relations/annual-report/2025/annual-report-ubs-group-2025.pdf'},{label:'UBS full-year 2025 results release',url:'https://www.ubs.com/global/en/investor-relations/press-releases/overview-news-display-ndp/en-20260204-4q25-quarterly-result.html'}],footer:'From The Desk team · UBS’s own FY2025 reports · checked 9 Dec 2026'}
+};
+export function freeFirmResults(key,{role}={}){const r=DRAFTS[key];if(!r)return null;return {...r,drivers:r.drivers.map(d=>({...d,arrow:({up:'▲',flat:'▬',down:'▼'})[d.dir]})),forYourRole:r.byRole[role]||null};}
+export const freeFirmsWithResults=()=>Object.keys(DRAFTS);

@@ -1,7 +1,7 @@
 import {firmResultsHtml} from './firm-results-ui.js';
 import {firmGuidePractitioner,firmGuidePractitioners} from './data/firm-guide-practitioner.mjs';
 (async()=>{
-const $=id=>document.getElementById(id);let data;try{const r=await fetch('/api/firm-guides',{credentials:'same-origin',cache:'no-store',signal:AbortSignal.timeout(12000)});if(!r.ok)throw Error();data=await r.json();}catch{$('firmLoading').innerHTML='<h1>Your firm pack could not load.</h1><p>Please try again.</p><button class="dc-btn" id="retryFirmPack">Try again →</button>';$('retryFirmPack').onclick=()=>location.reload();return;}const bank={...data,resolveFirm:value=>Object.keys(data.firms).find(k=>[k,data.firms[k].label,...(data.firms[k].aliases||[])].some(x=>x.toLowerCase()===String(value).toLowerCase()))};
+const $=id=>document.getElementById(id);let data;try{const r=await fetch('/api/firm-guides'+(new URLSearchParams(location.search).get('preview')==='1'?'?preview=1':''),{credentials:'same-origin',cache:'no-store',signal:AbortSignal.timeout(12000)});if(!r.ok)throw Error();data=await r.json();}catch{$('firmLoading').innerHTML='<h1>Your firm pack could not load.</h1><p>Please try again.</p><button class="dc-btn" id="retryFirmPack">Try again →</button>';$('retryFirmPack').onclick=()=>location.reload();return;}const bank={...data,resolveFirm:value=>Object.keys(data.firms).find(k=>[k,data.firms[k].label,...(data.firms[k].aliases||[])].some(x=>x.toLowerCase()===String(value).toLowerCase()))};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const params=new URLSearchParams(location.search);
 const firmKeys=Object.keys(bank.firms);
@@ -22,7 +22,7 @@ function draw(){
  const r=bank.roles[role]||{label:role},people=firmGuidePractitioners(f.label,role),person=firmGuidePractitioner(f.label,role,chosenPractitioner);
  chips($('firmChips'),firmKeys.map(k=>[k,bank.firms[k].label+(bank.free.includes(k)?' · Free':bank.member?'':' 🔒')]),firm,pickFirm);
  chips($('roleChips'),roles.map(k=>[k,bank.roles[k]?.label||k]),role,pickRole);
- sync();document.title=f.label+' firm pack | The Desk';if(!pack){$('firmGuide').innerHTML='<section class="fp-card fp-locked"><div aria-hidden="true" class="fp-blur"><h2>'+esc(f.label)+'</h2><p>What they look for · Know before you go</p><p>Interview preparation and practice questions</p></div><div class="fp-unlock"><h2>'+esc(f.label)+' firm pack</h2><p>Members get every firm pack, role-specific practice and 1:1 practitioner options.</p><a class="dc-btn" href="/signup.html?plan=member">Unlock every firm pack →</a><p>Try BlackRock or UBS free.</p></div></section>';return;}
+ sync();document.title=f.label+' firm pack | The Desk';if(!pack){$('firmGuide').innerHTML='<section class="fp-card fp-locked"><div aria-hidden="true" class="fp-blur"><h2>'+esc(f.label)+'</h2><p>What they look for · Know before you go</p><p>Interview preparation and practice questions</p></div><div class="fp-unlock"><h2>'+esc(f.label)+' firm pack</h2><p>Members get every firm pack, role-specific practice and 1:1 practitioner options.</p><a class="dc-btn" href="/signup.html?plan=member">Unlock every firm pack →</a><p>Try BlackRock or UBS free.</p></div></section>'+firmResultsHtml(bank.resultsReviews?.[firm],{role});return;}
  const firmQs=(pack.qs||[]).filter(q=>!q.roles||q.roles.includes(role));
  const roleQs=[['Technical',r.technical],['Case',r.case],['Stretch',r.stretch]].filter(([,q])=>q);
  const qItem=(kind,q,body)=>`<details><summary><span><span class="fp-kind">${esc(kind)}</span>${esc(q)}</span></summary>${body}</details>`;
@@ -35,7 +35,7 @@ function draw(){
  <div><h3>Know before you go</h3><ul class="fp-ticks">${(pack.know||[]).map(t=>`<li>${esc(t)}</li>`).join('')||'<li>Check the firm’s current business lines, clients and recent results.</li>'}</ul></div></div>
  <div class="fp-why"><div class="dc-k">Be ready for</div><p><b>${esc(review?.why||pack.why)}</b></p><p>If your answer would still work with another firm’s name in it, it isn’t specific enough.</p></div>
  </section>
- ${firmResultsHtml(bank.resultsReviews?.[firm])}
+ ${firmResultsHtml(bank.resultsReviews?.[firm],{role})}
  <section class="dc-section" style="padding-top:32px"><div class="fp-qhead"><div><div class="dc-k">Practise aloud</div><h2>${esc(f.label)} questions</h2></div><span class="dc-fine">${firmQs.length+roleQs.length} questions · tap for the shape of a good answer</span></div>
  <div class="dc-list fp-list">
  ${firmQs.map(q=>qItem(kinds[q.kind]||'Firm question',q.q,`<p class="fp-shape">${esc(q.guide?.shape||'')}</p><ol>${(q.guide?.points||[]).map(t=>`<li>${esc(t)}</li>`).join('')}</ol>${q.kind==='technical'?`<p>${techLink(q.q)}</p>`:''}`)).join('')}
@@ -47,7 +47,9 @@ function draw(){
  <section class="fp-card fp-cta"><div class="dc-k">Practise this pack</div><h3>${esc(f.label)} · ${esc(r.label)}</h3><p>Answer these on camera. The interview coach uses this pack and your CV, then pushes back like a real interviewer.</p><a class="dc-btn" href="${practise}">Start a ${esc(f.label)} interview →</a><small>Not a member yet? <a href="/interview.html?ready=1&amp;taster=interview&amp;trial=1">Try one free question →</a></small></section>
  <section class="fp-card"><div class="dc-k">Before the interview</div><h3>A 20-minute prep</h3><ol><li>Read the firm’s latest results headline and one recent deal or news story.</li><li>Write one sentence for “why ${esc(f.label)}” that only works for this firm.</li><li>Say two of these questions out loud, timed.</li></ol><a class="dc-btn ghost" href="/learn.html">Open Learn</a></section>
  </aside></div>`;
+
  for(const b of document.querySelectorAll('[data-practitioner]'))b.onclick=()=>{chosenPractitioner=b.dataset.practitioner;draw();};
 }
+$('firmGuide').addEventListener('click',async e=>{const b=e.target.closest('[data-copy-results]');if(!b)return;try{await navigator.clipboard.writeText(bank.resultsReviews[firm].say);b.textContent='Copied ✓';}catch{b.textContent='Select the interview line to copy';}});
 draw();await Promise.race([Promise.resolve(window.DeskSession).catch(()=>null),new Promise(resolve=>setTimeout(resolve,1500))]);$('firmLoading').hidden=true;$('firmPage').hidden=false;
 })();
