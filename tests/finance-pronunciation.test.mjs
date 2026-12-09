@@ -1,0 +1,4 @@
+import assert from 'node:assert/strict';import {interviewSpeechText} from '../server/interview-pronunciation.mjs';
+for(const [written,spoken] of [['EBITDA','ee bit dah'],['P/E','pee ee ratio'],['P/E ratio','pee ee ratio'],['P / E ratio','pee ee ratio'],['WACC','double you, ay, see, see'],['EV/EBITDA','ee vee to ee bit dah'],['DCF','dee see eff'],['M&A','em and ay'],['IPOs','eye pee ohs']])assert.equal(interviewSpeechText(written),spoken);
+assert.equal(interviewSpeechText('Compare P/E ratio with EV/EBITDA and explain WACC.'),'Compare pee ee ratio with ee vee to ee bit dah and explain double you, ay, see, see.');assert.equal(interviewSpeechText('Revenue and cash flow.'),'Revenue and cash flow.');
+console.log('PASS speech-only EBITDA, WACC, P/E (no duplicate ratio), EV/EBITDA, DCF, IPO and M&A aliases.');
