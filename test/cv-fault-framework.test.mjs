@@ -1147,3 +1147,16 @@ Languages: Gujarati (fluent)`;
   const price = Array.from({ length: 10 }, (_, i) => 4 / 1.05 ** (i + 1)).reduce((a, b) => a + b) + 100 / 1.05 ** 10;
   if (!close(price, 92.28) || !close(10 / 0.5, 20) || !close(200000 * 0.0025, 500) || !close(40 + 15, 55)) throw new Error('example arithmetic 2');
   console.log('ok - concept example rows'); }
+// 9 Dec: firm guides "Latest results, explained": same shape for every firm, sourced, usable in an interview.
+{ const { FIRM_RESULTS, firmResults } = await import('../lib/firm-results.mjs');
+  for (const [k, r] of Object.entries(FIRM_RESULTS)) {
+    if (!r.headline || r.drivers.length < 3 || !r.catch || !r.say || !r.push?.q || !r.push?.a || !r.sources.length || !r.checked) throw new Error('full card: ' + k);
+    if (r.drivers.some(d => !['up', 'down', 'flat'].includes(d.dir) || !d.figure || !d.why)) throw new Error('every driver has a direction, a figure and a reason: ' + k);
+    if (!/\d/.test(r.say)) throw new Error('the interview line carries a number: ' + k);
+    if (/will (rise|fall|grow|beat)|guaranteed|definitely/i.test(JSON.stringify(r))) throw new Error('no predictions stated as fact: ' + k);
+    if (r.sources.some(s => !/^https:\/\//.test(s.url))) throw new Error('sources are links: ' + k);
+  }
+  const g = firmResults('gs', { role: 'markets' });
+  if (!g.forYourRole?.includes('prime brokerage') || g.drivers[0].arrow !== '▲' || !/checked 9 Dec 2026/.test(g.footer)) throw new Error('gs card');
+  if (firmResults('gs').forYourRole !== null) throw new Error('no role, no role line');
+  console.log('ok - firm results cards'); }
