@@ -1194,3 +1194,10 @@ Languages: Gujarati (fluent)`;
   if (!stepNudge('result', 'Membership went from 40 to 95 over the year.').ok || !stepNudge('action', 'I proposed switching our lectures to trading games and ran a trial session.').ok) throw new Error('good steps pass');
   if (stepNudge('R', 'It went well.').ok || stepNudge('S·T', '').ok || !stepNudge('+', 'On a trading desk you need to make a call quickly and own it.').ok) throw new Error('starSteps keys');
   console.log('ok - member drafts and step nudges'); }
+// 9 Dec (Keshav, GS AWM): combined headings ("WORK & LEADERSHIP EXPERIENCE", "EXTRACURRICULARS AND POSITIONS OF RESPONSIBILITY") must be read.
+{ const { parseCv } = await import('./../lib/cv-fault-framework.mjs');
+  const cv = 'JANE DOE\njane@x.ac.uk\nEDUCATION\nDurham University BSc Accounting and Finance 2024 – 2028\nWORK & LEADERSHIP EXPERIENCE\nBC&A Portsmouth, UK\nSummer Analyst – M&A Advisory Jun 2025 – Jul 2025\n• Built valuation outputs for 2 sell-side processes\nEXTRACURRICULARS AND POSITIONS OF RESPONSIBILITY\nUniversity Investment Fund\nAnalyst Sept 2024 – Present\n• Placed 2nd out of 12 teams\nADDITIONAL SKILLS AND INTERESTS\nTechnical: Excel\n';
+  const secs = new Set(parseCv(cv).lines.map(l => l.section));
+  if (!secs.has('internship') && !secs.has('experience')) throw new Error('combined experience heading missed');
+  if (!secs.has('positions')) throw new Error('combined positions heading missed');
+  console.log('ok - combined section headings'); }
