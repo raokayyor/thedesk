@@ -1,7 +1,7 @@
 // Curated annual-report drafts for the two free guides. No scoring/framework logic.
-// Sources checked 9 Dec 2026; publish only after practitioner approval.
+// Sources checked 9 Dec 2026; Publication approved by Kayyor on 9 Dec 2026.
 const DRAFTS={
- blackrock:{key:'blackrock',firm:'BlackRock',title:'Annual report, explained',period:'FY2025 · year ended 31 December 2025',approved:false,
+ blackrock:{key:'blackrock',firm:'BlackRock',title:'Annual report, explained',period:'FY2025 · year ended 31 December 2025',approved:true,
  headline:'Revenue $24.22bn, up 19% · year-end client assets $14.0tn · net inflows $698bn · reported diluted EPS $35.31.',
  drivers:[
  {dir:'up',label:'New client money',figure:'$698bn net inflows',why:'Record inflows added to the fee-earning asset base. Keep new client money separate from market gains and acquired assets.'},
@@ -13,7 +13,7 @@ const DRAFTS={
  push:{q:'If assets grow, does that always mean BlackRock has won new business?',a:'No. Market prices and acquisitions can lift assets too. Net inflows identify client money coming in, while fee growth also depends on product mix and when assets arrive.'},
  byRole:{am:'Connect client flows, investment performance and the fees earned on different products. Have a view on why a client chooses an ETF, active fund or private-market investment.',markets:'Explain how market moves affect client assets and fees. Technology and portfolio-risk tools are another part of the client relationship.',banking:'Understand how acquisitions change reported revenue and costs. Separate organic growth from the contribution of businesses bought.'},
  sources:[{label:'BlackRock 2025 annual report / Form 10-K',url:'https://www.sec.gov/Archives/edgar/data/2012383/000119312526071966/blk-20251231.htm'},{label:'BlackRock full-year 2025 results',url:'https://www.blackrock.com/corporate/newsroom/media/press-releases/blackrock-reports-fourth-quarter-2025'}],footer:'From The Desk team · BlackRock’s own FY2025 reports · checked 9 Dec 2026'},
- ubs:{key:'ubs',firm:'UBS',title:'Annual report, explained',period:'FY2025 · year ended 31 December 2025',approved:false,
+ ubs:{key:'ubs',firm:'UBS',title:'Annual report, explained',period:'FY2025 · year ended 31 December 2025',approved:true,
  headline:'Net profit $7.8bn, up 53% · reported profit before tax $8.9bn · underlying profit before tax $11.7bn · group invested assets above $7tn.',
  drivers:[
  {dir:'up',label:'Global Wealth Management',figure:'Underlying revenue $25.4bn, +7.4%',why:'UBS’s largest division grew. The report links its wealth franchise to global reach and collaboration with the Investment Bank and other divisions.'},
