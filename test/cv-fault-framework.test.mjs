@@ -1213,3 +1213,11 @@ Languages: Gujarati (fluent)`;
   const ib = experienceCheck(cv, { route: 'ib' }).roles[0];
   if (ib.type !== 'advisory' || ib.fit !== 1) throw new Error('M&A role should fit IB fully: ' + JSON.stringify(ib));
   console.log('ok - role words decide type at small firms'); }
+// 9 Dec (Keshav): stacked position headers are roles, a spring internship is an internship, "2nd out of 12 teams" is teamwork.
+{ const m = await import('../lib/cv-fault-framework.mjs');
+  const cv = 'JANE DOE\njane@x.ac.uk\nEDUCATION\nDurham University 2024 – 2028\nWORK EXPERIENCE\nBC&A Chartered Accountants, Portsmouth\nSpring Intern – Audit Mar 2025 – Apr 2025\n- Performed variance analysis for 4 SME clients, cutting review time by 15%\nEXTRACURRICULARS AND POSITIONS OF RESPONSIBILITY\nDurham University Investment Fund\nDurham, UK\nAnalyst – TMT & Consumer Teams\nSept 2024 – Present\n- Selected for two fund teams out of 80+ applicants, placing 2nd out of 12 teams in the annual competition\n';
+  const p = m.parseCv(cv);
+  if (p.lines.some(l => /^Durham University Investment Fund|^Analyst – TMT/.test(l.text))) throw new Error('stacked header read as a line');
+  if (m.experienceCheck(cv, { route: 'big4' }).roles[0].kind !== 'internship') throw new Error('spring intern is an internship');
+  if (m.competencyCheck(cv).rows.find(r => r.id === 'teamwork').status !== 'shown') throw new Error('2nd out of 12 teams is teamwork');
+  console.log('ok - stacked headers, spring interns, team results'); }
