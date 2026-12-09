@@ -9,7 +9,7 @@
 <meta name="description" content="Firm packs: what each firm tests, what to know before you go, and role-specific questions to practise aloud.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;0,600;1,400&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/desk-content.css">
+<link rel="stylesheet" href="/desk-content.css"><link rel="stylesheet" href="/desk-navigation.css">
 <style>
 .fp-pick{margin-top:24px;display:grid;gap:14px}
 .fp-pick .dc-k{margin-bottom:-4px}
@@ -57,12 +57,12 @@
 .fp-practitioner{display:flex;gap:18px;align-items:center;margin-top:24px;padding:20px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.fp-practitioner img{width:80px;height:80px;border-radius:50%;object-fit:cover;flex-shrink:0}.fp-practitioner h3{font-size:25px;margin:4px 0}.fp-practitioner p{font-size:14px;margin:4px 0}.fp-practitioner .dc-link{display:inline-block;margin-top:9px}@media(max-width:500px){.fp-practitioner{align-items:flex-start;gap:14px}.fp-practitioner img{width:68px;height:68px}}
 .fp-locked{position:relative;min-height:270px;display:grid;place-items:center;text-align:center;overflow:hidden}.fp-blur{filter:blur(5px);opacity:.25;user-select:none;pointer-events:none}.fp-unlock{position:absolute;inset:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#fffdf9de;padding:18px}.fp-unlock h2{font-size:30px}.fp-unlock p{font-size:14px;max-width:440px}
 .fp-person-picker{margin-top:16px}.fp-person-picker>p{font-size:12px;color:var(--ink-2);margin-bottom:8px}.fp-person-picker [role=group]{display:flex;flex-wrap:wrap;gap:8px}.fp-person-picker button{border:1px solid transparent;background:transparent;color:inherit;border-radius:8px;padding:6px;display:flex;align-items:center;gap:6px;cursor:pointer}.fp-person-picker button[aria-pressed=true]{border-color:var(--ink);background:var(--white)}.fp-person-picker button img{width:32px;height:32px}.fp-person-picker button small{font:500 12px Figtree,Arial}.fp-person-picker button>span,.fp-person-initials{display:grid;place-items:center;background:#1f2a2e;color:#fff;border-radius:50%;flex-shrink:0}.fp-person-picker button>span{width:32px;height:32px;font-size:11px}.fp-person-initials{width:80px;height:80px;font-size:24px}@media(max-width:500px){.fp-person-initials{width:68px;height:68px}}
-.fp-results{margin-top:24px}.fp-results h4{font:600 14px/1.4 Figtree,Arial,sans-serif;margin:20px 0 6px;color:#1f2a2e}.fp-results-period{color:#5d676b;font-size:13px}.fp-results p{line-height:1.6;overflow-wrap:anywhere}.fp-results details{border-top:1px solid #ded7cb;padding-top:14px;margin-top:18px}.fp-results summary{font-weight:600;cursor:pointer}.fp-results .dc-fine{font-size:12px;margin-top:20px}</style>
+.fp-results{margin-top:24px}.fp-results h4{font:600 14px/1.4 Figtree,Arial,sans-serif;margin:20px 0 6px;color:#1f2a2e}.fp-results-period{color:#5d676b;font-size:13px}.fp-results p{line-height:1.6;overflow-wrap:anywhere}.fp-results details{border-top:1px solid #ded7cb;padding-top:14px;margin-top:18px}.fp-results summary{font-weight:600;cursor:pointer}.fp-results .dc-fine{font-size:12px;margin-top:20px}.fp-loading{min-height:430px;padding-top:12px}.fp-loading-lines{margin-top:30px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px;max-width:700px;height:240px}.fp-loading-lines span{display:block;height:14px;border-radius:3px;background:#e9e4dc;margin:18px 0;width:85%}.fp-loading-lines span:first-child{height:24px;width:45%}.fp-loading-lines span:last-child{width:65%}</style>
 <script src="/desk-nav.js" defer></script>
 <script type="module" src="/public-session.js"></script><link rel="stylesheet" href="/brand-header.css?v=20261201-tagline" data-desk-brand-assets><script src="/brand-header.js?v=20261201-tagline" defer></script></head>
-<body>
-<header class="dc-top"><div class="hin dc-top-in"><a class="dc-logo" href="/">The Desk</a><a href="/my.html">My Desk</a></div></header>
-<main class="dc-main">
+<body class="desk-shell">
+<header class="dc-top desk-shell-header"><div class="hin dc-top-in"><a class="dc-logo" href="/">The Desk</a><a href="/my.html">My Desk</a></div></header>
+<main class="dc-main"><section id="firmLoading" class="fp-loading" role="status"><div class="dc-k">Firm packs</div><h1>Opening your firm pack…</h1><div class="fp-loading-lines" aria-hidden="true"><span></span><span></span><span></span></div></section><div id="firmPage" hidden>
 <div class="dc-k accent">Firm packs</div>
 <h1>Prepare for the firm, not just the question.</h1>
 <p class="dc-intro">What each firm looks for, what to know before you walk in, and role-specific questions to practise aloud.</p>
@@ -74,12 +74,12 @@
 </div>
 <div id="firmGuide"></div>
 <p class="dc-fine" style="margin-top:32px">The Desk’s independent practice material. Formats vary by programme and location; follow your invitation for timings and stages. These are practice scenarios, not confirmed employer questions.</p>
-</main>
+</div></main>
 
 
 
 
 <script src="/interview-technical-examples.js"></script>
-<script type="module" src="/firm-interview-guides.js?v=20261209-results-review"></script>
+<script type="module" src="/firm-interview-guides.js?v=20261209-firm-loading"></script>
 </body>
 </html>

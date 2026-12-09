@@ -1,7 +1,7 @@
 import {firmResultsHtml} from './firm-results-ui.js';
 import {firmGuidePractitioner,firmGuidePractitioners} from './data/firm-guide-practitioner.mjs';
 (async()=>{
-const $=id=>document.getElementById(id);let data;try{const r=await fetch('/api/firm-guides',{credentials:'same-origin',cache:'no-store',signal:AbortSignal.timeout(12000)});if(!r.ok)throw Error();data=await r.json();}catch{$('firmGuide').innerHTML='<p>Firm guides could not load. Please refresh to try again.</p>';return;}const bank={...data,resolveFirm:value=>Object.keys(data.firms).find(k=>[k,data.firms[k].label,...(data.firms[k].aliases||[])].some(x=>x.toLowerCase()===String(value).toLowerCase()))};
+const $=id=>document.getElementById(id);let data;try{const r=await fetch('/api/firm-guides',{credentials:'same-origin',cache:'no-store',signal:AbortSignal.timeout(12000)});if(!r.ok)throw Error();data=await r.json();}catch{$('firmLoading').innerHTML='<h1>Your firm pack could not load.</h1><p>Please try again.</p><button class="dc-btn" id="retryFirmPack">Try again →</button>';$('retryFirmPack').onclick=()=>location.reload();return;}const bank={...data,resolveFirm:value=>Object.keys(data.firms).find(k=>[k,data.firms[k].label,...(data.firms[k].aliases||[])].some(x=>x.toLowerCase()===String(value).toLowerCase()))};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const params=new URLSearchParams(location.search);
 const firmKeys=Object.keys(bank.firms);
@@ -49,5 +49,5 @@ function draw(){
  </aside></div>`;
  for(const b of document.querySelectorAll('[data-practitioner]'))b.onclick=()=>{chosenPractitioner=b.dataset.practitioner;draw();};
 }
-draw();
+draw();await Promise.race([Promise.resolve(window.DeskSession).catch(()=>null),new Promise(resolve=>setTimeout(resolve,1500))]);$('firmLoading').hidden=true;$('firmPage').hidden=false;
 })();
