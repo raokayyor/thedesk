@@ -1179,3 +1179,9 @@ Languages: Gujarati (fluent)`;
   const v = coachAnswer('I was in a society and we did some events and it went well. I learned a lot about leadership.', 'leadership');
   if (v.score > 4) throw new Error('vague answer must stay low: ' + v.score);
   console.log('ok - situation and result phrasing students actually use'); }
+// 9 Dec: a bare number for "How many models?" gets its noun, never a lone "(3)".
+{ const { rewriteLine } = await import('../lib/cv-rewrite.mjs');
+  const r = rewriteLine('Used Excel to build basic financial models and look at company valuation multiples.', { did: "built a comparable companies model for Tesco and Sainsbury's", who: '3' });
+  const line = r.after || r.rewrite || r.line || '';
+  if (/\(3\)/.test(line) || !/3 models/.test(line)) throw new Error('bare number needs its noun: ' + line);
+  console.log('ok - bare numbers get their noun'); }
