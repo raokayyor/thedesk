@@ -1207,3 +1207,9 @@ Languages: Gujarati (fluent)`;
   const h = parseHealth(broken); const o = overallScore(broken);
   if (h.ok || !o.unreadable || o.score !== null || !/couldn’t read/.test(o.message)) throw new Error('unreadable CV must not be scored');
   console.log('ok - unreadable CVs are not scored'); }
+// 9 Dec: an M&A role at a small firm is advisory (on-route for IB), not generic finance.
+{ const { experienceCheck } = await import('../lib/cv-fault-framework.mjs');
+  const cv = 'JANE DOE\njane@x.ac.uk\nEDUCATION\nDurham University 2024 – 2028\nWORK EXPERIENCE\nBC&A Chartered Accountants, Portsmouth\nSummer Analyst – M&A Advisory Jun 2025 – Jul 2025\n• Built valuation outputs for 2 sell-side processes\n';
+  const ib = experienceCheck(cv, { route: 'ib' }).roles[0];
+  if (ib.type !== 'advisory' || ib.fit !== 1) throw new Error('M&A role should fit IB fully: ' + JSON.stringify(ib));
+  console.log('ok - role words decide type at small firms'); }
