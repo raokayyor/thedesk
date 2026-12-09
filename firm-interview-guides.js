@@ -1,3 +1,4 @@
+import {firmResultsHtml} from './firm-results-ui.js';
 import {firmGuidePractitioner,firmGuidePractitioners} from './data/firm-guide-practitioner.mjs';
 (async()=>{
 const $=id=>document.getElementById(id);let data;try{const r=await fetch('/api/firm-guides',{credentials:'same-origin',cache:'no-store',signal:AbortSignal.timeout(12000)});if(!r.ok)throw Error();data=await r.json();}catch{$('firmGuide').innerHTML='<p>Firm guides could not load. Please refresh to try again.</p>';return;}const bank={...data,resolveFirm:value=>Object.keys(data.firms).find(k=>[k,data.firms[k].label,...(data.firms[k].aliases||[])].some(x=>x.toLowerCase()===String(value).toLowerCase()))};
@@ -34,6 +35,7 @@ function draw(){
  <div><h3>Know before you go</h3><ul class="fp-ticks">${(pack.know||[]).map(t=>`<li>${esc(t)}</li>`).join('')||'<li>Check the firm’s current business lines, clients and recent results.</li>'}</ul></div></div>
  <div class="fp-why"><div class="dc-k">Be ready for</div><p><b>${esc(review?.why||pack.why)}</b></p><p>If your answer would still work with another firm’s name in it, it isn’t specific enough.</p></div>
  </section>
+ ${firmResultsHtml(bank.resultsReviews?.[firm])}
  <section class="dc-section" style="padding-top:32px"><div class="fp-qhead"><div><div class="dc-k">Practise aloud</div><h2>${esc(f.label)} questions</h2></div><span class="dc-fine">${firmQs.length+roleQs.length} questions · tap for the shape of a good answer</span></div>
  <div class="dc-list fp-list">
  ${firmQs.map(q=>qItem(kinds[q.kind]||'Firm question',q.q,`<p class="fp-shape">${esc(q.guide?.shape||'')}</p><ol>${(q.guide?.points||[]).map(t=>`<li>${esc(t)}</li>`).join('')}</ol>${q.kind==='technical'?`<p>${techLink(q.q)}</p>`:''}`)).join('')}
