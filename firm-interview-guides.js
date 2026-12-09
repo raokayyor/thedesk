@@ -45,7 +45,7 @@ function draw(){
  </div>
  <aside class="fp-side">
  <section class="fp-card fp-cta"><div class="dc-k">Practise this pack</div><h3>${esc(f.label)} · ${esc(r.label)}</h3><p>Answer these on camera. The interview coach uses this pack and your CV, then pushes back like a real interviewer.</p><a class="dc-btn" href="${practise}">Start a ${esc(f.label)} interview →</a><small>Not a member yet? <a href="/interview.html?ready=1&amp;taster=interview&amp;trial=1">Try one free question →</a></small></section>
- <section class="fp-card"><div class="dc-k">Before the interview</div><h3>A 20-minute prep</h3><ol><li>Read the firm’s latest results headline and one recent deal or news story.</li><li>Write one sentence for “why ${esc(f.label)}” that only works for this firm.</li><li>Say two of these questions out loud, timed.</li></ol><a class="dc-btn ghost" href="/learn.html">Open Learn</a></section>
+ <section class="fp-card"><div class="dc-k">Before the interview</div><h3>A 20-minute prep</h3><ol><li><a href="#annualAccounts">Open Annual Accounts Understanding</a>: choose one figure and explain what drove it.</li><li>Write one sentence for “why ${esc(f.label)}” that only works for this firm.</li><li>Say two of these questions out loud, timed.</li></ol><a class="dc-btn ghost" href="/learn.html">Open Learn</a></section>
  </aside></div>`;
 
  for(const b of document.querySelectorAll('[data-practitioner]'))b.onclick=()=>{chosenPractitioner=b.dataset.practitioner;draw();};
