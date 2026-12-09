@@ -1,3 +1,4 @@
+import {interviewSpeechText} from '../server/interview-pronunciation.mjs';
 import {currentAccount,accountOwnsAssessment} from '../lib/accounts.mjs';
 import {sameOrigin,owner,ownedRecord,sql} from '../lib/report-store.mjs';
 import {voiceConfigured,voiceText,generateInterviewSpeech} from '../lib/interview-voice.mjs';
@@ -16,6 +17,6 @@ export default async function handler(req,res){
   await sql().query('CREATE TABLE IF NOT EXISTS desk_voice_limits (owner_hash text NOT NULL, day date NOT NULL, calls integer NOT NULL DEFAULT 0, PRIMARY KEY(owner_hash,day))');
   const allowed=await sql().query('INSERT INTO desk_voice_limits(owner_hash,day,calls) VALUES($1,CURRENT_DATE,1) ON CONFLICT(owner_hash,day) DO UPDATE SET calls=desk_voice_limits.calls+1 WHERE desk_voice_limits.calls<80 RETURNING calls',[who]);
   if(!allowed.length)return res.status(429).json({error:'Daily voice allowance reached. You can still read the questions.'});
-  const audio=await generateInterviewSpeech(text);res.setHeader('Content-Type','audio/mpeg');return res.status(200).send(audio);
+  const audio=await generateInterviewSpeech(interviewSpeechText(text));res.setHeader('Content-Type','audio/mpeg');return res.status(200).send(audio);
  }catch{return res.status(503).json({error:'Natural voice is temporarily unavailable. Try again or use device voice.'})}
 }
