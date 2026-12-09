@@ -1160,3 +1160,14 @@ Languages: Gujarati (fluent)`;
   if (!g.forYourRole?.includes('prime brokerage') || g.drivers[0].arrow !== '▲' || !/checked 9 Dec 2026/.test(g.footer)) throw new Error('gs card');
   if (firmResults('gs').forYourRole !== null) throw new Error('no role, no role line');
   console.log('ok - firm results cards'); }
+// 9 Dec: member view shows one answer and layers that each add something (no "short/full/also fine" repeats).
+{ const { conceptQuestions, CONCEPT_QUESTIONS } = await import('../lib/concept-questions.mjs');
+  const w = t => new Set(t.toLowerCase().match(/[a-z£%0-9]+/g).filter(x => x.length > 3));
+  const ov = (a, b) => { const A = w(a), B = w(b); let n = 0; A.forEach(x => B.has(x) && n++); return n / Math.min(A.size, B.size); };
+  for (const c of Object.keys(CONCEPT_QUESTIONS)) for (const it of conceptQuestions(c, { member: true }).items) {
+    if (!it.answer || !it.why || !it.example || !it.testing || !it.mistakes.length || !it.follow.length) throw new Error('every layer: ' + it.id);
+    if (ov(it.answer, it.why) > 0.45) throw new Error('why repeats the answer: ' + it.id);
+    if (new Set(it.mistakes).size !== it.mistakes.length) throw new Error('mistakes said once: ' + it.id);
+    if (JSON.stringify(it.show) !== '["answer","why","example","testing","mistakes","follow"]') throw new Error('display order');
+  }
+  console.log('ok - concept answers read as one answer plus real layers'); }
