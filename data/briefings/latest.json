@@ -1,180 +1,147 @@
 {
- "date": "2026-12-08",
- "generatedAt": "2026-12-08T08:45:00Z",
- "headline": "FTSE eyes 11,000 as Black Friday flops and Premier Foods shops abroad",
+ "date": "2026-12-09",
+ "generatedAt": "2026-12-09T08:50:00Z",
+ "headline": "NatWest offloads £8.5bn pension to Rothesay as shoppers turn cautious",
  "summary3": [
-  "Rates: Bank Rate **4.00%**; markets price an **85.8%** chance of a December hike.",
-  "**FTSE 100** seen opening **0.3%** higher at **11,004.93** after a record close.",
-  "**Premier Foods** buys Australia's **Openway** for **AUS$165m** (c.**£84m**), **10.0x** EBITDA."
+  "Bank Rate **4%**; markets price an **85.8%** chance of a **17 December** hike.",
+  "**FTSE 100** seen **0.4%** higher at **10,998.14** after a retail-led fall.",
+  "**NatWest** pension scheme moves **£8.5bn** of liabilities to **Rothesay**, FT reports."
  ],
  "roundup": [
   {
    "tag": "UK rates",
-   "text": "Bank Rate is **4.00%**, with the next decision on **17 December**. **UBS** now expects a hike to **4.25%** this month, and markets price an **85.8%** chance of one.",
+   "text": "Bank Rate is **4%**, with the next decision on **17 December**; markets price an **85.8%** chance of a hike and **UBS** now forecasts a rise to **4.25%**. CPI inflation climbed to **3.6%** in October.",
    "sources": [
-    "https://finance.yahoo.com/economy/policy/articles/ubs-sees-bank-england-raising-113314988.html",
-    "https://www.marketscreener.com/news/ftse-100-concedes-gains-amid-fresh-us-tech-woes-ce7851d3dc8df32c"
+    "https://wisevoter.com/world/uk/2026/12/08/bank-of-england-rate-rise-december-ubs"
    ]
   },
   {
    "tag": "UK prices",
-   "text": "BRC-KPMG data show total retail sales up just **0.6%** in the four weeks to **28 November**, with non-food down **1.1%**. **Lloyds** says house prices rose **0.2%** in November but are **0.7%** lower on the year.",
+   "text": "BRC data showed total retail sales up just **0.6%** in November, down from **1.5%** in October. This morning **Berkeley Group** reported a **30.1%** fall in half-year pre-tax profit as building costs keep rising.",
    "sources": [
-    "https://fashionunited.uk/news/retail/uk-clothing-and-footwear-sales-face-subdued-november-as-black-friday-disappoints/2026120891750",
-    "https://uk.finance.yahoo.com/news/uk-shares-close-little-changed-164914174.html"
+    "https://www.share-talk.com/ftse-100-falls-to-10951-as-retail-stocks-slide-and-moonpig-plunges-19/",
+    "https://www.globalbankingandfinance.com/uks-berkeley-group-reports-fall-half-year-profit-housing/",
+    "https://finimize.com/content/uk-stocks-edge-up-as-builders-slide-and-drax-gets-a-pass"
    ]
   },
   {
    "tag": "FTSE",
-   "text": "The **FTSE 100** edged up **0.67** points to a record **10,976.93** on Monday; the **FTSE 250** fell **0.2%**. Futures point to a **0.3%** higher open at **11,004.93**.",
+   "text": "The **FTSE 100** fell **0.2%** to **10,951.74** on Tuesday and the **FTSE 250** lost **0.5%**, with **Moonpig** down **19%** on a profit miss and **Sainsbury's** down **4.6%**. Futures point to a **0.4%** higher open at **10,998.14**.",
    "sources": [
-    "https://www.share-talk.com/ftse-100-set-to-break-11000-at-open-despite-nvidia-and-tesla-sell-off-as-wall-street-slides/",
-    "https://www.marketscreener.com/news/ftse-100-concedes-gains-amid-fresh-us-tech-woes-ce7851d3dc8df32c"
+    "https://www.share-talk.com/ftse-100-falls-to-10951-as-retail-stocks-slide-and-moonpig-plunges-19/",
+    "https://www.share-talk.com/ftse-100-set-to-approach-11000-ahead-of-us-interest-rate-decision/"
    ]
   },
   {
    "tag": "US overnight",
-   "text": "The **S&P 500** fell **1.02%**, the **Nasdaq** **1.49%** and the **Dow** **0.67%**. **Tesla** dropped **10.36%** after merger talks with **SpaceX** ended, and **Nvidia** fell **5.72%** as it delayed its quarterly filing.",
+   "text": "The **S&P 500** rose **0.48%** to **7,257.08**, the **Nasdaq** **0.84%** and the **Dow** **0.63%**, led by **Microsoft** (up **3.99%**). The Fed decides at **19:00 GMT** tonight and is expected to lift rates to **4.25%** from **4.00%**.",
    "sources": [
-    "https://www.share-talk.com/ftse-100-set-to-break-11000-at-open-despite-nvidia-and-tesla-sell-off-as-wall-street-slides/",
-    "https://thelibraryestate.com/united-states-markets-closing-report-nasdaq-falls-1-5-as-tesla-and-chipmakers-slide-ahead-of-the-fed-dec-7-2026/"
+    "https://ceoeconomy.com/article/nyse-market-close-2026-12-08",
+    "https://www.share-talk.com/ftse-100-set-to-approach-11000-ahead-of-us-interest-rate-decision/"
    ]
   },
   {
    "tag": "Deal",
-   "text": "**Premier Foods** agreed to buy Australia's **Openway Food Group** for **AUS$165m** (c.**£84m**), an implied **10.0x** EV/EBITDA. Openway has c.**£56m** of revenue, and Premier shares rose **4.1%**.",
+   "text": "**NatWest**'s pension scheme has moved **£8.5bn** of liabilities to insurer **Rothesay**, the FT reports, the largest UK pension risk transfer so far. Neither company commented; XPS says it lifts 2026 bulk annuity volumes to around **£31bn**.",
    "sources": [
-    "https://www.premierfoods.co.uk/news/openway-acquisition/",
-    "https://uk.finance.yahoo.com/news/premier-foods-agrees-84-million-080203361.html",
-    "https://www.marketscreener.com/news/ftse-100-concedes-gains-amid-fresh-us-tech-woes-ce7851d3dc8df32c"
+    "https://www.globalbankingandfinance.com/natwest-shift-11-billion-pension-obligations-rothesay-ft/",
+    "https://finimize.com/content/natwests-pension-scheme-hands-85-billion-liabilities-to-rothesay",
+    "https://www.marketscreener.com/news/natwest-to-shift-8-5-billion-of-pension-obligations-to-rothesay-ft-reports-ce7850dade88f521"
    ]
   }
  ],
- "macro": "Rates are heading up, not down: the Fed is expected to hike on Wednesday and markets see the Bank of England following on 17 December. That squeezes shoppers who are already holding back, but favours London's steady, cash-generative companies over pricey US tech.",
+ "macro": "Central banks are tightening into a slowing consumer. Shoppers are already cutting back and housebuilders are under pressure, yet inflation is still rising, so the Fed tonight and probably the Bank of England next week look set to put price stability ahead of growth.",
  "takeaway": {
-  "everyday": "Shoppers are prioritising food over treats, so clothing and homeware sellers face a thin Christmas. A December rate rise would keep mortgage and loan costs high, while house prices barely move.",
-  "nuance": "Premier is buying growth it can't find at home. The BRC data show shoppers putting food first, which protects grocery volumes but doesn't make a growth story. Paying 10.0x EBITDA for a brand with double-digit revenue growth, from its own balance sheet rather than new shares, is likely accretive quickly; the 4.1% share rise suggests investors agree. The risk is running a business on the other side of the world.",
+  "everyday": "A December rise would keep mortgage and loan costs high just as shoppers trim spending, which hit Moonpig and Sainsbury's yesterday. More final-salary pensions are now being backed by insurers rather than the old employer.",
+  "nuance": "Higher rates have quietly shrunk pension deficits: liabilities are discounted at higher yields, so schemes that once looked underfunded can now afford to pay an insurer to take the risk. Rothesay gets decades of predictable payments to match with long-dated gilts; NatWest likely gets a bank balance sheet free of a volatile pension. I'd expect more large schemes to follow while yields stay high.",
   "divisions": [
    {
-    "division": "M&A",
-    "why": "Premier's AUS$165m Openway deal is a cross-border bolt-on; buy-side advisers earn a success fee on completion."
+    "division": "FIG M&A",
+    "why": "Bulk annuity deals like NatWest's £8.5bn transfer drive insurer growth; banks earn fees advising insurers on the capital raises and acquisitions that fund it."
    },
    {
     "division": "DCM",
-    "why": "With UBS calling a BoE hike to 4.25%, corporate treasurers will want to lock in debt before borrowing costs rise; fees come from underwriting bonds and loans."
+    "why": "Insurers back annuities with long-dated gilts and bonds, so big transfers add demand for long-dated issuance that DCM teams underwrite for a fee."
    },
    {
     "division": "Sales & Trading",
-    "why": "Tesla's 10.36% fall and Nvidia's 5.72% drop drove heavy equity and options volumes, earning commissions and spread for flow desks."
-   },
-   {
-    "division": "ECM",
-    "why": "Premier funded Openway from its balance sheet, not new shares; ECM fees come only when firms issue equity, which strong cash flow avoids."
+    "why": "With the Fed tonight and the Bank on 17 December, rates desks earn spread as clients reposition and insurers hedge annuity books with gilts and swaps."
    }
   ]
  },
  "deal": {
-  "name": "Premier Foods / Openway Food Group",
-  "status": "announced",
-  "value": "AUS$165m (c.£84m), implied 10.0x EV/EBITDA",
+  "name": "NatWest pension scheme / Rothesay (pension risk transfer)",
+  "status": "reported",
+  "value": "£8.5bn ($11.06bn) of liabilities",
   "advisers": [],
-  "source": "https://www.premierfoods.co.uk/news/openway-acquisition/"
+  "source": "https://www.globalbankingandfinance.com/natwest-shift-11-billion-pension-obligations-rothesay-ft/"
  },
- "pitch": "I've been following how weak UK consumer demand is pushing companies to look for growth abroad. This morning the BRC-KPMG data showed retail sales up just 0.6% in the four weeks to 28 November, with non-food down 1.1%, as shoppers put food ahead of treats. At the same time markets price an 85.8% chance the Bank of England raises Bank Rate from 4.00% on 17 December, so consumers aren't getting relief soon. Against that backdrop, Premier Foods agreed yesterday to buy Australia's Openway Food Group for AUS$165 million, about £84 million, at 10.0 times EBITDA, doubling its international business. It's paying from its own balance sheet, and the shares rose 4.1%. What interests me is the logic: when your home market is flat and rates are rising, buying a growing brand overseas with cash can be cheaper than chasing growth at home.",
+ "pitch": "I've been following how higher interest rates are reshaping UK pensions. This morning the FT reported that NatWest's pension scheme has moved £8.5 billion of liabilities to the insurer Rothesay, which would be the largest UK pension risk transfer so far. The macro backdrop explains it. Bank Rate is 4%, October inflation was 3.6%, and markets price an 85.8% chance of another rise on 17 December. Higher rates make future pension promises cheaper in today's money, so many schemes are now funded well enough to pay an insurer to take the risk entirely. For NatWest, I'd expect the appeal is removing a volatile item from a bank balance sheet. For Rothesay, it is long-dated business it can match with gilts. XPS says the deal lifts this year's bulk annuity volumes to around £31 billion, so I'd watch for more large schemes to follow.",
  "followUp": {
-  "q": "Why is EV/EBITDA used to value an acquisition like Openway?",
-  "a": "It compares the price for the whole business, debt included, with operating cash profit before financing and accounting choices, so deals with different capital structures can be compared. Premier's 10.0x tells you it is paying ten years of current EBITDA for Openway."
+  "q": "What is the difference between a pension buy-in and a buyout?",
+  "a": "In a buy-in the scheme buys an insurance policy that pays its pensions, but the scheme still owes the members. In a buyout the insurer takes over the obligations directly and the employer's liability ends."
  },
  "firmMentions": [
   {
+   "firm": "NatWest",
+   "line": "NatWest's pension scheme moved £8.5bn of liabilities to Rothesay, the FT reports, the largest UK pension risk transfer so far.",
+   "source": "https://www.globalbankingandfinance.com/natwest-shift-11-billion-pension-obligations-rothesay-ft/"
+  },
+  {
    "firm": "UBS",
-   "line": "UBS brought forward its Bank of England call, now expecting a hike to 4.25% in December rather than February.",
-   "source": "https://finance.yahoo.com/economy/policy/articles/ubs-sees-bank-england-raising-113314988.html"
+   "line": "UBS now expects the Bank of England to raise Bank Rate to 4.25% on 17 December, then pause.",
+   "source": "https://wisevoter.com/world/uk/2026/12/08/bank-of-england-rate-rise-december-ubs"
   },
   {
-   "firm": "Morgan Stanley",
-   "line": "Morgan Stanley upgraded Centrica to overweight; the shares rose 1.5% on Monday.",
-   "source": "https://www.marketscreener.com/news/ftse-100-concedes-gains-amid-fresh-us-tech-woes-ce7851d3dc8df32c"
-  },
-  {
-   "firm": "J.P. Morgan",
-   "line": "J.P. Morgan named Shell and BP among its preferred European oil and gas picks, lifting Shell on Monday.",
-   "source": "https://www.marketscreener.com/news/ftse-100-near-record-highs-as-energy-stocks-gain-ahead-of-central-bank-decisions-ce7851d3db8bfe2d"
-  },
-  {
-   "firm": "KPMG",
-   "line": "KPMG co-publishes the retail sales monitor; its consumer head said higher rates and energy prices limited spending before Christmas.",
-   "source": "https://fashionunited.uk/news/retail/uk-clothing-and-footwear-sales-face-subdued-november-as-black-friday-disappoints/2026120891750"
-  },
-  {
-   "firm": "Lloyds",
-   "line": "Lloyds' house price index showed a 0.2% rise in November, the first monthly gain since June.",
-   "source": "https://uk.finance.yahoo.com/news/uk-shares-close-little-changed-164914174.html"
-  },
-  {
-   "firm": "HSBC",
-   "line": "HSBC shares rose 0.2% in Hong Kong this morning after UK banks lagged on Monday.",
-   "source": "https://www.share-talk.com/ftse-100-set-to-break-11000-at-open-despite-nvidia-and-tesla-sell-off-as-wall-street-slides/"
+   "firm": "Goldman Sachs",
+   "line": "Goldman Sachs upgraded Burberry to 'buy', and the shares rose 25p to 1,155p on Tuesday.",
+   "source": "https://www.share-talk.com/ftse-100-falls-to-10951-as-retail-stocks-slide-and-moonpig-plunges-19/"
   }
  ],
  "concepts": [
   {
-   "topic": "EV/EBITDA",
+   "topic": "Inflation vs interest rates",
    "keys": [
-    "ev/ebitda",
-    "ev / ebitda",
-    "ebitda multiple",
-    "enterprise value",
-    "ev / ebitda valuation",
-    "valuation multiples",
-    "trading comps",
-    "transaction comps"
-   ],
-   "line": "Premier Foods is paying AUS$165m for Openway, an implied 10.0x EV/EBITDA, for a business with c.£56m of revenue and double-digit growth.",
-   "source": "https://www.premierfoods.co.uk/news/openway-acquisition/"
-  },
-  {
-   "topic": "Interest rate expectations",
-   "keys": [
+    "inflation vs interest rates",
     "interest rates",
-    "bank rate",
+    "inflation",
     "monetary policy",
-    "rate expectations",
-    "inflation vs rates",
+    "bank rate",
+    "cpi",
     "central banks",
-    "bank of england",
-    "fed funds"
+    "bank of england"
    ],
-   "line": "Bank Rate is 4.00%; UBS expects 4.25% on 17 December and markets price an 85.8% chance of a December hike.",
-   "source": "https://finance.yahoo.com/economy/policy/articles/ubs-sees-bank-england-raising-113314988.html"
+   "line": "CPI inflation is 3.6% against a Bank Rate of 4%; with prices still rising, markets price an 85.8% chance the Bank hikes on 17 December.",
+   "source": "https://wisevoter.com/world/uk/2026/12/08/bank-of-england-rate-rise-december-ubs"
   },
   {
-   "topic": "Bond yields",
+   "topic": "Pension risk transfer",
    "keys": [
-    "bond yields",
-    "yields",
-    "treasury yields",
-    "gilts",
-    "fixed income",
-    "bonds",
-    "yield curve"
+    "pension risk transfer",
+    "bulk annuity",
+    "buy-in",
+    "buyout",
+    "defined benefit pensions",
+    "pensions",
+    "present value",
+    "discount rate"
    ],
-   "line": "The US 10-year Treasury yield edged up to 5.01% ahead of a Fed decision where a quarter-point hike is widely expected.",
-   "source": "https://www.marketscreener.com/news/ftse-100-concedes-gains-amid-fresh-us-tech-woes-ce7851d3dc8df32c"
+   "line": "NatWest's scheme moved £8.5bn of liabilities to Rothesay; higher yields cut the present value of pension promises, making insurer deals more affordable.",
+   "source": "https://www.globalbankingandfinance.com/natwest-shift-11-billion-pension-obligations-rothesay-ft/"
   },
   {
-   "topic": "Sector rotation (growth vs defensive)",
+   "topic": "Earnings vs consensus",
    "keys": [
-    "sector rotation",
-    "defensive stocks",
-    "growth stocks",
-    "value stocks",
-    "growth vs value",
-    "equity markets",
-    "stock market"
+    "earnings vs consensus",
+    "consensus estimates",
+    "ebitda",
+    "results",
+    "earnings surprise",
+    "profit warning",
+    "share price reaction"
    ],
-   "line": "The FTSE 100 closed at a record 10,976.93 while the Nasdaq fell 1.49% as Tesla and Nvidia slid.",
-   "source": "https://www.share-talk.com/ftse-100-set-to-break-11000-at-open-despite-nvidia-and-tesla-sell-off-as-wall-street-slides/"
+   "line": "Moonpig's adjusted EBITDA rose 5.2% to £47.3m but missed the £48.3m consensus, and the shares fell 19%: markets price expectations, not growth.",
+   "source": "https://www.share-talk.com/ftse-100-falls-to-10951-as-retail-stocks-slide-and-moonpig-plunges-19/"
   }
  ],
  "sectors": [
@@ -188,113 +155,100 @@
     "sales assistant",
     "till",
     "customers",
-    "fashion",
-    "clothing"
+    "e-commerce"
    ],
-   "line": "Total retail sales rose only 0.6% in November and non-food fell 1.1% as Black Friday failed to lift spending."
+   "line": "BRC sales grew only 0.6% in November; Moonpig fell 19% and Sainsbury's 4.6% as shoppers grow more selective."
   },
   {
-   "sector": "food and consumer goods",
+   "sector": "housebuilding",
    "keys": [
-    "food",
-    "fmcg",
-    "consumer goods",
-    "grocery",
-    "brand",
-    "manufacturing",
-    "factory",
-    "kitchen",
+    "housebuilding",
+    "housebuilder",
+    "construction",
+    "property",
+    "real estate",
+    "estate agent",
+    "building site"
+   ],
+   "line": "Berkeley's half-year profit fell 30.1% as building costs rise and recovery hopes fade; a December rate rise would add pressure."
+  },
+  {
+   "sector": "insurance and pensions",
+   "keys": [
+    "insurance",
+    "insurer",
+    "pensions",
+    "pension",
+    "actuarial",
+    "annuities",
+    "financial services"
+   ],
+   "line": "NatWest's £8.5bn pension transfer to Rothesay lifts 2026 bulk annuity volumes to around £31bn, according to XPS."
+  },
+  {
+   "sector": "hospitality",
+   "keys": [
+    "hospitality",
+    "restaurant",
+    "cafe",
+    "bar",
+    "pub",
+    "hotel",
+    "waiter",
+    "waitress",
+    "barista",
     "catering"
    ],
-   "line": "Premier Foods is buying Openway, owner of Table of Plenty and Red Tractor, to double its international business."
-  },
-  {
-   "sector": "tech",
-   "keys": [
-    "tech",
-    "technology",
-    "software",
-    "semiconductors",
-    "chips",
-    "ai",
-    "data",
-    "coding",
-    "it support"
-   ],
-   "line": "Nvidia fell 5.72% on its delayed filing and Tesla 10.36%, dragging the Nasdaq down 1.49%."
-  },
-  {
-   "sector": "property",
-   "keys": [
-    "property",
-    "housebuilding",
-    "estate agent",
-    "lettings",
-    "mortgage",
-    "construction",
-    "real estate",
-    "surveying"
-   ],
-   "line": "House prices rose 0.2% in November per Lloyds, but sit 0.7% lower on the year; Barratt Redrow rose."
-  },
-  {
-   "sector": "energy",
-   "keys": [
-    "energy",
-    "oil",
-    "gas",
-    "utilities",
-    "renewables",
-    "power",
-    "petroleum",
-    "engineering"
-   ],
-   "line": "Morgan Stanley upgraded Centrica; Brent slipped below $90 to $89.61 this morning."
+   "line": "SSP Group fell 13% after saying its chief executive will leave in January, despite returning to pre-tax profit."
   }
  ],
  "routeAngles": {
-  "ib": "Premier Foods' 10.0x EV/EBITDA for Openway is a clean case study: know how a bolt-on is valued and why paying cash avoids diluting shareholders.",
-  "markets": "Desks face a Fed decision on Wednesday and an 85.8% chance of a BoE hike on 17 December; rate traders will be busy.",
-  "am": "A record FTSE 100 alongside a 1.49% Nasdaq fall shows why fund managers weigh sector mix and valuation, not just index headlines.",
-  "big4": "KPMG co-publishes the retail sales monitor. Nvidia's delayed quarterly filing shows why audit and control work matters to markets.",
-  "consulting": "With non-food sales down 1.1%, a consultant would ask retailers where to cut costs and how to win the shoppers still spending online."
+  "ib": "Pension risk transfers are FIG work: insurers like Rothesay need capital and advice to win mandates the size of NatWest's £8.5bn scheme. Be ready to explain why higher yields made them affordable.",
+  "markets": "Tonight's Fed decision and the Bank's 17 December meeting drive rates desks, and insurers hedging large annuity books add steady demand for long-dated gilts and swaps.",
+  "am": "Moonpig's 19% fall on a small EBITDA miss shows how hard investors punish consumer names when spending slows; a good stock pitch weighs that against valuation.",
+  "big4": "Pension transfers like NatWest's need actuarial, audit and tax work on both sides, while weaker retailers and housebuilders such as Berkeley bring more cost-reduction advisory.",
+  "consulting": "Retailers facing a 0.6% sales month need pricing and cost programmes, and Berkeley's rising build costs show why operations work matters in construction."
  },
  "sources": [
   {
-   "title": "FTSE 100 set to break 11,000 at open despite Nvidia and Tesla sell-off as Wall Street slides (Share Talk)",
-   "url": "https://www.share-talk.com/ftse-100-set-to-break-11000-at-open-despite-nvidia-and-tesla-sell-off-as-wall-street-slides/"
+   "title": "Share Talk: FTSE 100 set to approach 11,000 ahead of US interest rate decision (9 Dec)",
+   "url": "https://www.share-talk.com/ftse-100-set-to-approach-11000-ahead-of-us-interest-rate-decision/"
   },
   {
-   "title": "FTSE 100 concedes gains amid fresh US tech woes (Alliance News via MarketScreener)",
-   "url": "https://www.marketscreener.com/news/ftse-100-concedes-gains-amid-fresh-us-tech-woes-ce7851d3dc8df32c"
+   "title": "Share Talk: FTSE 100 falls to 10,951 as retail stocks slide and Moonpig plunges 19% (8 Dec)",
+   "url": "https://www.share-talk.com/ftse-100-falls-to-10951-as-retail-stocks-slide-and-moonpig-plunges-19/"
   },
   {
-   "title": "FTSE 100 near record highs as energy stocks gain ahead of central bank decisions (Reuters via MarketScreener)",
-   "url": "https://www.marketscreener.com/news/ftse-100-near-record-highs-as-energy-stocks-gain-ahead-of-central-bank-decisions-ce7851d3db8bfe2d"
+   "title": "CEO Economy: S&P 500 climbs 0.48% to 7,257.08 (8 Dec)",
+   "url": "https://ceoeconomy.com/article/nyse-market-close-2026-12-08"
   },
   {
-   "title": "UK shares close little changed amid renewed tech concerns (MT Newswires via Yahoo Finance)",
-   "url": "https://uk.finance.yahoo.com/news/uk-shares-close-little-changed-164914174.html"
+   "title": "Eurasia Business News: Stock market today, 8 December 2026",
+   "url": "https://eurasiabusinessnews.com/2026/12/08/stock-market-today-december-8-2026-u-s-stocks-edge-higher-before-the-fed-as-teslas-slide-deepens-oil-price-at-82/"
   },
   {
-   "title": "UBS sees Bank of England raising rates in December (Reuters via Yahoo Finance)",
-   "url": "https://finance.yahoo.com/economy/policy/articles/ubs-sees-bank-england-raising-113314988.html"
+   "title": "Wisevoter (Reuters): Bank of England expected to raise rates in December (8 Dec)",
+   "url": "https://wisevoter.com/world/uk/2026/12/08/bank-of-england-rate-rise-december-ubs"
   },
   {
-   "title": "UK clothing and footwear sales face subdued November as Black Friday disappoints (FashionUnited)",
-   "url": "https://fashionunited.uk/news/retail/uk-clothing-and-footwear-sales-face-subdued-november-as-black-friday-disappoints/2026120891750"
+   "title": "Global Banking & Finance (Reuters): NatWest to shift $11bn of pension obligations to Rothesay, FT reports (9 Dec)",
+   "url": "https://www.globalbankingandfinance.com/natwest-shift-11-billion-pension-obligations-rothesay-ft/"
   },
   {
-   "title": "US markets closing report, 7 December 2026 (The Library)",
-   "url": "https://thelibraryestate.com/united-states-markets-closing-report-nasdaq-falls-1-5-as-tesla-and-chipmakers-slide-ahead-of-the-fed-dec-7-2026/"
+   "title": "Finimize: NatWest's pension scheme hands £8.5bn liabilities to Rothesay (9 Dec)",
+   "url": "https://finimize.com/content/natwests-pension-scheme-hands-85-billion-liabilities-to-rothesay"
   },
   {
-   "title": "Acquisition of Openway Food Group (Premier Foods)",
-   "url": "https://www.premierfoods.co.uk/news/openway-acquisition/"
+   "title": "MarketScreener: NatWest to shift pension obligations to Rothesay, FT reports (9 Dec)",
+   "url": "https://www.marketscreener.com/news/natwest-to-shift-8-5-billion-of-pension-obligations-to-rothesay-ft-reports-ce7850dade88f521"
   },
   {
-   "title": "Premier Foods agrees £84 million acquisition of Australian food group Openway (Yahoo Finance)",
-   "url": "https://uk.finance.yahoo.com/news/premier-foods-agrees-84-million-080203361.html"
+   "title": "Global Banking & Finance (Reuters): Berkeley Group reports fall in half-year profit (9 Dec)",
+   "url": "https://www.globalbankingandfinance.com/uks-berkeley-group-reports-fall-half-year-profit-housing/"
+  },
+  {
+   "title": "Finimize: UK stocks edge up as builders slide and Drax gets a pass (9 Dec)",
+   "url": "https://finimize.com/content/uk-stocks-edge-up-as-builders-slide-and-drax-gets-a-pass"
   }
  ]
 }
