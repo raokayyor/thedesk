@@ -1,4 +1,4 @@
-import {memberPasswordForm} from './member-password-ui.js';
+import {memberPasswordForm} from './member-password-ui.js?v=20261209-password-status';
 import {clearOwnerProfileCaches,notifyOwnerProfileChange} from './owner-profile-ui.js';
 const $=id=>document.getElementById(id);let model,generated;
 async function api(body){const r=await fetch('/api/owner-test-profile',{method:body?'POST':'GET',credentials:'same-origin',cache:'no-store',...(body?{headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{})});const d=await r.json();if(!r.ok)throw Error(d.error||'Please try again.');return d;}
