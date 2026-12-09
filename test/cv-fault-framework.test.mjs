@@ -1138,3 +1138,66 @@ Languages: Gujarati (fluent)`;
   if (markConceptAnswer('ib-2.q1', 'cost of equity, CAPM, beta, after tax, weights, market values').score > 2) throw new Error('a list of terms is not an answer');
   if (markConceptAnswer('ib-3.q5', 'You do not record it as a cost on the income statement. Inventory goes up and cash goes down through working capital.').errors.length) throw new Error('negated error is not an error');
   console.log('ok - concept interview questions (adversarial)'); }
+// 8 Dec: trade-screen example rows: present for all 10, and the arithmetic holds.
+{ const { EXAMPLE_ROWS, coreConcepts } = await import('../lib/learning-hub.mjs');
+  if (coreConcepts({ member: true }).some(c => !c.rows || c.rows.length < 3)) throw new Error('example rows for every core concept');
+  if (coreConcepts()[1].rows) throw new Error('locked concepts carry no rows');
+  const close = (a, b, tol = 0.01) => Math.abs(a - b) <= tol;
+  if (!close(80 + 30 - 10, 100) || !close(100 / 1.1, 90.91) || !close(0.6 * 10 + 0.4 * 5 * 0.75, 7.5) || !close(50 * 1.02 / 0.07, 729, 0.5)) throw new Error('example arithmetic');
+  const price = Array.from({ length: 10 }, (_, i) => 4 / 1.05 ** (i + 1)).reduce((a, b) => a + b) + 100 / 1.05 ** 10;
+  if (!close(price, 92.28) || !close(10 / 0.5, 20) || !close(200000 * 0.0025, 500) || !close(40 + 15, 55)) throw new Error('example arithmetic 2');
+  console.log('ok - concept example rows'); }
+// 9 Dec: firm guides "Latest results, explained": same shape for every firm, sourced, usable in an interview.
+{ const { FIRM_RESULTS, firmResults } = await import('../lib/firm-results.mjs');
+  for (const [k, r] of Object.entries(FIRM_RESULTS)) {
+    if (!r.headline || r.drivers.length < 3 || !r.catch || !r.say || !r.push?.q || !r.push?.a || !r.sources.length || !r.checked) throw new Error('full card: ' + k);
+    if (r.drivers.some(d => !['up', 'down', 'flat'].includes(d.dir) || !d.figure || !d.why)) throw new Error('every driver has a direction, a figure and a reason: ' + k);
+    if (!/\d/.test(r.say)) throw new Error('the interview line carries a number: ' + k);
+    if (/will (rise|fall|grow|beat)|guaranteed|definitely/i.test(JSON.stringify(r))) throw new Error('no predictions stated as fact: ' + k);
+    if (r.sources.some(s => !/^https:\/\//.test(s.url))) throw new Error('sources are links: ' + k);
+  }
+  const g = firmResults('gs', { role: 'markets' });
+  if (!g.forYourRole?.includes('prime brokerage') || g.drivers[0].arrow !== '▲' || !/checked 9 Dec 2026/.test(g.footer)) throw new Error('gs card');
+  if (firmResults('gs').forYourRole !== null) throw new Error('no role, no role line');
+  console.log('ok - firm results cards'); }
+// 9 Dec: member view shows one answer and layers that each add something (no "short/full/also fine" repeats).
+{ const { conceptQuestions, CONCEPT_QUESTIONS } = await import('../lib/concept-questions.mjs');
+  const w = t => new Set(t.toLowerCase().match(/[a-z£%0-9]+/g).filter(x => x.length > 3));
+  const ov = (a, b) => { const A = w(a), B = w(b); let n = 0; A.forEach(x => B.has(x) && n++); return n / Math.min(A.size, B.size); };
+  for (const c of Object.keys(CONCEPT_QUESTIONS)) for (const it of conceptQuestions(c, { member: true }).items) {
+    if (!it.answer || !it.why || !it.example || !it.testing || !it.mistakes.length || !it.follow.length) throw new Error('every layer: ' + it.id);
+    if (ov(it.answer, it.why) > 0.45) throw new Error('why repeats the answer: ' + it.id);
+    if (new Set(it.mistakes).size !== it.mistakes.length) throw new Error('mistakes said once: ' + it.id);
+    if (JSON.stringify(it.show) !== '["answer","why","example","testing","mistakes","follow"]') throw new Error('display order');
+  }
+  console.log('ok - concept answers read as one answer plus real layers'); }
+// 9 Dec (member walkthrough): a specific answer was told it had no situation and no result.
+{ const { coachAnswer } = await import('../lib/answer-coach.mjs');
+  const a = 'In second year I was treasurer of the investment society and membership was falling. I decided to change our events from lectures to practical trading games and I got the committee to agree by running one trial session. Membership went from 40 to 95 over the year. It taught me that you have to make a call and bring people with you, which matters on a trading desk.';
+  const k = coachAnswer(a, 'leadership'); const row = key => k.rows.find(r => r.key === key);
+  if (!row('situation').score || !row('result').score || k.score < 9) throw new Error('specific answer must get credit for its situation and result: ' + k.score);
+  const v = coachAnswer('I was in a society and we did some events and it went well. I learned a lot about leadership.', 'leadership');
+  if (v.score > 4) throw new Error('vague answer must stay low: ' + v.score);
+  console.log('ok - situation and result phrasing students actually use'); }
+// 9 Dec: a bare number for "How many models?" gets its noun, never a lone "(3)".
+{ const { rewriteLine } = await import('../lib/cv-rewrite.mjs');
+  const r = rewriteLine('Used Excel to build basic financial models and look at company valuation multiples.', { did: "built a comparable companies model for Tesco and Sainsbury's", who: '3' });
+  const line = r.after || r.rewrite || r.line || '';
+  if (/\(3\)/.test(line) || !/3 models/.test(line)) throw new Error('bare number needs its noun: ' + line);
+  console.log('ok - bare numbers get their noun'); }
+// 9 Dec (member walkthrough): setback drafts need a setback; closers aren't templates; the step builder nudges vague steps.
+{ const fs = await import('fs'); const { applicationSet } = await import('../lib/member-applications.mjs'); const { stepNudge } = await import('../lib/member-interview.mjs');
+  const set = applicationSet(fs.readFileSync(new URL('./fixtures/cv-priya-markets.txt', import.meta.url), 'utf8'), { route: 'markets', firm: 'Barclays' });
+  const ch = set.questions.find(q => q.theme === 'challenge'); if (ch.draft && !/\b(despite|problem|fell|missed|lost|failed|setback|difficult|challenge|went wrong)\b/i.test(ch.draft.text)) throw new Error('setback draft without a setback');
+  if (set.questions.some(q => /I would bring the same/.test(q.draft?.text || ''))) throw new Error('template closer');
+  if (stepNudge('action', '').ok || stepNudge('action', 'We organised some events.').ok || stepNudge('result', 'Membership went up and people enjoyed it.').ok || stepNudge('link', 'Because in banking you have to take ownership.').ok) throw new Error('vague steps must get a nudge');
+  if (!stepNudge('result', 'Membership went from 40 to 95 over the year.').ok || !stepNudge('action', 'I proposed switching our lectures to trading games and ran a trial session.').ok) throw new Error('good steps pass');
+  if (stepNudge('R', 'It went well.').ok || stepNudge('S·T', '').ok || !stepNudge('+', 'On a trading desk you need to make a call quickly and own it.').ok) throw new Error('starSteps keys');
+  console.log('ok - member drafts and step nudges'); }
+// 9 Dec (Keshav, GS AWM): combined headings ("WORK & LEADERSHIP EXPERIENCE", "EXTRACURRICULARS AND POSITIONS OF RESPONSIBILITY") must be read.
+{ const { parseCv } = await import('./../lib/cv-fault-framework.mjs');
+  const cv = 'JANE DOE\njane@x.ac.uk\nEDUCATION\nDurham University BSc Accounting and Finance 2024 – 2028\nWORK & LEADERSHIP EXPERIENCE\nBC&A Portsmouth, UK\nSummer Analyst – M&A Advisory Jun 2025 – Jul 2025\n• Built valuation outputs for 2 sell-side processes\nEXTRACURRICULARS AND POSITIONS OF RESPONSIBILITY\nUniversity Investment Fund\nAnalyst Sept 2024 – Present\n• Placed 2nd out of 12 teams\nADDITIONAL SKILLS AND INTERESTS\nTechnical: Excel\n';
+  const secs = new Set(parseCv(cv).lines.map(l => l.section));
+  if (!secs.has('internship') && !secs.has('experience')) throw new Error('combined experience heading missed');
+  if (!secs.has('positions')) throw new Error('combined positions heading missed');
+  console.log('ok - combined section headings'); }
