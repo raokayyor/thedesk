@@ -1171,3 +1171,11 @@ Languages: Gujarati (fluent)`;
     if (JSON.stringify(it.show) !== '["answer","why","example","testing","mistakes","follow"]') throw new Error('display order');
   }
   console.log('ok - concept answers read as one answer plus real layers'); }
+// 9 Dec (member walkthrough): a specific answer was told it had no situation and no result.
+{ const { coachAnswer } = await import('../lib/answer-coach.mjs');
+  const a = 'In second year I was treasurer of the investment society and membership was falling. I decided to change our events from lectures to practical trading games and I got the committee to agree by running one trial session. Membership went from 40 to 95 over the year. It taught me that you have to make a call and bring people with you, which matters on a trading desk.';
+  const k = coachAnswer(a, 'leadership'); const row = key => k.rows.find(r => r.key === key);
+  if (!row('situation').score || !row('result').score || k.score < 9) throw new Error('specific answer must get credit for its situation and result: ' + k.score);
+  const v = coachAnswer('I was in a society and we did some events and it went well. I learned a lot about leadership.', 'leadership');
+  if (v.score > 4) throw new Error('vague answer must stay low: ' + v.score);
+  console.log('ok - situation and result phrasing students actually use'); }
