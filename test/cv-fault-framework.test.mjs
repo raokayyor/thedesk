@@ -1192,4 +1192,5 @@ Languages: Gujarati (fluent)`;
   if (set.questions.some(q => /I would bring the same/.test(q.draft?.text || ''))) throw new Error('template closer');
   if (stepNudge('action', '').ok || stepNudge('action', 'We organised some events.').ok || stepNudge('result', 'Membership went up and people enjoyed it.').ok || stepNudge('link', 'Because in banking you have to take ownership.').ok) throw new Error('vague steps must get a nudge');
   if (!stepNudge('result', 'Membership went from 40 to 95 over the year.').ok || !stepNudge('action', 'I proposed switching our lectures to trading games and ran a trial session.').ok) throw new Error('good steps pass');
+  if (stepNudge('R', 'It went well.').ok || stepNudge('S·T', '').ok || !stepNudge('+', 'On a trading desk you need to make a call quickly and own it.').ok) throw new Error('starSteps keys');
   console.log('ok - member drafts and step nudges'); }
