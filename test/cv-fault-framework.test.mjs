@@ -1185,3 +1185,11 @@ Languages: Gujarati (fluent)`;
   const line = r.after || r.rewrite || r.line || '';
   if (/\(3\)/.test(line) || !/3 models/.test(line)) throw new Error('bare number needs its noun: ' + line);
   console.log('ok - bare numbers get their noun'); }
+// 9 Dec (member walkthrough): setback drafts need a setback; closers aren't templates; the step builder nudges vague steps.
+{ const fs = await import('fs'); const { applicationSet } = await import('../lib/member-applications.mjs'); const { stepNudge } = await import('../lib/member-interview.mjs');
+  const set = applicationSet(fs.readFileSync(new URL('./fixtures/cv-priya-markets.txt', import.meta.url), 'utf8'), { route: 'markets', firm: 'Barclays' });
+  const ch = set.questions.find(q => q.theme === 'challenge'); if (ch.draft && !/\b(despite|problem|fell|missed|lost|failed|setback|difficult|challenge|went wrong)\b/i.test(ch.draft.text)) throw new Error('setback draft without a setback');
+  if (set.questions.some(q => /I would bring the same/.test(q.draft?.text || ''))) throw new Error('template closer');
+  if (stepNudge('action', '').ok || stepNudge('action', 'We organised some events.').ok || stepNudge('result', 'Membership went up and people enjoyed it.').ok || stepNudge('link', 'Because in banking you have to take ownership.').ok) throw new Error('vague steps must get a nudge');
+  if (!stepNudge('result', 'Membership went from 40 to 95 over the year.').ok || !stepNudge('action', 'I proposed switching our lectures to trading games and ran a trial session.').ok) throw new Error('good steps pass');
+  console.log('ok - member drafts and step nudges'); }
