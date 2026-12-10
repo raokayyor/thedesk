@@ -1264,3 +1264,9 @@ Languages: Gujarati (fluent)`;
   if (R.toStandardForm({ sections: [{ title: 'Work experience', entries: [{ org: 'X', bullets: ['a'], email: 'x@y.com' }] }] }).contact.email !== '') throw new Error('never keep contact from the reader');
   const st = R.readingStats([{ status: 'agree' }, { status: 'hold' }, { status: 'used_second_reader' }, { status: 'agree' }]); if (st.heldRate !== 0.25 || st.secondRate !== 0.25) throw new Error('stats');
   console.log('ok - read then score: same model, second reader rescues misreads, stored text re-scores identically'); }
+// 10 Dec: application drafts are reviewed on SAMPLE CVs only (no student data), against the CV they came from.
+{ const R = await import('../lib/answer-review.mjs'); const G = await import('./bank/generate.mjs');
+  const d = R.draftsToReview(G);
+  if (d.length < 60 || !d.some(x => x.firm === 'Barclays') || d.some(x => !x.cv || !x.answer.draft)) throw new Error('draft review set');
+  if (!/ONLY facts/.test(R.draftReviewPrompt(d[0])) || !R.draftReviewPrompt(d[0]).includes(d[0].answer.draft)) throw new Error('draft prompt must carry the CV and the draft');
+  console.log('ok - application drafts reviewed on sample CVs'); }
