@@ -40,5 +40,7 @@ jobs:
       - name: Save answers
         run: |
           git config user.name "gemini-bot"; git config user.email "gemini-bot@users.noreply.github.com"
-          git add asks/answers data/reviews/gemini-answers.json 2>/dev/null || true
+          git add -A asks/answers
+          [ -f data/reviews/gemini-answers.json ] && git add data/reviews/gemini-answers.json
+          ls asks/answers || true
           git diff --cached --quiet || (git commit -m "Gemini answers" && git pull --rebase origin claude/assessment-test && git push origin HEAD:claude/assessment-test)
