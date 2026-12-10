@@ -19,19 +19,28 @@ const CASES = [
     // the same CV with a top-tier employer in place of the small firm must score as top-tier experience
     swapEmployer: { from: /^Firm A$/m, to: 'Goldman Sachs', route: 'ib', tier: 'A' } },
 ];
-const fails = [];
+// Cases added by scripts/add-real-cv.mjs live in cv-NN-*.json. Unconfirmed ones are listed (and fail CI) until someone
+// checks they're RIGHT, not just what the parser happens to say today.
+const pending = [];
+for (const f of fs.readdirSync(dir).filter(f => /^cv-\d+.*\.json$/.test(f))) {
+  const j = JSON.parse(fs.readFileSync(new URL(f, dir), 'utf8'));
+  if (!j.confirmed) { pending.push(f); continue; }
+  CASES.push({ file: j.file, note: j.note, roles: j.roles, internships: j.internships ?? null, scores: j.scores,
+    flagged: (j.flagged || []).map(t => new RegExp('^' + t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))), headings: j.headings || {} });
+}
+const fails = pending.map(f => `${f}: not confirmed yet. Check its roles and scores are right, then set "confirmed": true`);
 const roleSet = cv => [...new Set(parseCv(cv).lines.filter(l => ['internship', 'experience', 'positions'].includes(l.section)).map(l => l.role))];
 for (const c of CASES) {
   const cv = fs.readFileSync(new URL(c.file, dir), 'utf8');
   const got = roleSet(cv);
   if (JSON.stringify(got) !== JSON.stringify(c.roles)) fails.push(`${c.file}: roles\n   want ${JSON.stringify(c.roles)}\n   got  ${JSON.stringify(got)}`);
   const intern = parseCv(cv).lines.filter(l => l.section === 'internship').map(l => l.role);
-  if (new Set(intern).size !== c.internships) fails.push(`${c.file}: ${new Set(intern).size} internships, want ${c.internships}`);
+  if (c.internships != null && new Set(intern).size !== c.internships) fails.push(`${c.file}: ${new Set(intern).size} internships, want ${c.internships}`);
   for (const [route, want] of Object.entries(c.scores)) { const s = overallScore(cv, { route }).score; if (s !== want) fails.push(`${c.file} ${route}: score ${s}, want ${want}`); }
   const flagged = runFramework(cv, { route: 'markets' })._all.map(f => f.text);
   if (flagged.length !== c.flagged.length || !c.flagged.every(rx => flagged.some(t => rx.test(t)))) fails.push(`${c.file}: flagged lines ${JSON.stringify(flagged)}`);
   // headings we've never seen: same roles, same score
-  const keys = Object.keys(c.headings), n = Math.max(...keys.map(k => c.headings[k].length));
+  const keys = Object.keys(c.headings), n = keys.length ? Math.max(...keys.map(k => c.headings[k].length)) : 0;
   for (let v = 0; v < n; v++) {
     let m = cv; for (const k of keys) { const alt = c.headings[k][v % c.headings[k].length]; m = m.replace(new RegExp('^' + k.replace(/[&]/g, '\\$&') + '$', 'm'), alt); }
     const r = roleSet(m);
