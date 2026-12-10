@@ -1203,7 +1203,7 @@ Languages: Gujarati (fluent)`;
   console.log('ok - combined section headings'); }
 // 9 Dec: a CV we can't read gets no score and a clear message (never a confident low score).
 { const { overallScore, parseHealth } = await import('../lib/cv-fault-framework.mjs');
-  const broken = 'JANE DOE\njane@x.ac.uk\nEDUCATION\nDurham University 2024 – 2028\nMY STUFF I DID\nBank X Jun 2025 – Jul 2025\n• Built 3 models\n• Ran 2 processes\nCompany Y Mar 2025 – Apr 2025\n• Did audits for 4 clients\n• Presented to partners\nSchool Z 2017 – 2024\n';
+  const broken = 'JANE DOE\njane@x.ac.uk\nEDUCATION\nDurham University 2024 – 2028\nThings I have done lately\nBank X Jun 2025 – Jul 2025\n• Built 3 models\n• Ran 2 processes\nCompany Y Mar 2025 – Apr 2025\n• Did audits for 4 clients\n• Presented to partners\nSchool Z 2017 – 2024\n';
   const h = parseHealth(broken); const o = overallScore(broken);
   if (h.ok || !o.unreadable || o.score !== null || !/couldn’t read/.test(o.message)) throw new Error('unreadable CV must not be scored');
   console.log('ok - unreadable CVs are not scored'); }
