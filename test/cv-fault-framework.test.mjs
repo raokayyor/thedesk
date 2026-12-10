@@ -1221,3 +1221,24 @@ Languages: Gujarati (fluent)`;
   if (m.experienceCheck(cv, { route: 'big4' }).roles[0].kind !== 'internship') throw new Error('spring intern is an internship');
   if (m.competencyCheck(cv).rows.find(r => r.id === 'teamwork').status !== 'shown') throw new Error('2nd out of 12 teams is teamwork');
   console.log('ok - stacked headers, spring interns, team results'); }
+// 10 Dec: Gemini cross-check + answer review. Fake Gemini (no network). Fail-safe on every error; HOLD when the second
+// reader finds a job we missed (the Keshav case); review list covers every model answer with its real question.
+{ const fs = await import('fs'); const X = await import('../lib/cv-crosscheck.mjs'); const R = await import('../lib/answer-review.mjs');
+  const fake = data => async () => ({ ok: true, json: async () => ({ candidates: [{ content: { parts: [{ text: JSON.stringify(data) }] } }] }) });
+  const cv = fs.readFileSync(new URL('./real/cv-01-stacked-combined.txt', import.meta.url), 'utf8');
+  const all = [['Firm A', 'Summer Analyst – M&A Advisory'], ['Firm A Chartered Accountants', 'Spring Intern – Audit'], ['Firm B CPA', 'Summer Intern'], ['University Investment Fund', 'Analyst'], ['Personal Investment Portfolio', 'Self-Directed'], ['College JCR', 'Vice Treasurer'], ['Investments and Markets Society', 'Founder']].map(([organisation, title]) => ({ organisation, title, kind: 'job' }));
+  const a = await X.crossCheckCv(cv, { apiKey: 'k', fetchImpl: fake({ entries: all }) }); if (a.status !== 'agree') throw new Error('should agree: ' + JSON.stringify(a));
+  const b = await X.crossCheckCv(cv, { apiKey: 'k', fetchImpl: fake({ entries: [...all, { organisation: 'Goldman Sachs', title: 'Spring Week', kind: 'insight' }] }) });
+  if (b.status !== 'hold' || b.missed[0].organisation !== 'Goldman Sachs') throw new Error('a job we missed must hold the score');
+  // the old failure: experience under a heading we can't read → Gemini finds 3 jobs, we find none → hold
+  const broken = 'JANE DOE\njane@x.ac.uk\nEDUCATION\nDurham University 2024 – 2028\nThings I have done lately\nBank X Jun 2025 – Jul 2025\n• Built 3 models\n';
+  const c = await X.crossCheckCv(broken, { apiKey: 'k', fetchImpl: fake({ entries: [{ organisation: 'Bank X', title: 'Analyst', kind: 'internship' }] }) });
+  if (c.status !== 'hold') throw new Error('experience we filed under education must hold: ' + JSON.stringify(c));
+  for (const [why, f] of [['no key', null], ['down', async () => { throw new Error('x'); }], ['500', async () => ({ ok: false, status: 500 })], ['junk', async () => ({ ok: true, json: async () => ({ candidates: [{ content: { parts: [{ text: 'not json' }] } }] }) })]]) {
+    const r = await X.crossCheckCv(cv, f ? { apiKey: 'k', fetchImpl: f } : { apiKey: '' }); if (r.status !== 'skipped') throw new Error('fail-safe: ' + why); }
+  const items = R.answersToReview({ bankSrc: fs.readFileSync(new URL('../interview-bank.js', import.meta.url), 'utf8') });
+  if (items.filter(x => x.kind === 'concept').length !== 51 || items.filter(x => x.kind === 'technical').length !== 16 || items.some(x => /question$/.test(x.question) && x.kind === 'technical')) throw new Error('review list incomplete');
+  if (!items.some(x => /Walk me through a DCF/.test(x.question))) throw new Error('DCF answer must be reviewed');
+  const rv = await R.reviewAnswer(items[0], { apiKey: 'k', fetchImpl: fake({ errors: [], missing: [], unclear: [], rewrite: { model: 'x' }, confidence: 'high' }) });
+  if (!rv.ok || rv.confidence !== 'high') throw new Error('review parse');
+  console.log('ok - Gemini cross-check (fail-safe, hold on missed jobs) + answer review list'); }
