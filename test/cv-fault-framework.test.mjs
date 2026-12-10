@@ -1277,3 +1277,8 @@ Languages: Gujarati (fluent)`;
   if (lines.length < 1000 || n < 600 || b.some(x => x.lines.some(l => l.text.split(/\s+/).length < 6))) throw new Error('copy batches');
   if (!/never rewrite it/.test(R.copyReviewPrompt(b[0]))) throw new Error('named quotes must be protected');
   console.log(`ok - site copy second opinion (${n} lines in ${b.length} batches)`); }
+// 10 Dec: every stock answer in the content libraries (Learn hub, firm packs, question banks…) is in the review, live.
+{ const R = await import('../lib/answer-review.mjs'); const sc = await R.stockContent(); const by = {}; sc.forEach(x => by[x.section] = (by[x.section] || 0) + 1);
+  for (const l of ['concept-questions', 'learning-hub', 'firm-insight', 'firm-results', 'question-banks']) if (!by[l]) throw new Error('stock content missing: ' + l);
+  if (!sc.some(x => /two engines/.test(x.text))) throw new Error('firm insight must be reviewed');
+  console.log(`ok - stock content under review (${sc.length} answers from ${Object.keys(by).length} libraries)`); }
