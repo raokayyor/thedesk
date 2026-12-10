@@ -56,7 +56,8 @@ function prepareAssessment(){
    await assessmentWait(window.deskAssessmentJourney?.ready,controller.signal);
    const cvKey=JSON.stringify(assessmentInput(true));if(cvPreparation?.key===cvKey)await assessmentWait(cvPreparation.promise,controller.signal);
    if(controller.signal.aborted)throw new DOMException('Request cancelled','AbortError');
-   const r=await assessmentWait(fetch('/api/analyse-mot',{method:'POST',signal:controller.signal,headers:{'Content-Type':'application/json'},body:JSON.stringify({...input,progressId})}),controller.signal);
+   let pdfBase64;if(cvMethod!=='paste'&&loadedCvFile&&/\.pdf$/i.test(loadedCvFile.name)){pdfBase64=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(String(reader.result).split(',')[1]);reader.onerror=()=>reject(Error('Read your PDF again before continuing.'));reader.readAsDataURL(loadedCvFile);});}
+   const r=await assessmentWait(fetch('/api/analyse-mot',{method:'POST',signal:controller.signal,headers:{'Content-Type':'application/json'},body:JSON.stringify({...input,cv:{...input.cv,...(pdfBase64?{pdfBase64}:{})},progressId})}),controller.signal);
    const result=await assessmentWait(r.json(),controller.signal).catch(error=>{if(error.name==='AbortError')throw error;return null});
    if(!r.ok||!result?.success)throw Error(result?.error||'The assessment service could not finish. Your CV and answers are still here; please try again.');
    task.state='ready';return {result};

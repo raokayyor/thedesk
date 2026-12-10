@@ -1242,3 +1242,25 @@ Languages: Gujarati (fluent)`;
   const rv = await R.reviewAnswer(items[0], { apiKey: 'k', fetchImpl: fake({ errors: [], missing: [], unclear: [], rewrite: { model: 'x' }, confidence: 'high' }) });
   if (!rv.ok || rv.confidence !== 'high') throw new Error('review parse');
   console.log('ok - Gemini cross-check (fail-safe, hold on missed jobs) + answer review list'); }
+// 10 Dec: READ, then SCORE. A second reading never changes the score of a CV we read correctly; it rescues one we
+// misread; a broken or missing reading falls back to ours; and the scored text is returned so re-scoring is identical.
+{ const fs = await import('fs'); const R = await import('../lib/cv-reading.mjs'); const T = await import('../lib/cv-template.mjs'); const m = await import('../lib/cv-fault-framework.mjs');
+  const fake = data => async () => ({ ok: true, json: async () => ({ candidates: [{ content: { parts: [{ text: JSON.stringify(data) }] } }] }) });
+  const real = fs.readFileSync(new URL('./real/cv-01-stacked-combined.txt', import.meta.url), 'utf8');
+  const faithful = { sections: T.exportCv(real).sections };
+  const a = await R.readAndScore(real, { route: 'markets', apiKey: 'k', fetchImpl: fake(faithful) });
+  if (!a.show || a.source !== 'ours' || a.result.score !== m.overallScore(real, { route: 'markets' }).score) throw new Error('a correct read must keep our reading and score: ' + JSON.stringify([a.source, a.status]));
+  const f = R.toStandardForm(faithful); const ex = T.exportCv(real); f.name = ex.name; f.contact = ex.contact;
+  for (const r of ['markets', 'am', 'ib']) if (m.overallScore(T.renderCvText(f), { route: r }).score !== m.overallScore(real, { route: r }).score) throw new Error('same content, different reader, different score: ' + r);
+  const broken = 'JANE DOE\njane@x.ac.uk | linkedin.com/in/jane\nEDUCATION\nDurham University BSc Economics 2024 – 2028\nThings I have done lately\nBarclays | London\nSummer Analyst | Jun 2025 – Aug 2025\n• Built 3 comparable company models for a sell-side process\n• Ran 2 data rooms\nTesco | Leeds\nCustomer Assistant | Mar 2023 – Present\n• Served 80 customers a day\n';
+  const rd = { sections: [{ title: 'Education', entries: [{ org: 'Durham University', title: 'BSc Economics', dates: '2024 – 2028', bullets: [] }] }, { title: 'Work experience', entries: [
+    { org: 'Barclays', location: 'London', title: 'Summer Analyst', dates: 'Jun 2025 – Aug 2025', bullets: ['Built 3 comparable company models for a sell-side process', 'Ran 2 data rooms'] },
+    { org: 'Tesco', location: 'Leeds', title: 'Customer Assistant', dates: 'Mar 2023 – Present', bullets: ['Served 80 customers a day'] }] }] };
+  const b = await R.readAndScore(broken, { route: 'ib', apiKey: 'k', fetchImpl: fake(rd) });
+  if (!b.show || b.source !== 'gemini' || !(b.result.parts.experience > 10) || !/linkedin/i.test(b.scoredText)) throw new Error('second reader must rescue a misread CV (contact kept): ' + JSON.stringify([b.status, b.result?.parts]));
+  if (m.overallScore(b.scoredText, { route: 'ib' }).score !== b.result.score) throw new Error('re-scoring the stored text must give the same score');
+  const c = await R.readAndScore(broken, { route: 'ib', apiKey: '' }); if (c.show || c.status !== 'unreadable') throw new Error('no second reader + unreadable → not shown');
+  const d = await R.readAndScore(real, { route: 'ib', apiKey: 'k', fetchImpl: fake({ sections: 'junk' }) }); if (!d.show || d.source !== 'ours') throw new Error('junk reading → ours');
+  if (R.toStandardForm({ sections: [{ title: 'Work experience', entries: [{ org: 'X', bullets: ['a'], email: 'x@y.com' }] }] }).contact.email !== '') throw new Error('never keep contact from the reader');
+  const st = R.readingStats([{ status: 'agree' }, { status: 'hold' }, { status: 'used_second_reader' }, { status: 'agree' }]); if (st.heldRate !== 0.25 || st.secondRate !== 0.25) throw new Error('stats');
+  console.log('ok - read then score: same model, second reader rescues misreads, stored text re-scores identically'); }

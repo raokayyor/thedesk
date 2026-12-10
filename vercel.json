@@ -81,8 +81,7 @@
       "includeFiles": "interview-bank.js"
     },
     "api/cv-crosscheck-preview.js": {
-      "maxDuration": 30,
-      "includeFiles": "test/real/cv-01-stacked-combined.txt"
+      "maxDuration": 30
     }
   },
   "crons": [
