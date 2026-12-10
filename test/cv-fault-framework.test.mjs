@@ -1270,3 +1270,10 @@ Languages: Gujarati (fluent)`;
   if (d.length < 60 || !d.some(x => x.firm === 'Barclays') || d.some(x => !x.cv || !x.answer.draft)) throw new Error('draft review set');
   if (!/ONLY facts/.test(R.draftReviewPrompt(d[0])) || !R.draftReviewPrompt(d[0]).includes(d[0].answer.draft)) throw new Error('draft prompt must carry the CV and the draft');
   console.log('ok - application drafts reviewed on sample CVs'); }
+// 10 Dec: every line on the site gets a second opinion in batches; labels skipped; named quotes never rewritten.
+{ const fs = await import('fs'); const R = await import('../lib/answer-review.mjs');
+  const lines = JSON.parse(fs.readFileSync(new URL('../data/reviews/site-lines.json', import.meta.url), 'utf8')).lines;
+  const b = R.copyBatches(lines); const n = b.reduce((a, x) => a + x.lines.length, 0);
+  if (lines.length < 1000 || n < 600 || b.some(x => x.lines.some(l => l.text.split(/\s+/).length < 6))) throw new Error('copy batches');
+  if (!/never rewrite it/.test(R.copyReviewPrompt(b[0]))) throw new Error('named quotes must be protected');
+  console.log(`ok - site copy second opinion (${n} lines in ${b.length} batches)`); }
