@@ -75,6 +75,14 @@
     },
     "api/firm-guides.js": {
       "includeFiles": "{interview-bank.js,interview-firm-packs.js,firm-review-packs.js}"
+    },
+    "api/owner-engine-review.js": {
+      "maxDuration": 300,
+      "includeFiles": "interview-bank.js"
+    },
+    "api/cv-crosscheck-preview.js": {
+      "maxDuration": 30,
+      "includeFiles": "test/real/cv-01-stacked-combined.txt"
     }
   },
   "crons": [

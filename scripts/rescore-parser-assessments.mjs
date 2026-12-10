@@ -1,0 +1,10 @@
+// Run with DATABASE_URL from the server environment. --apply writes; otherwise dry-run.
+// Backups stay in ignored outputs/, never in the public build or Git.
+import fs from 'node:fs';import {neon} from '@neondatabase/serverless';import {overallScore} from '../lib/cv-fault-framework.mjs';import {scoreStory} from '../lib/score-story.mjs';
+if(!process.env.DATABASE_URL)throw Error('DATABASE_URL required');const db=neon(process.env.DATABASE_URL),apply=process.argv.includes('--apply');
+const rows=await db.query("SELECT id,input,result FROM desk_assessments WHERE result ? 'frameworkScoreParts' AND length(input->>'cvText')>100 ORDER BY created_at");
+let changed=0,conflicts=0;const updates=[];
+for(const row of rows){const q=row.input.quiz||{},route=row.input.profile?.targetSector||row.input.profile?.targetDivision||'',tests=q.skipped?{skipped:true}:{numerical:q.numericalCorrect,commercial:q.commercialCorrect};const scored=overallScore(row.input.cvText,{route,tests});if(scored.score===row.result.overallScore&&Object.entries(scored.parts).every(([k,v])=>row.result.frameworkScoreParts?.[k]===v))continue;
+ const result={...row.result,overallScore:scored.score,frameworkScoreParts:scored.parts,parserCorrection:{commit:'8ec4350',at:new Date().toISOString(),previousScore:row.result.overallScore,reason:'Content-based section and employer detection',upTo:scoreStory(row.input.cvText,{route,tests}).page2.upTo}};updates.push({id:row.id,before:row.result,after:result});}
+if(apply&&updates.length){fs.mkdirSync('outputs',{recursive:true});fs.writeFileSync('outputs/parser-rescore-'+Date.now()+'.json',JSON.stringify(updates),{flag:'wx'});for(const u of updates){const r=await db.query('UPDATE desk_assessments SET result=$1::jsonb WHERE id=$2 AND result=$3::jsonb RETURNING id',[JSON.stringify(u.after),u.id,JSON.stringify(u.before)]);if(r.length)changed++;else conflicts++;}}
+console.log(JSON.stringify({mode:apply?'applied':'dry-run',assessments:rows.length,eligible:updates.length,changed,conflicts}));

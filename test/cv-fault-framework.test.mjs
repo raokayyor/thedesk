@@ -1201,3 +1201,44 @@ Languages: Gujarati (fluent)`;
   if (!secs.has('internship') && !secs.has('experience')) throw new Error('combined experience heading missed');
   if (!secs.has('positions')) throw new Error('combined positions heading missed');
   console.log('ok - combined section headings'); }
+// 9 Dec: a CV we can't read gets no score and a clear message (never a confident low score).
+{ const { overallScore, parseHealth } = await import('../lib/cv-fault-framework.mjs');
+  const broken = 'JANE DOE\njane@x.ac.uk\nEDUCATION\nDurham University 2024 – 2028\nThings I have done lately\nBank X Jun 2025 – Jul 2025\n• Built 3 models\n• Ran 2 processes\nCompany Y Mar 2025 – Apr 2025\n• Did audits for 4 clients\n• Presented to partners\nSchool Z 2017 – 2024\n';
+  const h = parseHealth(broken); const o = overallScore(broken);
+  if (h.ok || !o.unreadable || o.score !== null || !/couldn’t read/.test(o.message)) throw new Error('unreadable CV must not be scored');
+  console.log('ok - unreadable CVs are not scored'); }
+// 9 Dec: an M&A role at a small firm is advisory (on-route for IB), not generic finance.
+{ const { experienceCheck } = await import('../lib/cv-fault-framework.mjs');
+  const cv = 'JANE DOE\njane@x.ac.uk\nEDUCATION\nDurham University 2024 – 2028\nWORK EXPERIENCE\nBC&A Chartered Accountants, Portsmouth\nSummer Analyst – M&A Advisory Jun 2025 – Jul 2025\n• Built valuation outputs for 2 sell-side processes\n';
+  const ib = experienceCheck(cv, { route: 'ib' }).roles[0];
+  if (ib.type !== 'advisory' || ib.fit !== 1) throw new Error('M&A role should fit IB fully: ' + JSON.stringify(ib));
+  console.log('ok - role words decide type at small firms'); }
+// 9 Dec (Keshav): stacked position headers are roles, a spring internship is an internship, "2nd out of 12 teams" is teamwork.
+{ const m = await import('../lib/cv-fault-framework.mjs');
+  const cv = 'JANE DOE\njane@x.ac.uk\nEDUCATION\nDurham University 2024 – 2028\nWORK EXPERIENCE\nBC&A Chartered Accountants, Portsmouth\nSpring Intern – Audit Mar 2025 – Apr 2025\n- Performed variance analysis for 4 SME clients, cutting review time by 15%\nEXTRACURRICULARS AND POSITIONS OF RESPONSIBILITY\nDurham University Investment Fund\nDurham, UK\nAnalyst – TMT & Consumer Teams\nSept 2024 – Present\n- Selected for two fund teams out of 80+ applicants, placing 2nd out of 12 teams in the annual competition\n';
+  const p = m.parseCv(cv);
+  if (p.lines.some(l => /^Durham University Investment Fund|^Analyst – TMT/.test(l.text))) throw new Error('stacked header read as a line');
+  if (m.experienceCheck(cv, { route: 'big4' }).roles[0].kind !== 'internship') throw new Error('spring intern is an internship');
+  if (m.competencyCheck(cv).rows.find(r => r.id === 'teamwork').status !== 'shown') throw new Error('2nd out of 12 teams is teamwork');
+  console.log('ok - stacked headers, spring interns, team results'); }
+// 10 Dec: Gemini cross-check + answer review. Fake Gemini (no network). Fail-safe on every error; HOLD when the second
+// reader finds a job we missed (the Keshav case); review list covers every model answer with its real question.
+{ const fs = await import('fs'); const X = await import('../lib/cv-crosscheck.mjs'); const R = await import('../lib/answer-review.mjs');
+  const fake = data => async () => ({ ok: true, json: async () => ({ candidates: [{ content: { parts: [{ text: JSON.stringify(data) }] } }] }) });
+  const cv = fs.readFileSync(new URL('./real/cv-01-stacked-combined.txt', import.meta.url), 'utf8');
+  const all = [['Firm A', 'Summer Analyst – M&A Advisory'], ['Firm A Chartered Accountants', 'Spring Intern – Audit'], ['Firm B CPA', 'Summer Intern'], ['University Investment Fund', 'Analyst'], ['Personal Investment Portfolio', 'Self-Directed'], ['College JCR', 'Vice Treasurer'], ['Investments and Markets Society', 'Founder']].map(([organisation, title]) => ({ organisation, title, kind: 'job' }));
+  const a = await X.crossCheckCv(cv, { apiKey: 'k', fetchImpl: fake({ entries: all }) }); if (a.status !== 'agree') throw new Error('should agree: ' + JSON.stringify(a));
+  const b = await X.crossCheckCv(cv, { apiKey: 'k', fetchImpl: fake({ entries: [...all, { organisation: 'Goldman Sachs', title: 'Spring Week', kind: 'insight' }] }) });
+  if (b.status !== 'hold' || b.missed[0].organisation !== 'Goldman Sachs') throw new Error('a job we missed must hold the score');
+  // the old failure: experience under a heading we can't read → Gemini finds 3 jobs, we find none → hold
+  const broken = 'JANE DOE\njane@x.ac.uk\nEDUCATION\nDurham University 2024 – 2028\nThings I have done lately\nBank X Jun 2025 – Jul 2025\n• Built 3 models\n';
+  const c = await X.crossCheckCv(broken, { apiKey: 'k', fetchImpl: fake({ entries: [{ organisation: 'Bank X', title: 'Analyst', kind: 'internship' }] }) });
+  if (c.status !== 'hold') throw new Error('experience we filed under education must hold: ' + JSON.stringify(c));
+  for (const [why, f] of [['no key', null], ['down', async () => { throw new Error('x'); }], ['500', async () => ({ ok: false, status: 500 })], ['junk', async () => ({ ok: true, json: async () => ({ candidates: [{ content: { parts: [{ text: 'not json' }] } }] }) })]]) {
+    const r = await X.crossCheckCv(cv, f ? { apiKey: 'k', fetchImpl: f } : { apiKey: '' }); if (r.status !== 'skipped') throw new Error('fail-safe: ' + why); }
+  const items = R.answersToReview({ bankSrc: fs.readFileSync(new URL('../interview-bank.js', import.meta.url), 'utf8') });
+  if (items.filter(x => x.kind === 'concept').length !== 51 || items.filter(x => x.kind === 'technical').length !== 16 || items.some(x => /question$/.test(x.question) && x.kind === 'technical')) throw new Error('review list incomplete');
+  if (!items.some(x => /Walk me through a DCF/.test(x.question))) throw new Error('DCF answer must be reviewed');
+  const rv = await R.reviewAnswer(items[0], { apiKey: 'k', fetchImpl: fake({ errors: [], missing: [], unclear: [], rewrite: { model: 'x' }, confidence: 'high' }) });
+  if (!rv.ok || rv.confidence !== 'high') throw new Error('review parse');
+  console.log('ok - Gemini cross-check (fail-safe, hold on missed jobs) + answer review list'); }

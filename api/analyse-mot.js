@@ -1,4 +1,6 @@
 import {minimiseCv} from '../lib/cv-data-minimisation.mjs';
+import {checkedScore,pendingMessage} from '../server/cv-crosscheck-gate.mjs';
+import {queueCvRead} from '../server/cv-review-queue.mjs';
 import {verifiedCvUpload} from '../lib/cv-upload-proof.mjs';
 import {atsCheck} from '../lib/cv-fault-framework.mjs';
 import {freeJourneyEntry,FREE_FRAMEWORK_VERSION} from '../lib/free-journey.mjs';
@@ -50,12 +52,13 @@ export default async function handler(req,res){
 
   if(parent?.rechecks_used>=12)return res.status(400).json({error:'Your 12 rechecks have been used. Unchanged versions keep their saved result.'});
   // Assessment quotas temporarily disabled for owner testing.
-  const view=freeJourneyEntry({input:{cvText,profile,quiz,answers:req.body.answers}});
+  const checked=await checkedScore(cvText,()=>freeJourneyEntry({input:{cvText,profile,quiz,answers:req.body.answers}}));const view=checked.value;
   const result={frameworkVersion:FREE_FRAMEWORK_VERSION,frameworkMode:view.mode,readinessComplete:!quiz.skipped,overallScore:view.score,frameworkScoreParts:view.scoreParts,weakLines:[],candidateName:profile.name,targetFirm:profile.targetFirm};
   await assessmentProgress(req.body.progressId,h,'saving');
   const keep=req.body.keepResult||{},resultEmail=typeof keep.email==='string'&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(keep.email)&&keep.email.length<=254?keep.email.trim().toLowerCase():undefined;
   const id=newId(),input=JSON.stringify({profile,cvText,cvUpload,quiz,answers:req.body.answers,fingerprint,cvFingerprint,...(req.body.warmup===true?{backgroundPreparation:true}:{}),...(validLiveSource(req.body.source)?{source:validLiveSource(req.body.source)}:{}),...(resultEmail?{resultEmail,deadlineReminderConsent:keep.deadlineConsent===true,consentRecordedAt:new Date().toISOString()}:{})});
   // Free results have framework findings, not a synthetic aggregate score comparison.
+  if(['hold','note'].includes(checked.check.status)){const reviewId=await queueCvRead({id,ownerHash:h,accountId:signedAccount?.id,fingerprint,check:checked.check,payload:checked.check.status==='hold'?{input:JSON.parse(input),result,parentId:parent?.id||null}:null});if(checked.check.status==='hold')return res.json({success:true,id:reviewId,next:'/assessment-pending.html?id='+reviewId,pending:true,message:pendingMessage});}
   if(parent){const inserted=await sql().query("WITH entitled AS (UPDATE desk_assessments SET rechecks_used=rechecks_used+1 WHERE id=$5 AND owner_hash=$2 AND (paid_at>now()-interval '365 days' OR $6::boolean) AND rechecks_used<12 RETURNING id) INSERT INTO desk_assessments(id,owner_hash,input,result,root_id) SELECT $1,$2,$3::jsonb,$4::jsonb,id FROM entitled RETURNING id",[id,h,input,JSON.stringify(result),parent.id,parentMembership]);if(!inserted.length)throw new Error('Recheck unavailable');}
   else await sql().query('INSERT INTO desk_assessments(id,owner_hash,input,result) VALUES($1,$2,$3::jsonb,$4::jsonb)',[id,h,input,JSON.stringify(result)]);
   if(req.body.warmup===true)return res.json({success:true,prepared:true});
