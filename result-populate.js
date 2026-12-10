@@ -15,7 +15,8 @@ async function populateResult(){
  set('[data-route-field=name]',p.targetSector);set('[data-route-field=description]',`Scored against The Desk’s criteria for ${p.targetSector.toLowerCase()} applications.`);
  const score=document.querySelector('[data-assessment-field=readinessScore]');score.replaceChildren(document.createTextNode(String(r.overallScore)));const small=document.createElement('small');small.textContent='/100';score.append(small);
  set('.risk',starting?'Starting point':r.band+(r.overallScore<75?` · ${75-r.overallScore} points below our competitive benchmark`:' · At or above our competitive benchmark'));
- document.querySelectorAll('.score-component').forEach(el=>{const k=el.dataset.component;el.dataset.score=r.breakdown[k];el.dataset.max=r.weights[k];el.querySelector('strong').textContent=`${r.breakdown[k]} / ${r.weights[k]}`;el.querySelector('i').style.width=(100*r.breakdown[k]/r.weights[k])+'%';});
+ document.querySelectorAll('.score-component').forEach(el=>{const k=el.dataset.component;if(r.breakdown[k]==null||r.weights[k]==null){el.hidden=true;return;}el.dataset.score=r.breakdown[k];el.dataset.max=r.weights[k];el.querySelector('strong').textContent=`${r.breakdown[k]} / ${r.weights[k]}`;el.querySelector('i').style.width=(100*r.breakdown[k]/r.weights[k])+'%';});
+ const ps=r.profileStrength,pc=document.querySelector('.profile-callout');if(ps&&pc){pc.hidden=false;pc.querySelector('.profile-headline').textContent=ps.headline;const ul=pc.querySelector('.profile-notes');ul.replaceChildren(...[['University',ps.university],['Grade',ps.grade],['Experience',ps.experience]].map(([label,x])=>{const li=document.createElement('li');const b=document.createElement('b');b.textContent=`${label}: ${x.points}/${x.max}. `;li.append(b,document.createTextNode(x.note));return li;}));pc.querySelector('.profile-caveat').textContent=ps.caveat;}
  const band=['Weak','Borderline','Competitive'].indexOf(r.band);document.querySelectorAll('.scale > div').forEach((el,i)=>{el.classList.toggle('active-band',i===band);el.setAttribute('aria-current',i===band?'true':'false');});
  set('.desk-verdict h2',r.band==='Competitive'?'Your application is competitive — the gaps below decide it.':r.band==='Borderline'?'Your application is at risk of rejection.':'Your application is likely to be rejected as it stands.');set('.desk-verdict p',r.band==='Competitive'?'Keep strengthening your evidence before you submit.':'This is not a score to feel safe about.');set('.desk-evidence p',r.deskSummary);
  if(starting){set('.desk-verdict h2',"You're not ready to apply yet. You can be.");set('.desk-verdict p',"You may not have been shown what a finance desk looks for. You can learn it.");}
@@ -47,4 +48,3 @@ async function populateResult(){
  }catch(e){document.getElementById('resultLoading').textContent=e.message+' Start a new assessment →';document.getElementById('resultLoading').href='/assessment-start.html';}
 }
 populateResult();
-
