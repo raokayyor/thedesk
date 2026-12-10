@@ -1,0 +1,44 @@
+# Claude ↔ Gemini second opinions (10 Dec). Needs repository secret GEMINI_API_KEY.
+# 1) A push that adds asks/pending/*.md → Gemini answers into asks/answers/ (about a minute).
+# 2) "Run workflow" (manual) with job=review → the full review (model answers, sample-CV drafts, every site line)
+#    → data/reviews/gemini-answers.json. No student data is ever sent.
+name: Ask Gemini
+on:
+  push:
+    branches: [claude/assessment-test]
+    paths: ['asks/pending/**']
+  workflow_dispatch:
+    inputs:
+      job:
+        description: 'ask = answer pending questions · review = full content review'
+        default: 'ask'
+        required: true
+      only:
+        description: 'review only: concept | technical | worked | draft | copy (blank = all)'
+        default: ''
+        required: false
+permissions:
+  contents: write
+concurrency: { group: ask-gemini, cancel-in-progress: false }
+jobs:
+  gemini:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: claude/assessment-test }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Ask
+        if: github.event_name == 'push' || inputs.job == 'ask'
+        env: { GEMINI_API_KEY: '${{ secrets.GEMINI_API_KEY }}', GEMINI_MODEL: '${{ vars.GEMINI_MODEL }}' }
+        run: node scripts/ask-gemini.mjs
+      - name: Full review
+        if: github.event_name == 'workflow_dispatch' && inputs.job == 'review'
+        env: { GEMINI_API_KEY: '${{ secrets.GEMINI_API_KEY }}', GEMINI_MODEL: '${{ vars.GEMINI_MODEL }}' }
+        run: node scripts/gemini-review-answers.mjs ${{ inputs.only && format('--only={0}', inputs.only) || '' }}
+      - name: Save answers
+        run: |
+          git config user.name "gemini-bot"; git config user.email "gemini-bot@users.noreply.github.com"
+          git add asks/answers data/reviews/gemini-answers.json 2>/dev/null || true
+          git diff --cached --quiet || (git commit -m "Gemini answers" && git pull --rebase origin claude/assessment-test && git push origin HEAD:claude/assessment-test)
