@@ -1,104 +1,135 @@
 {
- "date": "2026-12-09",
- "generatedAt": "2026-12-09T08:50:00Z",
- "headline": "NatWest offloads £8.5bn pension to Rothesay as shoppers turn cautious",
+ "date": "2026-12-10",
+ "generatedAt": "2026-12-10T08:45:00Z",
+ "headline": "Melrose backs £8.8bn private equity approach as Fed hikes again",
  "summary3": [
-  "Bank Rate **4%**; markets price an **85.8%** chance of a **17 December** hike.",
-  "**FTSE 100** seen **0.4%** higher at **10,998.14** after a retail-led fall.",
-  "**NatWest** pension scheme moves **£8.5bn** of liabilities to **Rothesay**, FT reports."
+  "Fed lifts range to **4.00–4.25%**; Bank of England decides on **17 December**.",
+  "**FTSE 100** closed at a record **10,978.17**; called flat this morning.",
+  "**Melrose** minded to back **705.4p**-a-share approach from **Advent** and **Bain Capital**."
  ],
  "roundup": [
   {
    "tag": "UK rates",
-   "text": "Bank Rate is **4%**, with the next decision on **17 December**; markets price an **85.8%** chance of a hike and **UBS** now forecasts a rise to **4.25%**. CPI inflation climbed to **3.6%** in October.",
+   "text": "Bank Rate is **4%** and the Bank decides on **17 December**, with markets pricing an **85.8%** chance of a hike after October CPI hit **3.6%**. The RICS house price balance fell to **-41** from **-37**, its weakest since October 2023.",
    "sources": [
-    "https://wisevoter.com/world/uk/2026/12/08/bank-of-england-rate-rise-december-ubs"
-   ]
-  },
-  {
-   "tag": "UK prices",
-   "text": "BRC data showed total retail sales up just **0.6%** in November, down from **1.5%** in October. This morning **Berkeley Group** reported a **30.1%** fall in half-year pre-tax profit as building costs keep rising.",
-   "sources": [
-    "https://www.share-talk.com/ftse-100-falls-to-10951-as-retail-stocks-slide-and-moonpig-plunges-19/",
-    "https://www.globalbankingandfinance.com/uks-berkeley-group-reports-fall-half-year-profit-housing/",
-    "https://finimize.com/content/uk-stocks-edge-up-as-builders-slide-and-drax-gets-a-pass"
+    "https://admiralmarkets.com/education/articles/fundamental-analysys/bank-of-england-decision-17-december-2026-preview",
+    "https://www.iux24.com/news/uk-rics-house-price-gauge-falls-to-lowest-since-late-2023-as-demand-ebbs-20261210/"
    ]
   },
   {
    "tag": "FTSE",
-   "text": "The **FTSE 100** fell **0.2%** to **10,951.74** on Tuesday and the **FTSE 250** lost **0.5%**, with **Moonpig** down **19%** on a profit miss and **Sainsbury's** down **4.6%**. Futures point to a **0.4%** higher open at **10,998.14**.",
+   "text": "The **FTSE 100** rose **0.2%** to a record **10,978.17** on Wednesday and the **FTSE 250** gained **1.0%**; **Melrose** led, while **Rentokil** fell **2.6%** on a **Bank of America** downgrade. London is called flat this morning.",
    "sources": [
-    "https://www.share-talk.com/ftse-100-falls-to-10951-as-retail-stocks-slide-and-moonpig-plunges-19/",
-    "https://www.share-talk.com/ftse-100-set-to-approach-11000-ahead-of-us-interest-rate-decision/"
+    "https://uk.finance.yahoo.com/news/ftse-100-makes-progress-ahead-172206508.html",
+    "https://home.saxo/en-gb/content/articles/macro/market-quick-take---fomc-makes-few-waves-us-cpi-on-tap---10-december-2026-10122026",
+    "https://wisevoter.com/world/uk/2026/12/10/london-stocks-steady-open-fed-rate-hike"
    ]
   },
   {
    "tag": "US overnight",
-   "text": "The **S&P 500** rose **0.48%** to **7,257.08**, the **Nasdaq** **0.84%** and the **Dow** **0.63%**, led by **Microsoft** (up **3.99%**). The Fed decides at **19:00 GMT** tonight and is expected to lift rates to **4.25%** from **4.00%**.",
+   "text": "The Fed raised rates by **25bp** to **4.00–4.25%**, unanimously, and its dot plot points to two more hikes in 2027. The **S&P 500** closed at **7,258.07**, the **Dow** at **50,735.17** and the **Nasdaq** up **0.16%**, with **Micron** up **11.13%**.",
    "sources": [
-    "https://ceoeconomy.com/article/nyse-market-close-2026-12-08",
-    "https://www.share-talk.com/ftse-100-set-to-approach-11000-ahead-of-us-interest-rate-decision/"
+    "https://home.saxo/en-gb/content/articles/macro/market-quick-take---fomc-makes-few-waves-us-cpi-on-tap---10-december-2026-10122026",
+    "https://vistapglobal.com/sp-500-dow-and-nasdaq-close-little-changed-as-the-fed-signals-more-hikes-bitcoin-gold-micron-and-chewy-in-focus-december-9-2026-ant-avgo-chwy-coin-eprx-jpm-modd-mu-nvda-ser-s/",
+    "https://report.az/en/finance/key-indicators-of-world-commodity-stock-and-currency-markets-10-12-2026"
+   ]
+  },
+  {
+   "tag": "UK companies",
+   "text": "**Watches of Switzerland** reported half-year pre-tax profit up **42%** to **£86.3m**, with US revenue up **22%** at constant currency. **Brent** trades at **$89.77** a barrel.",
+   "sources": [
+    "https://www.investing.com/news/stock-market-news/why-is-watches-of-switzerland-stock-rallying-today-93CH-5078344",
+    "https://report.az/en/finance/key-indicators-of-world-commodity-stock-and-currency-markets-10-12-2026"
    ]
   },
   {
    "tag": "Deal",
-   "text": "**NatWest**'s pension scheme has moved **£8.5bn** of liabilities to insurer **Rothesay**, the FT reports, the largest UK pension risk transfer so far. Neither company commented; XPS says it lifts 2026 bulk annuity volumes to around **£31bn**.",
+   "text": "**Melrose** confirmed an approach from a consortium of **Advent International** and **Bain Capital** at up to **705.4p** a share, about **£8.8bn** and a **31.3%** premium; the board is minded to recommend a firm offer. The shares closed at **655.20p**, below the proposal.",
    "sources": [
-    "https://www.globalbankingandfinance.com/natwest-shift-11-billion-pension-obligations-rothesay-ft/",
-    "https://finimize.com/content/natwests-pension-scheme-hands-85-billion-liabilities-to-rothesay",
-    "https://www.marketscreener.com/news/natwest-to-shift-8-5-billion-of-pension-obligations-to-rothesay-ft-reports-ce7850dade88f521"
+    "https://investing.com/news/stock-market-news/melrose-shares-soar-as-board-signals-openness-to-adventbain-114-billion-bid-5075757",
+    "https://www.cityam.com/melrose-receives-8-8bn-takeover-bid-from-private-equity-firms/",
+    "https://uk.finance.yahoo.com/news/ftse-100-makes-progress-ahead-172206508.html",
+    "https://investegate.co.uk/announcement/rns/melrose-industries--mro/possible-offer-for-melrose-industries-plc/9916552"
    ]
   }
  ],
- "macro": "Central banks are tightening into a slowing consumer. Shoppers are already cutting back and housebuilders are under pressure, yet inflation is still rising, so the Fed tonight and probably the Bank of England next week look set to put price stability ahead of growth.",
+ "macro": "Central banks are still tightening as growth softens. The Fed has raised rates again and signalled more, the Bank of England looks likely to follow, and the housing market is already cooling. Higher borrowing costs squeeze homebuyers and make debt-funded takeovers dearer.",
  "takeaway": {
-  "everyday": "A December rise would keep mortgage and loan costs high just as shoppers trim spending, which hit Moonpig and Sainsbury's yesterday. More final-salary pensions are now being backed by insurers rather than the old employer.",
-  "nuance": "Higher rates have quietly shrunk pension deficits: liabilities are discounted at higher yields, so schemes that once looked underfunded can now afford to pay an insurer to take the risk. Rothesay gets decades of predictable payments to match with long-dated gilts; NatWest likely gets a bank balance sheet free of a volatile pension. I'd expect more large schemes to follow while yields stay high.",
+  "everyday": "Melrose makes parts for aircraft engines and airframes, so a private equity owner would shape a big UK engineering employer. Meanwhile higher rates are hitting homebuyers: RICS says mortgage rates are close to 6% and price expectations are the weakest since 2023.",
+  "nuance": "The telling number is the 655.20p close, not the 705.4p headline. If investors were certain of a firm bid, the shares would sit much closer to it. That discount is the market's charge for waiting and for the risk Advent and Bain walk away after due diligence, or find the buyout debt too dear as rates rise. I'd expect merger-arbitrage funds to step in if a firm offer lands.",
   "divisions": [
    {
-    "division": "FIG M&A",
-    "why": "Bulk annuity deals like NatWest's £8.5bn transfer drive insurer growth; banks earn fees advising insurers on the capital raises and acquisitions that fund it."
+    "division": "M&A",
+    "why": "Melrose's board and the Advent–Bain consortium each need advisers; banks earn success fees if a firm £8.8bn offer is made and completes."
    },
    {
     "division": "DCM",
-    "why": "Insurers back annuities with long-dated gilts and bonds, so big transfers add demand for long-dated issuance that DCM teams underwrite for a fee."
+    "why": "A buyout this size is funded partly with debt, so leveraged finance teams earn arrangement and underwriting fees on the loans and bonds."
    },
    {
     "division": "Sales & Trading",
-    "why": "With the Fed tonight and the Bank on 17 December, rates desks earn spread as clients reposition and insurers hedge annuity books with gilts and swaps."
+    "why": "The Fed hike, today's US CPI and the Bank's 17 December decision keep rates desks busy, while event-driven funds trade the Melrose spread."
    }
   ]
  },
  "deal": {
-  "name": "NatWest pension scheme / Rothesay (pension risk transfer)",
-  "status": "reported",
-  "value": "£8.5bn ($11.06bn) of liabilities",
+  "name": "Advent International & Bain Capital consortium / Melrose Industries (possible offer, no firm bid yet)",
+  "status": "announced",
+  "value": "Up to 705.4p per share (700p cash plus up to 5.4p final dividend), about £8.8bn",
   "advisers": [],
-  "source": "https://www.globalbankingandfinance.com/natwest-shift-11-billion-pension-obligations-rothesay-ft/"
+  "source": "https://investegate.co.uk/announcement/rns/melrose-industries--mro/possible-offer-for-melrose-industries-plc/9916552"
  },
- "pitch": "I've been following how higher interest rates are reshaping UK pensions. This morning the FT reported that NatWest's pension scheme has moved £8.5 billion of liabilities to the insurer Rothesay, which would be the largest UK pension risk transfer so far. The macro backdrop explains it. Bank Rate is 4%, October inflation was 3.6%, and markets price an 85.8% chance of another rise on 17 December. Higher rates make future pension promises cheaper in today's money, so many schemes are now funded well enough to pay an insurer to take the risk entirely. For NatWest, I'd expect the appeal is removing a volatile item from a bank balance sheet. For Rothesay, it is long-dated business it can match with gilts. XPS says the deal lifts this year's bulk annuity volumes to around £31 billion, so I'd watch for more large schemes to follow.",
+ "pitch": "I've been following the private equity approach for Melrose, the FTSE 100 aerospace engineer. On Wednesday Melrose confirmed an approach from Advent International and Bain Capital at up to 705.4p a share, about £8.8 billion and a 31.3% premium to Tuesday's close. The board says it is minded to recommend a firm offer, but none has been made yet. What interests me is the gap: the shares closed at 655.2p, well below the proposal, so the market still sees a real chance the deal falls through. The macro backdrop matters too. The Fed raised its range to 4.00 to 4.25% last night, and the Bank of England, at 4%, decides on 17 December. Higher rates make buyouts more expensive to fund with debt, so I'd watch whether the consortium firms up its bid and whether more UK companies attract private equity interest.",
  "followUp": {
-  "q": "What is the difference between a pension buy-in and a buyout?",
-  "a": "In a buy-in the scheme buys an insurance policy that pays its pensions, but the scheme still owes the members. In a buyout the insurer takes over the obligations directly and the employer's liability ends."
+  "q": "Why would a target's shares trade below the proposed offer price?",
+  "a": "Because the deal may not happen or may take months: due diligence, financing or regulators can stop it, and investors give up the use of their money while they wait. That gap is the merger-arbitrage spread, which narrows as completion becomes more certain."
  },
  "firmMentions": [
   {
-   "firm": "NatWest",
-   "line": "NatWest's pension scheme moved £8.5bn of liabilities to Rothesay, the FT reports, the largest UK pension risk transfer so far.",
-   "source": "https://www.globalbankingandfinance.com/natwest-shift-11-billion-pension-obligations-rothesay-ft/"
+   "firm": "Bank of America",
+   "line": "Bank of America downgraded Rentokil to neutral, sending it down 2.6%, and added Prudential to its 'Europe 1' list.",
+   "source": "https://uk.finance.yahoo.com/news/ftse-100-makes-progress-ahead-172206508.html"
   },
   {
-   "firm": "UBS",
-   "line": "UBS now expects the Bank of England to raise Bank Rate to 4.25% on 17 December, then pause.",
-   "source": "https://wisevoter.com/world/uk/2026/12/08/bank-of-england-rate-rise-december-ubs"
+   "firm": "Citi",
+   "line": "Citigroup reiterated its buy rating on Centrica and put it on 'positive 30-day catalyst watch'; the shares rose 2.7%.",
+   "source": "https://uk.finance.yahoo.com/news/ftse-100-makes-progress-ahead-172206508.html"
   },
   {
-   "firm": "Goldman Sachs",
-   "line": "Goldman Sachs upgraded Burberry to 'buy', and the shares rose 25p to 1,155p on Tuesday.",
-   "source": "https://www.share-talk.com/ftse-100-falls-to-10951-as-retail-stocks-slide-and-moonpig-plunges-19/"
+   "firm": "J.P. Morgan",
+   "line": "JPMorgan Chase guided to 2027 expenses of $116bn to $117bn, and J.P. Morgan Asset Management questioned the need for faster Fed hikes.",
+   "source": "https://vistapglobal.com/sp-500-dow-and-nasdaq-close-little-changed-as-the-fed-signals-more-hikes-bitcoin-gold-micron-and-chewy-in-focus-december-9-2026-ant-avgo-chwy-coin-eprx-jpm-modd-mu-nvda-ser-s/"
   }
  ],
  "concepts": [
+  {
+   "topic": "Takeover premium",
+   "keys": [
+    "takeover premium",
+    "control premium",
+    "acquisition premium",
+    "offer premium",
+    "m&a",
+    "mergers and acquisitions",
+    "valuation"
+   ],
+   "line": "Advent and Bain's 705.4p proposal is a 31.3% premium to Melrose's 537.4p close on Tuesday: the price of buying control.",
+   "source": "https://investing.com/news/stock-market-news/melrose-shares-soar-as-board-signals-openness-to-adventbain-114-billion-bid-5075757"
+  },
+  {
+   "topic": "Merger arbitrage spread",
+   "keys": [
+    "merger arbitrage",
+    "merger-arbitrage spread",
+    "merger arb",
+    "risk arbitrage",
+    "deal spread",
+    "event-driven",
+    "hedge funds"
+   ],
+   "line": "Melrose closed at 655.20p against a 705.4p proposal; the gap reflects the risk no firm offer is made, plus time to completion.",
+   "source": "https://uk.finance.yahoo.com/news/ftse-100-makes-progress-ahead-172206508.html"
+  },
   {
    "topic": "Inflation vs interest rates",
    "keys": [
@@ -109,146 +140,126 @@
     "bank rate",
     "cpi",
     "central banks",
-    "bank of england"
+    "bank of england",
+    "federal reserve"
    ],
-   "line": "CPI inflation is 3.6% against a Bank Rate of 4%; with prices still rising, markets price an 85.8% chance the Bank hikes on 17 December.",
-   "source": "https://wisevoter.com/world/uk/2026/12/08/bank-of-england-rate-rise-december-ubs"
-  },
-  {
-   "topic": "Pension risk transfer",
-   "keys": [
-    "pension risk transfer",
-    "bulk annuity",
-    "buy-in",
-    "buyout",
-    "defined benefit pensions",
-    "pensions",
-    "present value",
-    "discount rate"
-   ],
-   "line": "NatWest's scheme moved £8.5bn of liabilities to Rothesay; higher yields cut the present value of pension promises, making insurer deals more affordable.",
-   "source": "https://www.globalbankingandfinance.com/natwest-shift-11-billion-pension-obligations-rothesay-ft/"
-  },
-  {
-   "topic": "Earnings vs consensus",
-   "keys": [
-    "earnings vs consensus",
-    "consensus estimates",
-    "ebitda",
-    "results",
-    "earnings surprise",
-    "profit warning",
-    "share price reaction"
-   ],
-   "line": "Moonpig's adjusted EBITDA rose 5.2% to £47.3m but missed the £48.3m consensus, and the shares fell 19%: markets price expectations, not growth.",
-   "source": "https://www.share-talk.com/ftse-100-falls-to-10951-as-retail-stocks-slide-and-moonpig-plunges-19/"
+   "line": "UK CPI is 3.6% against a 4% Bank Rate, so markets price an 85.8% chance of a 17 December hike; the Fed has just moved to 4.00–4.25%.",
+   "source": "https://admiralmarkets.com/education/articles/fundamental-analysys/bank-of-england-decision-17-december-2026-preview"
   }
  ],
  "sectors": [
+  {
+   "sector": "aerospace and engineering",
+   "keys": [
+    "aerospace",
+    "engineering",
+    "manufacturing",
+    "defence",
+    "industrial",
+    "engineer",
+    "factory",
+    "automotive"
+   ],
+   "line": "Melrose, an aircraft parts maker, is minded to accept an £8.8bn private equity approach; aerospace and defence led the FTSE higher."
+  },
+  {
+   "sector": "property and housebuilding",
+   "keys": [
+    "property",
+    "housebuilding",
+    "housebuilder",
+    "real estate",
+    "estate agent",
+    "lettings",
+    "construction",
+    "mortgage"
+   ],
+   "line": "RICS's house price balance fell to -41, the weakest since 2023, with mortgage rates near 6% and a December rate rise likely."
+  },
   {
    "sector": "retail",
    "keys": [
     "retail",
     "shop",
     "store",
-    "supermarket",
     "sales assistant",
-    "till",
+    "luxury",
     "customers",
-    "e-commerce"
+    "jewellery",
+    "fashion"
    ],
-   "line": "BRC sales grew only 0.6% in November; Moonpig fell 19% and Sainsbury's 4.6% as shoppers grow more selective."
+   "line": "Watches of Switzerland lifted half-year pre-tax profit 42% to £86.3m, helped by 22% constant-currency US revenue growth."
   },
   {
-   "sector": "housebuilding",
+   "sector": "technology",
    "keys": [
-    "housebuilding",
-    "housebuilder",
-    "construction",
-    "property",
-    "real estate",
-    "estate agent",
-    "building site"
+    "technology",
+    "tech",
+    "semiconductors",
+    "software",
+    "it",
+    "computing",
+    "coding",
+    "data"
    ],
-   "line": "Berkeley's half-year profit fell 30.1% as building costs rise and recovery hopes fade; a December rate rise would add pressure."
-  },
-  {
-   "sector": "insurance and pensions",
-   "keys": [
-    "insurance",
-    "insurer",
-    "pensions",
-    "pension",
-    "actuarial",
-    "annuities",
-    "financial services"
-   ],
-   "line": "NatWest's £8.5bn pension transfer to Rothesay lifts 2026 bulk annuity volumes to around £31bn, according to XPS."
-  },
-  {
-   "sector": "hospitality",
-   "keys": [
-    "hospitality",
-    "restaurant",
-    "cafe",
-    "bar",
-    "pub",
-    "hotel",
-    "waiter",
-    "waitress",
-    "barista",
-    "catering"
-   ],
-   "line": "SSP Group fell 13% after saying its chief executive will leave in January, despite returning to pre-tax profit."
+   "line": "Micron jumped 11.13% after expanding its buyback, helping the Nasdaq edge up 0.16% despite the Fed hike."
   }
  ],
  "routeAngles": {
-  "ib": "Pension risk transfers are FIG work: insurers like Rothesay need capital and advice to win mandates the size of NatWest's £8.5bn scheme. Be ready to explain why higher yields made them affordable.",
-  "markets": "Tonight's Fed decision and the Bank's 17 December meeting drive rates desks, and insurers hedging large annuity books add steady demand for long-dated gilts and swaps.",
-  "am": "Moonpig's 19% fall on a small EBITDA miss shows how hard investors punish consumer names when spending slows; a good stock pitch weighs that against valuation.",
-  "big4": "Pension transfers like NatWest's need actuarial, audit and tax work on both sides, while weaker retailers and housebuilders such as Berkeley bring more cost-reduction advisory.",
-  "consulting": "Retailers facing a 0.6% sales month need pricing and cost programmes, and Berkeley's rising build costs show why operations work matters in construction."
+  "ib": "Melrose is a live take-private: know the 705.4p proposal, the 31.3% premium and why a board says 'minded to recommend' before a firm Rule 2.7 offer.",
+  "markets": "The Fed's hike to 4.00–4.25%, today's US CPI and the Bank's 17 December decision drive rates trading; event-driven desks will watch the Melrose spread.",
+  "am": "Private equity keeps finding value in UK stocks: Melrose's proposal is a 31.3% premium. A fund manager holding Melrose must decide whether 705.4p is enough or to hold out.",
+  "big4": "A buyout like Melrose needs financial due diligence, tax structuring and valuation work, while falling RICS readings mean more property valuation and lender advisory demand.",
+  "consulting": "Private equity owners hire consultants for commercial due diligence and post-deal cost plans, so a Melrose deal would bring operations work in aerospace supply chains."
  },
  "sources": [
   {
-   "title": "Share Talk: FTSE 100 set to approach 11,000 ahead of US interest rate decision (9 Dec)",
-   "url": "https://www.share-talk.com/ftse-100-set-to-approach-11000-ahead-of-us-interest-rate-decision/"
+   "title": "Investegate RNS: Possible offer for Melrose Industries PLC (9 Dec)",
+   "url": "https://investegate.co.uk/announcement/rns/melrose-industries--mro/possible-offer-for-melrose-industries-plc/9916552"
   },
   {
-   "title": "Share Talk: FTSE 100 falls to 10,951 as retail stocks slide and Moonpig plunges 19% (8 Dec)",
-   "url": "https://www.share-talk.com/ftse-100-falls-to-10951-as-retail-stocks-slide-and-moonpig-plunges-19/"
+   "title": "Investing.com: Melrose shares soar as board signals openness to Advent-Bain bid (9 Dec)",
+   "url": "https://investing.com/news/stock-market-news/melrose-shares-soar-as-board-signals-openness-to-adventbain-114-billion-bid-5075757"
   },
   {
-   "title": "CEO Economy: S&P 500 climbs 0.48% to 7,257.08 (8 Dec)",
-   "url": "https://ceoeconomy.com/article/nyse-market-close-2026-12-08"
+   "title": "City AM: Melrose receives £8.8bn takeover bid from private equity firms (9 Dec)",
+   "url": "https://www.cityam.com/melrose-receives-8-8bn-takeover-bid-from-private-equity-firms/"
   },
   {
-   "title": "Eurasia Business News: Stock market today, 8 December 2026",
-   "url": "https://eurasiabusinessnews.com/2026/12/08/stock-market-today-december-8-2026-u-s-stocks-edge-higher-before-the-fed-as-teslas-slide-deepens-oil-price-at-82/"
+   "title": "Finimize: Melrose jumped after a private equity takeover approach (9 Dec)",
+   "url": "https://finimize.com/content/melrose-jumped-after-a-private-equity-takeover-approach"
   },
   {
-   "title": "Wisevoter (Reuters): Bank of England expected to raise rates in December (8 Dec)",
-   "url": "https://wisevoter.com/world/uk/2026/12/08/bank-of-england-rate-rise-december-ubs"
+   "title": "Yahoo Finance (Alliance News): FTSE 100 makes progress ahead of US rate call (9 Dec)",
+   "url": "https://uk.finance.yahoo.com/news/ftse-100-makes-progress-ahead-172206508.html"
   },
   {
-   "title": "Global Banking & Finance (Reuters): NatWest to shift $11bn of pension obligations to Rothesay, FT reports (9 Dec)",
-   "url": "https://www.globalbankingandfinance.com/natwest-shift-11-billion-pension-obligations-rothesay-ft/"
+   "title": "Saxo: Market Quick Take, FOMC makes few waves, US CPI on tap (10 Dec)",
+   "url": "https://home.saxo/en-gb/content/articles/macro/market-quick-take---fomc-makes-few-waves-us-cpi-on-tap---10-december-2026-10122026"
   },
   {
-   "title": "Finimize: NatWest's pension scheme hands £8.5bn liabilities to Rothesay (9 Dec)",
-   "url": "https://finimize.com/content/natwests-pension-scheme-hands-85-billion-liabilities-to-rothesay"
+   "title": "Wisevoter: London stocks set for steady open (10 Dec)",
+   "url": "https://wisevoter.com/world/uk/2026/12/10/london-stocks-steady-open-fed-rate-hike"
   },
   {
-   "title": "MarketScreener: NatWest to shift pension obligations to Rothesay, FT reports (9 Dec)",
-   "url": "https://www.marketscreener.com/news/natwest-to-shift-8-5-billion-of-pension-obligations-to-rothesay-ft-reports-ce7850dade88f521"
+   "title": "Report.az: Key indicators of world commodity, stock and currency markets (10 Dec)",
+   "url": "https://report.az/en/finance/key-indicators-of-world-commodity-stock-and-currency-markets-10-12-2026"
   },
   {
-   "title": "Global Banking & Finance (Reuters): Berkeley Group reports fall in half-year profit (9 Dec)",
-   "url": "https://www.globalbankingandfinance.com/uks-berkeley-group-reports-fall-half-year-profit-housing/"
+   "title": "Vista Partners: S&P 500, Dow and Nasdaq close little changed as the Fed signals more hikes (9 Dec)",
+   "url": "https://vistapglobal.com/sp-500-dow-and-nasdaq-close-little-changed-as-the-fed-signals-more-hikes-bitcoin-gold-micron-and-chewy-in-focus-december-9-2026-ant-avgo-chwy-coin-eprx-jpm-modd-mu-nvda-ser-s/"
   },
   {
-   "title": "Finimize: UK stocks edge up as builders slide and Drax gets a pass (9 Dec)",
-   "url": "https://finimize.com/content/uk-stocks-edge-up-as-builders-slide-and-drax-gets-a-pass"
+   "title": "Admiral Markets: Bank of England decision 17 December 2026 preview (9 Dec)",
+   "url": "https://admiralmarkets.com/education/articles/fundamental-analysys/bank-of-england-decision-17-december-2026-preview"
+  },
+  {
+   "title": "IUX24: UK RICS house price gauge falls to lowest since late 2023 (10 Dec)",
+   "url": "https://www.iux24.com/news/uk-rics-house-price-gauge-falls-to-lowest-since-late-2023-as-demand-ebbs-20261210/"
+  },
+  {
+   "title": "Investing.com: Why is Watches of Switzerland stock rallying today? (10 Dec)",
+   "url": "https://www.investing.com/news/stock-market-news/why-is-watches-of-switzerland-stock-rallying-today-93CH-5078344"
   }
  ]
 }
