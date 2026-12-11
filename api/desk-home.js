@@ -1,3 +1,6 @@
+import {latestCv as currentSavedCv} from '../lib/saved-cv.mjs';
+import {runFramework as currentLineFramework,overallScore as currentLineScore} from '../lib/cv-fault-framework.mjs';
+import {lineReviewFor,initLineReviews} from '../server/deep-line-store.mjs';
 import {PEOPLE as PUBLIC_PEOPLE,PRACTITIONER_KEYS} from '../data/practitioner-people.mjs';
 import {ownerItemScope} from '../server/owner-test-profiles.mjs';
 import {cleanUniName} from '../lib/cv-fault-framework.mjs';
@@ -219,8 +222,9 @@ export default async function handler(req, res) {
       const news = [...new Set(firms.map(newsKeyFor).filter(Boolean))].slice(0, 3).map(key => ({ key, firm: firms.find(f => newsKeyFor(f) === key) }));
       let reference=paidRow||latest;
       if(paid&&ids.length){await initDeep();const completed=await sql().query("SELECT a.id,a.input FROM desk_assessments a JOIN desk_deep_assessments d ON d.assessment_id=a.id WHERE a.id=ANY($1) AND d.data->>'status'='complete' ORDER BY a.created_at DESC",[ids]);for(const row of completed){const valid=await deepFor(row);if(valid?.status==='complete'){reference=assessments.find(a=>a.id===row.id)||reference;break;}}}
-      const deepRow=paid&&reference?(await sql().query('SELECT id,input,result FROM desk_assessments WHERE id=$1',[reference.id]))[0]:null;
-      const deep=deepRow?await deepFor(deepRow):null;
+      if(paid&&ids.length){await initLineReviews();const [review]=await sql().query("SELECT assessment_id FROM desk_deep_line_sessions WHERE assessment_id=ANY($1) AND data->>'status'='complete' ORDER BY updated_at DESC LIMIT 1",[ids]);if(review)reference=assessments.find(a=>a.id===review.assessment_id)||reference;}
+      const deepRow=paid&&reference?(await sql().query('SELECT id,input,result,owner_hash FROM desk_assessments WHERE id=$1',[reference.id]))[0]:null;
+      let deep=deepRow?await deepFor(deepRow):null;const lineReview=deepRow?await lineReviewFor(deepRow.id):null;let lineCv=lineReview?.data?.workingCv;if(lineReview?.data?.status==='complete'){const savedCv=await currentSavedCv(deepRow.owner_hash,deepRow.id);if(savedCv.source==='saved')lineCv=savedCv.text;deep={status:'complete',evaluation:{score:currentLineScore(lineCv,{route:lineReview.data.route,tests:lineReview.data.tests}).score,scope:'Your CV, saved line improvements and assessment tests'},testChoice:'carry'};}
       const deepReady=deep?.status==='complete';
       const progressId=reference?.id;
       let savedProgress=progressId?(await sql().query("SELECT data FROM desk_value_items WHERE principal=$1 AND kind='prep-progress' AND data->>'id'=$2 ORDER BY created_at DESC LIMIT 1",[p,progressId]))[0]?.data:null;
@@ -231,7 +235,7 @@ export default async function handler(req, res) {
           if(claimed.length){const done={...initial.done};for(const task of initial.remaining.slice(0,Math.max(0,2-initial.completed)))done[task.id]=true;savedProgress={id:progressId,done,updatedAt:new Date().toISOString()};const prior=(await sql().query("SELECT id FROM desk_value_items WHERE principal=$1 AND kind='prep-progress' AND data->>'id'=$2 ORDER BY created_at DESC LIMIT 1",[p,progressId]))[0];if(prior)await sql().query('UPDATE desk_value_items SET data=$1::jsonb,created_at=now() WHERE id=$2 AND principal=$3',[JSON.stringify(savedProgress),prior.id,p]);else await A.saveItem(p,'prep-progress',savedProgress);}
         }
       }
-      const prep=prepProgress(byId[progressId]?.plan||{},savedProgress||{});
+      const prep=prepProgress(byId[progressId]?.plan||{},savedProgress||{});if(lineReview?.data?.status==='complete'){const f=currentLineFramework(lineCv,{route:lineReview.data.route});prep.next=f._all?.length?{title:f.reasons?.[0]?.text||f.teaserLine?.why||'Review your next CV line',minutes:5,href:'/cv.html?mode=deep'}:null;prep.completed=lineReview.data.items.filter(i=>i.state==='saved').length;prep.total=lineReview.data.items.length;}
 
       const reportUrl = paid && latest ? (deepReady?'/fullcycle.html?id=':'/deep-assessment.html?id=') + reference.id : latest ? '/result-final-design.html?id=' + latest.id : null;
       // The interview coach loads the student's CV and target from their (paid, else latest) assessment.

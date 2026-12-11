@@ -13,3 +13,6 @@ export const PEOPLE={
  tareq:{name:'Tareq Islam',role:'Investment Banking, Hedge Funds & Markets · 30 years’ experience',firms:['Deutsche Bank','Goldman Sachs','UBS'],photo:'/assets/people/tareq-islam.jpg',about:'30 years across investment banking, hedge funds and markets, with experience at Deutsche Bank, Goldman Sachs and UBS.'}
 };
 export const PRACTITIONER_KEYS=['rao','peter','neil','chris','darren','vikram','michael','tareq'];
+
+// John is approved for the About panel only; no routing or quote assignment.
+export const ABOUT_PANEL_KEYS=[...PRACTITIONER_KEYS,'john'];

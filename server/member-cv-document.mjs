@@ -2,10 +2,10 @@ import {PDFDocument,StandardFonts,rgb,PDFName,PDFString} from 'pdf-lib';
 import {Document,Packer,Paragraph,TextRun,ExternalHyperlink,AlignmentType,TabStopType,UnderlineType,Tab} from 'docx';
 const margin=42.52,body=11,leading=13.42,width=595.28-margin*2;
 const titleName=s=>String(s||'').replace(/\b([A-Z])([A-Z]+)\b/g,(_,a,b)=>a+b.toLowerCase());
-export async function cvDocument(model,format){
+export async function cvDocument(model,format,{checkPage=true}={}){
  const sections=model.sections||[],name=titleName(model.name),contact=model.contact||{};
  if(format==='docx'){
- await cvDocument(model,'pdf');
+ if(checkPage)await cvDocument(model,'pdf');
  const run=(text,opts={})=>new TextRun({text:String(text||''),font:'Times New Roman',size:22,color:'000000',...opts});
  const line=(children,opts={})=>new Paragraph({spacing:{after:0,line:268},...opts,children});
  const header=(left,right,italic=false)=>line([run(left,{bold:!italic,italics:italic}),new TextRun({children:[new Tab(),String(right||'')],font:'Times New Roman',size:22,color:'000000',bold:!italic,italics:italic})],{tabStops:[{type:TabStopType.RIGHT,position:10205}]});

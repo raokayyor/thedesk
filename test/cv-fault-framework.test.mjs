@@ -1282,3 +1282,15 @@ Languages: Gujarati (fluent)`;
   for (const l of ['concept-questions', 'learning-hub', 'firm-insight', 'firm-results', 'question-banks']) if (!by[l]) throw new Error('stock content missing: ' + l);
   if (!sc.some(x => /two engines/.test(x.text))) throw new Error('firm insight must be reviewed');
   console.log(`ok - stock content under review (${sc.length} answers from ${Object.keys(by).length} libraries)`); }
+// 11 Dec: deep assessment line rebuild — only the student's own words; real re-score.
+{ const fs = await import('fs'); const L = await import('../lib/line-rebuild.mjs');
+  const a = L.rebuildLine('Manage a personal equity portfolio', { did: 'I picked UK mid-caps and rebalanced monthly', result: 'Up 14% over 18 months' });
+  if (a.line !== 'Picked UK mid-caps and rebalanced monthly; up 14% over 18 months.') throw new Error('rebuild: ' + a.line);
+  const words = s => new Set(s.toLowerCase().match(/[a-z0-9%£]+/g));
+  const src = words('picked UK mid-caps and rebalanced monthly up 14% over 18 months'); for (const w of words(a.line)) if (!src.has(w)) throw new Error('added a word not given: ' + w);
+  if (L.rebuildLine('X', {}).changed) throw new Error('no answers → unchanged');
+  const cv = fs.readFileSync(new URL('./real/cv-01-stacked-combined.txt', import.meta.url), 'utf8');
+  const orig = cv.split('\n').find(l => /Manage a personal equity/.test(l)).replace(/^[-•]\s*/, '');
+  const r = L.rebuildAndScore(cv, orig, { did: 'I picked UK mid-caps and rebalanced the portfolio monthly', result: 'returned 14% over 18 months against 9% for the FTSE 250' }, { route: 'markets' });
+  if (!(r.after >= r.before)) throw new Error('fixing a weak line must not lower the score');
+  console.log(`ok - line rebuild (own words only; score ${r.before} → ${r.after})`); }
