@@ -10,9 +10,10 @@ export const PEOPLE={
  darren:{...BASE.darren,role:'Banking, Markets & Asset Management · 20 years’ experience',photo:'/assets/people/darren-weston.jpg',about:'Portfolio manager at 1OAK Capital, with previous credit-trading experience at Nomura.'},
  vikram:{name:'Vikram Ravi',role:'Audit, Risk & Accountancy · CFO · 20+ years’ experience',specialties:['Audit','Risk','Accountancy'],firms:['BMO','RBC','Standard Chartered','EY','BDO'],photo:'/assets/people/vikram-ravi.jpg',linkedin:'https://uk.linkedin.com/in/vravi29',about:'A CFO with more than 20 years’ experience, covering audit, risk and accountancy.'},
  michael:{name:'Michael Levy',role:'Investment Banking, Markets & Trading · 25 years’ experience',firms:['HSBC','UBS','Stifel','Oppenheimer'],photo:'/assets/people/michael-levy.jpg',linkedin:'https://www.linkedin.com/in/michael-levy-ab098b97/',about:'25 years across investment banking, markets and trading, with experience at HSBC, UBS, Stifel and Oppenheimer.'},
+ jim:{name:'Jim Staples',role:'Banking, Markets & Insurance · 30+ years’ experience',firms:['Barclays','Société Générale','BGC'],specialties:['Banking','Markets','Insurance']},
  tareq:{name:'Tareq Islam',role:'Investment Banking, Hedge Funds & Markets · 30 years’ experience',firms:['Deutsche Bank','Goldman Sachs','UBS'],photo:'/assets/people/tareq-islam.jpg',about:'30 years across investment banking, hedge funds and markets, with experience at Deutsche Bank, Goldman Sachs and UBS.'}
 };
 export const PRACTITIONER_KEYS=['rao','peter','neil','chris','darren','vikram','michael','tareq'];
 
 // John is approved for the About panel only; no routing or quote assignment.
-export const ABOUT_PANEL_KEYS=[...PRACTITIONER_KEYS,'john'];
+export const ABOUT_PANEL_KEYS=[...PRACTITIONER_KEYS,'john','jim'];

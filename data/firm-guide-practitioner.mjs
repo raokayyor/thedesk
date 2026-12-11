@@ -2,7 +2,7 @@ import {PEOPLE,PRACTITIONER_KEYS} from './practitioner-people.mjs';
 const normal=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
 const workedAt=(key,firm)=>(PEOPLE[key].firms||[]).some(f=>normal(f)===normal(firm));
 export function firmGuidePractitioners(firmLabel,role){
- const matches=PRACTITIONER_KEYS.filter(key=>workedAt(key,firmLabel));
+ const matches=[...PRACTITIONER_KEYS,'jim'].filter(key=>workedAt(key,firmLabel));
  const pool=role==='asset'?['peter','darren','rao']:['rao','neil','michael','tareq','darren','peter'];
  const lead=normal(firmLabel)==='stifel'?'neil':matches[0]||pool[0];
  let keys=role==='audit'?['vikram','chris']:normal(firmLabel)==='stifel'?['neil','rao','michael']:[...new Set([lead,...matches])];

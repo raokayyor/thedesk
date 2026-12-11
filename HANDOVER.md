@@ -1,3 +1,17 @@
+# 11 Dec — approved Production release: free Practise + Jim Staples
+
+User explicitly answered Publishnow;Illcheckphones to the realiOS/Androidgapquestion. ProductionpromotionNOWauthorized; earlierPreviewonlygate superseded. Physicalphonechecks stillnotperformed. All7enginechecks +1346numerical +9build +21targetedtests pass. Desktopbrowser1280newfivetilelayout2columns472.5px,nooverflow; AboutbrowserJimJSinitials/approvedfirmsspecialties/noBio/photo verified.
+
+JimnormalmemberlogincreatedandverifiedagainstliveendpointHTTP200success/nextmy; access12months. Passwordnotcommitted; noadminpermissions,noemailsent,noexistingaccountoverwritten; temporarytestsessiondeleted. Usercancelledphoto, noassetcopied. Newpublicprofileinpresentationdata only(noframeworkchanges); BarclaysguideleadJimbyactualfirmhistory; auditVikram/Chrisunchanged. About10practitioners250+yearsdynamic/staticregressionspass.
+
+Freephoneanddesktopnowsharefivetiles; membersonoldstages. Trytoolsfreecardsallunlocked; CVscoreopensassessment, everyotherHome/MyDesktrycardopensfreePractise. Publictrackattributesretained. Referencephonefirsttwofit/DCFfreemarkedflowpreviousPreviewverified. Currentproductionstill59aac81untilnewdeploymentREADY. Needcommit/push/deploynewSHA, verifyfivealiasesandservedassets.
+
+# 11 Dec — latest free-tools routing and desktop consistency
+
+PendingUI: free ScoremyCV goesassessmentstart; allotherhome/freeMyDeskTrytools cards go desk-section.html?view=practise without locks. Samefiveoutcome layoutnowdesktopfree too; memberstagesretained. ElevenUIregressionspass. Notyetbuilt/deployed. Useraskswhynewphoneformatnotlive; clarifiedPreviewbecausephysicaliOS/Androidgateandaskedexplicitpublishoverride. Awaitanswer.
+
+Jim Stapleslogin created successfully asowner-invitenormalmember,12months, livepasswordendpointHTTP200success/nextMyDesk. Suppliedpasswordhashedusingexisting12charminimum; noemailsent, noadminrights, temporarytestsessiondeleted. Credentialsnotcommitted. Jimpractitionerprofilepending; userexplicitlycancelledphotouse, useJSinitials.
+
 # 11 Dec — free Practise Preview READY
 
 Preview eca26ed5f0105032d15beac55f1ed01a6b2490a8 /dpl_4hLiPyj5L7Y9sGQwkus14TB9iuHs READY (target null, NOT Production). URL https://thedesk-mlsuvwt3a-raokayyor.vercel.app/desk-section.html?view=practise . Remote browser375: top tiles end304.8/434.0, barbottom812, pagewidth360 withinviewport375. Actual remoteDCFtile opens single freeWalkmethroughDCFquestion; synthetictypedanswer marked5/5 withquotedfeedback/model/trap/followup and£89CTA. DesktopheadingGetready +stagegap12px/label12pxFigtree verified. Viewportreset, deliverablepreviewtab95 preserved. PhysicaliOS/Androidcamera/micchecks NOT done; userrequiredthembeforeshipping, so noProductionpromotion. Usercanreviewpreview; productionstill59aac81 withdashboard/answerimprovementfixes.
