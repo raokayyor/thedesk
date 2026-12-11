@@ -1,3 +1,6 @@
+# 11 Dec — published and verified
+
+Production release c629db240734867295112c409436978eb0176ae0 is READY as dpl_8mNFjPQ6bH9xXxuQaHZMy8GEwA6N on all five primary aliases. Live about.html, about-trust.js, data/practitioner-people.mjs, deep-lines.js, deep-lines.css and John photo return HTTP 200 and match the checked source (LF-normalized text / exact binary). Seven engine checks passed before publishing; final retention regression also passes. No call billing or Gemini runtime enabled. Main-tree integration remains pending; preserve its dirty interview work and unvalidated Gemini integration.
 # 11 Dec — final deep review release candidate
 
 All7enginechecks +1346numericalchecks +ninebuildregressions pass. Additional29initialfocusedtests pass; finaldeep9/APIaccess3/About5/retention1 also pass. SourceSpan/sourcepicker/draftpersistence/use/skip/real-score/payoff tested. TEMPPostgresatomictransactionverified. Existingdynamicdata-deletioncoversnewaccount_id/assessment_idtable(regressionadded).
