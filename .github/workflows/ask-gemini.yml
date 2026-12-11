@@ -19,7 +19,7 @@ on:
         required: false
 permissions:
   contents: write
-concurrency: { group: ask-gemini, cancel-in-progress: false }
+concurrency: { group: "ask-gemini-${{ (github.event_name == 'workflow_dispatch' && inputs.job == 'review') || contains(join(github.event.commits.*.modified, ','), 'asks/review') || contains(join(github.event.commits.*.added, ','), 'asks/review') && 'review' || 'ask' }}", cancel-in-progress: false }
 jobs:
   gemini:
     runs-on: ubuntu-latest

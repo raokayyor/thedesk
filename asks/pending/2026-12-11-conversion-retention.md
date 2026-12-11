@@ -14,3 +14,5 @@ A. Top 5 conversion blockers (free → paid), ranked, each one line with the fix
 B. Top 5 retention risks (paid → keeps using), ranked, each one line with the fix.
 C. The one change on phone that would move conversion most, and the one that would move retention most.
 D. Anything in the pricing that confuses or undermines £89.
+
+(retry)
