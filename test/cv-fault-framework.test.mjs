@@ -1304,3 +1304,12 @@ Languages: Gujarati (fluent)`;
   const t = A.applicationSet(cv, { route: 'markets', firm: 'Goldman Sachs' }).questions.find(q => q.theme === 'aboutYou').draft.text;
   if (/\bUK\b|Town|\[your degree\]|At Audit|That’s why/.test(t) || !/Accounting and Finance at Durham University/.test(t)) throw new Error('about-you draft: ' + t);
   console.log('ok - about-you draft reads like a person (no places, real degree)'); }
+// 11 Dec: "Improve my answer" gives back THEIR answer improved: order, filler cut, tics, "we" questioned, gaps marked.
+{ const M = await import('../lib/improve-answer.mjs');
+  const a = 'I am a team player and I thrive in a collaborative environment. um so basically we had to do a group presentation on Tesco for our marketing module in second year. we split the work. i did the financial analysis and built a model of their margins. We got 72 which was the top mark in the class.';
+  const r = M.improveAnswer(a, 'teamwork', { route: 'markets' });
+  if (/team player|thrive|\bum\b|basically|^So\b/.test(r.improved) || !/^We had to do a group presentation/.test(r.improved)) throw new Error('improve: ' + r.improved);
+  if (!r.improved.includes('I did the financial analysis') || !r.improved.includes('We got 72') || !/\[What did you do here yourself\?\]/.test(r.improved)) throw new Error('improve keeps facts, asks about "we"');
+  const src = new Set(a.toLowerCase().match(/[a-z0-9£%']+/g)); const out = r.improved.replace(/\[[^\]]*\]/g, '').replace(/On a trading desk, that’s/, '');
+  for (const w of out.toLowerCase().match(/[a-z0-9£%']+/g)) if (!src.has(w)) throw new Error('improve added a word outside brackets: ' + w);
+  console.log('ok - improve my answer (own words, ordered, gaps marked)'); }
