@@ -12,6 +12,7 @@ const items = [...answersToReview({ bankSrc: fs.readFileSync('interview-bank.js'
 const out = []; let bad = 0;
 for (const it of items) { const r = it.kind === 'draft' ? await reviewDraft(it) : it.kind === 'copy' ? await reviewCopyBatch(it) : await reviewAnswer(it); if (!r.ok) bad++; out.push(it.kind === 'copy' ? { ...r, current: it.lines } : { ...r, question: it.question, current: it.answer }); process.stdout.write(r.ok ? '.' : 'x'); }
 fs.mkdirSync('data/reviews', { recursive: true });
-fs.writeFileSync('data/reviews/gemini-answers.json', JSON.stringify({ at: new Date().toISOString(), count: out.length, failed: bad, items: out }, null, 1));
-console.log(`\n${out.length} reviewed, ${bad} failed → data/reviews/gemini-answers.json`);
+const outFile = `data/reviews/gemini-answers${only ? '-' + only : ''}.json`;
+fs.writeFileSync(outFile, JSON.stringify({ at: new Date().toISOString(), count: out.length, failed: bad, items: out }, null, 1));
+console.log(`\n${out.length} reviewed, ${bad} failed → ${outFile}`);
 process.exit(bad === out.length && out.length ? 1 : 0);
