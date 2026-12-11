@@ -1,0 +1,268 @@
+{
+ "date": "2026-12-11",
+ "generatedAt": "2026-12-11T08:40:00Z",
+ "headline": "UK economy stalls as AI funding fears drive global sell-off",
+ "summary3": [
+  "UK GDP flat in **October**; Bank of England decides on **17 December**.",
+  "**S&P 500** fell **2.9%**; FTSE 100 futures point **0.9%** lower.",
+  "**Melrose** at **666p** against Advent and Bain's **705.4p** proposal."
+ ],
+ "roundup": [
+  {
+   "tag": "UK growth",
+   "text": "The economy was flat in **October**, missing the **0.1%** growth most economists expected; services fell **0.1%** while construction grew **0.7%**. Growth over the three months to October was **0.6%**.",
+   "sources": [
+    "https://www.lbc.co.uk/article/f0abdbde2ce4477e8b656407a0664145-5HjdpJB_2/"
+   ]
+  },
+  {
+   "tag": "UK rates",
+   "text": "Bank Rate is **4.00%** and the Bank decides on **17 December**; **30** of **56** economists in a Reuters poll expect a hold, but markets price a near **90%** chance of a hike. CPI inflation is **3.6%**.",
+   "sources": [
+    "https://whtc.com/2026/12/10/boe-to-hold-rates-at-4-00-on-december-17-says-narrow-majority-of-economists-reuters-poll/"
+   ]
+  },
+  {
+   "tag": "FTSE",
+   "text": "The **FTSE 100** fell **0.9%** to **10,877.32** on Thursday and the **FTSE 250** lost **0.9%**; **Experian** dropped **4.7%** on a **Deutsche Bank** downgrade while **Frasers** rose **5.2%**. Futures point to a **0.9%** fall this morning.",
+   "sources": [
+    "https://www.share-talk.com/ftse-100-drops-101-points-as-us-rate-fears-hit-markets/",
+    "https://www.share-talk.com/ftse-100-set-for-sharp-decline-following-wall-street-losses/"
+   ]
+  },
+  {
+   "tag": "US overnight",
+   "text": "The **S&P 500** fell **2.9%** to **7,046.57**, the **Dow** **3.1%** and the **Nasdaq** **3.0%** after US inflation came in at **3.7%**. AI funding worries added to the pain: UK-based **Nscale** has paused its West Virginia data centre for lack of cash.",
+   "sources": [
+    "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-214633896.html",
+    "https://vistapglobal.com/stock-market-today-december-10-2026-dow-falls-1587-points-as-sticky-cpi-a-hawkish-fed-and-ai-funding-worries-rattle-wall-street-aapl-ant-avgo-bmy-cat-cost-eprx-googl-modd-nvda-psky/",
+    "https://finimize.com/content/your-daily-brief-for-december-11th-2026"
+   ]
+  },
+  {
+   "tag": "Deal",
+   "text": "**Melrose** has until **6 January 2027** for **Advent** and **Bain Capital** to firm up a **705.4p**-a-share proposal worth about **£8.79bn**. The shares rose to **666p** on Thursday, still well below the proposal.",
+   "sources": [
+    "https://financeintime.com/news/2026/12/10/melrose-board-would-back-a-700p-a-share-advent-and-bain-buyout-if-a-firm-offer",
+    "https://www.share-talk.com/ftse-100-drops-101-points-as-us-rate-fears-hit-markets/"
+   ]
+  }
+ ],
+ "macro": "The UK has stopped growing just as inflation stays sticky, which leaves the Bank of England stuck: hiking risks choking a flat economy, holding risks letting prices run. Markets lean towards a hike, and a hawkish Fed is pushing global borrowing costs higher.",
+ "takeaway": {
+  "everyday": "A flat economy with inflation still high is the worst mix for households: prices keep rising while pay and jobs growth slow. If the Bank raises rates next week, mortgages and business loans get dearer just as demand is already weak.",
+  "nuance": "The quiet tell in the AI sell-off is who is propping up whom. Nscale, which has paused its West Virginia site for lack of cash, is talking to Nvidia about a credit guarantee. A chipmaker guaranteeing a buyer's debt likely keeps orders flowing, but it ties the supplier's fortunes to the buyer's. I'd expect lenders to price AI data-centre debt off the weakest borrower, not the strongest supplier.",
+  "divisions": [
+   {
+    "division": "DCM",
+    "why": "J.P. Morgan expects record US investment-grade issuance next year; AI and data-centre borrowers needing funding mean underwriting fees, though at higher spreads."
+   },
+   {
+    "division": "M&A",
+    "why": "Melrose's board and the Advent–Bain consortium are advised on a possible £8.79bn take-private; success fees depend on a firm offer by 6 January."
+   },
+   {
+    "division": "Sales & Trading",
+    "why": "A 3% fall on Wall Street, sticky US inflation and a live Bank of England decision mean heavy client volumes in equities, rates and FX."
+   },
+   {
+    "division": "Restructuring",
+    "why": "Cash-strapped AI infrastructure builders like Nscale, delaying projects and bills, are the kind of borrowers restructuring advisers watch for refinancing mandates."
+   }
+  ]
+ },
+ "deal": {
+  "name": "Advent International & Bain Capital consortium / Melrose Industries (possible offer, firm offer deadline 6 January 2027)",
+  "status": "announced",
+  "value": "Up to 705.4p per share (700p cash plus up to 5.4p final dividend), about £8.79bn",
+  "advisers": [],
+  "source": "https://financeintime.com/news/2026/12/10/melrose-board-would-back-a-700p-a-share-advent-and-bain-buyout-if-a-firm-offer"
+ },
+ "pitch": "I've been following how rising rates are colliding with a stalling UK economy. This morning the ONS said GDP was flat in October, missing the 0.1% economists expected. Yet inflation is 3.6% and markets price a near 90% chance the Bank of England raises Bank Rate from 4% on 17 December. Overnight, the S&P 500 fell 2.9% after US inflation came in at 3.7%, and part of the worry is how AI data centres get funded: UK-based Nscale has paused a West Virginia site because it ran out of cash. That links to deals. Advent and Bain's proposal for Melrose, at up to 705.4p a share, needs debt, and dearer debt makes buyouts harder. Melrose closed at 666p, so investors still doubt a firm offer arrives by 6 January. I'd watch that gap and next week's Bank decision together.",
+ "followUp": {
+  "q": "Why would a central bank raise rates when the economy isn't growing?",
+  "a": "Because its job is to bring inflation back to target, and with inflation well above it the Bank worries that price rises become entrenched in wages and expectations. The trade-off is that higher rates can tip a flat economy into contraction, which is why economists are split on next week's decision."
+ },
+ "firmMentions": [
+  {
+   "firm": "Deutsche Bank",
+   "line": "Deutsche Bank downgraded Experian from buy to hold, sending the shares down 4.7% on Thursday.",
+   "source": "https://www.share-talk.com/ftse-100-drops-101-points-as-us-rate-fears-hit-markets/"
+  },
+  {
+   "firm": "Bank of America",
+   "line": "Bank of America described the Fed's new rate projections, pointing to more hikes in 2027, as \"strongly hawkish\".",
+   "source": "https://www.share-talk.com/ftse-100-drops-101-points-as-us-rate-fears-hit-markets/"
+  },
+  {
+   "firm": "J.P. Morgan",
+   "line": "JPMorgan expects a record $2.1 trillion of US investment-grade bond issuance next year.",
+   "source": "https://finimize.com/content/your-daily-brief-for-december-11th-2026"
+  },
+  {
+   "firm": "Investec",
+   "line": "Investec shares fell 5.7% to 550.50p on Thursday as the stock went ex-dividend.",
+   "source": "https://www.share-talk.com/ftse-100-drops-101-points-as-us-rate-fears-hit-markets/"
+  },
+  {
+   "firm": "Schroders",
+   "line": "Schroders' George Brown said the Fed has little reason to feel comfortable about inflation, with US CPI at 3.7%.",
+   "source": "https://vistapglobal.com/stock-market-today-december-10-2026-dow-falls-1587-points-as-sticky-cpi-a-hawkish-fed-and-ai-funding-worries-rattle-wall-street-aapl-ant-avgo-bmy-cat-cost-eprx-googl-modd-nvda-psky/"
+  }
+ ],
+ "concepts": [
+  {
+   "topic": "Inflation vs interest rates",
+   "keys": [
+    "inflation vs interest rates",
+    "interest rates",
+    "inflation",
+    "monetary policy",
+    "bank rate",
+    "cpi",
+    "central banks",
+    "bank of england",
+    "stagflation"
+   ],
+   "line": "UK CPI is 3.6% against a 4.00% Bank Rate while October GDP was flat: markets still price a near 90% chance of a 17 December hike.",
+   "source": "https://whtc.com/2026/12/10/boe-to-hold-rates-at-4-00-on-december-17-says-narrow-majority-of-economists-reuters-poll/"
+  },
+  {
+   "topic": "Merger arbitrage spread",
+   "keys": [
+    "merger arbitrage",
+    "merger-arbitrage spread",
+    "merger arb",
+    "risk arbitrage",
+    "deal spread",
+    "event-driven",
+    "takeover premium"
+   ],
+   "line": "Melrose closed at 666p against a 705.4p proposal; the gap prices the risk Advent and Bain don't make a firm offer by 6 January.",
+   "source": "https://www.share-talk.com/ftse-100-drops-101-points-as-us-rate-fears-hit-markets/"
+  },
+  {
+   "topic": "Bond yields and credit risk",
+   "keys": [
+    "bond yields",
+    "credit risk",
+    "credit spread",
+    "cost of debt",
+    "high yield",
+    "corporate bonds",
+    "debt financing",
+    "dcm"
+   ],
+   "line": "Riskier borrowers pay more: CoreWeave bondholders demanded up to 18% on 2031 bonds, and Nscale paused its site after struggling to arrange financing.",
+   "source": "https://finimize.com/content/your-daily-brief-for-december-11th-2026"
+  }
+ ],
+ "sectors": [
+  {
+   "sector": "technology",
+   "keys": [
+    "technology",
+    "tech",
+    "data centre",
+    "data center",
+    "software",
+    "it",
+    "computing",
+    "coding",
+    "data",
+    "ai"
+   ],
+   "line": "Nscale paused its West Virginia data centre for lack of cash, and the Nasdaq fell 3.0% as AI funding fears spread."
+  },
+  {
+   "sector": "property and housebuilding",
+   "keys": [
+    "property",
+    "housebuilding",
+    "housebuilder",
+    "real estate",
+    "estate agent",
+    "lettings",
+    "construction",
+    "mortgage"
+   ],
+   "line": "Barratt Redrow fell 3.9% after an RBC downgrade; construction output still grew 0.7% in October."
+  },
+  {
+   "sector": "retail",
+   "keys": [
+    "retail",
+    "shop",
+    "store",
+    "sales assistant",
+    "car dealership",
+    "customers",
+    "fashion",
+    "sportswear"
+   ],
+   "line": "Frasers rose 5.2% on profit guidance of £600m to £650m, while motor vehicle trade fell 4.6% in October."
+  },
+  {
+   "sector": "aerospace and defence",
+   "keys": [
+    "aerospace",
+    "defence",
+    "engineering",
+    "manufacturing",
+    "engineer",
+    "industrial",
+    "factory"
+   ],
+   "line": "Britain signed a £3.85bn contract with BAE Systems, and Melrose awaits a possible £8.79bn private equity offer."
+  }
+ ],
+ "routeAngles": {
+  "ib": "Melrose is a live take-private with a 6 January deadline: know the 705.4p proposal, why the shares sit at 666p, and how dearer debt affects buyout financing.",
+  "markets": "A 2.9% S&P 500 fall, US CPI at 3.7% and a finely balanced Bank of England decision on 17 December make this a busy week for rates and equity desks.",
+  "am": "A fund manager must decide whether the AI sell-off is a buying chance or a warning about how data centres are funded, as Nscale's pause shows.",
+  "big4": "Flat GDP and high rates squeeze weaker companies, so expect more going-concern scrutiny in audits and more restructuring and refinancing advice in deals teams.",
+  "consulting": "Clients facing a flat economy and rising borrowing costs will ask consultants for cost-cutting and pricing work, while AI infrastructure firms need capital-planning help."
+ },
+ "sources": [
+  {
+   "title": "LBC (PA): Britain's economy flatlines in October (11 Dec)",
+   "url": "https://www.lbc.co.uk/article/f0abdbde2ce4477e8b656407a0664145-5HjdpJB_2/"
+  },
+  {
+   "title": "Reuters via WHTC: BoE to hold rates at 4.00% on December 17, says narrow majority of economists (10 Dec)",
+   "url": "https://whtc.com/2026/12/10/boe-to-hold-rates-at-4-00-on-december-17-says-narrow-majority-of-economists-reuters-poll/"
+  },
+  {
+   "title": "Share Talk: FTSE 100 drops 101 points as US rate fears hit markets (10 Dec)",
+   "url": "https://www.share-talk.com/ftse-100-drops-101-points-as-us-rate-fears-hit-markets/"
+  },
+  {
+   "title": "Share Talk: FTSE 100 set for sharp decline following Wall Street losses (11 Dec)",
+   "url": "https://www.share-talk.com/ftse-100-set-for-sharp-decline-following-wall-street-losses/"
+  },
+  {
+   "title": "Reuters via Euronext: FTSE 100 ends lower as financial, commodity-linked stocks drag (10 Dec)",
+   "url": "https://live.euronext.com/en/financial-news/ftse-100-ends-lower-financial-commodity-linked-stocks-drag"
+  },
+  {
+   "title": "Reuters via MarketScreener: UK stocks, factors to watch on December 11 (11 Dec)",
+   "url": "https://www.marketscreener.com/news/uk-stocks-factors-to-watch-on-december-11-ce7850d8dc8bf220"
+  },
+  {
+   "title": "AP via Yahoo Finance: How major US stock indexes fared Thursday 12/10/2026 (10 Dec)",
+   "url": "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-214633896.html"
+  },
+  {
+   "title": "Vista Partners: Dow falls 1,587 points as sticky CPI, a hawkish Fed and AI funding worries rattle Wall Street (10 Dec)",
+   "url": "https://vistapglobal.com/stock-market-today-december-10-2026-dow-falls-1587-points-as-sticky-cpi-a-hawkish-fed-and-ai-funding-worries-rattle-wall-street-aapl-ant-avgo-bmy-cat-cost-eprx-googl-modd-nvda-psky/"
+  },
+  {
+   "title": "Finimize: Your Daily Brief for December 11th (11 Dec)",
+   "url": "https://finimize.com/content/your-daily-brief-for-december-11th-2026"
+  },
+  {
+   "title": "Finance in Time: Melrose board would back a 700p-a-share Advent and Bain buyout if a firm offer follows (10 Dec)",
+   "url": "https://financeintime.com/news/2026/12/10/melrose-board-would-back-a-700p-a-share-advent-and-bain-buyout-if-a-firm-offer"
+  }
+ ]
+}
