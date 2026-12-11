@@ -1,3 +1,7 @@
+# 11 Dec — Production VERIFIED 501cecc
+
+Production501ceccd550bba847ec063ab0f4b5f2211f2b2ab/dpl_CKBHDzJLYHC7YjnKe9DokHM34i8e READY allfiveprimaryaliases. ThirteenservedassetscheckedHTTP200exact(normalizedtext) includingHome/MyDesk/freePractise/Jimdata/permissions. ActualliveBarclayspreviewbrowserverifiedLEADPRACTITIONERJimStaples,JSinitials,previouslyworkedBarclays,approved30+BankingMarketsInsurance,alternativesKayyorNeil. UserlatestrequestJimleadBarclaysalreadyincluded. PhysicaliOS/Androidchecksnotdone; userexplicitlyapprovedpublishandwillcheck. JimloginalreadytestedliveHTTP200; nocredentialscommitted.
+
 # 11 Dec — approved Production release: free Practise + Jim Staples
 
 User explicitly answered Publishnow;Illcheckphones to the realiOS/Androidgapquestion. ProductionpromotionNOWauthorized; earlierPreviewonlygate superseded. Physicalphonechecks stillnotperformed. All7enginechecks +1346numerical +9build +21targetedtests pass. Desktopbrowser1280newfivetilelayout2columns472.5px,nooverflow; AboutbrowserJimJSinitials/approvedfirmsspecialties/noBio/photo verified.
