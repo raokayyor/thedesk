@@ -1,3 +1,7 @@
+# 11 Dec — free Practise Preview READY
+
+Preview eca26ed5f0105032d15beac55f1ed01a6b2490a8 /dpl_4hLiPyj5L7Y9sGQwkus14TB9iuHs READY (target null, NOT Production). URL https://thedesk-mlsuvwt3a-raokayyor.vercel.app/desk-section.html?view=practise . Remote browser375: top tiles end304.8/434.0, barbottom812, pagewidth360 withinviewport375. Actual remoteDCFtile opens single freeWalkmethroughDCFquestion; synthetictypedanswer marked5/5 withquotedfeedback/model/trap/followup and£89CTA. DesktopheadingGetready +stagegap12px/label12pxFigtree verified. Viewportreset, deliverablepreviewtab95 preserved. PhysicaliOS/Androidcamera/micchecks NOT done; userrequiredthembeforeshipping, so noProductionpromotion. Usercanreviewpreview; productionstill59aac81 withdashboard/answerimprovementfixes.
+
 # 11 Dec — free Practise phone preview candidate
 
 Production remains59aac819d0e5f0f68030a917f5041a2fe4eacbea/dpl_WGUyVgKDNeWVr2Me7WpKay2umYFM READY on five aliases. Public routed applications contains new member-applications.js/CSS markers; all10 relevant served assets matched normalized source. Dashboard fix and both answer-improvers LIVE.
