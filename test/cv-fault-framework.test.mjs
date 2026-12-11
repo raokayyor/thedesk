@@ -990,7 +990,7 @@ Maintained 12 hours per week of customer-facing work alongside a full university
   const wf = s.questions.find(q => q.theme === 'whyFirm').draft.text;
   if (!/12 UK software companies and flagged 4 candidates/.test(wf)) throw new Error('why firm should use the number+result proof: ' + wf);
   const ay = s.questions.find(q => q.theme === 'aboutYou').draft.text;
-  if (/Modules|Final year|Econometrics\./.test(ay) || !/BSc Economics at the University of Bristol, predicted 2:1/.test(ay)) throw new Error('about you: ' + ay);
+  if (/Modules|Final year|Econometrics\./.test(ay) || !/studying Economics at the University of Bristol, predicted 2:1/.test(ay)) throw new Error('about you: ' + ay);
   console.log('ok - applications from a messy CV (Amelia)'); }
 // "How to answer this" on every application question; not under Kayyor's name until approved.
 { const { applicationSet } = await import('../lib/member-applications.mjs'); const { HOW_TO } = await import('../lib/how-to-answer.mjs');
@@ -1294,3 +1294,29 @@ Languages: Gujarati (fluent)`;
   const r = L.rebuildAndScore(cv, orig, { did: 'I picked UK mid-caps and rebalanced the portfolio monthly', result: 'returned 14% over 18 months against 9% for the FTSE 250' }, { route: 'markets' });
   if (!(r.after >= r.before)) throw new Error('fixing a weak line must not lower the score');
   console.log(`ok - line rebuild (own words only; score ${r.before} → ${r.after})`); }
+// 11 Dec (Kayyor: "you don't need Portsmouth, UK… looks like AI slop"): names as people say them; degree from the CV.
+{ const W = await import('../lib/why-firm-answer.mjs'); const F = await import('../lib/cv-fault-framework.mjs'); const A = await import('../lib/member-applications.mjs'); const fs = await import('fs');
+  const want = { 'BC&A Chartered Accountants Portsmouth, UK': 'BC&A Chartered Accountants', 'Durham University Durham, UK': 'Durham University', 'University of Leeds, UK': 'University of Leeds',
+    'J.P. Morgan London, UK': 'J.P. Morgan', 'VVV CPA Iselin, NJ, USA': 'VVV CPA', "King's College London": "King's College London", 'Barclays, London, UK': 'Barclays', 'Goldman Sachs': 'Goldman Sachs' };
+  for (const [k, v] of Object.entries(want)) if (W.stripPlace(k) !== v) throw new Error(`stripPlace ${k} → ${W.stripPlace(k)}`);
+  if (F.roleLabel('Spring Intern – Audit, BC&A Chartered Accountants') !== 'Spring Intern – Audit · BC&A Chartered Accountants') throw new Error('title – team, employer');
+  const cv = fs.readFileSync(new URL('./real/cv-01-stacked-combined.txt', import.meta.url), 'utf8');
+  const t = A.applicationSet(cv, { route: 'markets', firm: 'Goldman Sachs' }).questions.find(q => q.theme === 'aboutYou').draft.text;
+  if (/\bUK\b|Town|\[your degree\]|At Audit|That’s why/.test(t) || !/Accounting and Finance at Durham University/.test(t)) throw new Error('about-you draft: ' + t);
+  console.log('ok - about-you draft reads like a person (no places, real degree)'); }
+// 11 Dec: "Improve my answer" gives back THEIR answer improved: order, filler cut, tics, "we" questioned, gaps marked.
+{ const M = await import('../lib/improve-answer.mjs');
+  const a = 'I am a team player and I thrive in a collaborative environment. um so basically we had to do a group presentation on Tesco for our marketing module in second year. we split the work. i did the financial analysis and built a model of their margins. We got 72 which was the top mark in the class.';
+  const r = M.improveAnswer(a, 'teamwork', { route: 'markets' });
+  if (/team player|thrive|\bum\b|basically|^So\b/.test(r.improved) || !/^We had to do a group presentation/.test(r.improved)) throw new Error('improve: ' + r.improved);
+  if (!r.improved.includes('I did the financial analysis') || !r.improved.includes('We got 72') || !/\[What did you do here yourself\?\]/.test(r.improved)) throw new Error('improve keeps facts, asks about "we"');
+  const src = new Set(a.toLowerCase().match(/[a-z0-9£%']+/g)); const out = r.improved.replace(/\[[^\]]*\]/g, '').replace(/On a trading desk, that’s/, '');
+  for (const w of out.toLowerCase().match(/[a-z0-9£%']+/g)) if (!src.has(w)) throw new Error('improve added a word outside brackets: ' + w);
+  console.log('ok - improve my answer (own words, ordered, gaps marked)'); }
+// 11 Dec: same improver for written application answers (story questions + "why" questions + word limits).
+{ const M = await import('../lib/improve-answer.mjs');
+  const w = M.improveApplicationAnswer('Goldman Sachs is a prestigious world-leading bank and I have always wanted to work in finance. I like that the Markets division is its biggest earner. At my summer internship I built a model of SME margins. I want to work on a trading desk because I enjoy fast decisions with numbers.', { theme: 'whyFirm', route: 'markets', wordLimit: 30 });
+  if (/prestigious|always wanted/.test(w.improved) || !w.limit || w.limit.over <= 0) throw new Error('whyFirm improve: ' + JSON.stringify(w));
+  const l = M.improveApplicationAnswer('we organised a charity ball. i was in charge of sponsorship and raised £3,000.', { theme: 'leadership', route: 'ib' });
+  if (!/^We organised a charity ball\. I was in charge of sponsorship and raised £3,000\./.test(l.improved) || l.gaps.includes('R')) throw new Error('leadership improve: ' + l.improved);
+  console.log('ok - application answers improved (own words, why-shape, word limits)'); }

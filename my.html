@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en">
-<head><script>if(new URLSearchParams(location.search).get("explore")==="1")location.replace("/#tools");</script><script src="/desk-read-cache.js?v=20261201-once"></script>
+<head><script>if(new URLSearchParams(location.search).get("explore")==="1")location.replace("/#tools");</script><script src="/desk-read-cache.js?v=20261211-retry"></script>
 <link rel="canonical" href="https://www.thedeskfinance.co.uk/my.html">
 <meta property="og:url" content="https://www.thedeskfinance.co.uk/my.html">
 <meta charset="utf-8">
@@ -78,20 +78,25 @@ const day=d=>new Date(d).toLocaleDateString('en-GB',{day:'numeric',month:'short'
 const dayY=d=>new Date(d).toLocaleDateString('en-GB',{month:'short',year:'numeric'});
 const post=(url,body)=>fetch(url,{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(async r=>({ok:r.ok,data:await r.json().catch(()=>({}))}));
 const greet=()=>{const h=new Date().getHours();return h<12?'Morning':h<18?'Afternoon':'Evening'};
-let D=null,ME=null,showAll=false,AMA=null,AMA_HOST=null;
+let D=null,ME=null,showAll=false,AMA=null,AMA_HOST=null,deskLoadVersion=0;
+function deskLoadFailure(){if(D){let notice=document.getElementById('deskRefreshNotice');if(!notice){notice=document.createElement('div');notice.id='deskRefreshNotice';notice.className='notice';notice.setAttribute('role','status');app.prepend(notice);}notice.innerHTML='Your desk is still here. We couldn’t refresh it. <button class="btn ghost" id="retryDesk" type="button">Try again →</button>';}else app.innerHTML='<div class="card"><p role="status">We couldn’t load your desk. Please try again.</p><button class="btn" id="retryDesk" type="button">Try again →</button></div>';document.getElementById('retryDesk').onclick=()=>{window.DeskReadCache?.clear();load();};}
+
 
 async function syncTracker(){
   // The programme tracker keeps its shortlist in this browser; copy it to the Desk so it shows here and on other devices.
   try{const list=JSON.parse(localStorage.getItem('desk_mylist')||'{}');if(list&&typeof list==='object'&&Object.keys(list).length)await post('/api/desk-home',{action:'tracker-sync',list});}catch(e){}
 }
 async function load(){
+ const request=++deskLoadVersion;try{
   await import('/lib/tool-links.mjs');await import('/phone-desk.js');const [amaModule,peopleModule]=await Promise.all([import('/data/recurring-ama.mjs'),import('/lib/practitioners.mjs')]);AMA=amaModule.RECURRING_AMA;AMA_HOST=peopleModule.PEOPLE[AMA.practitionerKey||'rao'];
 
-  let d=await fetch('/api/desk-home'+(qp.get('explore')==='1'?'?explore=1':''),{credentials:'same-origin'}).then(r=>r.ok?r.json():null).catch(()=>null),me=await fetch('/api/value-account?view=me',{credentials:'same-origin'}).then(r=>r.ok?r.json():null).catch(()=>null);
+  const read=url=>fetch(url,{credentials:'same-origin',cache:'no-store',signal:AbortSignal.timeout(15000)}).then(r=>r.ok?r.json():null).catch(()=>null);
+  let [d,me]=await Promise.all([read('/api/desk-home'+(qp.get('explore')==='1'?'?explore=1':'')),read('/api/value-account?view=me')]);if(request!==deskLoadVersion)return;
   d=(await import('/lib/dashboard-display.mjs')).dashboardIdentity(d,me);
-  if(!d){app.innerHTML='<div class="card"><p role="status">We couldn’t load your desk. Please try again.</p><button class="btn" id="retryDesk" type="button">Try again →</button></div>';document.getElementById('retryDesk').onclick=()=>{app.innerHTML='<p role="status">Loading your desk…</p>';load();};return}
+  if(!d){deskLoadFailure();return;}
+
   if(d.redirect&&qp.get('explore')!=='1'){location.replace(d.redirect);return;}
-  D=d;D.hasOwnAssessment=(await import('/lib/dashboard-display.mjs')).hasOwnAssessment(D);ME=me||{items:[]};
+  D=d;D.hasOwnAssessment=(await import('/lib/dashboard-display.mjs')).hasOwnAssessment(D);ME=me||ME||{items:[]};
   if(qp.get('preview')==='empty'){
    D={...d,member:false,needsAssessment:false,until:null,profile:{},report:null,readiness:null,tests:{last:null,count:0},interview:{left:1,recent:[],count:0,per:'this week'},interviewUrl:'/interview-start.html',applications:[],news:[],game:null,challenge:null,actions:[{tag:'Start here',title:'Take the free assessment',detail:'Add your CV and complete two short tests to get your free assessment score.',href:'/assessment.html'},{tag:'Try it',title:'Try the 30-second interview check',detail:'Record one answer and see a short feedback preview.',href:'/interview.html?ready=1&taster=interview&trial=1'},{tag:'Explore',title:'See a sample Deep Assessment',detail:'A fictional example of the paid report and preparation plan.',href:'/report-sample.html'}],practitioners:d.practitioners?{...d.practitioners,question:null,canAsk:false}:null};
    ME={...ME,items:[],assessments:[],call:null};
@@ -99,6 +104,7 @@ async function load(){
   document.title=D.member?'Member Dashboard | The Desk':D.signedIn?'Your saved check | The Desk':'My Desk Preview | The Desk';
   try{if(d.interviewUrl)localStorage.setItem('desk-interview-url',d.interviewUrl);if(d.report?.url){localStorage.setItem('desk-report-url',d.report.url);document.querySelectorAll('.desk-nav a').forEach(a=>{if(a.textContent==='Report')a.href='/report.html'})}}catch(e){}
   render();
+ }catch{if(request===deskLoadVersion)deskLoadFailure();}
 }
 function headerBits(){
   const parts=[];
@@ -377,7 +383,7 @@ function bind(){
   document.querySelectorAll('[data-delans]').forEach(b=>b.onclick=async()=>{if(!confirm('Delete this answer?'))return;await post('/api/value-account',{action:'delete-item',id:b.dataset.delans});load()});
   const oc=document.getElementById('outcome');if(oc)oc.onclick=()=>window.DeskOutcome&&window.DeskOutcome.open({});
 }
-let refreshPending=false;function refreshDesk(){if(document.hidden||refreshPending||document.activeElement?.closest('form')||document.getElementById('addPanel')?.hidden===false)return;refreshPending=true;load().finally(()=>refreshPending=false);}window.addEventListener('focus',refreshDesk);window.addEventListener('storage',e=>{if(e.key==='desk_mylist'||e.key==='desk-progress')refreshDesk();});setInterval(refreshDesk,60000);
+let refreshPending=false;function refreshDesk(){if(document.hidden||refreshPending||document.activeElement?.closest('form')||document.getElementById('addPanel')?.hidden===false)return;refreshPending=true;window.DeskReadCache?.clear();load().finally(()=>refreshPending=false);}window.addEventListener('focus',refreshDesk);window.addEventListener('storage',e=>{if(e.key==='desk_mylist'||e.key==='desk-progress')refreshDesk();});
 load();
 </script>
 </body>
