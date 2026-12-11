@@ -1,27 +1,4 @@
-import test from 'node:test';
-import assert from 'node:assert/strict';
-import vm from 'node:vm';
-import {readFileSync} from 'node:fs';
-
-test('public crib trial builds only its fixed example without requesting a saved CV or paid generation',()=>{
-  const nodes=new Map();
-  function element(id){
-    if(!nodes.has(id)) nodes.set(id,{hidden:true,textContent:'',innerHTML:'',addEventListener(){},append(){},querySelector(){return element('foot');},cloneNode(){return {...this};},replaceWith(next){nodes.set(id,next);}});
-    return nodes.get(id);
-  }
-  let requests=0;
-  const context={URLSearchParams,Date,location:{search:'?trial=1&id=another-person&firm=barclays'},window:{print(){}},document:{getElementById:element,querySelector:element,createElement:element},fetch(){requests++;throw Error('A public example must not load private data');},DeskInterviewBank:{firmPacks:{jpm:{tests:['Teamwork']}},firms:{jpm:{label:'J.P. Morgan'}},resolveFirm:()=> 'jpm'}};
-  vm.createContext(context);
-  const html=readFileSync(new URL('../ac-crib.html',import.meta.url),'utf8');
-  const script=[...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g)].map(x=>x[1]).find(x=>x.includes('function render(c, k)'));
-  vm.runInContext(script,context);
-  element('build').onclick();
-  assert.equal(requests,0);
-  assert.equal(element('firm').disabled,true);
-  assert.equal(element('firm').value,'jpm');
-  assert.equal(element('print').hidden,false);
-  assert.match(element('sheet').innerHTML,/Jamie Patel/);
-  assert.match(element('sheet').innerHTML,/J.P. Morgan/);
-  assert.match(element('sheet').innerHTML,/does not state the outcome/);
-  assert.doesNotMatch(element('sheet').innerHTML,/another-person|Barclays/);
-});
+import {trialWin} from '../lib/trial-content.mjs';import test from 'node:test';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';import {registerHooks} from 'node:module';
+registerHooks({resolve(s,c,n){if(s.endsWith('/accounts.mjs'))return{url:'test:crib-accounts',shortCircuit:true};return n(s,c)},load(u,c,n){if(u==='test:crib-accounts')return{format:'module',shortCircuit:true,source:'export const currentAccount=async()=>null;export const entitlement=async()=>({active:false});'};return n(u,c)}});
+const {default:entry}=await import('../api/tool-entry.js');
+test('public crib entry serves the current sample trial rather than the retired member-page inline script',async()=>{const r={setHeader(){},status(n){this.code=n;return this},send(v){this.html=v;return this},end(){}};await entry({method:'GET',headers:{},query:{file:'ac-crib.html',trial:'1',sample:'amelia',firm:'barclays',id:'another-person'}},r);assert.match(r.html,/data-trial-engine="crib"/);assert.match(r.html,/free-try.js/);assert.ok(!r.html.includes('function render(c, k)'));assert.ok(!r.html.includes('another-person'));const win=trialWin({sample:true,isGuest:true,row:{id:'sample:amelia'},profile:{},cv:'',result:{}},'crib',{});assert.ok(win.document);const text=JSON.stringify(win.document);assert.match(text,/Amelia/);assert.match(text,/Barclays/);assert.ok(!text.includes('another-person'));});
