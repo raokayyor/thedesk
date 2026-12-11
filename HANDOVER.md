@@ -1,3 +1,11 @@
+# 11 Dec — full free DCF lesson and uniform Practise tiles
+
+User requested Technical questions tile, Walk me through a DCF below it, separate Learning hub tile. Free Practise now nine equal-style tiles (132px minimum, same title/icon/border; longer zoomed text can grow). Removed CV hero size and desktop span. Learning hub links directly to public Learn, including all-tools list, labeled free preview.
+
+DCF q1 now returns exact unlocked lesson data from existing Learning Hub engine, no lib edits. Page shows existing narrated DCF video, rationale, four-step full answer, worked example, common errors, follow-ups and draft provenance; listen to explanation/question via existing ElevenLabs with British device-voice fallback. Camera preview/local video recording with microphone-only fallback; only audio uploaded, editable transcript and exact engine grade. Existing DCF q2+ and all other full videos remain member gated. Explicit user authorization makes full DCF video public; byte-range tested.
+
+Checks:12 targeted tests pass, real API signed-out lesson and marking browser-verified (5/5 on synthetic valid answer), 375px no overflow and desktop two-column lesson. Required production build All7/1346/9 passed before final copy-only refinements; current final build running. Physical iPhone/Android media checks remain user's, authorized publish override already recorded. No secrets/student data committed. Remote sidebar branch is ancestor; preserve unrelated dirty main. Need commit/push this branch and sidebar fast-forward, deploy exact SHA, verify READY and live assets/API.
+
 # 11 Dec — free tools/navigation Production VERIFIED
 
 25bf8a5a076943b6e922ca2fa0fce0167a790215/dpl_7p638PQGi7V6Fw3DVBraZR78AcsP READY allfivealiases. FourteenpublicassetsHTTP200matchsource. Liveguestfirm-guides?preview=1 returnsONLYblackrock/ubs/eypacks;Barclaysredacted. Liveguestfree-tastersnumerical/commercial eachHTTP200fivequestions;cribHTTP200sampledocumentpresent. Phone375restorednav/baralignmenttestedlocally719pxboundary;servedCSSandmoduleexact. Userlastaskedpushedyet: confirmedLIVE. Jimlogin/profile/Barclaysleadremainincluded. Engineunchangedthisbatch;All7+1346+9build and13targetedpass. No credentialscommitted.
