@@ -1,3 +1,9 @@
+# 11 Dec — routed applications correction
+
+Release7f0b461/dpl_7cHiJKgeP5NXCmqHbfWjKu2caA4s READY allfivealiases. Dashboard, cache and answer-improvement assets match production. Verification caught /applications.html serves member-applications.html via api/tool-entry, not static applications.html. Added same shared improver under every actual member textarea; route/theme/wordLimit, input events/count refresh, Use/Undo, dictation cleanup on navigation. Both static drafts and actual routed member renderer covered. Browser8302 real pinned applicationSet fixture confirmed picker→questions→editor→Improve→Use→Undo with original restored. Eleven routed entry/client/new application tests passed; final build gate follows. Public trial remains read-only and locked as before. No engine edits beyond exact pins; same e05f8cf/bf0245f copies.
+
+User new free/explore Practise phone brief truncated after two of five tiles; async question asks missing tiles3–5. Work only complete known portions while awaiting answer, preserve member/desktop styles.
+
 # 11 Dec — answer improvements + My Desk refresh hotfix (checked, awaiting deploy)
 
 Exact bf0245f: why-firm-answer, member-applications, cv-fault-framework, concept-questions. Exact e05f8cf supersedes improve-answer + unit test. Six pinned hashes verified. All 7 checks passed; build 1346 numerical + nine build regressions passed. Twelve new/phone focused and seventeen existing application/navigation tests pass. Existing application factual-source test corrected to use server/live-why-firm-data.mjs, same as actual generator (old browser source intentionally omits that data).
