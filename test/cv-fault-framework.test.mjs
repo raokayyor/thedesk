@@ -990,7 +990,7 @@ Maintained 12 hours per week of customer-facing work alongside a full university
   const wf = s.questions.find(q => q.theme === 'whyFirm').draft.text;
   if (!/12 UK software companies and flagged 4 candidates/.test(wf)) throw new Error('why firm should use the number+result proof: ' + wf);
   const ay = s.questions.find(q => q.theme === 'aboutYou').draft.text;
-  if (/Modules|Final year|Econometrics\./.test(ay) || !/BSc Economics at the University of Bristol, predicted 2:1/.test(ay)) throw new Error('about you: ' + ay);
+  if (/Modules|Final year|Econometrics\./.test(ay) || !/studying Economics at the University of Bristol, predicted 2:1/.test(ay)) throw new Error('about you: ' + ay);
   console.log('ok - applications from a messy CV (Amelia)'); }
 // "How to answer this" on every application question; not under Kayyor's name until approved.
 { const { applicationSet } = await import('../lib/member-applications.mjs'); const { HOW_TO } = await import('../lib/how-to-answer.mjs');
@@ -1294,3 +1294,13 @@ Languages: Gujarati (fluent)`;
   const r = L.rebuildAndScore(cv, orig, { did: 'I picked UK mid-caps and rebalanced the portfolio monthly', result: 'returned 14% over 18 months against 9% for the FTSE 250' }, { route: 'markets' });
   if (!(r.after >= r.before)) throw new Error('fixing a weak line must not lower the score');
   console.log(`ok - line rebuild (own words only; score ${r.before} → ${r.after})`); }
+// 11 Dec (Kayyor: "you don't need Portsmouth, UK… looks like AI slop"): names as people say them; degree from the CV.
+{ const W = await import('../lib/why-firm-answer.mjs'); const F = await import('../lib/cv-fault-framework.mjs'); const A = await import('../lib/member-applications.mjs'); const fs = await import('fs');
+  const want = { 'BC&A Chartered Accountants Portsmouth, UK': 'BC&A Chartered Accountants', 'Durham University Durham, UK': 'Durham University', 'University of Leeds, UK': 'University of Leeds',
+    'J.P. Morgan London, UK': 'J.P. Morgan', 'VVV CPA Iselin, NJ, USA': 'VVV CPA', "King's College London": "King's College London", 'Barclays, London, UK': 'Barclays', 'Goldman Sachs': 'Goldman Sachs' };
+  for (const [k, v] of Object.entries(want)) if (W.stripPlace(k) !== v) throw new Error(`stripPlace ${k} → ${W.stripPlace(k)}`);
+  if (F.roleLabel('Spring Intern – Audit, BC&A Chartered Accountants') !== 'Spring Intern – Audit · BC&A Chartered Accountants') throw new Error('title – team, employer');
+  const cv = fs.readFileSync(new URL('./real/cv-01-stacked-combined.txt', import.meta.url), 'utf8');
+  const t = A.applicationSet(cv, { route: 'markets', firm: 'Goldman Sachs' }).questions.find(q => q.theme === 'aboutYou').draft.text;
+  if (/\bUK\b|Town|\[your degree\]|At Audit|That’s why/.test(t) || !/Accounting and Finance at Durham University/.test(t)) throw new Error('about-you draft: ' + t);
+  console.log('ok - about-you draft reads like a person (no places, real degree)'); }
