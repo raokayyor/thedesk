@@ -1313,3 +1313,10 @@ Languages: Gujarati (fluent)`;
   const src = new Set(a.toLowerCase().match(/[a-z0-9£%']+/g)); const out = r.improved.replace(/\[[^\]]*\]/g, '').replace(/On a trading desk, that’s/, '');
   for (const w of out.toLowerCase().match(/[a-z0-9£%']+/g)) if (!src.has(w)) throw new Error('improve added a word outside brackets: ' + w);
   console.log('ok - improve my answer (own words, ordered, gaps marked)'); }
+// 11 Dec: same improver for written application answers (story questions + "why" questions + word limits).
+{ const M = await import('../lib/improve-answer.mjs');
+  const w = M.improveApplicationAnswer('Goldman Sachs is a prestigious world-leading bank and I have always wanted to work in finance. I like that the Markets division is its biggest earner. At my summer internship I built a model of SME margins. I want to work on a trading desk because I enjoy fast decisions with numbers.', { theme: 'whyFirm', route: 'markets', wordLimit: 30 });
+  if (/prestigious|always wanted/.test(w.improved) || !w.limit || w.limit.over <= 0) throw new Error('whyFirm improve: ' + JSON.stringify(w));
+  const l = M.improveApplicationAnswer('we organised a charity ball. i was in charge of sponsorship and raised £3,000.', { theme: 'leadership', route: 'ib' });
+  if (!/^We organised a charity ball\. I was in charge of sponsorship and raised £3,000\./.test(l.improved) || l.gaps.includes('R')) throw new Error('leadership improve: ' + l.improved);
+  console.log('ok - application answers improved (own words, why-shape, word limits)'); }
