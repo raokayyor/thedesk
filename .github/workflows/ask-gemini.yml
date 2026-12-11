@@ -1,12 +1,12 @@
 # Claude ↔ Gemini second opinions (10 Dec). Needs repository secret GEMINI_API_KEY.
 # 1) A push that adds asks/pending/*.md → Gemini answers into asks/answers/ (about a minute).
-# 2) "Run workflow" (manual) with job=review → the full review (model answers, sample-CV drafts, every site line)
+# 2) A push that changes asks/review/ (only.txt = concept|technical|worked|draft|copy, blank = all), or "Run workflow" (manual) with job=review → the full review (model answers, sample-CV drafts, every site line)
 #    → data/reviews/gemini-answers.json. No student data is ever sent.
 name: Ask Gemini
 on:
   push:
     branches: [claude/assessment-test]
-    paths: ['asks/pending/**']
+    paths: ['asks/pending/**', 'asks/review/**']
   workflow_dispatch:
     inputs:
       job:
@@ -26,17 +26,23 @@ jobs:
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
-        with: { ref: claude/assessment-test }
+        with: { ref: claude/assessment-test, fetch-depth: 0 }
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
+      - name: Which job
+        id: which
+        run: |
+          if [ "${{ github.event_name }}" = "push" ] && git diff --name-only ${{ github.event.before }} ${{ github.sha }} 2>/dev/null | grep -q '^asks/review/'; then
+            echo "review=1" >> $GITHUB_OUTPUT; echo "only=$(cat asks/review/only.txt 2>/dev/null | tr -d '[:space:]')" >> $GITHUB_OUTPUT
+          fi
       - name: Ask
-        if: github.event_name == 'push' || inputs.job == 'ask'
+        if: (github.event_name == 'push' && steps.which.outputs.review != '1') || inputs.job == 'ask'
         env: { GEMINI_API_KEY: '${{ secrets.GEMINI_API_KEY }}', GEMINI_MODEL: '${{ vars.GEMINI_MODEL }}' }
         run: node scripts/ask-gemini.mjs
       - name: Full review
-        if: github.event_name == 'workflow_dispatch' && inputs.job == 'review'
-        env: { GEMINI_API_KEY: '${{ secrets.GEMINI_API_KEY }}', GEMINI_MODEL: '${{ vars.GEMINI_MODEL }}' }
-        run: node scripts/gemini-review-answers.mjs ${{ inputs.only && format('--only={0}', inputs.only) || '' }}
+        if: (github.event_name == 'workflow_dispatch' && inputs.job == 'review') || steps.which.outputs.review == '1'
+        env: { GEMINI_API_KEY: '${{ secrets.GEMINI_API_KEY }}', GEMINI_MODEL: '${{ vars.GEMINI_MODEL }}', ONLY: '${{ inputs.only || steps.which.outputs.only }}' }
+        run: node scripts/gemini-review-answers.mjs ${ONLY:+--only=$ONLY}
       - name: Save answers
         run: |
           git config user.name "gemini-bot"; git config user.email "gemini-bot@users.noreply.github.com"
