@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<!-- The Desk · FREE Practise page, phone (Kayyor approved 11 Dec). REFERENCE LAYOUT for Codex: match spacing, sizes,
+     order and hierarchy. Use the site's existing CSS variables/fonts where they exist; values here are the targets. -->
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Practise · reference</title>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500&family=Figtree:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#f4f1ec;--card:#fbfaf7;--ink:#1f2a2e;--muted:#5d6669;--line:#e3ded5;--line-strong:#1f2a2e;--green:#2f6b4f;--green-bg:#e3efe7;--amber-bg:#f6ead9;--amber:#8a5a12;--orange:#c4562a}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);font-family:Figtree,system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+.page{max-width:420px;margin:0 auto;padding:20px 16px 112px}            /* 112px bottom = room for the pinned bar */
+h1{font-family:"EB Garamond",Georgia,serif;font-weight:500;font-size:30px;line-height:1.1;margin:0 0 6px}
+.sub{font-size:15px;color:var(--muted);margin:0 0 18px}
+.tile{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px;min-height:76px;text-decoration:none;color:inherit}
+.tile:active{transform:scale(.99)}
+.tile.hero{border:1.5px solid var(--line-strong);padding:18px 16px;min-height:104px}
+.ic{flex:none;width:40px;height:40px;border-radius:11px;background:#ece7df;display:flex;align-items:center;justify-content:center;font-size:20px}
+.hero .ic{width:48px;height:48px;font-size:24px}
+.tn{font-size:16px;font-weight:500;margin:0}
+.hero .tn{font-size:19px}
+.ts{font-size:14px;color:var(--muted);margin:3px 0 0;line-height:1.4}
+.meta{display:flex;gap:8px;align-items:center;margin-top:8px;font-size:12px}
+.tag{padding:3px 8px;border-radius:6px;font-weight:500}
+.free{background:var(--green-bg);color:var(--green)}
+.preview{background:var(--amber-bg);color:var(--amber)}
+.time{color:var(--muted)}
+.link{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.all{display:block;padding:14px 4px;font-size:15px;color:var(--ink)}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+.bar a{display:block;max-width:388px;margin:0 auto;text-align:center;background:var(--ink);color:#fff;border-radius:10px;padding:14px;font-size:16px;font-weight:500;text-decoration:none}
+.bar p{margin:6px 0 0;text-align:center;font-size:12px;color:var(--muted)}
+</style></head><body>
+<main class="page">
+  <h1>Get ready</h1>
+  <p class="sub">Start free. Pick the bit that worries you most.</p>
+
+  <a class="tile hero" href="/assessment-start.html"><span class="ic">📄</span><span>
+    <p class="tn">Your CV score</p><p class="ts">See what a screener sees. You get your score and your first fix.</p>
+    <span class="meta"><span class="tag free">Free</span><span class="time">10 min</span></span></span></a>
+
+  <a class="tile" href="/firm-pack.html?firm={firm}"><span class="ic">🏦</span><span>
+    <p class="tn">{Firm} pack</p><p class="ts">What they ask, and why. First 3 answers open.</p>
+    <span class="meta"><span class="tag preview">Preview</span><span class="link">Change firm</span></span></span></a>
+
+  <a class="tile" href="/interview-taster.html"><span class="ic">🎥</span><span>
+    <p class="tn">Video interview</p><p class="ts">One question on camera, marked line by line.</p>
+    <span class="meta"><span class="tag free">Free</span><span class="time">3 min</span></span></span></a>
+
+  <a class="tile" href="/assessment-centre.html?trial=1"><span class="ic">👥</span><span>
+    <p class="tn">Group exercise</p><p class="ts">A live task with three AI candidates.</p>
+    <span class="meta"><span class="tag free">Free</span><span class="time">5 min</span></span></span></a>
+
+  <a class="tile" href="/learn.html#concept-ib-1"><span class="ic">🎓</span><span>
+    <p class="tn">Walk me through a DCF</p><p class="ts">Answer it, get marked, see what they ask next.</p>
+    <span class="meta"><span class="tag free">Free</span><span class="time">4 min</span></span></span></a>
+
+  <a class="all" href="/desk-section.html?view=practise&all=1">See all tools: tests, case study, inbox →</a>
+</main>
+<div class="bar"><a href="/signup.html?plan=member">Unlock everything · £89</a><p>Once, 12 months · no subscription</p></div>
+</body></html>
