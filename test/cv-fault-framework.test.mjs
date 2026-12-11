@@ -1201,3 +1201,84 @@ Languages: Gujarati (fluent)`;
   if (!secs.has('internship') && !secs.has('experience')) throw new Error('combined experience heading missed');
   if (!secs.has('positions')) throw new Error('combined positions heading missed');
   console.log('ok - combined section headings'); }
+// 9 Dec: a CV we can't read gets no score and a clear message (never a confident low score).
+{ const { overallScore, parseHealth } = await import('../lib/cv-fault-framework.mjs');
+  const broken = 'JANE DOE\njane@x.ac.uk\nEDUCATION\nDurham University 2024 – 2028\nThings I have done lately\nBank X Jun 2025 – Jul 2025\n• Built 3 models\n• Ran 2 processes\nCompany Y Mar 2025 – Apr 2025\n• Did audits for 4 clients\n• Presented to partners\nSchool Z 2017 – 2024\n';
+  const h = parseHealth(broken); const o = overallScore(broken);
+  if (h.ok || !o.unreadable || o.score !== null || !/couldn’t read/.test(o.message)) throw new Error('unreadable CV must not be scored');
+  console.log('ok - unreadable CVs are not scored'); }
+// 9 Dec: an M&A role at a small firm is advisory (on-route for IB), not generic finance.
+{ const { experienceCheck } = await import('../lib/cv-fault-framework.mjs');
+  const cv = 'JANE DOE\njane@x.ac.uk\nEDUCATION\nDurham University 2024 – 2028\nWORK EXPERIENCE\nBC&A Chartered Accountants, Portsmouth\nSummer Analyst – M&A Advisory Jun 2025 – Jul 2025\n• Built valuation outputs for 2 sell-side processes\n';
+  const ib = experienceCheck(cv, { route: 'ib' }).roles[0];
+  if (ib.type !== 'advisory' || ib.fit !== 1) throw new Error('M&A role should fit IB fully: ' + JSON.stringify(ib));
+  console.log('ok - role words decide type at small firms'); }
+// 9 Dec (Keshav): stacked position headers are roles, a spring internship is an internship, "2nd out of 12 teams" is teamwork.
+{ const m = await import('../lib/cv-fault-framework.mjs');
+  const cv = 'JANE DOE\njane@x.ac.uk\nEDUCATION\nDurham University 2024 – 2028\nWORK EXPERIENCE\nBC&A Chartered Accountants, Portsmouth\nSpring Intern – Audit Mar 2025 – Apr 2025\n- Performed variance analysis for 4 SME clients, cutting review time by 15%\nEXTRACURRICULARS AND POSITIONS OF RESPONSIBILITY\nDurham University Investment Fund\nDurham, UK\nAnalyst – TMT & Consumer Teams\nSept 2024 – Present\n- Selected for two fund teams out of 80+ applicants, placing 2nd out of 12 teams in the annual competition\n';
+  const p = m.parseCv(cv);
+  if (p.lines.some(l => /^Durham University Investment Fund|^Analyst – TMT/.test(l.text))) throw new Error('stacked header read as a line');
+  if (m.experienceCheck(cv, { route: 'big4' }).roles[0].kind !== 'internship') throw new Error('spring intern is an internship');
+  if (m.competencyCheck(cv).rows.find(r => r.id === 'teamwork').status !== 'shown') throw new Error('2nd out of 12 teams is teamwork');
+  console.log('ok - stacked headers, spring interns, team results'); }
+// 10 Dec: Gemini cross-check + answer review. Fake Gemini (no network). Fail-safe on every error; HOLD when the second
+// reader finds a job we missed (the Keshav case); review list covers every model answer with its real question.
+{ const fs = await import('fs'); const X = await import('../lib/cv-crosscheck.mjs'); const R = await import('../lib/answer-review.mjs');
+  const fake = data => async () => ({ ok: true, json: async () => ({ candidates: [{ content: { parts: [{ text: JSON.stringify(data) }] } }] }) });
+  const cv = fs.readFileSync(new URL('./real/cv-01-stacked-combined.txt', import.meta.url), 'utf8');
+  const all = [['Firm A', 'Summer Analyst – M&A Advisory'], ['Firm A Chartered Accountants', 'Spring Intern – Audit'], ['Firm B CPA', 'Summer Intern'], ['University Investment Fund', 'Analyst'], ['Personal Investment Portfolio', 'Self-Directed'], ['College JCR', 'Vice Treasurer'], ['Investments and Markets Society', 'Founder']].map(([organisation, title]) => ({ organisation, title, kind: 'job' }));
+  const a = await X.crossCheckCv(cv, { apiKey: 'k', fetchImpl: fake({ entries: all }) }); if (a.status !== 'agree') throw new Error('should agree: ' + JSON.stringify(a));
+  const b = await X.crossCheckCv(cv, { apiKey: 'k', fetchImpl: fake({ entries: [...all, { organisation: 'Goldman Sachs', title: 'Spring Week', kind: 'insight' }] }) });
+  if (b.status !== 'hold' || b.missed[0].organisation !== 'Goldman Sachs') throw new Error('a job we missed must hold the score');
+  // the old failure: experience under a heading we can't read → Gemini finds 3 jobs, we find none → hold
+  const broken = 'JANE DOE\njane@x.ac.uk\nEDUCATION\nDurham University 2024 – 2028\nThings I have done lately\nBank X Jun 2025 – Jul 2025\n• Built 3 models\n';
+  const c = await X.crossCheckCv(broken, { apiKey: 'k', fetchImpl: fake({ entries: [{ organisation: 'Bank X', title: 'Analyst', kind: 'internship' }] }) });
+  if (c.status !== 'hold') throw new Error('experience we filed under education must hold: ' + JSON.stringify(c));
+  for (const [why, f] of [['no key', null], ['down', async () => { throw new Error('x'); }], ['500', async () => ({ ok: false, status: 500 })], ['junk', async () => ({ ok: true, json: async () => ({ candidates: [{ content: { parts: [{ text: 'not json' }] } }] }) })]]) {
+    const r = await X.crossCheckCv(cv, f ? { apiKey: 'k', fetchImpl: f } : { apiKey: '' }); if (r.status !== 'skipped') throw new Error('fail-safe: ' + why); }
+  const items = R.answersToReview({ bankSrc: fs.readFileSync(new URL('../interview-bank.js', import.meta.url), 'utf8') });
+  if (items.filter(x => x.kind === 'concept').length !== 51 || items.filter(x => x.kind === 'technical').length !== 16 || items.some(x => /question$/.test(x.question) && x.kind === 'technical')) throw new Error('review list incomplete');
+  if (!items.some(x => /Walk me through a DCF/.test(x.question))) throw new Error('DCF answer must be reviewed');
+  const rv = await R.reviewAnswer(items[0], { apiKey: 'k', fetchImpl: fake({ errors: [], missing: [], unclear: [], rewrite: { model: 'x' }, confidence: 'high' }) });
+  if (!rv.ok || rv.confidence !== 'high') throw new Error('review parse');
+  console.log('ok - Gemini cross-check (fail-safe, hold on missed jobs) + answer review list'); }
+// 10 Dec: READ, then SCORE. A second reading never changes the score of a CV we read correctly; it rescues one we
+// misread; a broken or missing reading falls back to ours; and the scored text is returned so re-scoring is identical.
+{ const fs = await import('fs'); const R = await import('../lib/cv-reading.mjs'); const T = await import('../lib/cv-template.mjs'); const m = await import('../lib/cv-fault-framework.mjs');
+  const fake = data => async () => ({ ok: true, json: async () => ({ candidates: [{ content: { parts: [{ text: JSON.stringify(data) }] } }] }) });
+  const real = fs.readFileSync(new URL('./real/cv-01-stacked-combined.txt', import.meta.url), 'utf8');
+  const faithful = { sections: T.exportCv(real).sections };
+  const a = await R.readAndScore(real, { route: 'markets', apiKey: 'k', fetchImpl: fake(faithful) });
+  if (!a.show || a.source !== 'ours' || a.result.score !== m.overallScore(real, { route: 'markets' }).score) throw new Error('a correct read must keep our reading and score: ' + JSON.stringify([a.source, a.status]));
+  const f = R.toStandardForm(faithful); const ex = T.exportCv(real); f.name = ex.name; f.contact = ex.contact;
+  for (const r of ['markets', 'am', 'ib']) if (m.overallScore(T.renderCvText(f), { route: r }).score !== m.overallScore(real, { route: r }).score) throw new Error('same content, different reader, different score: ' + r);
+  const broken = 'JANE DOE\njane@x.ac.uk | linkedin.com/in/jane\nEDUCATION\nDurham University BSc Economics 2024 – 2028\nThings I have done lately\nBarclays | London\nSummer Analyst | Jun 2025 – Aug 2025\n• Built 3 comparable company models for a sell-side process\n• Ran 2 data rooms\nTesco | Leeds\nCustomer Assistant | Mar 2023 – Present\n• Served 80 customers a day\n';
+  const rd = { sections: [{ title: 'Education', entries: [{ org: 'Durham University', title: 'BSc Economics', dates: '2024 – 2028', bullets: [] }] }, { title: 'Work experience', entries: [
+    { org: 'Barclays', location: 'London', title: 'Summer Analyst', dates: 'Jun 2025 – Aug 2025', bullets: ['Built 3 comparable company models for a sell-side process', 'Ran 2 data rooms'] },
+    { org: 'Tesco', location: 'Leeds', title: 'Customer Assistant', dates: 'Mar 2023 – Present', bullets: ['Served 80 customers a day'] }] }] };
+  const b = await R.readAndScore(broken, { route: 'ib', apiKey: 'k', fetchImpl: fake(rd) });
+  if (!b.show || b.source !== 'gemini' || !(b.result.parts.experience > 10) || !/linkedin/i.test(b.scoredText)) throw new Error('second reader must rescue a misread CV (contact kept): ' + JSON.stringify([b.status, b.result?.parts]));
+  if (m.overallScore(b.scoredText, { route: 'ib' }).score !== b.result.score) throw new Error('re-scoring the stored text must give the same score');
+  const c = await R.readAndScore(broken, { route: 'ib', apiKey: '' }); if (c.show || c.status !== 'unreadable') throw new Error('no second reader + unreadable → not shown');
+  const d = await R.readAndScore(real, { route: 'ib', apiKey: 'k', fetchImpl: fake({ sections: 'junk' }) }); if (!d.show || d.source !== 'ours') throw new Error('junk reading → ours');
+  if (R.toStandardForm({ sections: [{ title: 'Work experience', entries: [{ org: 'X', bullets: ['a'], email: 'x@y.com' }] }] }).contact.email !== '') throw new Error('never keep contact from the reader');
+  const st = R.readingStats([{ status: 'agree' }, { status: 'hold' }, { status: 'used_second_reader' }, { status: 'agree' }]); if (st.heldRate !== 0.25 || st.secondRate !== 0.25) throw new Error('stats');
+  console.log('ok - read then score: same model, second reader rescues misreads, stored text re-scores identically'); }
+// 10 Dec: application drafts are reviewed on SAMPLE CVs only (no student data), against the CV they came from.
+{ const R = await import('../lib/answer-review.mjs'); const G = await import('./bank/generate.mjs');
+  const d = R.draftsToReview(G);
+  if (d.length < 60 || !d.some(x => x.firm === 'Barclays') || d.some(x => !x.cv || !x.answer.draft)) throw new Error('draft review set');
+  if (!/ONLY facts/.test(R.draftReviewPrompt(d[0])) || !R.draftReviewPrompt(d[0]).includes(d[0].answer.draft)) throw new Error('draft prompt must carry the CV and the draft');
+  console.log('ok - application drafts reviewed on sample CVs'); }
+// 10 Dec: every line on the site gets a second opinion in batches; labels skipped; named quotes never rewritten.
+{ const fs = await import('fs'); const R = await import('../lib/answer-review.mjs');
+  const lines = JSON.parse(fs.readFileSync(new URL('../data/reviews/site-lines.json', import.meta.url), 'utf8')).lines;
+  const b = R.copyBatches(lines); const n = b.reduce((a, x) => a + x.lines.length, 0);
+  if (lines.length < 1000 || n < 600 || b.some(x => x.lines.some(l => l.text.split(/\s+/).length < 6))) throw new Error('copy batches');
+  if (!/never rewrite it/.test(R.copyReviewPrompt(b[0]))) throw new Error('named quotes must be protected');
+  console.log(`ok - site copy second opinion (${n} lines in ${b.length} batches)`); }
+// 10 Dec: every stock answer in the content libraries (Learn hub, firm packs, question banks…) is in the review, live.
+{ const R = await import('../lib/answer-review.mjs'); const sc = await R.stockContent(); const by = {}; sc.forEach(x => by[x.section] = (by[x.section] || 0) + 1);
+  for (const l of ['concept-questions', 'learning-hub', 'firm-insight', 'firm-results', 'question-banks']) if (!by[l]) throw new Error('stock content missing: ' + l);
+  if (!sc.some(x => /two engines/.test(x.text))) throw new Error('firm insight must be reviewed');
+  console.log(`ok - stock content under review (${sc.length} answers from ${Object.keys(by).length} libraries)`); }
