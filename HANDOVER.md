@@ -1,3 +1,9 @@
+# 14 Dec — final responsive membership card
+
+Home pricing and shared unlock sheets use membership-offer.mjs + CSS. Desktop shows Kayyor's full final benefits and How we mark line; phone uses bold tap-to-expand benefits, one open at a time, short marking line and Unlock · £89. Learning hub added as requested (finance concepts and commercial awareness, videos/examples/practice), making seven benefits. Phone 375×812 sheet measured 630.7px high, no internal scroll, button bottom 693.3px. Desktop sheet width760 and full detail grid. Existing mobile/desktop styles and routes preserved.
+
+Firm count is computed from FIRM_PACK_REFERENCE (currently17), validated against actual data/firm-interview-packs.json in the release build. Home static HTML is regenerated from the same renderer during build; no client-side pricing flash. No ChatGPT/prompts on the card. No engine/score changes. All8 checks,1346 numerical recalculations,25 site checks pass.
+
 # 14 Dec — membership release LIVE verified
 
 Production commit fa1827b73cea319557c5f9310b4040f4d605cad1, deployment dpl_AJmAibnYjPPG8yFHv7tPYY2ySxA2 READY on all five primary domains. Eleven served assets match the tested build, including home/signup membership copy, shared sheets, result bundle, and pinned CV engines. Private calibration returns 404. Re-score dry run: 151 assessments, 0 eligible, 0 changes. No student record needed rewriting.

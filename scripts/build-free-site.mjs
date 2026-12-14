@@ -15,6 +15,12 @@ for(const name of await fs.readdir(root)){
  }});
 }
 console.log('Static site built; pending accounting and staff sources excluded.');
+// Keep the home offer and unlock sheets on the same copy and computed firm count.
+const {membershipOfferMarkup,membershipFirmCount}=await import('../membership-offer.mjs');
+const offerPacks=JSON.parse(await fs.readFile(path.join(root,'data/firm-interview-packs.json'),'utf8')).firms;
+if(Object.keys(offerPacks).length!==membershipFirmCount)throw Error('Membership firm count differs from the available firm packs');
+const offerHomePath=path.join(out,'index.html'),offerHome=await fs.readFile(offerHomePath,'utf8');
+await fs.writeFile(offerHomePath,offerHome.replace(/<!--membership-offer-->[\s\S]*?<!--\/membership-offer-->/,'<!--membership-offer-->'+membershipOfferMarkup()+'<!--/membership-offer-->'));
 
 // Publish a consent-filtered teaching projection, never the private source profiles or calibration module.
 const {publicReferenceModule}=await import('./public-reference-module.mjs');
