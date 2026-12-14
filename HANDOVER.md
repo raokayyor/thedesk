@@ -1,3 +1,11 @@
+# 14 Dec — result restoration LIVE verified
+
+Production fa291d54cbaf688a862cb0bd6332f17eab4cd117; deployment dpl_CwTju3KsL7kj5wcZtW44FxvcvnKJ READY on all5 primary domains. Eight served result/report/desk/lines assets match the tested build (line endings/trailing whitespace normalized). Read-only live owner test confirmed full report loads with the same score as Your lines, exactly one strengths block, one nextSteps block, one Home truths block and the existing profile warning. Your lines shows one engine section label, no Worth sharpening duplicate heading. No account CV/answer edits. Phone screenshots and historical audit are in docs/verification/result-restoration-2026-12-14.
+
+# 14 Dec — result restoration release status
+
+Implementation fa291d54cbaf688a862cb0bd6332f17eab4cd117 pushed to codex/free-practise-phone-dec11. Production deployment dpl_CwTju3KsL7kj5wcZtW44FxvcvnKJ is being verified. The sidebar tracking ref was stale: actual fetched remote is cb2dd40 (27 local-only /5 remote-only). Ordinary push was safely rejected; no force push or merge was used. Keep the actual remote's separate About/privacy history intact and continue from the release branch for this work. No student data writes.
+
 # 14 Dec — result sections restored after 10 Dec regression audit
 
 Read docs/verification/result-restoration-2026-12-14/AUDIT.md for the section-by-section inventory and Kayyor's approved placement/exclusions. Shared result-preserved.js/CSS keeps the score engine unchanged. Free screen1 warnings only if present; screen2 links to screen3; screen3 Home truths above Unlock. See full report uses ?view=report, one scrolling page in approved order and original evidence renderers/locks. The original line review remains under Lines as details. Old #proof links now reach screen3. Full paid report overview restores profile warnings, current tracker links and Desk read gaps/route alternatives without its duplicate strengths/next step. Other paid panes preserved. Your lines keeps only engine linesLabel as its line-section heading; state/counts unchanged. My Desk existing deadline card now says Your deadlines.
