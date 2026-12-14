@@ -1369,3 +1369,12 @@ Languages: Gujarati (fluent)`;
   const strong = F.nextSteps({ score: 80, hurtingCount: 1, testsTaken: true, partsMax: M, parts: { academics: 20, experience: 19, lines: 12, competencies: 15, ats: 9, tests: 10, complete: 5 } }).steps.map(x => x.key);
   if (weak.join() !== 'fix,tests,stories' || strong.join() !== 'sharpen,aware,interview') throw new Error('next steps: ' + weak + ' | ' + strong);
   console.log('ok - next three steps from the student’s own gaps'); }
+// 14 Dec: fix lines get two questions, sharpen lines get one, for the one missing piece.
+{ const L = await import('../lib/line-rebuild.mjs');
+  if (L.probeFor(['duty_not_achievement', 'no_number']).questions.length !== 2) throw new Error('fix = 2 questions');
+  if (L.probeFor(['no_outcome']).questions.length !== 1 || L.probeFor(['no_number']).questions[0].key !== 'size') throw new Error('sharpen = 1 question');
+  const r = L.rebuildFromProbe('Pitched a buy recommendation for NEXT PLC', ['no_outcome'], { result: 'The panel picked it as the best pitch of 6' });
+  if (r.line !== 'Pitched a buy recommendation for NEXT PLC; the panel picked it as the best pitch of 6.') throw new Error('sharpen rebuild: ' + r.line);
+  const s = L.rebuildFromProbe('Built a comparable companies analysis', ['no_number'], { size: '8 peers' });
+  if (s.line !== 'Built a comparable companies analysis (8 peers).') throw new Error('size rebuild: ' + s.line);
+  console.log('ok - fix asks two questions, sharpen asks one'); }
