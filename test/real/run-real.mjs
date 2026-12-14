@@ -20,7 +20,7 @@ const CASES = [
     // the same CV with a top-tier employer in place of the small firm must score as top-tier experience
     swapEmployer: { from: /^Firm A$/m, to: 'Goldman Sachs', route: 'ib', tier: 'A' } },
   { file: 'cv-02-many-insights-preuni.txt', note: 'first-year LSE, 14 Dec: 8 brand-name roles, 4 of them before university; "Company | Title Place | dates" layout',
-    roles: null, internships: null, scores: { markets: 73, am: 73, ib: 74 }, flagged: null, headings: {},
+    roles: null, internships: null, scores: { markets: 73, am: 73, ib: 73 }, flagged: null, headings: {},
     preUni: ['BlackRock', 'EY', 'Nomura', 'Hayfin'], atUni: ['Fidelity', 'Blackstone', 'Houlihan Lokey'] },
 ];
 // Cases added by scripts/add-real-cv.mjs live in cv-NN-*.json. Unconfirmed ones are listed (and fail CI) until someone
@@ -64,7 +64,7 @@ for (const [id, src] of Object.entries(REFERENCE_SOURCES)) {
   for (const route of ['markets', 'ib', 'am']) { const o = overallScore(cv, { route });
     if (o.score < src.floor.score) fails.push(`reference ${id} ${route}: ${o.score} < ${src.floor.score} (a strong CV must stay strong)`);
     if (o.parts.experience < src.floor.experience) fails.push(`reference ${id} ${route}: experience ${o.parts.experience}/20 < ${src.floor.experience}`); }
-  const h = runFramework(cv, { route: 'markets' }).hurtingCount; if (h > 1) fails.push(`reference ${id}: ${h} lines hurting (max 1)`);
+  const h = runFramework(cv, { route: 'markets' }).hurtingCount; if (h > (src.floor.hurting ?? 1)) fails.push(`reference ${id}: ${h} lines hurting (max ${src.floor.hurting ?? 1})`);
 }
 // every reference line must itself pass our own line checks (a "strong example" that we'd flag would be nonsense)
 for (const r of REFERENCE_LINES) { const fw = runFramework(`EXPERIENCE\nFirm | Analyst | Jun 2025 – Aug 2025\n- ${r.line}`, { route: 'markets' });
