@@ -1351,3 +1351,9 @@ Languages: Gujarati (fluent)`;
   for (const l of similar) { const fw = F.runFramework(wrap(l), { route: 'markets' }); if (fw.hurtingCount || !R.resemblesStrong(l)) throw new Error('similar strong line not recognised: ' + l); }
   if (R.resemblesStrong('Responsible for filing and admin')) throw new Error('a duty line must not resemble a strong line');
   console.log('ok - strong lines recognised by the points they make'); }
+// 14 Dec: 75 is the target; 75+ (or nothing hurting) gets the sharpen tone, never "something would stop you".
+{ const F = await import('../lib/cv-fault-framework.mjs');
+  const a = F.resultTone(80, 1), b = F.resultTone(72, 0), c = F.resultTone(60, 3);
+  if (a.treatment !== 'sharpen' || !/strong CV/.test(a.headline) || b.treatment !== 'sharpen' || c.treatment !== 'fix' || !/75/.test(c.sub)) throw new Error('result tone');
+  if (/not every line|stop you/.test(F.verdictFor(80).headline)) throw new Error('75+ headline must be positive');
+  console.log('ok - result tone (75 target, sharpen vs fix)'); }
