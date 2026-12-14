@@ -8,10 +8,11 @@ export function singleReportOpening(e){const t=e.tone;return '<section class="re
 export function fullResultHref(id){return '/result-final-design.html?'+new URLSearchParams({id,view:'report'});}
 export function prepareThreeScreens(root,e,id){
  const warnings=profileWarningsMarkup(e.restored?.profileWarnings);if(warnings)root.querySelector('#reveal .score').insertAdjacentHTML('beforebegin',warnings);
- const truth=root.querySelector('.home-truths-story');if(truth)root.querySelector('.final-purchase').before(truth);
+ for(const [selector,label]of [['#reveal','Your score'],['#score_2','Score breakdown'],['#proof .story-header','Your result'],['#ask .final-story-controls','Your next step']])root.querySelector(selector)?.insertAdjacentHTML('afterbegin','<p class="result-page-count" data-result-page>'+label+'</p>');
+ root.querySelectorAll('#score_2 .cv-strengths,#score_2 .cv-last-points,#score_2 .cv-beyond,#score_2 .cv-tone-lines,#score_2 .cv-next-three').forEach(n=>n.remove());
  const href=fullResultHref(id);for(const parent of [root.querySelector('#score_2 .score-page-buttons'),root.querySelector('#ask .final-purchase')])parent.insertAdjacentHTML('beforebegin','<p class="result-report-link"><a href="'+esc(href)+'">See full report →</a></p>');
- root.querySelector('#ask').classList.add('result-screen-three');
- const next=root.querySelector('[data-score-start]');next.textContent='Your home truths →';next.href='#ask';
+
+ const next=root.querySelector('[data-score-start]');next.textContent='Continue →';next.href='#proof';
 }
 export function prepareSingleReport(root,e,id){
  const proof=root.querySelector('#proof'),rail=proof.querySelector('.rail'),ask=root.querySelector('#ask'),truth=root.querySelector('.home-truths-story');

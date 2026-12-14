@@ -1,3 +1,11 @@
+# 14 Dec — user superseded desktop/3-screen redesign: restore original journey
+
+Latest explicit request: bring back the original sections for now; Kayyor will edit afterwards. Canceled the in-progress desktop reading-flow deployment dpl_DhjfH7HVUrdJcbXVJ9MSWtB1Dskv while BUILDING; it never became production. Removed its automatic desktop full-report routing and unused prototype module/styles. Full report remains an optional ?view=report link.
+
+Restored main sequence on phone and desktop: Score, breakdown, CV lines, application answer, interview, optional CV question, competencies, ATS/tests, Home truths, optional existing deadline story, Unlock. Count derives from actual cards (+score/breakdown/Unlock), not a hard-coded3: fictional Zara has9pages. Numbered labels on each screen. Profile warnings/current prices/current scores and all restored content retained. The engine nextSteps/strengths/detail blocks remain in the optional full report, so the breakdown page is again just the seven score parts rather than a long jammed report.
+
+Phone freeze root cause: score-pages.css fixed #score_2 to viewport with overflow:hidden while newer blocks pushed its Continue button below the clip. Override now allows vertical touch scrolling, with pinned Back/Continue and safe-area padding. First screen action remains reachable too. Manual375×812 QA: page2 Continue at y750..798, seven rows visible; clicked3/9 lines ->4answer ->5interview ->6competencies ->7ATS ->8Home truths ->9Unlock, then Back to truths and ATS. Saved phone-breakdown-navigation-fixed.jpg, phone-home-truths-restored.jpg, phone-ats-restored.jpg. No student CV/answer/account-access writes.
+
 # 14 Dec — desktop result reading flow
 
 Desktop >=1024px now opens the full single-page report by default, rather than the phone's narrow Next/Back steps. Sticky section navigation, wider summary with score alongside headline, three strengths across, two-column expandable7-part breakdown, direct section jumps. Legacy #score_2 expands the breakdown in place. Phone retains the three-screen flow; explicit ?view=report still opens its full report. Existing sections/order/locks/scores preserved. No account ownership changes. Desktop waits for layout before first result paint, preventing the old step-screen flash. CV quotes made readable on the paper background.
