@@ -1,3 +1,7 @@
+# 14 Dec — responsive offer LIVE verified
+
+Production0fb40ca7fc9eae25c61370e1a93969add36a98dd; deployment dpl_Bx3oCiWDgnGusyavGgBE9UH9quRs READY on all5 primary domains. Eight live assets match the local tested build. Responsive home and unlock-sheet card includes7 benefits with Learning hub, computed17firm count; phone375×812 fits collapsed button, one detail open; desktop full version.
+
 # 14 Dec — final responsive membership card
 
 Home pricing and shared unlock sheets use membership-offer.mjs + CSS. Desktop shows Kayyor's full final benefits and How we mark line; phone uses bold tap-to-expand benefits, one open at a time, short marking line and Unlock · £89. Learning hub added as requested (finance concepts and commercial awareness, videos/examples/practice), making seven benefits. Phone 375×812 sheet measured 630.7px high, no internal scroll, button bottom 693.3px. Desktop sheet width760 and full detail grid. Existing mobile/desktop styles and routes preserved.
