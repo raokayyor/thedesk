@@ -1,3 +1,6 @@
+# Laptop handover refreshed — 14 December
+
+START-HERE-LAPTOP.md is the authoritative current quickstart. Runtime ce8cee9 remains live; original multi-page result restored on phone/desktop, page-two navigation fixed. Flow is intentionally awaiting Kayyor's further edits. Keep existing sections unless explicitly removed. Recovery: 404 hashes verified, zero drift. Documentation-only update; no new deployment or student-data writes.
 # 14 Dec — original journey restored LIVE verified
 
 Production ce8cee9b38084513d135a9fd35a445fa4b72e7ba; deployment dpl_2mDCmEPavDhKrkJa3uRQD73C8fQv READY on all5 primary domains. Four served renderer/bundle/style assets match the tested build. Live phone375×812 owned-result check:2/10 Score breakdown, all7 score parts, overflow-y:auto, Continue fully inside812px viewport; click opens3/10 Your lines. Local fictional fixture traversed every page through competencies, ATS, Home truths and Unlock withworkingBack. No student data changes. The desktop reading prototype deployment remainedCANCELED and was never promoted.

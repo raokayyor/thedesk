@@ -1,3 +1,8 @@
+# Current status — read this first
+
+The authoritative current release, eight-check gate, exact pins and unfinished flow are in [START-HERE-LAPTOP.md](../../START-HERE-LAPTOP.md). Live runtime is ce8cee9; the original multi-page result has been restored. The snapshot notes below are historical (including older seven-check and production references), retained for recovering unfinished drafts only. All 404 recovery files were hash-verified on 14 December, with zero source drift. Do not overlay drafts onto live or enable pending Gemini/member calls.
+
+---
 # Laptop handover — 14 December 2026
 
 Start from branch **codex/free-practise-phone-dec11**, not main or codex/sidebar-consistency.
