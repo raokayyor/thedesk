@@ -1,3 +1,9 @@
+# 14 Dec — result sections restored after 10 Dec regression audit
+
+Read docs/verification/result-restoration-2026-12-14/AUDIT.md for the section-by-section inventory and Kayyor's approved placement/exclusions. Shared result-preserved.js/CSS keeps the score engine unchanged. Free screen1 warnings only if present; screen2 links to screen3; screen3 Home truths above Unlock. See full report uses ?view=report, one scrolling page in approved order and original evidence renderers/locks. The original line review remains under Lines as details. Old #proof links now reach screen3. Full paid report overview restores profile warnings, current tracker links and Desk read gaps/route alternatives without its duplicate strengths/next step. Other paid panes preserved. Your lines keeps only engine linesLabel as its line-section heading; state/counts unchanged. My Desk existing deadline card now says Your deadlines.
+
+AGENTS.md now permanently requires preserving all existing sections unless a paste explicitly removes one. No engine edits, no student data writes. Profile warnings use existing checks and saved warnings, private paid report content excluded from free results. Current prices/scoring/human pitch unchanged. Phone screenshots saved alongside audit (fictional fixture), screen1–3 + full report. Required All8 checks,1346 bank recalculations,28 site checks pass. Release verification follows after deploy.
+
 # 14 Dec — responsive offer LIVE verified
 
 Production0fb40ca7fc9eae25c61370e1a93969add36a98dd; deployment dpl_Bx3oCiWDgnGusyavGgBE9UH9quRs READY on all5 primary domains. Eight live assets match the local tested build. Responsive home and unlock-sheet card includes7 benefits with Learning hub, computed17firm count; phone375×812 fits collapsed button, one detail open; desktop full version.

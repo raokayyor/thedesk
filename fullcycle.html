@@ -310,7 +310,7 @@ h3{font-size:20px;line-height:1.3;margin:0}
 var cvSampleOnly=new URLSearchParams(location.search).get('sample')==='amelia'&&new URLSearchParams(location.search).get('cvonly')==='1';
 if(cvSampleOnly){document.documentElement.classList.add('cv-sample-only');}else{var navigationScript=document.createElement('script');navigationScript.src='/desk-nav.js';navigationScript.defer=true;document.head.append(navigationScript);}
 </script><style>.cv-sample-only nav.side,.cv-sample-only .pager{display:none!important}.cv-sample-only .wrap{display:block;max-width:1100px}.cv-sample-only body{padding:0!important}.cv-sample-only .desk-hub-header{display:flex;justify-content:space-between;padding:18px 24px}</style>
-<script src="/testing-analytics.js?v=20261118" data-testing-analytics defer></script><script type="module" src="/public-session.js"></script><link rel="stylesheet" href="/brand-header.css?v=20261201-tagline" data-desk-brand-assets><script src="/brand-header.js?v=20261201-tagline" defer></script><link rel="stylesheet" href="/result-band.css"></head>
+<script src="/testing-analytics.js?v=20261118" data-testing-analytics defer></script><script type="module" src="/public-session.js"></script><link rel="stylesheet" href="/brand-header.css?v=20261201-tagline" data-desk-brand-assets><script src="/brand-header.js?v=20261201-tagline" defer></script><link rel="stylesheet" href="/result-band.css"><link rel="stylesheet" href="/result-preserved.css"></head>
 <body class="report-page">
 <header class="desk-hub-header"><a href="/my.html">The Desk</a><span id="topMeta" hidden></span><span id="sampleTag" hidden></span></header>
 
@@ -384,7 +384,7 @@ async function load(){
  activeAssessmentId=id;
  var session=params.get('session_id');
  if(session){status('Verifying your checkout…');await api('/api/verify-checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({assessmentId:id,sessionId:session})});history.replaceState(null,'','/fullcycle.html?id='+encodeURIComponent(id)+location.hash);try{sessionStorage.removeItem('desk-navigation-cache');}catch(e){}if(window.DeskNavigation&&window.DeskNavigation.refresh)await window.DeskNavigation.refresh();}
- var saved=await api('/api/assessment-result?id='+encodeURIComponent(id));window.cvBandUi=await import('/result-band-ui.js');
+ var saved=await api('/api/assessment-result?id='+encodeURIComponent(id));window.cvBandUi=await import('/result-band-ui.js');window.resultPreserved=await import('/result-preserved.js');
  if(!saved.paid&&!saved.fullCycleReview)throw new Error('Member purchase required. Open your assessment result to continue to checkout.');
  if(saved.deep?.partial){document.getElementById('main').insertAdjacentHTML('beforebegin','<aside class="card"><h2>Finish this to sharpen your review</h2><p>Your unanswered sections remain marked as gaps.</p><a href="/deep-assessment.html?id='+encodeURIComponent(id)+'">Continue my answers →</a></aside>');}
  if(saved.deep?.status!=='complete'){
@@ -406,7 +406,7 @@ async function load(){
  }));
  var draft=await (draftPromise||prepareCv());
 
- return {sample:false,tone:saved.entry?.tone,id:id,generatedAt:id,profile:saved.profile,result:saved.result,quiz:saved.quiz,deep:saved.deep,recheck:saved.recheck,paid:paid,cv:draft.cv,repairedCvDraft:draft.cv.sourceText};
+ return {sample:false,tone:saved.entry?.tone,restored:saved.entry?.restored,id:id,generatedAt:id,profile:saved.profile,result:saved.result,quiz:saved.quiz,deep:saved.deep,recheck:saved.recheck,paid:paid,cv:draft.cv,repairedCvDraft:draft.cv.sourceText};
 }
 
 function safeLink(value){var s=String(value||'');return /^\/(?!\/)|^#[a-z][a-z0-9_-]*$/i.test(s)?s:'/test-hub.html';}
@@ -458,8 +458,8 @@ var SECTIONS=[
 ];
 
 function renderDeskRead(deep,P){
- var read=reportReadTools.reportRead(deep||{},{...P.executiveVerdict,competencies:(P.competencyRepair||[]).map(function(c){return {name:c.name,score:c.score,reason:c.evidence}})}),points=function(items){return '<ul>'+items.map(function(item){return '<li>'+esc(item)+'</li>'}).join('')+'</ul>'};
- return '<section class="desk-read mt32"><div class="eyebrow">The Desk’s read</div><h2 class="mt8">What your evidence says.</h2><p class="desk-read-verdict">'+esc(read.verdict)+'</p><div class="desk-read-grid"><div class="card"><h3>What works</h3>'+points(read.strengths)+'</div><div class="card"><h3>What needs attention</h3>'+points(read.gaps)+'</div></div><div class="desk-read-next"><b>Your next step</b><p>'+esc(read.nextStep)+'</p><a href="#cv">Work on my CV →</a></div><details class="desk-route"><summary>Your route and alternatives</summary><h3>Is this route realistic?</h3><p>'+h(P.targetRouteMeaning?.isRouteRealistic||'Check the current programme requirements against your year, route and experience.')+'</p><h3>If this cycle does not work out</h3><p>'+h(P.targetRouteMeaning?.steppingStoneRoute||'Use the remaining gaps to choose your next preparation task.')+'</p></details></section>';
+ var read=reportReadTools.reportRead(deep||{},{...P.executiveVerdict,competencies:(P.competencyRepair||[]).map(function(c){return {name:c.name,score:c.score,reason:c.evidence}})});
+ return '<section class="desk-read mt32"><div class="eyebrow">The Desk’s read</div><h2 class="mt8">What needs attention</h2><ul>'+read.gaps.map(function(g){return '<li>'+esc(g)+'</li>';}).join('')+'</ul><details class="desk-route"><summary>Your route and alternatives</summary><h3>Is this route realistic?</h3><p>'+h(P.targetRouteMeaning?.isRouteRealistic||'Check the current programme requirements against your year, route and experience.')+'</p><h3>If this cycle does not work out</h3><p>'+h(P.targetRouteMeaning?.steppingStoneRoute||'Use the remaining gaps to choose your next preparation task.')+'</p></details></section>';
 }
 
 function render(R){
@@ -471,7 +471,7 @@ function render(R){
   var notice=document.getElementById('reportNotice');notice.hidden=!R.sample;if(R.sample)notice.innerHTML='<strong>Fictional sample student.</strong> Explore the CV fixes, interview preparation and plan. Rechecks and practitioner submissions are available with your own membership. <a href="/assessment-start.html">Start your own assessment →</a>';
   if(R.sample&&R.scoreStory)notice.innerHTML+='<p>Current score: 58. Example recheck milestones: 67, then 71. Illustrative targets, not completed reassessments or guaranteed gains.</p>';
   if(R.generatedReview)notice.innerHTML='<strong>Generated fictional student · Member £89 for the year output.</strong> Created through the current report generator and validators. Test answers were simulated ('+R.reviewAssumptions.correctPerSection+'/5 in each section), not inferred from the CV. No human review or purchase took place. Drafts still need factual checks.';
-  
+
   document.getElementById("topMeta").textContent=(prof.name||"")+" · "+(prof.targetFirm||"")+" · "+(prof.targetDivision||"")+" · "+(prof.programme||"");
 
   if(R.deep?.evaluation?.competencies){var currentMarks=new Map(R.deep.evaluation.competencies.map(function(c){return [c.name,c.score]}));(P.competencyRepair||[]).forEach(function(c){if(currentMarks.has(c.name))c.score=currentMarks.get(c.name)});}
@@ -509,8 +509,6 @@ function render(R){
         '<p class="mute" style="font-size:13px;margin:16px 0 0">'+(deep?'Your deep assessment scores CV and competency evidence. Test results are tracked separately.':'Bars drawn to the same scale. CV &amp; application is worth up to 30.')+'</p>'+
       '</div>'+
     '</div>'+
-    '<h2 class="mt48">Your three priorities</h2>'+
-    '<ol class="prio mt16">'+pr.map(function(p,i){return '<li><div><h3>'+h(p.title)+'</h3><p>'+h(p.description)+'</p><a href="#'+(links[i]||"plan")+'">Go to '+esc((SECTIONS.filter(function(s){return s.id===links[i];})[0]||{t:"plan"}).t.toLowerCase())+' →</a></div></li>';}).join("")+'</ol>'+
     (role?'<div class="card mt32"><div class="route"><div><div class="eyebrow">Your target on the deadline tracker</div><h3 class="mt8">'+esc(prof.targetFirm)+' · '+esc(role.name)+'</h3><div class="mt8"><span class="status">'+esc(role.status)+'</span> <span class="mute" style="font-size:15px">· '+esc(role.when)+'</span></div><div class="steps">'+role.steps.map(function(s){return'<span>'+esc(s)+'</span>';}).join("")+'</div><p style="margin:12px 0 0;font-size:15px;color:var(--ink2)">'+esc(role.note)+' Your 7-day plan is timed to get you ready before you apply.</p></div><div style="display:grid;gap:8px"><a class="btn" href="/tracker.html">Open tracker</a><a class="btn ghost" href="'+esc(role.url)+'" target="_blank" rel="noopener">Barclays page ↗</a></div></div></div>':'')+
     renderDeskRead(deep,P);
 
@@ -715,7 +713,7 @@ function render(R){
 
   /* mount */
   var main=document.getElementById("main"),nav=document.getElementById("nav");
-  if(R.tone&&window.cvBandUi)S.overview=window.cvBandUi.reportToneMarkup(R.tone);
+  if(R.tone&&window.resultPreserved){var read=reportReadTools.reportRead(R.deep?.evaluation||{},{...P.executiveVerdict,competencies:(P.competencyRepair||[]).map(function(c){return {name:c.name,score:c.score,reason:c.evidence}})});S.overview=window.resultPreserved.singleReportOpening({tone:R.tone,restored:{profileWarnings:P.profileWarnings||R.restored?.profileWarnings||[],deskRead:{gaps:read.gaps,route:P.targetRouteMeaning||R.restored?.deskRead?.route}},firms:prof.targetFirms?.length?prof.targetFirms:[prof.targetFirm].filter(Boolean)})+window.cvBandUi.beyondMarkup(R.tone);}
   main.innerHTML=SECTIONS.filter(function(s){return !cvSampleOnly||s.id==="cv";}).map(function(s,i){
     var prev=SECTIONS[i-1],next=SECTIONS[i+1];
     return '<section class="pane" id="p-'+s.id+'">'+S[s.id]+'<div class="pager">'+(prev?'<a href="#'+prev.id+'"><span>Back</span>← '+esc(prev.t)+'</a>':'<span></span>')+(next?'<a href="#'+next.id+'" style="text-align:right"><span>Next</span>'+esc(next.t)+' →</a>':'')+'</div></section>';
@@ -723,6 +721,7 @@ function render(R){
   if(R.deep?.evaluation&&!R.tone){var overview=main.querySelector('#p-overview');if(overview){var verdict=overview.querySelector('.deep-current-summary');if(!verdict){verdict=document.createElement('p');verdict.className='mute deep-current-summary';verdict.textContent='Your current reference is the completed deep assessment: '+R.deep.evaluation.score+'/100. '+(Number.isFinite(R.deep.evaluation.initialEvidenceScore)?'CV evidence before follow-ups: '+R.deep.evaluation.initialEvidenceScore+'/100 → after follow-ups: '+R.deep.evaluation.score+'/100. ':'')+R.deep.evaluation.scope;overview.querySelector('h1').after(verdict);}}}
 
   var counts={cv:S._qList.length,interview:(P.interviewRiskMap||[]).length,competencies:(P.competencyRepair||[]).length,technical:(P.workedAnswers||[]).length,plan:(P.sevenDayActionPlan||[]).length,submit:(P.finalSubmissionChecklist||[]).length,application:(P.applicationRiskMap||[]).length};
+  if(R.tone)import('/deadlines-story.js').then(async function(m){var d=await m.loadDeadlineStory({route:prof.targetSector||prof.targetDivision||'',firms:prof.targetFirms||[prof.targetFirm].filter(Boolean),programme:prof.programme||'',score:R.tone.score}),slot=main.querySelector('[data-result-deadlines]');if(d&&slot)slot.innerHTML=m.deadlinesMarkup(d);}).catch(function(){});
   nav.innerHTML=SECTIONS.map(function(s,i){return '<li><a href="#'+s.id+'" data-nav="'+s.id+'"><span class="n">'+String(i).padStart(2,"0")+'</span><span>'+esc(s.t)+'</span><span class="c" data-c="'+s.id+'">'+(counts[s.id]||"")+'</span></a></li>';}).join("");
 
   if(cvSampleOnly){var brand=document.querySelector('.desk-hub-header>a');brand.href='/';var back=document.createElement('a');back.href='/';back.textContent='Back to The Desk';document.querySelector('.desk-hub-header').append(back);}
@@ -837,7 +836,7 @@ function wire(R,S){
     var b=new Blob(["﻿"+doc],{type:"application/msword"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},500);
   }
   if(document.getElementById("dlCv"))document.getElementById("dlCv").onclick=download;
-  
+
   if(document.getElementById("copyCv"))document.getElementById("copyCv").onclick=function(){var b=this;try{navigator.clipboard.writeText(cvText()).then(function(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy text";},1500);});}catch(e){}};
 }
 
