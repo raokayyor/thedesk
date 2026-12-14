@@ -11,6 +11,7 @@ const CHECKS = [
   ['THE SWEEP (layouts + the bar)', ['test/sweep/run-sweep.mjs', '--ci']],
   ['PROBE SWEEP (every question, every line)', ['test/probe-sweep/run-probe-sweep.mjs', '--ci']],
   ['REAL CVs (anonymised, must all pass)', ['test/real/run-real.mjs', '--ci']],
+  ['OUTPUT SWEEP (no garbled text a student would see)', ['test/output-sweep/run-output-sweep.mjs', '--ci']],
 ];
 let failed = 0;
 for (const [name, args] of CHECKS) {

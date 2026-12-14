@@ -463,7 +463,7 @@ console.log('strong-CV, route and PDF tests pass');
   const mr = runFramework(rd('s33-megan-exeter-accounting.txt'), { route: 'big4' });
   if (mr._all.some(f => /^Admin Assistant/.test(f.text))) throw new Error('"Admin Assistant (family friend\'s firm)" is a heading');
   if (/Excel/.test(runFramework(rd('s32-oliver-ucl-boutique.txt'), { route: 'ib' }).teaserLine.text)) throw new Error('Excel proven by a DCF elsewhere: not an empty claim');
-  if (!/I was Head of Research\./.test(buildCompetencyAnswer(rd('s32-oliver-ucl-boutique.txt'), 'ib').answer)) throw new Error('society position reads "I was Head of Research"');
+  if (!/I was the head of research\./.test(buildCompetencyAnswer(rd('s32-oliver-ucl-boutique.txt'), 'ib').answer)) throw new Error('society position reads "I was the head of research"');
   console.log('ok - 2 Dec batch (Oliver, Megan)');
 }
 
@@ -1326,3 +1326,12 @@ Languages: Gujarati (fluent)`;
   const r = L.rebuildLine(long, { did: 'I picked stocks', result: 'Up 14% over 18 months' });
   if (!r.line.startsWith(long) || !/up 14% over 18 months\.$/.test(r.line)) throw new Error('long line lost detail: ' + r.line);
   console.log('ok - long lines keep their detail'); }
+// 14 Dec: garble guard — the exact strings that made the product look like an AI wrapper must be caught.
+{ const G = await import('../lib/garble-guard.mjs');
+  for (const bad of ['Using: UK · Summer Analyst – M&A Advisory Jun 2025 – Jul 2025', 'At BC&A Chartered Accountants Portsmouth, UK, I performed', 'I’m studying at Durham University Durham, UK.',
+    'At College Boat Club, I was Captain.', 'I selected for two fund teams', 'At Audit, I performed variance analysis', 'Hello undefined', 'Studying  at Leeds'])
+    if (!G.garbled(bad).length) throw new Error('garble guard missed: ' + bad);
+  for (const ok of ['BC&A · Summer Analyst – M&A Advisory', 'I’m studying Accounting and Finance at Durham University.', 'At College Boat Club, I was the captain.', 'I was selected for two fund teams.'])
+    if (G.garbled(ok).length) throw new Error('garble guard false alarm: ' + ok + ' ' + G.garbled(ok));
+  if (G.displayRole({ org: 'UK', title: 'Summer Analyst – M&A Advisory Jun 2025 – Jul 2025' }).label !== 'Summer Analyst – M&A Advisory') throw new Error('displayRole: ' + G.displayRole({ org: 'UK', title: 'Summer Analyst – M&A Advisory Jun 2025 – Jul 2025' }).label);
+  console.log('ok - garble guard catches the AI-wrapper tells'); }
