@@ -1378,3 +1378,11 @@ Languages: Gujarati (fluent)`;
   const s = L.rebuildFromProbe('Built a comparable companies analysis', ['no_number'], { size: '8 peers' });
   if (s.line !== 'Built a comparable companies analysis (8 peers).') throw new Error('size rebuild: ' + s.line);
   console.log('ok - fix asks two questions, sharpen asks one'); }
+// 14 Dec: house style from the reference CVs — every role has its place and dates, written one way; single months collapse.
+{ const T = await import('../lib/cv-template.mjs'); const fs = await import('fs');
+  for (const f of ['cv-01-stacked-combined', 'cv-02-many-insights-preuni']) {
+    const ex = T.exportCv(fs.readFileSync(new URL(`./real/${f}.txt`, import.meta.url), 'utf8'));
+    for (const e of ex.sections.find(s => s.title === 'Work experience').entries) {
+      if (!e.location) throw new Error(`${f}: no location for ${e.org}`);
+      if (!/^(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) \d{4}( – ((Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) \d{4}|Present))?$/.test(e.dates)) throw new Error(`${f}: dates "${e.dates}" for ${e.org}`); } }
+  console.log('ok - template house style (place + dates on every role)'); }
