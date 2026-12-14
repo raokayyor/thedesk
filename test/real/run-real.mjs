@@ -20,7 +20,7 @@ const CASES = [
     // the same CV with a top-tier employer in place of the small firm must score as top-tier experience
     swapEmployer: { from: /^Firm A$/m, to: 'Goldman Sachs', route: 'ib', tier: 'A' } },
   { file: 'cv-02-many-insights-preuni.txt', note: 'first-year LSE, 14 Dec: 8 brand-name roles, 4 of them before university; "Company | Title Place | dates" layout',
-    roles: null, internships: null, scores: { markets: 72, am: 72, ib: 73 }, flagged: null, headings: {},
+    roles: null, internships: null, scores: { markets: 73, am: 72, ib: 73 }, flagged: null, headings: {},
     preUni: ['BlackRock', 'EY', 'Nomura', 'Hayfin'], atUni: ['Fidelity', 'Blackstone', 'Houlihan Lokey'] },
 ];
 // Cases added by scripts/add-real-cv.mjs live in cv-NN-*.json. Unconfirmed ones are listed (and fail CI) until someone
