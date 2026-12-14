@@ -1357,3 +1357,9 @@ Languages: Gujarati (fluent)`;
   if (a.treatment !== 'sharpen' || !/strong CV/.test(a.headline) || b.treatment !== 'sharpen' || c.treatment !== 'fix' || !/75/.test(c.sub)) throw new Error('result tone');
   if (/not every line|stop you/.test(F.verdictFor(80).headline)) throw new Error('75+ headline must be positive');
   console.log('ok - result tone (75 target, sharpen vs fix)'); }
+// 14 Dec: padding a human sees through ("so you listened to a talk?") is flagged; a line that also says what you made isn't.
+{ const F = await import('../lib/cv-fault-framework.mjs'); const wrap = l => `EXPERIENCE\nBank | Spring Insight | Apr 2026 – Apr 2026\n- ${l}`;
+  for (const l of ['Engaged monthly in banking, trading and research workshops, while networking with employees', 'Attended talks from senior bankers on M&A', 'Gained insight into the work of the trading floor', 'Networked with analysts across the division'])
+    if (!F.runFramework(wrap(l), { route: 'ib' })._all.some(f => f.faults.includes('exposure_not_contribution'))) throw new Error('padding not caught: ' + l);
+  if (F.runFramework(wrap('Engaged in DCF and LBO workshops, alongside producing a comparable companies analysis of 6 peers'), { route: 'ib' })._all.some(f => f.faults.includes('exposure_not_contribution'))) throw new Error('mixed line wrongly called padding');
+  console.log('ok - padding a human sees through'); }

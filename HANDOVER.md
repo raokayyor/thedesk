@@ -1,3 +1,14 @@
+# 14 Dec — corrected 05617ca + treatment-specific free video (final release candidate)
+
+User superseded the in-flight engine update. Deployment dpl_CZgRsZEDqw618R3QUFWWSzdCKkNj (5afedc39ecadfcb4ca88508c00e97106ed3f86e4) was explicitly canceled while BUILDING, before promotion. No re-score writes were made from it. Production verification follows in the next entry.
+
+Final pins: lib/cv-fault-framework.mjs, data/reference-lines.mjs and complete test/ EXACT 05617ca, never 3d2478c. lib/reference-targets.mjs stays exact 089fdd1 and internal. Other garble engines stay d9c461b and line-rebuild 1d2a1f6. All 8 checks passed on 05617ca; 1346 numerical answers; public projection and browser compilation tests passed.
+
+Free result video is prepared but intentionally invisible until Kayyor provides the real files/captions. Config data/kayyor-result-video.mjs selects video_fix.mp4 or video_sharpen.mp4 only from engine treatment. Shared title: “Rejected with no feedback? Here's what they're looking for · 45 sec”; fix caption “A job title tells them where you were.”; sharpen “Nobody rewards what you attended.”. Under score/headline, same card on free My Desk. Tap only, no autoplay; VTT captions default on or verified burned-in. Set src/captions only after checking actual assets and duration. Tracking uses existing result-event storage: result_video_shown / played / completed, video fix|sharpen, shown deduped and actual viewport visibility. Do Not Track respected. No empty video placeholder, fabricated video or silent final clip.
+
+Removed unnecessary scoring-engine imports from the shared display module to keep My Desk loading light. Role labels entering it have already passed the server displayRole/safe adapter. All previously documented Your lines, score/tone, one-time human and private-calibration behavior remains.
+
+
 # 14 Dec — Your lines, score-backed next steps and engine tone (release candidate)
 
 Branch: codex/free-practise-phone-dec11. Preserve the divergent sidebar branch and pending Gemini reader work; no force-push/automatic merge. Production status is recorded in the follow-up verification entry after deployment.

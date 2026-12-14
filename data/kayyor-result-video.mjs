@@ -1,0 +1,2 @@
+// Kayyor supplies the final clip and captions. An incomplete configuration never renders a player.
+export const KAYYOR_RESULT_VIDEOS={fix:{src:null,captions:null,burnedIn:false,poster:null,file:'video_fix.mp4',thumbnailCaption:'A job title tells them where you were.'},sharpen:{src:null,captions:null,burnedIn:false,poster:null,file:'video_sharpen.mp4',thumbnailCaption:'Nobody rewards what you attended.'}};
