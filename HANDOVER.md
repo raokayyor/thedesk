@@ -1,3 +1,9 @@
+# 14 Dec — urgent fresh CV score first
+
+Kayyor reported new CV upload went from analysing straight to deep review because saved member session was reused. Fixed submit handoff to always open result-final-design for the newly returned assessment ID, no membership probe or deep redirect. Server next also always free result. Free result page requests owned view=free; paid users get the exact same free framework score/story as guests plus explicit member Continue to CV review CTA instead of purchase links. Sign-in session stays intact; new CV does not need logout. Added VM regression for member/guest exact score and seven parts, owner access still checked first.
+
+Also copied requested lib/line-rebuild.mjs and test/cv-fault-framework.test.mjs EXACTLY from claude/assessment-test1d2a1f6; All7 checks +1346 numerical +9build checks passed. No engine edits. Broader conversion list still pending: employer/title formatter, common routes with preserved choice labels, hide member Coming soon, score celebration/stale-review nudge. Real consented proof not supplied; do not fabricate, retain current consented testimonial. Need production deploy/READY verification for score fix first.
+
 # 14 December — laptop continuation backup
 
 Read START-HERE-LAPTOP.md first. Current release branch codex/free-practise-phone-dec11. Production rechecked READY:6cbab350816d8d64a920efb0f6e5aa1517d148a6/dpl_GbwBZXcZ5wHz83bRyUgmgaEGarGy. This batch is documentation/recovery backup only, no production deployment. 404 source/design recovery files plus manifest saved under docs/laptop-handover-2026-12-14/; local originals unchanged. Member-call draft stays disabled; transcription refinements and Gemini reader work are pending. Physical phone recording checks remain outstanding. Secrets/environment/private samples/logs/generated reports excluded. Sidebar branch diverges; do not force-push or merge pending reader merely to sync notes.

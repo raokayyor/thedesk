@@ -33,7 +33,7 @@ export default async function handler(req,res){
   const cvUpload=await verifiedCvUpload(req,res,cvText,req.body.cv?.receipt);
   const withUpload=async row=>{if(JSON.stringify(row.input.cvUpload)!==JSON.stringify(cvUpload)){await sql().query("UPDATE desk_assessments SET input=jsonb_set(input,'{cvUpload}',$1::jsonb) WHERE id=$2 AND owner_hash=$3",[JSON.stringify(cvUpload),row.id,h]);row.input={...row.input,cvUpload};}return row;};
   fingerprint=assessmentFingerprint(cvText,profile,req.body.answers);
-  const nextFor=async id=>(parentMembership||(signedAccount&&await recordMembershipAccess({id}))?'/deep-assessment.html?id=':'/result-final-design.html?id=')+encodeURIComponent(id);
+  const nextFor=async id=>'/result-final-design.html?id='+encodeURIComponent(id);
   if(parent){
    if(assessmentFingerprint(parent.input.cvText,parent.input.profile,parent.input.answers)===fingerprint)return res.json({success:true,id:parent.id,unchanged:true,message:'No assessment inputs changed. Your saved score is unchanged; no recheck was used.',entry:assessmentEntry(await withUpload(parent))});
    const cached=(await sql().query("SELECT id,input,result FROM desk_assessments WHERE owner_hash=$1 AND input->>'fingerprint'=$2 AND (id=$3 OR root_id=$3 OR id=$4 OR root_id=$4) ORDER BY created_at DESC LIMIT 1",[h,fingerprint,parent.id,parent.root_id||parent.id]))[0];

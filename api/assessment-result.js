@@ -14,7 +14,7 @@ import {publicAssessment} from '../server/live-assessment-scoring.mjs';
 export default async function handler(req,res){
  res.setHeader('Cache-Control','no-store');if(req.method!=='GET')return res.status(405).end();
  try{const row=await ownedRecord(req,res,req.query.id);if(!row)return res.status(404).json({success:false,error:'Result unavailable in this browser. Start your assessment again.'});
- const paid=await hasAccess(row);if(!paid){await funnelEvent(row.owner_hash,'assessment_completed',row.id).catch(()=>{});return res.json({success:true,id:row.id,paid:false,emailReady:false,entry:assessmentEntry(row,false,false)});}
+ const paid=await hasAccess(row);if(req.query.view==='free'){await funnelEvent(row.owner_hash,'assessment_completed',row.id).catch(()=>{});return res.json({success:true,id:row.id,paid,entry:{...assessmentEntry(row,false,false),member:paid}});}if(!paid){await funnelEvent(row.owner_hash,'assessment_completed',row.id).catch(()=>{});return res.json({success:true,id:row.id,paid:false,emailReady:false,entry:assessmentEntry(row,false,false)});}
  const beforeStable=row.result;row.result=await stableScoreCache.freeze(row.result,row.input.cvText,questionsForRoute(row.input.profile?.targetSector||'General Finance').id,row.input.answers,row.input.quiz);if(row.result!==beforeStable)await sql().query('UPDATE desk_assessments SET result=$1::jsonb WHERE id=$2 AND owner_hash=$3',[JSON.stringify(row.result),row.id,row.owner_hash]);
  row.result=frameworkResult(row.result,row.input.cvText,row.input.profile,row.input.quiz);
  const unlocked=await fullCycleAccess(row);const root=row.root_id?(await sql().query('SELECT id,paid_at,rechecks_used FROM desk_assessments WHERE id=$1 AND owner_hash=$2',[row.root_id,row.owner_hash]))[0]:row;

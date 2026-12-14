@@ -1320,3 +1320,9 @@ Languages: Gujarati (fluent)`;
   const l = M.improveApplicationAnswer('we organised a charity ball. i was in charge of sponsorship and raised £3,000.', { theme: 'leadership', route: 'ib' });
   if (!/^We organised a charity ball\. I was in charge of sponsorship and raised £3,000\./.test(l.improved) || l.gaps.includes('R')) throw new Error('leadership improve: ' + l.improved);
   console.log('ok - application answers improved (own words, why-shape, word limits)'); }
+// 14 Dec: a long, detailed CV line keeps its detail; the answer adds the result.
+{ const L = await import('../lib/line-rebuild.mjs');
+  const long = 'Manage a personal equity and commodities portfolio, developing trade theses driven by fundamental analysis, valuation metrics (PEG ratio, DCF) and macroeconomic indicators';
+  const r = L.rebuildLine(long, { did: 'I picked stocks', result: 'Up 14% over 18 months' });
+  if (!r.line.startsWith(long) || !/up 14% over 18 months\.$/.test(r.line)) throw new Error('long line lost detail: ' + r.line);
+  console.log('ok - long lines keep their detail'); }
