@@ -12,15 +12,15 @@ const CASES = [
     roles: ['Summer Analyst – M&A Advisory, Firm A', 'Spring Intern – Audit, Firm A Chartered Accountants', 'Summer Intern, Firm B CPA',
       'Analyst – TMT & Consumer Teams, University Investment Fund', 'Self-Directed, Personal Investment Portfolio', 'Vice Treasurer, College JCR',
       'Founder, Investments and Markets Society'],
-    internships: 3, scores: { markets: 66, am: 65, ib: 69 },   // 14 Dec: markets 65 → 66 (breadth of 3 internships now counts)
-    flagged: [/^Manage a personal equity/, /^Analyse yield curves/, /^Prepared audit summaries/, /^Generated 4\+ long\/short/],   // all 'sharpen', none hurting
+    internships: 3, scores: { markets: 67, am: 66, ib: 70 },   // 14 Dec: +1 (strong lines recognised by the points they make)   // 14 Dec: markets 65 → 66 (breadth of 3 internships now counts)
+    flagged: [/^Manage a personal equity/, /^Analyse yield curves/, /^Prepared audit summaries/],   // all 'sharpen', none hurting (14 Dec: the trade-ideas line now reads as strong)
     headings: { 'WORK & LEADERSHIP EXPERIENCE': ['MY STUFF I DID', "WHAT I'VE DONE", 'BANKING EXPOSURE', 'WORK EXPERIENCE'],
       'EXTRACURRICULARS AND POSITIONS OF RESPONSIBILITY': ['BEYOND THE DEGREE', 'LEADERSHIP', 'OUTSIDE THE CLASSROOM'],
       'ADDITIONAL SKILLS AND INTERESTS': ['TOOLKIT', 'SKILLS', 'OTHER'] },
     // the same CV with a top-tier employer in place of the small firm must score as top-tier experience
     swapEmployer: { from: /^Firm A$/m, to: 'Goldman Sachs', route: 'ib', tier: 'A' } },
   { file: 'cv-02-many-insights-preuni.txt', note: 'first-year LSE, 14 Dec: 8 brand-name roles, 4 of them before university; "Company | Title Place | dates" layout',
-    roles: null, internships: null, scores: { markets: 73, am: 72, ib: 73 }, flagged: null, headings: {},
+    roles: null, internships: null, scores: { markets: 73, am: 73, ib: 74 }, flagged: null, headings: {},
     preUni: ['BlackRock', 'EY', 'Nomura', 'Hayfin'], atUni: ['Fidelity', 'Blackstone', 'Houlihan Lokey'] },
 ];
 // Cases added by scripts/add-real-cv.mjs live in cv-NN-*.json. Unconfirmed ones are listed (and fail CI) until someone

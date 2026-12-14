@@ -1340,5 +1340,14 @@ Languages: Gujarati (fluent)`;
   if (R.referenceFor('Treasurer of the netball club', { internal: true })?.cat !== 'money') throw new Error('reference: treasurer → money');
   if (R.referenceFor('Helped with an M&A pitch', { internal: true })?.cat !== 'deal') throw new Error('reference: M&A → deal');
   if (R.referenceFor('Responsible for stock checks', { internal: true })) throw new Error('reference: stock checks is not a stock pitch');
-  if (R.referenceFor('Helped with an M&A pitch')) throw new Error('reference lines must not be public without consent');
+  if (!R.referenceFor('Helped with an M&A pitch')) throw new Error('reference lines are public now consent is given (14 Dec)');
   console.log('ok - reference lines (matched, consent-gated)'); }
+// 14 Dec: lines that make the same points as the strong reference lines are recognised as good, however they're worded.
+{ const R = await import('../data/reference-lines.mjs'); const F = await import('../lib/cv-fault-framework.mjs');
+  const wrap = l => `EXPERIENCE\nFirm | Analyst | Jun 2025 – Aug 2025\n- ${l}`;
+  for (const r of R.REFERENCE_LINES) if (F.runFramework(wrap(r.line), { route: 'markets' }).markedCount) throw new Error('a reference line is flagged: ' + r.line.slice(0, 50));
+  const similar = ['Prepared the teaser and 2 sections of the IM for a live sell-side deal, and kept the data room up to date',
+    'Treasurer of the netball club, managing a £12,000 budget across fixtures and kit', 'Chosen as 1 of 10 from 150 applicants for the university fund, finishing 3rd of 9 teams in the stock pitch'];
+  for (const l of similar) { const fw = F.runFramework(wrap(l), { route: 'markets' }); if (fw.hurtingCount || !R.resemblesStrong(l)) throw new Error('similar strong line not recognised: ' + l); }
+  if (R.resemblesStrong('Responsible for filing and admin')) throw new Error('a duty line must not resemble a strong line');
+  console.log('ok - strong lines recognised by the points they make'); }
