@@ -1363,3 +1363,9 @@ Languages: Gujarati (fluent)`;
     if (!F.runFramework(wrap(l), { route: 'ib' })._all.some(f => f.faults.includes('exposure_not_contribution'))) throw new Error('padding not caught: ' + l);
   if (F.runFramework(wrap('Engaged in DCF and LBO workshops, alongside producing a comparable companies analysis of 6 peers'), { route: 'ib' })._all.some(f => f.faults.includes('exposure_not_contribution'))) throw new Error('mixed line wrongly called padding');
   console.log('ok - padding a human sees through'); }
+// 14 Dec: next three steps come from the student's own gaps (fix side vs sharpen side).
+{ const F = await import('../lib/cv-fault-framework.mjs'); const M = { academics: 20, experience: 20, lines: 15, competencies: 15, ats: 12, tests: 12, complete: 6 };
+  const weak = F.nextSteps({ score: 52, hurtingCount: 3, partsMax: M, parts: { academics: 15, experience: 8, lines: 6, competencies: 7, ats: 7, tests: 0, complete: 4 } }).steps.map(x => x.key);
+  const strong = F.nextSteps({ score: 80, hurtingCount: 1, testsTaken: true, partsMax: M, parts: { academics: 20, experience: 19, lines: 12, competencies: 15, ats: 9, tests: 10, complete: 5 } }).steps.map(x => x.key);
+  if (weak.join() !== 'fix,tests,stories' || strong.join() !== 'sharpen,aware,interview') throw new Error('next steps: ' + weak + ' | ' + strong);
+  console.log('ok - next three steps from the student’s own gaps'); }
