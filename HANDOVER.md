@@ -1,3 +1,7 @@
+# 14 Dec — original journey restored LIVE verified
+
+Production ce8cee9b38084513d135a9fd35a445fa4b72e7ba; deployment dpl_2mDCmEPavDhKrkJa3uRQD73C8fQv READY on all5 primary domains. Four served renderer/bundle/style assets match the tested build. Live phone375×812 owned-result check:2/10 Score breakdown, all7 score parts, overflow-y:auto, Continue fully inside812px viewport; click opens3/10 Your lines. Local fictional fixture traversed every page through competencies, ATS, Home truths and Unlock withworkingBack. No student data changes. The desktop reading prototype deployment remainedCANCELED and was never promoted.
+
 # 14 Dec — user superseded desktop/3-screen redesign: restore original journey
 
 Latest explicit request: bring back the original sections for now; Kayyor will edit afterwards. Canceled the in-progress desktop reading-flow deployment dpl_DhjfH7HVUrdJcbXVJ9MSWtB1Dskv while BUILDING; it never became production. Removed its automatic desktop full-report routing and unused prototype module/styles. Full report remains an optional ?view=report link.
