@@ -4,6 +4,7 @@
 // must still find the same experience and score the same. Add a folder entry for every new real CV that trips us up.
 import fs from 'node:fs';
 import { parseCv, overallScore, runFramework, experienceCheck } from '../../lib/cv-fault-framework.mjs';
+import { REFERENCE_LINES, REFERENCE_SOURCES } from '../../data/reference-lines.mjs';
 const CI = process.argv.includes('--ci');
 const dir = new URL('./', import.meta.url);
 const CASES = [
@@ -56,5 +57,17 @@ for (const c of CASES) {
   if (c.swapEmployer) { const w = c.swapEmployer; const m = cv.replace(w.from, w.to);
     const top = experienceCheck(m, { route: w.route }).roles[0]; if (top?.tier !== w.tier) fails.push(`${c.file}: ${w.to} internship tier ${top?.tier}, want ${w.tier}`); }
 }
+// 14 Dec: the two real strong CVs are REFERENCE CVs. Whatever we change, they must stay in the strong band: CV-only 65+,
+// experience at its floor, at most 1 line hurting. If a model change drops them, that change is wrong for strong students.
+for (const [id, src] of Object.entries(REFERENCE_SOURCES)) {
+  const cv = fs.readFileSync(new URL('../../' + src.file, import.meta.url), 'utf8');
+  for (const route of ['markets', 'ib', 'am']) { const o = overallScore(cv, { route });
+    if (o.score < src.floor.score) fails.push(`reference ${id} ${route}: ${o.score} < ${src.floor.score} (a strong CV must stay strong)`);
+    if (o.parts.experience < src.floor.experience) fails.push(`reference ${id} ${route}: experience ${o.parts.experience}/20 < ${src.floor.experience}`); }
+  const h = runFramework(cv, { route: 'markets' }).hurtingCount; if (h > 1) fails.push(`reference ${id}: ${h} lines hurting (max 1)`);
+}
+// every reference line must itself pass our own line checks (a "strong example" that we'd flag would be nonsense)
+for (const r of REFERENCE_LINES) { const fw = runFramework(`EXPERIENCE\nFirm | Analyst | Jun 2025 – Aug 2025\n- ${r.line}`, { route: 'markets' });
+  if (fw.hurtingCount) fails.push(`reference line flagged as hurting: ${r.line.slice(0, 50)}`); }
 console.log(fails.length ? 'REAL CVs FAILED:\n' + fails.map(f => ' - ' + f).join('\n') : `REAL CVs: all ${CASES.length} pass (roles, sections, flagged lines, scores, unseen headings, employer swap)`);
 process.exit(fails.length && CI ? 1 : 0);

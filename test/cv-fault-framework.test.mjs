@@ -1335,3 +1335,10 @@ Languages: Gujarati (fluent)`;
     if (G.garbled(ok).length) throw new Error('garble guard false alarm: ' + ok + ' ' + G.garbled(ok));
   if (G.displayRole({ org: 'UK', title: 'Summer Analyst – M&A Advisory Jun 2025 – Jul 2025' }).label !== 'Summer Analyst – M&A Advisory') throw new Error('displayRole: ' + G.displayRole({ org: 'UK', title: 'Summer Analyst – M&A Advisory Jun 2025 – Jul 2025' }).label);
   console.log('ok - garble guard catches the AI-wrapper tells'); }
+// 14 Dec: reference lines from real strong CVs — matched to weak lines; never shown publicly without consent.
+{ const R = await import('../data/reference-lines.mjs');
+  if (R.referenceFor('Treasurer of the netball club', { internal: true })?.cat !== 'money') throw new Error('reference: treasurer → money');
+  if (R.referenceFor('Helped with an M&A pitch', { internal: true })?.cat !== 'deal') throw new Error('reference: M&A → deal');
+  if (R.referenceFor('Responsible for stock checks', { internal: true })) throw new Error('reference: stock checks is not a stock pitch');
+  if (R.referenceFor('Helped with an M&A pitch')) throw new Error('reference lines must not be public without consent');
+  console.log('ok - reference lines (matched, consent-gated)'); }
