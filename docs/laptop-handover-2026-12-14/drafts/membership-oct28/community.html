@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Community | The Desk</title>
+<meta name="description" content="Practise with your society: streaks, kudos, society challenges and peer mock interviews.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600&family=Source+Sans+3:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/desk-app.css">
+<link rel="stylesheet" href="/desk-community.css">
+<script src="/desk-track.js" defer></script>
+<script src="/desk-account.js"></script>
+</head>
+<body>
+<header class="top"><div class="top-in"><a class="logo" href="/">The <i>Desk</i></a><nav class="nav" id="deskNav"></nav></div></header>
+<main id="app"><p class="mute">Loading…</p></main>
+<dialog id="dlg"></dialog>
+<script type="module">
+import { esc, ago, initials, api, post, track, flagDialog, GUIDELINES } from '/desk-community.js';
+const app = document.getElementById('app');
+const me = await window.deskAccount;
+let CM = me.signedIn ? await api('/api/community?view=me') : { signedIn: false };
+const OPT = await api('/api/community?view=options');
+if(OPT.error || !Array.isArray(OPT.firms)){document.getElementById('app')?.replaceChildren(Object.assign(document.createElement('p'),{textContent:'Community settings could not load. Refresh this page to try again.'}));throw new Error('Community options unavailable');}
+const S = { tab: (location.hash || '#feed').slice(1), scope: 'club' };
+
+if (!me.signedIn) renderOut();
+else if (!CM.joined || CM.banned) renderJoin();
+else renderHub();
+
+function renderOut() {
+  app.innerHTML = `<div class="eyebrow">Community</div><h1 style="margin-top:8px">Practise with people going through the same season</h1>
+    <p class="lede">Keep a daily practice streak, see what your society is working on, cheer each other on, and pair up for peer mock interviews. Free with any Desk account.</p>
+    <div class="grid3" style="margin-top:24px">
+      <div class="card"><span class="tag">Streaks</span><h3 style="margin-top:8px">Show up every day</h3><p class="mute" style="margin:6px 0 0;font-size:15px">Interview answers, application answers, market drills and peer mocks all count.</p></div>
+      <div class="card"><span class="tag">Your society</span><h3 style="margin-top:8px">Practise together</h3><p class="mute" style="margin:6px 0 0;font-size:15px">A weekly society leaderboard for effort (never scores), and challenges against other universities.</p></div>
+      <div class="card"><span class="tag gr">Peer mocks</span><h3 style="margin-top:8px">Interview each other</h3><p class="mute" style="margin:6px 0 0;font-size:15px">We give the interviewer realistic questions for your firm, what to listen for and follow-ups to push back with.</p></div>
+    </div>
+    <div class="row" style="margin-top:24px"><a class="btn or" href="/signin.html">Sign in</a><a class="btn ghost" href="/assessment-start.html">Start with a free assessment</a></div>
+    <p class="foot">Community features are for students aged 18 and over. Interview reports are open to everyone: <a href="/reports.html">read or share one</a>.</p>`;
+}
+
+function renderJoin() {
+  if (CM.banned) { app.innerHTML = `<h1>Community</h1><p class="lede">Your community access has been removed. Your own practice on My Desk is unaffected. If you think this is a mistake, contact us.</p>`; return; }
+  const sc = CM.suggestedClub;
+  app.innerHTML = `<div class="eyebrow">Community</div><h1 style="margin-top:8px">Join the community</h1>
+    <p class="lede">Others see a first name and initial, your university, and what you practise (for example “practised 5 Barclays first-round questions”). Never your answers, scores, feedback or CV.</p>
+    <form class="card" id="join" style="margin-top:22px;max-width:640px">
+      <div class="grid2"><label class="field"><span class="label">First name</span><input id="fn" maxlength="20" required autocomplete="given-name"></label>
+      <label class="field"><span class="label">Last name (we only show the initial)</span><input id="ln" maxlength="30" autocomplete="family-name"></label></div>
+      <label class="field"><span class="label">University</span><input id="uni" maxlength="80" placeholder="e.g. University of Bristol" value="${esc(sc ? sc.university : '')}"></label>
+      <label class="field"><span class="label">Society join code (optional)</span><input id="code" maxlength="24" placeholder="Ask your finance society" value="${esc(sc ? sc.code : '')}">${sc ? `<span class="mute" style="font-size:14px">You used ${esc(sc.name)}’s code when you bought Full Cycle.</span>` : ''}</label>
+      <fieldset class="field" style="border:0;padding:0;margin-top:14px"><legend class="label">Who sees your practice?</legend>
+        <label class="opt"><input type="radio" name="vis" value="club" checked> <span><b>My society only</b><br><span class="mute">Members of your society see your activity and you on its leaderboard.</span></span></label>
+        <label class="opt"><input type="radio" name="vis" value="all"> <span><b>Everyone on The Desk</b><br><span class="mute">Your activity also appears in the community-wide feed.</span></span></label>
+        <label class="opt"><input type="radio" name="vis" value="none"> <span><b>Just me</b><br><span class="mute">Keep your streak and see others, but don’t share your activity.</span></span></label>
+      </fieldset>
+      <details style="margin-top:14px"><summary>Community guidelines</summary>${GUIDELINES}</details>
+      <label class="opt" style="margin-top:12px"><input type="checkbox" id="adult"> <span>I’m 18 or over.</span></label>
+      <label class="opt"><input type="checkbox" id="gl"> <span>I agree to the community guidelines.</span></label>
+      <div class="row"><button class="btn or" id="go">Join</button></div><p class="mute" id="msg" role="status" style="font-size:15px;margin:8px 0 0"></p>
+    </form>
+    <p class="foot">Under 18? You can still use every practice tool on your own and <a href="/reports.html">read interview reports</a>. You can leave the community at any time from its settings.</p>`;
+  document.getElementById('join').onsubmit = async e => {
+    e.preventDefault();
+    const body = { action: 'join', firstName: fn.value, lastName: ln.value, university: uni.value, joinCode: code.value, visibility: document.querySelector('input[name=vis]:checked').value, adult: adult.checked, guidelines: gl.checked };
+    const out = await post('/api/community', body);
+    if (out.error) { msg.textContent = out.error; return; }
+    track('cm_join');
+    CM = await api('/api/community?view=me');
+    if (out.clubError) S.flash = out.clubError + ' You can add it later under Society.';
+    renderHub();
+  };
+}
+
+function head() {
+  const st = CM.streak || {};
+  return `<div class="cm-head"><div><div class="eyebrow">Community</div><h1 style="margin-top:6px">${esc(CM.profile.club ? CM.profile.club.name : 'The Desk community')}</h1>
+    <p class="mute" style="margin:4px 0 0">${esc(CM.profile.name)}${CM.profile.university ? ' · ' + esc(CM.profile.university) : ''} · <a href="#settings">Settings</a></p></div>
+    <div class="cm-stats"><div class="stat"><b>${st.current || 0}${st.doneToday ? '<span class="tick">✓</span>' : ''}</b><span>day streak${st.best > (st.current || 0) ? ` · best ${st.best}` : ''}</span></div><div class="stat"><b>${CM.pointsThisWeek || 0}</b><span>points this week</span></div></div></div>
+    ${st.doneToday ? '' : `<div class="notice" style="margin-top:14px">${st.current ? `Keep your ${st.current}-day streak: practise anything today.` : 'Start a streak today.'} <a href="/test.html">Do today’s 60-second market drill</a>.</div>`}
+    ${S.flash ? `<div class="notice">${esc(S.flash)}</div>` : ''}
+    <nav class="tabs" role="tablist">${[['feed', 'Feed'], ['society', 'Society'], ['peers', 'Peer mocks'], ['week', 'This week']].map(([k, l]) => `<a href="#${k}" role="tab" aria-selected="${S.tab === k}">${l}</a>`).join('')}</nav>`;
+}
+async function renderHub() {
+  if (!['feed', 'society', 'peers', 'week', 'settings'].includes(S.tab)) S.tab = 'feed';
+  app.innerHTML = head() + '<div id="pane"><p class="mute">Loading…</p></div>';
+  S.flash = '';
+  const pane = document.getElementById('pane');
+  if (S.tab === 'feed') return feed(pane);
+  if (S.tab === 'society') return society(pane);
+  if (S.tab === 'peers') return peers(pane);
+  if (S.tab === 'week') return week(pane);
+  return settings(pane);
+}
+window.addEventListener('hashchange', () => { if (CM.joined) { S.tab = location.hash.slice(1) || 'feed'; renderHub(); } });
+
+async function feed(pane) {
+  if (!CM.profile.club && S.scope === 'club') S.scope = 'all';
+  const d = await api('/api/community?view=feed&scope=' + S.scope);
+  pane.innerHTML = `<div class="row" style="margin-top:0">${CM.profile.club ? `<button class="chip ${S.scope === 'club' ? 'on' : ''}" data-s="club">My society</button>` : ''}<button class="chip ${S.scope === 'all' ? 'on' : ''}" data-s="all">Everyone</button></div>
+    <div class="card" style="margin-top:14px">${(d.items || []).length ? `<ul class="list feed">${d.items.map(item).join('')}</ul>` : `<p class="mute" style="margin:0">${S.scope === 'club' ? 'Nothing from your society yet. Share your join code and practise something: you’ll be first on the board.' : 'Nothing here yet.'}</p>`}</div>
+    ${CM.profile.club ? '' : `<div class="card" style="margin-top:16px"><b>Practise with your society</b><p class="mute" style="font-size:15px;margin:4px 0 0">Add your society’s join code to get its feed, leaderboard and challenges.</p><div class="row"><a class="btn ghost" href="#society">Add a join code</a></div></div>`}`;
+  pane.querySelectorAll('[data-s]').forEach(b => b.onclick = () => { S.scope = b.dataset.s; feed(pane); });
+  bindFeed(pane, () => feed(pane));
+}
+function item(i) {
+  return `<li class="fi"><span class="av" aria-hidden="true">${esc(initials(i.name))}</span><div class="fb"><div><b>${esc(i.name)}</b> ${esc(i.text)}</div><div class="mute" style="font-size:14px">${esc(i.club || i.university || '')}${i.club || i.university ? ' · ' : ''}${ago(i.at)}</div></div>
+    <div class="fa">${i.mine ? `<span class="mute" style="font-size:14px">👏 ${i.kudos}</span>` : `<button class="kudo ${i.kudosed ? 'on' : ''}" data-k="${i.id}" data-on="${i.kudosed ? 0 : 1}" aria-pressed="${i.kudosed}" aria-label="Give kudos">👏 ${i.kudos || ''}</button><button class="more" data-m="${i.id}" aria-label="Report or block">⋯</button>`}</div></li>`;
+}
+function bindFeed(pane, again) {
+  pane.querySelectorAll('[data-k]').forEach(b => b.onclick = async () => { const out = await post('/api/community', { action: 'kudos', id: b.dataset.k, on: b.dataset.on === '1' }); if (!out.error) { const on = b.dataset.on === '1'; b.classList.toggle('on', on); b.dataset.on = on ? '0' : '1'; b.setAttribute('aria-pressed', on); b.textContent = '👏 ' + (out.kudos || ''); if (on) track('cm_kudos'); } });
+  pane.querySelectorAll('[data-m]').forEach(b => b.onclick = () => flagDialog('activity', b.dataset.m, OPT.flagReasons, again));
+}
+
+async function society(pane) {
+  if (!CM.profile.club) {
+    pane.innerHTML = `<div class="card"><h3>Join your society</h3><p class="mute" style="font-size:15px;margin:6px 0 0">Your finance society gives its members a join code. If your society isn’t on The Desk yet, ask them to get in touch with us.</p>
+      <form class="row" id="cj"><input id="cc" maxlength="24" placeholder="Join code" class="inp" required><button class="btn">Join society</button></form><p class="mute" id="cmsg" role="status" style="font-size:15px;margin:8px 0 0"></p></div>`;
+    document.getElementById('cj').onsubmit = async e => { e.preventDefault(); const out = await post('/api/community', { action: 'club-join', code: cc.value }); if (out.error) { cmsg.textContent = out.error; return; } track('cm_club_join'); CM = await api('/api/community?view=me'); renderHub(); };
+    return;
+  }
+  const d = await api('/api/community?view=club');
+  const b = d.board || { top: [], me: {} };
+  const wk = new Date(b.since + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+  pane.innerHTML = `${(d.challenges || []).map(c => `<div class="card challenge" style="margin-bottom:16px"><div class="label">Society challenge · ${new Date(c.starts).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })} to ${new Date(c.ends).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}</div><h3>${esc(c.title)}</h3>
+      <ol class="board">${c.standings.map((s, i) => `<li class="${s.mine ? 'me' : ''}"><span class="rk">${i + 1}</span><span class="nm">${esc(s.name)}<span class="mute"> · ${s.members} member${s.members === 1 ? '' : 's'}</span></span><b>${s.perMember}</b></li>`).join('')}</ol>
+      <p class="mute" style="font-size:13px;margin:8px 0 0">Points per member, so smaller societies can win too.</p></div>`).join('')}
+    <div class="card"><div class="label">This week’s leaderboard · since Monday ${wk}</div>
+      ${b.top.length ? `<ol class="board">${b.top.map(r => `<li class="${r.me ? 'me' : ''}"><span class="rk">${r.rank}</span><span class="nm">${esc(r.name)}${r.streak ? `<span class="mute"> · 🔥 ${r.streak}</span>` : ''}</span><b>${r.points}</b></li>`).join('')}</ol>` : '<p class="mute" style="margin:0">No practice yet this week. First one on the board wins Monday.</p>'}
+      <p class="mute" style="font-size:14px;margin:12px 0 0">${b.me && b.me.rank ? `You’re <b>${ordinal(b.me.rank)}</b> with ${b.me.points} points. ` : CM.profile.visibility === 'none' ? 'You’ve chosen not to share your practice, so you’re not on the board. ' : ''}${b.members} member${b.members === 1 ? '' : 's'}. Points: interview answer 1, market drill 1, application answer 2, interview report 2, peer mock 3. We rank effort, never scores.</p></div>
+    <div class="row" style="margin-top:18px"><button class="btn ghost" id="lc">Leave ${esc(CM.profile.club.name)}</button></div>`;
+  document.getElementById('lc').onclick = async () => { if (!confirm('Leave your society? You can rejoin with the code.')) return; await post('/api/community', { action: 'club-leave' }); CM = await api('/api/community?view=me'); renderHub(); };
+}
+const ordinal = n => n + (['th', 'st', 'nd', 'rd'][(n % 100 - 20) % 10] || ['th', 'st', 'nd', 'rd'][n % 100] || 'th');
+
+async function peers(pane) {
+  const d = await api('/api/community?view=peers');
+  const modeOpts = Object.entries(OPT.modes).map(([k, v]) => `<option value="${k}">${esc(v)}</option>`).join('');
+  const firmOpts = '<option value="">Any firm</option>' + OPT.firms.map(f => `<option>${esc(f)}</option>`).join('');
+  const divOpts = '<option value="">Any division</option>' + OPT.divisions.map(f => `<option>${esc(f)}</option>`).join('');
+  const peerLine = (p, pr) => { pr = pr || {}; return `${esc(OPT.modes[pr.mode] || 'Interview')}${pr.firm ? ' · ' + esc(pr.firm) : ''}${pr.division ? ', ' + esc(pr.division) : ''}${p.scheduledAt ? ' · ' + new Date(p.scheduledAt).toLocaleString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : ' · time to agree'}`; };
+  pane.innerHTML = `<div class="grid2">
+    <div class="card"><h3>How peer mocks work</h3><ol class="steps"><li>Post a mock (or invite a friend) with the interview you’re preparing for.</li><li>Someone pairs up. One of you adds a video-call link (Google Meet, Teams, Zoom or Whereby).</li><li>You take turns: we give each interviewer realistic questions for their partner’s firm, what to listen for, and follow-ups to push back with.</li><li>Score each other on four things and say one thing that worked and one to fix. It lands on your partner’s My Desk.</li></ol></div>
+    <form class="card" id="pc"><h3>Post a peer mock</h3>
+      <label class="field"><span class="label">Interview you’re preparing for</span><select id="pm">${modeOpts}</select></label>
+      <div class="grid2"><label class="field"><span class="label">Firm</span><select id="pf">${firmOpts}</select></label><label class="field"><span class="label">Division</span><select id="pd">${divOpts}</select></label></div>
+      <label class="field"><span class="label">When (optional)</span><input type="datetime-local" id="pw"></label>
+      <label class="field"><span class="label">Who can pair up</span><select id="pv">${CM.profile.club ? '<option value="club">My society</option>' : ''}<option value="all">Anyone in the community</option><option value="invite">Only a friend I send a link to</option></select></label>
+      <div class="row"><button class="btn or">Post</button></div><p class="mute" id="pmsg" role="status" style="font-size:15px;margin:8px 0 0"></p></form></div>
+    <h2 style="margin-top:32px">Your peer mocks</h2>
+    <div class="card" style="margin-top:12px">${d.mine.length ? `<ul class="list">${d.mine.map(p => `<li style="display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap"><span><b>${p.role === 'host' ? (p.guest ? 'With ' + esc(p.guest.name) : 'Waiting for a partner') : 'With ' + esc(p.host.name)}</b><br><span class="mute" style="font-size:14px">${peerLine(p, p.role === 'host' ? p.host.prefs : p.guest && p.guest.prefs)} · ${p.status === 'done' ? 'done' : p.status === 'matched' ? 'paired' : 'open'}</span></span><a class="btn ghost" href="/peer.html?id=${encodeURIComponent(p.id)}">Open</a></li>`).join('')}</ul>` : '<p class="mute" style="margin:0">None yet.</p>'}</div>
+    <h2 style="margin-top:32px">Looking for a partner</h2>
+    <div class="card" style="margin-top:12px">${d.open.length ? `<ul class="list">${d.open.map(p => `<li style="display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap"><span><span class="av sm">${esc(initials(p.host.name))}</span> <b>${esc(p.host.name)}</b>${p.host.university ? ' <span class="mute">· ' + esc(p.host.university) + '</span>' : ''}<br><span class="mute" style="font-size:14px">${peerLine(p, p.host.prefs)}</span></span><span class="row" style="margin:0"><a class="btn" href="/peer.html?id=${encodeURIComponent(p.id)}">Pair up</a></span></li>`).join('')}</ul>` : `<p class="mute" style="margin:0">No open mocks${CM.profile.club ? ' in your society' : ''} right now. Post one and you’ll be first.</p>`}</div>`;
+  document.getElementById('pc').onsubmit = async e => {
+    e.preventDefault();
+    const out = await post('/api/community', { action: 'peer-create', mode: pm.value, firm: pf.value, division: pd.value, visibility: pv.value, scheduledAt: pw.value ? new Date(pw.value).toISOString() : null });
+    if (out.error) { pmsg.textContent = out.error; return; }
+    track('cm_peer_create');
+    location.href = '/peer.html?id=' + encodeURIComponent(out.id) + (out.invite ? '&k=' + encodeURIComponent(out.invite) + '&new=1' : '&new=1');
+  };
+}
+
+async function week(pane) {
+  const d = await api('/api/community?view=week');
+  const icon = { closing: '⏳', opened: '🟢', opening: '🗓️', reports: '💬', heard: '📬' };
+  pane.innerHTML = `<div class="card"><div class="label">${d.firms && d.firms.length ? 'Your firms: ' + esc(d.firms.slice(0, 6).join(', ')) + (d.firms.length > 6 ? ' and ' + (d.firms.length - 6) + ' more' : '') : 'Across the market'}</div>
+    ${(d.items || []).length ? `<ul class="list">${d.items.map(i => `<li><span aria-hidden="true">${icon[i.kind] || '•'}</span> <b>${esc(i.firm)}</b> · ${i.url ? `<a href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.text)}</a>` : i.link ? `<a href="${esc(i.link)}">${esc(i.text)}</a>` : esc(i.text)}</li>`).join('')}</ul>` : '<p class="mute" style="margin:0">Nothing closing, opening or reported at your firms this week.</p>'}
+    <p class="mute" style="font-size:14px;margin:12px 0 0">Deadlines from <a href="/tracker.html">the tracker</a> (checked ${esc(d.checked || '')}); always confirm on the firm’s site. <a href="/community.html#alerts">Choose your firms</a>.</p></div>
+    <div class="card" style="margin-top:16px"><b>Had an interview?</b><p class="mute" style="font-size:15px;margin:4px 0 0">Tell other students what you were asked. It takes two minutes, it’s anonymous, and it unlocks every reported question for every firm.</p><div class="row"><a class="btn or" href="/reports.html#share">Share an interview report</a></div></div>`;
+}
+
+function settings(pane) {
+  const [first] = CM.profile.name.split(' ');
+  pane.innerHTML = `<form class="card" id="st" style="max-width:640px"><h3>Your community profile</h3>
+    <div class="grid2"><label class="field"><span class="label">First name</span><input id="fn" maxlength="20" value="${esc(first)}"></label><label class="field"><span class="label">Last initial</span><input id="ln" maxlength="1" value="${esc((CM.profile.name.split(' ')[1] || '').replace('.', ''))}"></label></div>
+    <label class="field"><span class="label">University</span><input id="uni" maxlength="80" value="${esc(CM.profile.university)}"></label>
+    <label class="field"><span class="label">Who sees your practice</span><select id="vis"><option value="club">My society only</option><option value="all">Everyone on The Desk</option><option value="none">Just me</option></select></label>
+    <div class="row"><button class="btn">Save</button></div><p class="mute" id="smsg" role="status" style="font-size:15px;margin:8px 0 0"></p></form>
+    <div class="card" style="margin-top:16px;max-width:640px"><h3>Leave the community</h3><p class="mute" style="font-size:15px;margin:6px 0 0">Removes your profile, your feed entries and kudos, and cancels open peer mocks. Your own practice on My Desk stays.</p><div class="row"><button class="btn ghost" id="leave">Leave the community</button></div></div>
+    <details class="card" style="margin-top:16px;max-width:640px"><summary>Community guidelines</summary>${GUIDELINES}</details>`;
+  vis.value = CM.profile.visibility;
+  document.getElementById('st').onsubmit = async e => { e.preventDefault(); const out = await post('/api/community', { action: 'profile', firstName: fn.value, lastName: ln.value, university: uni.value, visibility: vis.value }); smsg.textContent = out.error || 'Saved.'; if (!out.error) CM = await api('/api/community?view=me'); };
+  document.getElementById('leave').onclick = async () => { if (!confirm('Leave the community?')) return; await post('/api/community', { action: 'leave' }); location.href = '/community.html'; };
+}
+</script>
+</body>
+</html>

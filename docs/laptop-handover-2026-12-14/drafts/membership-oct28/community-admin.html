@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Community admin | The Desk</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600&family=Source+Sans+3:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/desk-app.css">
+<link rel="stylesheet" href="/desk-community.css">
+<style>.qe{display:grid;grid-template-columns:1fr 150px;gap:8px;margin-top:8px}.qe textarea{min-height:0}@media(max-width:640px){.qe{grid-template-columns:1fr}}</style>
+</head>
+<body>
+<header class="top"><div class="top-in"><a class="logo" href="/">The <i>Desk</i></a><span class="mute">Community admin</span></div></header>
+<main>
+  <form id="login" class="card" style="max-width:420px"><label class="field"><span class="label">Staff access key</span><input id="key" type="password" autocomplete="off" required></label><div class="row"><button class="btn">Open</button></div><p class="mute" id="lmsg"></p></form>
+  <div id="app"></div>
+</main>
+<script type="module">
+import { esc } from '/desk-community.js';
+let KEY = '';
+const TYPES = ['opening', 'motivation', 'values', 'cv', 'competency', 'technical', 'commercial', 'closing'];
+const call = async (method, body, q = '') => { const r = await fetch('/api/community' + q, { method, headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + KEY }, body: body ? JSON.stringify(body) : undefined }); return { ok: r.ok, ...(await r.json().catch(() => ({}))) }; };
+document.getElementById('login').onsubmit = async e => { e.preventDefault(); KEY = document.getElementById('key').value; const d = await call('GET', null, '?view=staff'); if (!d.ok) { lmsg.textContent = d.error || 'Not allowed.'; return; } document.getElementById('login').remove(); render(d); };
+async function reload() { render(await call('GET', null, '?view=staff')); }
+function render(d) {
+  const app = document.getElementById('app');
+  app.innerHTML = `<h1>Community admin</h1>
+    <div class="grid3" style="margin-top:16px"><div class="card stat"><b>${d.counts.members}</b><span>members</span></div><div class="card stat"><b>${d.counts.approved}</b><span>approved reports</span></div><div class="card stat"><b>${d.counts.peers_done}</b><span>peer mocks done</span></div></div>
+    <h2 style="margin-top:32px">Reports to check (${d.reports.length})</h2>
+    <p class="mute" style="font-size:15px">Approve only real interview themes. Reword anything identifying or verbatim-looking. Reject online test content, confidential material or anything abusive. A question shows to students once two different students report it (or you tick “verified”).</p>
+    ${d.reports.map(r => `<div class="card" style="margin-top:12px" data-r="${r.id}"><b>${esc(r.firm)}</b> · ${esc(r.stage)} · ${esc(r.month)}${r.division ? ' · ' + esc(r.division) : ''}${r.programme ? ' · ' + esc(r.programme) : ''} · difficulty ${r.difficulty} · ${esc(r.outcome)}<div class="mute" style="font-size:13px">from ${esc(r.email)} · ${new Date(r.created_at).toLocaleString('en-GB')}</div>
+      ${(r.questions || []).map(q => `<div class="qe"><textarea class="inp qt" rows="2">${esc(q.text)}</textarea><select class="inp qy">${TYPES.map(t => `<option ${t === q.type ? 'selected' : ''}>${t}</option>`).join('')}</select></div>`).join('')}
+      <label class="field"><span class="label">Tip</span><textarea class="inp tp" rows="2">${esc(r.tip)}</textarea></label>
+      <label class="opt"><input type="checkbox" class="vf"> <span>Verified (show without a second report)</span></label>
+      <div class="row"><button class="btn or" data-a="approved">Approve</button><button class="btn ghost" data-a="rejected">Reject</button><input class="inp nt" placeholder="Note (staff only)"></div></div>`).join('') || '<p class="mute">Nothing waiting.</p>'}
+    <h2 style="margin-top:32px">Reported content (${d.flags.length})</h2>
+    ${d.flags.map(f => `<div class="card" style="margin-top:12px" data-f="${f.id}"><b>${esc(f.reason)}</b> · ${esc(f.target_kind)} ${esc(f.target_id)} · about ${esc(f.target_name || '')} (${esc(f.target_email || '')}) · from ${esc(f.reporter)}<p style="margin:6px 0 0">${esc(f.note)}</p>
+      <div class="row"><button class="btn ghost" data-do="dismiss">Dismiss</button>${f.target_kind === 'activity' ? '<button class="btn ghost" data-do="hide">Hide the item</button>' : ''}<button class="btn" data-do="ban">Remove person from community</button></div></div>`).join('') || '<p class="mute">Nothing reported.</p>'}
+    <h2 style="margin-top:32px">Societies</h2>
+    <div class="card" style="margin-top:12px">${d.clubs.length ? `<table class="m" style="width:100%;border-collapse:collapse"><tr><th align="left">Society</th><th align="left">Join code</th><th align="left">Stripe code</th><th align="right">Members</th></tr>${d.clubs.map(c => `<tr><td>${esc(c.name)}<br><span class="mute">${esc(c.university)}</span></td><td><b>${esc(c.join_code)}</b></td><td>${esc(c.promo_code || '')}</td><td align="right">${c.members}</td></tr>`).join('')}</table>` : '<p class="mute" style="margin:0">None yet.</p>'}</div>
+    <form class="card" id="nc" style="margin-top:12px"><h3>Add a society</h3><div class="grid2"><label class="field"><span class="label">Name</span><input id="cn" required></label><label class="field"><span class="label">University</span><input id="cu"></label></div>
+      <div class="grid2"><label class="field"><span class="label">Join code (members type this)</span><input id="cj" placeholder="e.g. BRISFIN"></label><label class="field"><span class="label">Their Stripe discount code, if any</span><input id="cp" placeholder="Students who used it are offered this society"></label></div>
+      <div class="row"><button class="btn">Add society</button></div><p class="mute" id="cmsg"></p></form>
+    <form class="card" id="nch" style="margin-top:12px"><h3>Start a society challenge</h3><label class="field"><span class="label">Title</span><input id="ht" placeholder="Bristol v Warwick: superday week" required></label>
+      <div class="label" style="margin-top:12px">Societies (none ticked = all societies)</div><div class="row" style="margin-top:4px">${d.clubs.map(c => `<label class="opt" style="margin:0"><input type="checkbox" class="hc" value="${esc(c.id)}"> <span>${esc(c.name)}</span></label>`).join('')}</div>
+      <div class="grid2"><label class="field"><span class="label">Starts</span><input type="date" id="hs" required></label><label class="field"><span class="label">Ends</span><input type="date" id="he" required></label></div>
+      <div class="row"><button class="btn">Start challenge</button></div><p class="mute" id="hmsg"></p></form>`;
+  app.querySelectorAll('[data-r]').forEach(card => card.querySelectorAll('[data-a]').forEach(b => b.onclick = async () => {
+    const questions = [...card.querySelectorAll('.qe')].map(x => ({ text: x.querySelector('.qt').value, type: x.querySelector('.qy').value }));
+    const out = await call('POST', { action: 'staff-review', id: card.dataset.r, status: b.dataset.a, questions, tip: card.querySelector('.tp').value, verified: card.querySelector('.vf').checked, note: card.querySelector('.nt').value });
+    if (out.error) alert(out.error); else reload();
+  }));
+  app.querySelectorAll('[data-f]').forEach(card => card.querySelectorAll('[data-do]').forEach(b => b.onclick = async () => { if (b.dataset.do === 'ban' && !confirm('Remove this person from the community? Their feed entries are hidden and open peer mocks cancelled.')) return; await call('POST', { action: 'staff-flag', id: card.dataset.f, do: b.dataset.do }); reload(); }));
+  document.getElementById('nc').onsubmit = async e => { e.preventDefault(); const out = await call('POST', { action: 'staff-club', name: cn.value, university: cu.value, joinCode: cj.value, promoCode: cp.value }); if (out.error) cmsg.textContent = out.error; else reload(); };
+  document.getElementById('nch').onsubmit = async e => { e.preventDefault(); const out = await call('POST', { action: 'staff-challenge', title: ht.value, clubIds: [...document.querySelectorAll('.hc:checked')].map(x => x.value), startsOn: hs.value, endsOn: he.value }); hmsg.textContent = out.error || 'Started.'; };
+}
+</script>
+</body>
+</html>

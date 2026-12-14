@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Interview reports | The Desk</title>
+<meta name="description" content="What UK finance firms are asking in interviews this season, reported by students.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600&family=Source+Sans+3:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/desk-app.css">
+<link rel="stylesheet" href="/desk-community.css">
+<script src="/desk-track.js" defer></script>
+<script src="/desk-account.js"></script>
+</head>
+<body>
+<header class="top"><div class="top-in"><a class="logo" href="/">The <i>Desk</i></a><nav class="nav" id="deskNav"></nav></div></header>
+<main>
+  <div class="eyebrow">Interview reports</div>
+  <h1 style="margin-top:8px">What firms are asking this season</h1>
+  <p class="lede">Reported by students after their interviews. A question appears once two different students have reported it and we’ve checked it. Themes only: never online test questions.</p>
+  <div class="row" style="margin-top:20px"><select id="firm" class="inp" style="max-width:360px" aria-label="Choose a firm"></select><a class="btn or" href="#share">Share your interview</a></div>
+  <div id="firmOut" style="margin-top:22px"></div>
+  <h2 id="share" style="margin-top:44px">Share your interview</h2>
+  <p class="mute" style="font-size:15px;margin:6px 0 0">Two minutes. Anonymous: other students never see your name. We check every report before anything is shown, and we may reword questions. Sharing one unlocks every reported question for every firm.</p>
+  <div id="shareOut" style="margin-top:14px"></div>
+</main>
+<script type="module">
+import { esc, api, post, track } from '/desk-community.js';
+const me = await window.deskAccount;
+const OPT = await api('/api/community?view=options');
+if(OPT.error || !Array.isArray(OPT.firms)){document.getElementById('app')?.replaceChildren(Object.assign(document.createElement('p'),{textContent:'Community settings could not load. Refresh this page to try again.'}));throw new Error('Community options unavailable');}
+const firmSel = document.getElementById('firm');
+const withReports = (await api('/api/community?view=report-firms')).firms || [];
+const counts = Object.fromEntries(withReports.map(f => [f.firm, f.n]));
+const ordered = [...withReports.map(f => f.firm), ...OPT.firms.filter(f => !counts[f])];
+firmSel.innerHTML = '<option value="">Choose a firm…</option>' + ordered.map(f => `<option value="${esc(f)}">${esc(f)}${counts[f] ? ` (${counts[f]} report${counts[f] === 1 ? '' : 's'})` : ''}</option>`).join('');
+const start = new URLSearchParams(location.search).get('firm') || (me.assessment && me.assessment.firm) || (withReports[0] && withReports[0].firm) || '';
+if (start) { firmSel.value = OPT.firms.find(f => f.toLowerCase() === start.toLowerCase()) || start; }
+firmSel.onchange = () => { history.replaceState(null, '', '?firm=' + encodeURIComponent(firmSel.value) + location.hash); showFirm(); };
+showFirm(); shareForm();
+
+async function showFirm() {
+  const out = document.getElementById('firmOut');
+  if (!firmSel.value) { out.innerHTML = ''; return; }
+  out.innerHTML = '<p class="mute">Loading…</p>';
+  const d = await api('/api/community?view=reports&firm=' + encodeURIComponent(firmSel.value));
+  if (d.error) { out.innerHTML = `<p class="mute">${esc(d.error)}</p>`; return; }
+  const month = m => new Date(m + '-01T12:00:00Z').toLocaleDateString('en-GB', { month: 'short', year: 'numeric' });
+  if (!d.reports) { out.innerHTML = `<div class="card"><h3>No reports for ${esc(d.firm)} yet</h3><p class="mute" style="font-size:15px;margin:6px 0 0">Interviewed at ${esc(d.firm)}? <a href="#share">Be the first to share</a>.</p></div>`; return; }
+  out.innerHTML = `<div class="grid3">
+      <div class="card stat"><b>${d.reports}</b><span>report${d.reports === 1 ? '' : 's'} in the last year</span></div>
+      <div class="card stat"><b>${d.difficulty === null ? '–' : d.difficulty + '/5'}</b><span>average difficulty${d.difficulty === null ? ' (shown from 3 reports)' : ''}</span></div>
+      <div class="card"><div class="label">Stages reported</div>${d.stages.map(s => `<span class="pill">${esc(s.stage)} · ${s.n}</span>`).join('')}</div></div>
+    <h3 style="margin-top:26px">Questions reported at ${esc(d.firm)}</h3>
+    ${d.questions.length ? d.questions.map(q => `<div class="qcard"><span class="rep">${q.reporters} students · ${esc(q.stages.join(', '))} · ${month(q.lastMonth)}</span><div class="qt">${esc(q.text)}</div></div>`).join('') : `<p class="mute" style="font-size:15px">${d.pending ? `${d.pending} question${d.pending === 1 ? ' is' : 's are'} waiting for a second student to report ${d.pending === 1 ? 'it' : 'them'}.` : 'None confirmed yet.'}</p>`}
+    ${d.lockedCount ? `<div class="lock"><b>${d.lockedCount} more question${d.lockedCount === 1 ? '' : 's'} reported at ${esc(d.firm)}</b><p class="mute" style="font-size:15px;margin:4px 0 0">Share one interview report of your own to unlock every reported question for every firm. Or get them all with Full Cycle, where they also turn up in your interview practice.</p><div class="row"><a class="btn or" href="#share">Share a report</a>${me.signedIn ? '' : '<a class="btn ghost" href="/signin.html">Sign in</a>'}</div></div>` : ''}
+    ${d.questions.length ? `<p style="margin-top:14px"><a href="/interview.html" data-track="reports_practise">Practise them out loud in interview practice →</a></p>` : ''}
+    ${d.tips.length ? `<h3 style="margin-top:26px">Tips from students</h3>${d.tips.map(t => `<div class="qcard"><span class="mute" style="font-size:13px">${esc(t.stage)} · ${month(t.month)}</span><div style="margin-top:4px">${esc(t.tip)}</div></div>`).join('')}` : ''}
+    ${d.outcomes ? `<p class="mute" style="font-size:14px;margin:18px 0 0">What happened next: ${Object.entries(d.outcomes).map(([k, n]) => `${esc(k.toLowerCase())} ${n}`).join(' · ')}</p>` : ''}`;
+}
+
+function shareForm() {
+  const box = document.getElementById('shareOut');
+  if (!me.signedIn) { box.innerHTML = `<div class="card"><p style="margin:0">Sign in (free) to share a report. We ask so each report comes from a real student, and we never show your name.</p><div class="row"><a class="btn" href="/signin.html">Sign in</a><a class="btn ghost" href="/assessment-start.html">Get a free account with the assessment</a></div></div>`; return; }
+  const now = new Date(); const months = [...Array(12)].map((_, i) => { const d = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - i, 1)); return [d.toISOString().slice(0, 7), d.toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' })]; });
+  box.innerHTML = `<form class="card" id="rf" style="max-width:720px">
+    <div class="grid2"><label class="field"><span class="label">Firm</span><select id="rfFirm" required><option value="">Choose…</option>${OPT.firms.map(f => `<option>${esc(f)}</option>`).join('')}</select></label>
+      <label class="field"><span class="label">Division</span><select id="rfDiv"><option value="">Not sure / other</option>${OPT.divisions.map(f => `<option>${esc(f)}</option>`).join('')}</select></label></div>
+    <div class="grid2"><label class="field"><span class="label">Programme</span><select id="rfProg"><option value="">Choose…</option>${OPT.programmes.map(f => `<option>${esc(f)}</option>`).join('')}</select></label>
+      <label class="field"><span class="label">Stage</span><select id="rfStage" required><option value="">Choose…</option>${OPT.stages.map(f => `<option>${esc(f)}</option>`).join('')}</select></label></div>
+    <label class="field"><span class="label">When</span><select id="rfMonth">${months.map(([v, l]) => `<option value="${v}">${l}</option>`).join('')}</select></label>
+    <div id="qs"><span class="label" style="margin-top:14px">Questions you were asked (one per box, in your own words)</span></div>
+    <div class="row" style="margin-top:8px" id="qAddRow"><button type="button" class="linkbtn" id="qAdd">+ Add another question</button></div>
+    <p class="mute hidden" id="testNote" style="font-size:15px">For online tests, please don’t share the questions. Tell us the format instead: what kind of test, how long, any tips.</p>
+    <label class="field"><span class="label">One tip for the next person (optional)</span><textarea id="rfTip" maxlength="400" style="min-height:80px" placeholder="e.g. They pushed hard on why this firm rather than its competitors."></textarea></label>
+    <div class="grid2"><div class="field"><span class="label">How hard was it?</span><div class="scale">${[1, 2, 3, 4, 5].map(n => `<label><input type="radio" name="diff" value="${n}" ${n === 3 ? 'checked' : ''}><span>${n}</span></label>`).join('')}</div><span class="mute" style="font-size:13px">1 easy · 5 very hard</span></div>
+      <label class="field"><span class="label">What happened next?</span><select id="rfOut">${OPT.outcomes.map(f => `<option>${esc(f)}</option>`).join('')}</select></label></div>
+    <label class="opt" style="margin-top:16px"><input type="checkbox" id="rfOk"> <span>This is my own interview, and it doesn’t include online test questions or anything I agreed to keep confidential.</span></label>
+    <div class="row"><button class="btn or" id="rfGo">Send report</button></div><p class="mute" id="rfMsg" role="status" style="font-size:15px;margin:8px 0 0"></p>
+  </form><div id="mine"></div>`;
+  const qs = document.getElementById('qs');
+  const addQ = v => { if (qs.querySelectorAll('textarea').length >= 8) return; const t = document.createElement('textarea'); t.className = 'inp rq'; t.maxLength = 300; t.rows = 2; t.style.cssText = 'width:100%;margin-top:8px;min-height:0'; t.placeholder = 'e.g. Why HSBC rather than Barclays?'; t.value = v || ''; t.setAttribute('aria-label', 'A question you were asked'); qs.appendChild(t); };
+  addQ(); addQ();
+  document.getElementById('qAdd').onclick = () => addQ();
+  if (firmSel.value) document.getElementById('rfFirm').value = firmSel.value;
+  const stage = document.getElementById('rfStage');
+  stage.onchange = () => { const test = stage.value === 'Online test'; qs.classList.toggle('hidden', test); document.getElementById('qAddRow').classList.toggle('hidden', test); document.getElementById('testNote').classList.toggle('hidden', !test); };
+  document.getElementById('rf').onsubmit = async e => {
+    e.preventDefault();
+    const body = { action: 'report', firm: rfFirm.value, division: rfDiv.value, programme: rfProg.value, stage: stage.value, month: rfMonth.value, questions: stage.value === 'Online test' ? [] : [...qs.querySelectorAll('textarea')].map(t => t.value.trim()).filter(Boolean), tip: rfTip.value, difficulty: +document.querySelector('input[name=diff]:checked').value, outcome: rfOut.value, confirm: rfOk.checked };
+    rfGo.disabled = true;
+    const out = await post('/api/community', body);
+    rfGo.disabled = false;
+    if (out.error) { rfMsg.textContent = out.error; return; }
+    track('cm_report_submit');
+    document.getElementById('rf').outerHTML = `<div class="ok-note"><b>Thank you.</b> We’ll check your report, usually within a day. You’ve now unlocked every reported question, and it counts 2 points towards your practice streak. <a href="#share" id="another">Share another</a></div>`;
+    document.getElementById('another').onclick = e2 => { e2.preventDefault(); shareForm(); };
+    showFirm(); mine();
+  };
+  mine();
+}
+async function mine() {
+  const el = document.getElementById('mine'); if (!el || !firmSel) return;
+  const d = await api('/api/community?view=reports&firm=' + encodeURIComponent(firmSel.value || OPT.firms[0]));
+  const list = d.mine || [];
+  el.innerHTML = list.length ? `<h3 style="margin-top:26px">Your reports</h3><div class="card" style="margin-top:10px"><ul class="list">${list.map(r => `<li style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><span><b>${esc(r.firm)}</b> · ${esc(r.stage)}</span><span class="tag ${r.status === 'approved' ? 'gr' : ''}">${r.status === 'approved' ? 'Live' : r.status === 'rejected' ? 'Not used' : 'Being checked'}</span></li>`).join('')}</ul></div>` : '';
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,2878 @@
+{
+  "date": "2026-12-14",
+  "warning": "Recovery snapshots only. Not reviewed or deployed. Never overlay onto production wholesale.",
+  "worktrees": [
+    {
+      "name": "membership-oct28",
+      "branch": "main",
+      "base": "e94a7d228dc043ad5f3e664e04c9a2215a481097",
+      "localPath": "C:/Users/Home/Documents/Codex/2026-10-02/https-github-com-raokayyor-thedesk-git/work/membership-oct28",
+      "files": [
+        {
+          "path": "amelia-result.html",
+          "sha256": "f5ddc22896bdcab37ae712665a8bc984b11f315cf54353a094734ede04031990",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "api/full-cycle.js",
+          "sha256": "513aa845c29dd8d6165b7f53d8ba9cecded8b2ff569f2b3811cc42a982250ffe",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "api/start-checkout.js",
+          "sha256": "26d719015ad1220308de8e312cb3fc8f2f6e448efa6d8ec3273fa612ad01842b",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "fullcycle-plan.html",
+          "sha256": "33303f530e4cb223da1c3f4020a4c54a5f3efabca210ea79176a7719a20fab02",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "fullcycle.html",
+          "sha256": "c666e5517f56e467f0b6cba40535e9cc3879e1d4657b8bc8bd064a19d9ea6fa9",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "index.html",
+          "sha256": "3443573b3005f7f0c8bb13e0661dbd022f14943ff044f9ea65492b8e0cae5fd6",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "interview.html",
+          "sha256": "07dbc8e5c2edb60e46944d5379a651c7948de94326a69ca4f71b17265e51341d",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "lib/payment-verification.mjs",
+          "sha256": "dc07eebeb0d4b98f0ea122f5e1f9cb3116084e50e6ecd0ff30b99b5dbfac3dfb",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "mentor.html",
+          "sha256": "22fa8b2bbbf2b18acd4dff8a8c07948437027a9c28b3f3b5f673d95de3a5ec96",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "package.json",
+          "sha256": "4cffe9f9237c8923dd211de9d16d417540aee44a966e2cfd6025b2839cde735a",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "result-concept-a.html",
+          "sha256": "b6ae2e09a5c8db96cdaf806606fc97ad40d7fc035eb934c8d088cdf268e9b271",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "result-concept-b.html",
+          "sha256": "f87a6bd3a2e364fbef89dbff018b43efb8b0b9a6d0d62e3ca394668f19854f66",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "result-concept-c.html",
+          "sha256": "eaa6b44ca482d48aaa88f209f76c8cbc2613e7116629c7a21b4ea88e7ca3bba8",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "result-exact-mockup.html",
+          "sha256": "217a74f55b3f0ae483473c60ee1afe2f52c880b821e591473d8f8767ed773765",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "result-final-design.html",
+          "sha256": "699ec40941991542249707b8d032a31ca1ec0d8d4fff80d0ae369a1e416e91c6",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "result-pixel-match.html",
+          "sha256": "bad51a9ee2825de959564da9a80061f3117752ca80d177bcc727d11d6b2c892c",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "result-populate.js",
+          "sha256": "f49b1a29e3c6322ccd9e7593883c531811ff0cfe024b2194e8c2b44cb86a63de",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "site-privacy.html",
+          "sha256": "780d53af8c496dda8ab23e0a0d53ade46fa103fd2c42df5cd5fb9b7e31dbafb1",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "test-hub.html",
+          "sha256": "cbaeb21c8b7712e730232f2eb7763822d3fcc356113e5987a0639fec3b80ef3c",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "thedesk-result.html",
+          "sha256": "93d8a7d9529a13764970f9961d9b944f0e5828781af4afc33f90ccf3b9f825a8",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "vercel.json",
+          "sha256": "85d602f234d1a99e4c8bb8ffcc65abf87cee3edd62cfd50f11737426f85cd575",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": ".gitignore",
+          "sha256": "7e6967375542e349ae997c656cdc5dcee92d32e0390a9a517d07daf508e8f6aa",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "HIREVUE-GUIDE.md",
+          "sha256": "a114ef4f35904d943d6d574bb8ee0985e233b75f63123233bb10714663b6219e",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "KNOWLEDGE.md",
+          "sha256": "feaadf4849c48be30edcb070d951e9c11be3b94fb3a65c3e71855e99b6006393",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "VALUE-PACK.md",
+          "sha256": "e70a7466047a5f2511f7e9ee94e28d2b9fd408588461c3a937b373d12852365f",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "api/account.js",
+          "sha256": "742adb7af173a443214835d5d441dc393556217c5e9c797b0bbd684aeb2c0d7a",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "api/auth.js",
+          "sha256": "45bb8db4740aab2541c91824238e509ca6fa11cfcdae575acb8e731fff6b4619",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "api/community.js",
+          "sha256": "d0aa758cd7e268bf949615ccac29e715b06822e3fd6df5d9da16eface3894cc4",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "api/interview-context.js",
+          "sha256": "4d7fe202b9c0bf69051988c1e1bd8a42a18c78f253abe7e43ccf772080314757",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "api/interview-feedback.js",
+          "sha256": "509d9a5cca43159f1ee4d18b8a73785494ef70ead49a55c4742acf866351f7e8",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "api/interview-news.js",
+          "sha256": "a11b4460f6f7199d309f587ecaf601f76c86473dded5b7f9df01d179f04c236e",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "api/interview-voice.js",
+          "sha256": "bbf23ccd314bf762ce77ca964ca2eaf61dae922f1ffc6580614185f837b12675",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "api/knowledge.js",
+          "sha256": "f095a95e9c643d5cdf2b66b2ca3d2acb8c4683bd1753f6dc5671ab8bfe7a4c03",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "api/value-account.js",
+          "sha256": "7f6636941e6978bf0d17208f6e842b658b0ecdb4b34a282aac6b5cb4e84fe8a3",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "community-admin.html",
+          "sha256": "12d3515698c593c1f9c2096c728247fdf35fbefba98729eda8c51f0ed7054284",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "community.html",
+          "sha256": "c5255934d40cd4a14fa6a529b48a8c814687bd86de07aa9f5aa5014057e5d5e5",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "desk-account.js",
+          "sha256": "43d5ffddd0838cf5814215f1431f42e466b331cebe7eeb6138b3ddf839bb9ba6",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "desk-app.css",
+          "sha256": "46e32484aae0a78131cf971d35b75f5bd746b8e4879bbd08054c852f17db6666",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "desk-community.css",
+          "sha256": "431a33bc7f4c98a43a29ffd75b1e71235efc8fb6267381082d7d53ada725b0ee",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "desk-community.js",
+          "sha256": "dceb07a42de5403ee31608b9abca83d427ef06d50c63c4afdcd305e6307647a0",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "desk-me.js",
+          "sha256": "6af39c3f8b120430dae194f7ba9495ee97856660a23c9af7786b3df1abf2a2ba",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "docs/community-integration-status.md",
+          "sha256": "9ffb66714182a7c2ee778b7ae60a7b63fa8a6ce06b4b0929fe5f65e5b0bfc27d",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "docs/current-release.json",
+          "sha256": "9f1ef36ccb62c792bca66df8f5b25d4af31182ffc430122c77823d960e61d5e2",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "docs/interview-practice-sources.md",
+          "sha256": "7a5d9aaac88743d725b5ed3e120f3f20578d37086154b29aff7d454371b98d15",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "docs/interview-voice-setup.md",
+          "sha256": "ef98bcdbd127f21b00b8878ae76e2dfb3b61881055c45518131f27a81ed0e2bd",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "docs/value-pack-integration-nov5.md",
+          "sha256": "6c40343a4898f83914dbe8cd3a3f8031e2b149c482c14eab77580eb647792fb7",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "docs/youtube-knowledge-import-nov5.json",
+          "sha256": "e2459883f5239c9a4d30afdfc743604b9e8524f72597b1916f0203faf6bacad0",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "hirevue-guide.css",
+          "sha256": "13796b6a1a701e2fc17fe6749693d488bcd43f935299d5ed25ad6736dede49e5",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "hirevue-guide.js",
+          "sha256": "c79ba3aba49b7fcb401173f147422ba5fae6d1585dc84dbf9185f18134eb0225",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "homepage-en.json",
+          "sha256": "62a6581d7122119da65ca4eedd616e4646f0eac9295672f5d38c5b955176e068",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "homepage-language.js",
+          "sha256": "fa9eda646b637db3cf19c3f8553f32db3b4be29164151b63ba5b3aa477b159aa",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "homepage-translations.json",
+          "sha256": "a9acb2038e16e30898d16beecebe7c29c4230a5ec1efae308517ce34a4fda29f",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "interview-bank.js",
+          "sha256": "f93fbe6069c4f086983696917d20a62b19064fed9b745fb2515f09933f48b6f1",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "interview-building.js",
+          "sha256": "fb4bf246fb2b00cc52f54f38efd20eda351967c1d2d24a7d6f3e00d657cf7284",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "interview-feedback.js",
+          "sha256": "e9db498df569dfb3cdd464e3edc6d9f69efae5cb56363d186c4ad6b6f2a6f46f",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "interview-firms.js",
+          "sha256": "0311ab572b47ad3ba5f833e9ddb4b63b871583a329487ecf5f4dde7ea3c89b8c",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "interview-knowledge.js",
+          "sha256": "7b31e3cbdf13615e3347280a83166dec9850786e48582018994bf7cbffb306d6",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "interview-media.js",
+          "sha256": "8d3f0cbb0b06e621858514d2a189c18eeaa61ff3bc4a3b071a44c745984a18a7",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "interview-natural-voice.js",
+          "sha256": "3ac36ba3484e5cb1d20d78b25512d99926a6c3c04f0f661e60e6d5aef997a374",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "interview-practice-core.mjs",
+          "sha256": "a757e115d7d829fe6f1a4a68f9500067193287f62a135ff09ada449fda1e831b",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "interview-profile-ui.js",
+          "sha256": "3249f17ca0fffbc42f7a655a8ceacf9a81ebbecdb714dd3f8388af32a282861c",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "interview-review-core.js",
+          "sha256": "2ee9e867a18fb6809f808d32146afcdbe65f7fe1899650496cf079b6527a1209",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "interview-review.js",
+          "sha256": "db3085930cc614ad4e51b857d6807f5ac2cba1eae947475f16a9cf4dd7a8666d",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "interview-session-core.js",
+          "sha256": "38a03c708b30ab4a4f62c4d5cb908525ade4bfc57369ae3e9a425223d2189d3d",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "interview-session.js",
+          "sha256": "292f9de23091499b1bae03aa0206c5954ef4154f5a6bada2b0186856b9f30f1c",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "interview-star-core.js",
+          "sha256": "6fd607f2e3c721255658678beff00b85ccfd62f7f4d5ac16c80e5429a54d867d",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "interview-star.js",
+          "sha256": "3c13d03d0fa177277773a4a08db3b7e9482116f9502df2399a4be5ead092fe64",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "interview-start.html",
+          "sha256": "8335ed0f26bc7a306cfe7aa77e73b536dccf23966fdcd32441e1209afe05347b",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "interview-start.js",
+          "sha256": "97f6062851f0afc87e5513a77ee2c89ae0310c9efebe25689041aa85d3fe22ad",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "interview-support.js",
+          "sha256": "2d663bb90606740334c0349a2147084077f35f6ff0d8a483992f0891c6e9b6fe",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "knowledge-admin.html",
+          "sha256": "b0cd99710d3c3a420e68a64e818ae612165d81581461c57640489abece999c8a",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "knowledge-youtube.js",
+          "sha256": "53273b4fd533697736ceec3f475dade95cf4afba83baf0b7d6e7dfd4be504779",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "lib/accounts.mjs",
+          "sha256": "ac1156ef283c1ffc92cd075dec47e1a48b2233851121b62aaa07d2fe5c2c818d",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "lib/alerts-core.mjs",
+          "sha256": "465029b82e2e035c09b1d5ca9e601adbd743024853be509f3270c70a8d6a97c8",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "lib/alerts.mjs",
+          "sha256": "b74a65a54d34e543dffef150a3398b590dec02b73848406f3a80610a5dc9b890",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "lib/community-core.mjs",
+          "sha256": "778c16f0907fc24bf283b1ab2d550699fefae11b6387982548afe9164860ffb9",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "lib/community.mjs",
+          "sha256": "4e0ffdac18f1880a7d1cddaba3a1e4dcee0f732f2fc977d6a431e841db1e76f2",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "lib/email.mjs",
+          "sha256": "834e24ea40510160de98e62dbf89110578f4cdaaec582b1b9cd39666e9f512ee",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "lib/interview-feedback.mjs",
+          "sha256": "2cf919e79e38bf1ee084f8350d5cde7b4f3d65719b4c6472d812efdd92b338e8",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "lib/interview-news.mjs",
+          "sha256": "6950fe5ebc77602434d05e2d9e9b9771fde129c5a0b78245a67c2280772a33e2",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "lib/interview-voice.mjs",
+          "sha256": "65c143e32dfb318dcd3588d438be3f38cd1e5b7a6fc61abe31b0b8becfe9b2e6",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "lib/knowledge.mjs",
+          "sha256": "747f1cba1fc3156ef02b869cab62b23edebaa277c5355d2d3bdc9d4c59bf25f2",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "lib/membership-pricing.mjs",
+          "sha256": "e23fe06c231b3b17d26a6bd6ad607a2d838cc3955ddb489c48deb8324f771821",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "lib/outcomes.mjs",
+          "sha256": "7690a42083b85ffe9235ab07e2f5b490c6ad60538ecd51bc94df34f7fd68d64a",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "lib/programmes.mjs",
+          "sha256": "5a828933f4ab363e4c3a4ecd934279bc26e7228c7628caed6c040a01c035e431",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "lib/value-accounts.mjs",
+          "sha256": "c46019a2dc6984e02faa23bb884ae063aa209a8dee4e7920cd8014a4362cebc2",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "lib/youtube-transcript.mjs",
+          "sha256": "a0f1bb48303c7ba868b9effdf7c9c152026e62b809580645fe1716b4c8d0abd3",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "mobile-current-top.png",
+          "sha256": "823d860a07faac2f90719009d3abbf1b8ae48eac36a74de676d588944315c00f",
+          "untracked": true,
+          "hashMode": "raw bytes"
+        },
+        {
+          "path": "mobile-release-top.png",
+          "sha256": "4bc7325a0b8f69485b68830aca45775ee5019caea7a46b5b8137520059e9716f",
+          "untracked": true,
+          "hashMode": "raw bytes"
+        },
+        {
+          "path": "my.html",
+          "sha256": "053425c3a84736902114b84a6773d04e5ee7b4c0472b9343a7e3aae109a610e7",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "outputs-cv-benefits.png",
+          "sha256": "48cf87019e34586fa6faf6c1f7b4d103257fa01809bfdd6a1d2d14c4ba6d25d6",
+          "untracked": true,
+          "hashMode": "raw bytes"
+        },
+        {
+          "path": "outputs-free-first.png",
+          "sha256": "e72b04e9f5d22d9177e94430b64271ef1cb42a876173806157bef7d9cd01232f",
+          "untracked": true,
+          "hashMode": "raw bytes"
+        },
+        {
+          "path": "outputs-membership-arabic.png",
+          "sha256": "76739078b924b600d94e7b430df42476dd9ee1fab560d578fe2da77b8b3682b5",
+          "untracked": true,
+          "hashMode": "raw bytes"
+        },
+        {
+          "path": "outputs-membership-desktop-final.png",
+          "sha256": "6e7881d010946bba6773ad5229476b062e31001298fe6ae7dfaad2a913c8d548",
+          "untracked": true,
+          "hashMode": "raw bytes"
+        },
+        {
+          "path": "outputs-membership-desktop.png",
+          "sha256": "d78c905ff475971574cdadd09f992e7f47009bc3ae88e7677a8ca1b99d368ae4",
+          "untracked": true,
+          "hashMode": "raw bytes"
+        },
+        {
+          "path": "outputs-membership-mobile.png",
+          "sha256": "76ff4c05a952d00500e846eab7ca617e72d8615761327d52f0e6be250a7c50b9",
+          "untracked": true,
+          "hashMode": "raw bytes"
+        },
+        {
+          "path": "outputs-people-framework.png",
+          "sha256": "a20334337af3a5b58a665578e038cec6e8681f7f10ba2e694341268a704fe48f",
+          "untracked": true,
+          "hashMode": "raw bytes"
+        },
+        {
+          "path": "outputs-tools-explicit.png",
+          "sha256": "a80395ac678db882b0ebde85b1e25e329d6a0901d7dd216125fa69e590a7016a",
+          "untracked": true,
+          "hashMode": "raw bytes"
+        },
+        {
+          "path": "peer.html",
+          "sha256": "39978079f735861edef86b9328f694030de971793901d386fdb43925ffab9f14",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "pnpm-lock.yaml",
+          "sha256": "c977ce770668cf1ca6b1f5a23f86d6568c87031337579aa7201ea0842c7af813",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "proof-admin.html",
+          "sha256": "15c32df6cd8bb89f0896148f0a46aff84894e58b42976463f44de9fbf4849b73",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "reports.html",
+          "sha256": "6250d2c2ece9c6345d937b8c5c5809284dfb0ee11c4097c098469c87d6a53fe4",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "signin.html",
+          "sha256": "d930ebb2bbc09741a05bd19ba9bbe54ead1de32be1686964ac4411b9ad18c578",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "tests/community-integration.test.mjs",
+          "sha256": "9c00526eaa537c1d0add8c9883014f99fdd3f7940845793641830ec2edeef2c6",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "tests/community.test.mjs",
+          "sha256": "74099cdf3f51bc92d97d67addbf23c99f52d8cf7f044effa11b4ab686391e848",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "tests/interview-bank.test.mjs",
+          "sha256": "61a9baf566fef1330c1206de666e46720f6c9370a0f24cf747eee9c24dd83bb1",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "tests/interview-context.test.mjs",
+          "sha256": "3e127d18f3e7861b951a0e80e1ec54e6e873e3791be918e6745715309b649545",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "tests/interview-session.test.mjs",
+          "sha256": "2c0e617f9cd82d6ea9edc27084cabee92294a2dbe7e2371dffb52d38efd2de05",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "tests/interview-star.test.mjs",
+          "sha256": "dc80ddc5e5ef921b14d3eac802f5f639bb60a6f4e40aba923bf048706ac97c54",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "tests/interview-voice.test.mjs",
+          "sha256": "c8e2b19ba1678c116a863bebe97a370d7dff375d81334196caf2bc51c3748ff0",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "tests/knowledge.test.mjs",
+          "sha256": "4d0f4e1545a5467651ffc12ca4ab52bb27bed065d1acf141ba576108c31fb935",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "tests/membership-checkout.test.mjs",
+          "sha256": "10f0ae7b261ba448cd1cfa5dc698e9c30453b8b08a05bc42048b82b715c8468e",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "tests/membership-pricing.test.mjs",
+          "sha256": "36e955ededcf9d81d5f817ce1db4dc686b9385f7b6a60bbf55ae591db00e536c",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "tests/value-pack.test.mjs",
+          "sha256": "a404ed9034c82d98b3085b2c60e1b81da2dddd8c21d1865a6a6af28afa4e3704",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "tests/youtube-transcript.test.mjs",
+          "sha256": "bc83599820bad869115c57b1bb0b86ee5dbb1e1f0a5398a295fa93a56596d792",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "trending.html",
+          "sha256": "6b80966686471b738c4a17c74aa0ee609935362d869316e7e889f2df22d74146",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        }
+      ],
+      "excluded": []
+    },
+    {
+      "name": "about-trust-dec10",
+      "branch": "codex/about-trust-dec10",
+      "base": "5b455ecd8e23ac0dd96d23a11628c3f0b7aea0cb",
+      "localPath": "C:/Users/Home/Documents/Codex/2026-11-05/where-is-my-repositiory-stuff/work/about-trust-dec10",
+      "files": [],
+      "excluded": []
+    },
+    {
+      "name": "amelia-demo-login",
+      "branch": "codex/amelia-demo-login",
+      "base": "74d12014f7dc7068db30d88dd13821b541bfde2d",
+      "localPath": "C:/Users/Home/Documents/Codex/2026-11-05/where-is-my-repositiory-stuff/work/amelia-demo-login",
+      "files": [],
+      "excluded": []
+    },
+    {
+      "name": "assessment-release",
+      "branch": "codex/assessment-cv-upload-nov9",
+      "base": "82a25cd024e259b1f4971fad2107ffdeceb420a7",
+      "localPath": "C:/Users/Home/Documents/Codex/2026-11-05/where-is-my-repositiory-stuff/work/assessment-release",
+      "files": [
+        {
+          "path": "api/analyse-mot.js",
+          "sha256": "23ee4d63932f9138a10c69729d7e771b229ec5592ab2fca15c2604f90e52202e",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "api/assessment-result.js",
+          "sha256": "9200c1d64d2af9b4e0c07816136abf7d78437fa2b108863e2891dc5664a10bac",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "api/full-cycle.js",
+          "sha256": "06ee340eb14b13c460fdb36bba90ae0972052aed957f6c89c435f18c36ca918b",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "api/generate-cv.js",
+          "sha256": "6f3148771122770e912b25409e906610c683f40964be099545c6831df623cb46",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "api/start-checkout.js",
+          "sha256": "841248e36ca05f8ab44accd7c7af6c41f90864d507e51ec1538d7da46357eeec",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "fullcycle-plan-page.mjs",
+          "sha256": "cd1e02c9cee08ec4cd6eb2cd2d7f0a83ba048f4d355f6c3b261d55e48d2db08c",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "fullcycle.html",
+          "sha256": "47ffe92c478bf0922f0675e29b2e1339318687433f7ec29c76b5604a1bb1e235",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "lib/result-rules.mjs",
+          "sha256": "5cee99f042432350dc5d82beaed35021ed511219186f4f173a75b2484c9ca074",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "fullcycle-ten-students.html",
+          "sha256": "9e01579d66d2f72ca2426157c197dbcfcef53417147e12cfe1fb87425db57280",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "lib/full-cycle-access.mjs",
+          "sha256": "fb3de3829ac635e16883876d52eb4cf9d83885f5a51561e8e47d11ad4d024d29",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "lib/named-cv-details.mjs",
+          "sha256": "89291b88bed804b7e608b0bbd4acc4c3662554840616be7cab4dca1db09d05c1",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        }
+      ],
+      "excluded": [
+        {
+          "path": "samples/ten-students/01-sam-taylor.pdf",
+          "reason": "Generated output, local configuration, or potentially private sample/media"
+        },
+        {
+          "path": "samples/ten-students/01-sam-taylor.txt",
+          "reason": "Generated output, local configuration, or potentially private sample/media"
+        },
+        {
+          "path": "samples/ten-students/02-maya-patel.pdf",
+          "reason": "Generated output, local configuration, or potentially private sample/media"
+        },
+        {
+          "path": "samples/ten-students/02-maya-patel.txt",
+          "reason": "Generated output, local configuration, or potentially private sample/media"
+        },
+        {
+          "path": "samples/ten-students/03-oliver-reed.pdf",
+          "reason": "Generated output, local configuration, or potentially private sample/media"
+        },
+        {
+          "path": "samples/ten-students/03-oliver-reed.txt",
+          "reason": "Generated output, local configuration, or potentially private sample/media"
+        },
+        {
+          "path": "samples/ten-students/04-aisha-khan.pdf",
+          "reason": "Generated output, local configuration, or potentially private sample/media"
+        },
+        {
+          "path": "samples/ten-students/04-aisha-khan.txt",
+          "reason": "Generated output, local configuration, or potentially private sample/media"
+        },
+        {
+          "path": "samples/ten-students/05-ethan-brooks.pdf",
+          "reason": "Generated output, local configuration, or potentially private sample/media"
+        },
+        {
+          "path": "samples/ten-students/05-ethan-brooks.txt",
+          "reason": "Generated output, local configuration, or potentially private sample/media"
+        },
+        {
+          "path": "samples/ten-students/06-sophie-lewis.pdf",
+          "reason": "Generated output, local configuration, or potentially private sample/media"
+        },
+        {
+          "path": "samples/ten-students/06-sophie-lewis.txt",
+          "reason": "Generated output, local configuration, or potentially private sample/media"
+        },
+        {
+          "path": "samples/ten-students/07-daniel-chen.pdf",
+          "reason": "Generated output, local configuration, or potentially private sample/media"
+        },
+        {
+          "path": "samples/ten-students/07-daniel-chen.txt",
+          "reason": "Generated output, local configuration, or potentially private sample/media"
+        },
+        {
+          "path": "samples/ten-students/08-grace-wilson.pdf",
+          "reason": "Generated output, local configuration, or potentially private sample/media"
+        },
+        {
+          "path": "samples/ten-students/08-grace-wilson.txt",
+          "reason": "Generated output, local configuration, or potentially private sample/media"
+        },
+        {
+          "path": "samples/ten-students/09-noah-williams.pdf",
+          "reason": "Generated output, local configuration, or potentially private sample/media"
+        },
+        {
+          "path": "samples/ten-students/09-noah-williams.txt",
+          "reason": "Generated output, local configuration, or potentially private sample/media"
+        },
+        {
+          "path": "samples/ten-students/1.json",
+          "reason": "Generated output, local configuration, or potentially private sample/media"
+        },
+        {
+          "path": "samples/ten-students/10-priya-shah.pdf",
+          "reason": "Generated output, local configuration, or potentially private sample/media"
+        },
+        {
+          "path": "samples/ten-students/10-priya-shah.txt",
+          "reason": "Generated output, local configuration, or potentially private sample/media"
+        },
+        {
+          "path": "samples/ten-students/2.json",
+          "reason": "Generated output, local configuration, or potentially private sample/media"
+        },
+        {
+          "path": "samples/ten-students/3.json",
+          "reason": "Generated output, local configuration, or potentially private sample/media"
+        },
+        {
+          "path": "samples/ten-students/5.json",
+          "reason": "Generated output, local configuration, or potentially private sample/media"
+        },
+        {
+          "path": "samples/ten-students/6.json",
+          "reason": "Generated output, local configuration, or potentially private sample/media"
+        },
+        {
+          "path": "samples/ten-students/7.json",
+          "reason": "Generated output, local configuration, or potentially private sample/media"
+        },
+        {
+          "path": "samples/ten-students/8.json",
+          "reason": "Generated output, local configuration, or potentially private sample/media"
+        },
+        {
+          "path": "samples/ten-students/index.json",
+          "reason": "Generated output, local configuration, or potentially private sample/media"
+        }
+      ]
+    },
+    {
+      "name": "assessment-stall-hotfix",
+      "branch": "codex/assessment-stall-hotfix",
+      "base": "cb2dd40fbd2ad3c971a41d722444db8ef379d778",
+      "localPath": "C:/Users/Home/Documents/Codex/2026-11-05/where-is-my-repositiory-stuff/work/assessment-stall-hotfix",
+      "files": [
+        {
+          "path": "member-answer-coach.js",
+          "sha256": "437f0fdd6bd3c523509386a69d255b8d454002de9a5ba3e6e229e9650c5dd6cd",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "member-interview-setup.js",
+          "sha256": "e5ddbc7dc9ffa51e967688d2c4a923f5e8d231c0a6b49866e2d456763fe4eba7",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "member-interview.html",
+          "sha256": "5f1edc219730c0774fe5c99b245365f0b03378fa42a2558fc896028c48b7c753",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "member-interview.js",
+          "sha256": "8b16910259e34a8c7e0d1e8a286d8ae8ddd2e36280eac5f2a77fcf5c4e2f305b",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "design/interview-coach-layer-reference.js",
+          "sha256": "42b9ef29603499d817b701615170463cd13c8d5b9065f0e9900bc8ee99e6781e",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "interview-transcription.js",
+          "sha256": "9949bdaafa2f5ef61e3334408a48b1b31ec68bd95ed17a499f06f4c7529f6f5a",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "tests/technical-explanation-collapse.test.mjs",
+          "sha256": "0764675fe225ac961fcd800e110a6e648f847e7ac5420dadb7dfc3892b1043c6",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        }
+      ],
+      "excluded": [
+        {
+          "path": "test/bank/REPORT.md",
+          "reason": "Generated output, local configuration, or potentially private sample/media"
+        },
+        {
+          "path": "annual-all-gate.log",
+          "reason": "Generated output, local configuration, or potentially private sample/media"
+        },
+        {
+          "path": "annual-review-gate.log",
+          "reason": "Generated output, local configuration, or potentially private sample/media"
+        },
+        {
+          "path": "combined-headings-gate.log",
+          "reason": "Generated output, local configuration, or potentially private sample/media"
+        },
+        {
+          "path": "concept-layers-gate.log",
+          "reason": "Generated output, local configuration, or potentially private sample/media"
+        },
+        {
+          "path": "crosscheck-integration-tests.log",
+          "reason": "Generated output, local configuration, or potentially private sample/media"
+        },
+        {
+          "path": "deep-line-build.log",
+          "reason": "Generated output, local configuration, or potentially private sample/media"
+        },
+        {
+          "path": "deep-line-gate.log",
+          "reason": "Generated output, local configuration, or potentially private sample/media"
+        },
+        {
+          "path": "final-reading-focused.log",
+          "reason": "Generated output, local configuration, or potentially private sample/media"
+        },
+        {
+          "path": "hotfix-build.log",
+          "reason": "Generated output, local configuration, or potentially private sample/media"
+        },
+        {
+          "path": "hotfix-gate.log",
+          "reason": "Generated output, local configuration, or potentially private sample/media"
+        },
+        {
+          "path": "member-walkthrough-gate.log",
+          "reason": "Generated output, local configuration, or potentially private sample/media"
+        },
+        {
+          "path": "owner-cv-build.log",
+          "reason": "Generated output, local configuration, or potentially private sample/media"
+        },
+        {
+          "path": "paid-api-imports.log",
+          "reason": "Generated output, local configuration, or potentially private sample/media"
+        },
+        {
+          "path": "paid-final-build.log",
+          "reason": "Generated output, local configuration, or potentially private sample/media"
+        },
+        {
+          "path": "paid-final-checks.log",
+          "reason": "Generated output, local configuration, or potentially private sample/media"
+        },
+        {
+          "path": "paid-last-tests.log",
+          "reason": "Generated output, local configuration, or potentially private sample/media"
+        },
+        {
+          "path": "paid-production-check.log",
+          "reason": "Generated output, local configuration, or potentially private sample/media"
+        },
+        {
+          "path": "paid-release-build.log",
+          "reason": "Generated output, local configuration, or potentially private sample/media"
+        },
+        {
+          "path": "paid-release-focused.log",
+          "reason": "Generated output, local configuration, or potentially private sample/media"
+        },
+        {
+          "path": "paid-release-regressions.log",
+          "reason": "Generated output, local configuration, or potentially private sample/media"
+        },
+        {
+          "path": "parser-cv-api-tests.log",
+          "reason": "Generated output, local configuration, or potentially private sample/media"
+        },
+        {
+          "path": "parser-release-gate.log",
+          "reason": "Generated output, local configuration, or potentially private sample/media"
+        },
+        {
+          "path": "reading-integration-tests.log",
+          "reason": "Generated output, local configuration, or potentially private sample/media"
+        },
+        {
+          "path": "reading-seven-build.log",
+          "reason": "Generated output, local configuration, or potentially private sample/media"
+        },
+        {
+          "path": "reading-seven-check-gate.log",
+          "reason": "Generated output, local configuration, or potentially private sample/media"
+        },
+        {
+          "path": "result-build-final.log",
+          "reason": "Generated output, local configuration, or potentially private sample/media"
+        },
+        {
+          "path": "result-build.log",
+          "reason": "Generated output, local configuration, or potentially private sample/media"
+        },
+        {
+          "path": "seven-build.log",
+          "reason": "Generated output, local configuration, or potentially private sample/media"
+        },
+        {
+          "path": "seven-check-gate.log",
+          "reason": "Generated output, local configuration, or potentially private sample/media"
+        },
+        {
+          "path": "six-check-build.log",
+          "reason": "Generated output, local configuration, or potentially private sample/media"
+        },
+        {
+          "path": "six-check-gate.log",
+          "reason": "Generated output, local configuration, or potentially private sample/media"
+        }
+      ]
+    },
+    {
+      "name": "deep-lines-dec11",
+      "branch": "codex/free-practise-phone-dec11",
+      "base": "10a03885f909784913c78c6420ccf604e659100b",
+      "localPath": "C:/Users/Home/Documents/Codex/2026-11-05/where-is-my-repositiory-stuff/work/deep-lines-dec11",
+      "files": [],
+      "excluded": [
+        {
+          "path": "test/bank/REPORT.md",
+          "reason": "Generated output, local configuration, or potentially private sample/media"
+        }
+      ]
+    },
+    {
+      "name": "framework-safe-release",
+      "branch": "codex/free-live-practice",
+      "base": "b0ba54b343d9c164a249172918751de0bf4dbcb1",
+      "localPath": "C:/Users/Home/Documents/Codex/2026-11-05/where-is-my-repositiory-stuff/work/framework-safe-release",
+      "files": [
+        {
+          "path": "api/assessment-resume.js",
+          "sha256": "feef63f0def93f4dec60f2922fefadbd168bd7cf7fa31bdccda03db8d0836a04",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "api/assessment-save.js",
+          "sha256": "0716e46ffd956f48b9ce96f1827e8d6c32f8936b07d573b118c428e75e63e5e3",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "api/desk-home.js",
+          "sha256": "33ad3fc2c7b3a582f632fdd76954433deb2057204fad7325e71cfb1362045d9c",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "api/interview-transcribe.js",
+          "sha256": "e1a6ab98d30b6dc3a9b150dd8154a1e2b80d494a8f862a02dbff7805de2bd6c3",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "api/member-tools.js",
+          "sha256": "f2d2c86104c16c7b6fb2975179531bcff8584124e3fe9b510fbbf87be492b91d",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "api/tool-entry.js",
+          "sha256": "61d063be2944834e237df50d39a38cab983378bbe3c0b67e59e5d11427a5c4e4",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "api/trial-save.js",
+          "sha256": "8073766c59334ab80bac90fc1dc7eb72b363532341fb6c5aba801a9f3bc004c4",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "api/value-account.js",
+          "sha256": "93e0c99238010b33c37610c74dbb2729a0566b3a1f4fc08b43a68d441c882f1e",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "check-email.js",
+          "sha256": "f940768f382f088cdcc51bee4af96c5ea8bf2a29093d0404cf8957e7d5481cdf",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "desk-section.js",
+          "sha256": "2cde74fbb706e479cfea6477f826ef014af5109468f5e90e877b0739dfda7aac",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "free-try.js",
+          "sha256": "14dbe4f5ef8f118aae90d27472faf7559e2ad6c8d3cda404685b2f99409fdcc9",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "interview-audio-capture.js",
+          "sha256": "6d022f246dc40d7c555043a3afc520f3c5a346f6ac5b3b27fe8f4dec6993db58",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "interview-taster.js",
+          "sha256": "a208e3233ad2e4f02c23b3af01e64741367765844ce8c029bd4c811f07f15e10",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "lib/accounts.mjs",
+          "sha256": "45e5eefe84e99b3cea32b42bc1d9f9f2eff1e7a301c6effb0703c5f87a72f69c",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "lib/assessment-centre.mjs",
+          "sha256": "b6ec1740d7a3e83aba5b439acc369f158df073b1e3a9b21acee3f21f4d7beabc",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "lib/competency-answer.mjs",
+          "sha256": "147358cdb08e0bfd894ba679f16c6f0ba321e75178590bbbe308eb7ba0801f90",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "lib/competency-rubric.mjs",
+          "sha256": "8b694e18567995abee474237c00c3c3f0eb1c005b09f3c5f5271ff87079af7e0",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "lib/cv-template-check.mjs",
+          "sha256": "8a4e43fda029b3be112c4c048d2d5050d302f4cae48f09c448913c73ac3ca716",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "lib/free-interview.mjs",
+          "sha256": "afcebc3607d3593163afe1fe10b2d34a48f98de3933e939fe437ccc6ac94fec4",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "lib/hirevue-set.mjs",
+          "sha256": "7ca06d550de69864b7845357d08924b1349d4f26a09af1e9852a17f1c2c68ced",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "lib/interview-local-recording.mjs",
+          "sha256": "d11f75b6095a04c00f411dc62c1bc7250af9f0e367c60b341f64edfc8403cbb4",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "lib/member-applications.mjs",
+          "sha256": "0fddad1e205f69cffb96fdac5b96f9c1bb173e73440de9bf0f7205a6a212155d",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "lib/member-interview.mjs",
+          "sha256": "56a6a7a7656ce2e742dc78d4f1c60573d25cec7dcda5bfe1e144c589b75086ee",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "lib/signup-profile.mjs",
+          "sha256": "e5f6a92b43e9f149baa81190a9c9a332986fe460c10eb5d12ef1410babc8d743",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "member-cv.js",
+          "sha256": "1e367a5ae65bbc3e3614a9c99e01a33fe367be9cd4f78d3fde4edcd63af217a8",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "member-interview.html",
+          "sha256": "31dab473bcb9a5f8051c8f4ce30e039d227ceffc1b3153286fb2609dceaa695c",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "member-interview.js",
+          "sha256": "86c8e4f355040efafa1c133b744bc76c12392ad3c26b3939b694cd97469dcfca",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "member-tools.css",
+          "sha256": "f4ba2479981e21251a28a4cd8b4750447350a2fac7900f366ba62a5fda7f5920",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "my.html",
+          "sha256": "e36e7ec732237bcee72d5c19318fc9cfe698c5c1e2cb383efeb5cba3e001c154",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "scripts/build-free-site.mjs",
+          "sha256": "cd933b5aae7a6e6feda03f4180bf23674c04eac929b06b93ad6cd258f5508fbf",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "signup.html",
+          "sha256": "e11b6acb63baed51fd67c01efe2e1615cd0228bcad34812635883d989ad822f3",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "signup.js",
+          "sha256": "b7df37d1d24fef1d714a5b3a95da32a6ace720646cd4a6ae8dd35013bf4c693c",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "test/cv-fault-framework.test.mjs",
+          "sha256": "e6be0b9cec811e40f35fa503395d2da2d8bd24d7e6f717f41ddbba32cf43a7a7",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "tester-access.html",
+          "sha256": "688a37405abc0deb6c33a8d8f9be59c67c8132a04ef8f7c006e8f889db04ffd0",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "tester-access.js",
+          "sha256": "8ce3286f1e29c866568835734427eb2b301bca342a406fe173563cf841ce79a5",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "tests/check-email-policy.test.mjs",
+          "sha256": "7c201ad79f9fee1540b97cb520ec29af41bf262454df5db3db847c8cbef237d3",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "tests/guest-interview-speech.test.mjs",
+          "sha256": "564e9a282a4d80c4d75ce3bc12a41c6c0150e6bc59dd7e5f5615362719924fc4",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "tests/interview-audio.test.mjs",
+          "sha256": "b7df50a66847af8973df40ec89a9c228880d3d1e19eb7b2e30d2eed8467114a2",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "tests/member-interview-start.test.mjs",
+          "sha256": "153fea8677e2e6e0837e931a2df60bc5fafac720d79e066f7a9d1dc2ced80584",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "tests/member-tools.test.mjs",
+          "sha256": "56d6673a5ae1d7e8bc9f5794e96086faeee2ca64d7baa3774d5554cca106a308",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "tests/signup-profile.test.mjs",
+          "sha256": "ab7acc9e3b2bc97f3005d85bed2edc31f160d232d7f91fa1e624428b09937455",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "account-first-name-ui.js",
+          "sha256": "7db61994f12f0f22def4bb0db92bad49731cf2a49398b452b2f08aaa7db632d8",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "api/interview-transcribe-legacy.js",
+          "sha256": "28103060c9b31be07e8486f5aaedbfe57070f833445a4fe02ea80943a0377bc8",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "data/firm-interview-packs.json",
+          "sha256": "ba449b9c1fcb62feecb023396632b20c27f2fb77b07270895779d32012dc109b",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "design/paid-interview-0-loading.html",
+          "sha256": "974ec855ff5a654a1383bd4768e6871d4662a6a57fce9bdd9ac4865a01c51451",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "design/paid-interview-0-loading.png",
+          "sha256": "757e4b5fc50b35e64e29c92fe03e46faa5fc44fe91c424a61531421181b5253e",
+          "untracked": true,
+          "hashMode": "raw bytes"
+        },
+        {
+          "path": "design/paid-interview-1-set.html",
+          "sha256": "0b960207d7567ff47f81729225b1c56b78a24d95bb0bd774163b8b1558d9e8ac",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "design/paid-interview-1-set.png",
+          "sha256": "34e4ed189acb6cbb1eca202d55ffc18e96cb6174affc6800fd09e97eab517e77",
+          "untracked": true,
+          "hashMode": "raw bytes"
+        },
+        {
+          "path": "design/paid-interview-framework-phone.html",
+          "sha256": "cefe28b68ee6dd32791213a10a76f6a3c3e4e8ebbbfa5c48306ffd3fd920dfae",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "design/paid-interview-framework-phone.png",
+          "sha256": "9bba978ec440ae56d39fac34f46b2cec9bfaadc5abd2e778db1c59f5e126dcfb",
+          "untracked": true,
+          "hashMode": "raw bytes"
+        },
+        {
+          "path": "design/paid-interview-live-mock.html",
+          "sha256": "572f44fbcc8e6e0db046b49eb17f58c8d1c63f8d92b2122b4f18ffc10d2bc4ab",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "design/paid-interview-live-mock.png",
+          "sha256": "5bd5434f7609e7ae2a377a2e66bf0a6c40c4db97386fe07a8defcf4c78b17c1f",
+          "untracked": true,
+          "hashMode": "raw bytes"
+        },
+        {
+          "path": "design/paid-interview-p1-start.html",
+          "sha256": "4ce2d8acf19d96c91cbf196049560d17cb31901b5d9839cbb38ac6bd230264a2",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "design/paid-interview-p1-start.png",
+          "sha256": "46e8b8131bd2ad260f0e12a39652254c0820578db39cc729c9671cfec18313b4",
+          "untracked": true,
+          "hashMode": "raw bytes"
+        },
+        {
+          "path": "design/paid-interview-practice-desktop.png",
+          "sha256": "4655484a5b1d8689e089aa58c59765792684220e9c2fe8148459a4587f757b62",
+          "untracked": true,
+          "hashMode": "raw bytes"
+        },
+        {
+          "path": "design/paid-interview-practice-mock.html",
+          "sha256": "34524581747904d5bcc6391c98f9d802bcfe4441e3cea976c5bd55d44317b406",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "design/paid-interview-practice-mock.png",
+          "sha256": "d3ef5802f632313f0cfbbc4c9a883841a7d12eb666366e8a382c8abf3830da59",
+          "untracked": true,
+          "hashMode": "raw bytes"
+        },
+        {
+          "path": "design/paid-interview-practice-phone.png",
+          "sha256": "00c33676e4cdb43cc46ed3bd63ea3823c26d29c37ec7652d1db4a2c6849166fc",
+          "untracked": true,
+          "hashMode": "raw bytes"
+        },
+        {
+          "path": "design/paid-interview-prompts-phone.png",
+          "sha256": "4845151219b3dc6172ccf5180b37dbb0c5039eaed70fd81f4bddda3dd0078dc4",
+          "untracked": true,
+          "hashMode": "raw bytes"
+        },
+        {
+          "path": "design/paid-interview-really-phone.png",
+          "sha256": "3c0cf5f25f0c6953c8ada03342728dbfa385f90a499b702c9851ee673d9f2676",
+          "untracked": true,
+          "hashMode": "raw bytes"
+        },
+        {
+          "path": "design/paid-interview-start-desktop.png",
+          "sha256": "01144fe26d4d8431e19412ae22a5badedea0dd48d4b87ac454c957ed096637c7",
+          "untracked": true,
+          "hashMode": "raw bytes"
+        },
+        {
+          "path": "design/paid-interview-start-mock.html",
+          "sha256": "28a1e88beb078f143a9fe4f68fe0c3a76b9b0054b13ebfb26d8c0b1eade96aee",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "design/paid-interview-start-mock.png",
+          "sha256": "a8bff96a8554d4625627f903811a10ba7e6c40d561c8fbffb64312f715906fe0",
+          "untracked": true,
+          "hashMode": "raw bytes"
+        },
+        {
+          "path": "design/paid-interview-start-phone.png",
+          "sha256": "c3ff898ab42339c6494cf2690732f3157f68eba37a1cfc00ad24069b1f29f6bd",
+          "untracked": true,
+          "hashMode": "raw bytes"
+        },
+        {
+          "path": "img/team/rao-240.jpg",
+          "sha256": "572eb9c5ed44074a71cdc339b962bb9d99e6125b4e275913051be48c827248c4",
+          "untracked": true,
+          "hashMode": "raw bytes"
+        },
+        {
+          "path": "lib/account-first-name.mjs",
+          "sha256": "b0301e0faef960f86b3b3d6150b80d7ecb9e1cca8e4d9e1a36b632cd26c7c64c",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "lib/firm-interview.mjs",
+          "sha256": "62da4642957e099c4dce523021525ad7224e1f11aa797265b0e68a5e95f57d73",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "lib/follow-ups.mjs",
+          "sha256": "e986c741f9174abbf55e45be308f54201e494928c363979e7c8d8a6ef5a37744",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "lib/interview-transcribe.mjs",
+          "sha256": "f6c7030ff3741cdf439d8f32e36a886b002769b940fd524305e045ab6afcfebe",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "lib/question-intent.mjs",
+          "sha256": "e4b3742f2d74c77e86de206bd67db1ff835e3bb37707fd0ae568029d1645c090",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "live-engine-check.mjs",
+          "sha256": "f7b79fe078fb7fa6d3f697a0d7a50491a00bf12998e631d76aaed296049ab648",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "member-interview-flow.css",
+          "sha256": "7c813c5a94af29a491d1976c4fc6d2719de5a14c11da89b414993fec961e01b8",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "tests/account-first-name-api.test.mjs",
+          "sha256": "2014fac820cc4929f41101b624402fb5eaaa8c82ea23647b6eff3d433779f437",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "tests/account-first-name.test.mjs",
+          "sha256": "e7d6a4c63a8658b493d68b032344db77ad1804811d13c73e195effb8bdfba715",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "tests/member-transcribe-raw.test.mjs",
+          "sha256": "326d47d59126d41ef6f97edfa7e15a708ab33f3868c13da9067ae243c69c85ca",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        }
+      ],
+      "excluded": [
+        {
+          "path": "test/bank/REPORT.md",
+          "reason": "Generated output, local configuration, or potentially private sample/media"
+        },
+        {
+          "path": "live-engine-checks.jsonl",
+          "reason": "Generated output, local configuration, or potentially private sample/media"
+        },
+        {
+          "path": "release-check.log",
+          "reason": "Generated output, local configuration, or potentially private sample/media"
+        }
+      ]
+    },
+    {
+      "name": "hirevue-release",
+      "branch": "codex/hirevue-value-pack-nov5",
+      "base": "8ffa913b77de365754151387d3198ee4dc2a03e3",
+      "localPath": "C:/Users/Home/Documents/Codex/2026-11-05/where-is-my-repositiory-stuff/work/hirevue-release",
+      "files": [
+        {
+          "path": "api/interview-live-token.js",
+          "sha256": "a03d30900fe56821b90b924f8e2ea8c7f6b2b97b766a6317eb5e5a622e721722",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "api/interview-transcribe.js",
+          "sha256": "ba09ab3f1f6dfa8897d4cb70c9825969de038782e5eeae8d62f328d18a7f840c",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "api/interview-voice.js",
+          "sha256": "ec7d2bff9fbaf4653e4c06ce4f04ffdf159587927729e282e83a65f351205085",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "interview-audio-capture.js",
+          "sha256": "f72bd262ef838178b8ee46021439d92ec6c0cbf7d972b332c33163a87289032a",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "interview-live-transcript.js",
+          "sha256": "4932474f0f3eb9f4a1ff17aeec33a628c0e00ad3964c569d26f6cbcd7298c9ba",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "interview-natural-voice.js",
+          "sha256": "4e7b036f3de02fc436dd4de8aec47bbf13bebf47ea9dbd82ed2a2ed83dd968cc",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "interview-spacing.css",
+          "sha256": "7b8a6e58ebc88a01055239e708f0b95c485e6677d99db0a39469c0ad6d61111b",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "interview-support.js",
+          "sha256": "f198c5808acd6f63551a3c481edee23185c0b0346c9d4786802474098ab71a06",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "interview.html",
+          "sha256": "a8f8be67376f8450aa825670388c0e1d04b8407f417ae39226cca49c1b9ddb83",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "interview-preparation-tabs.js",
+          "sha256": "7a10448d1770b0f0f99f34207c91154f1ffb91a0f04db03bb52facfa2126fc10",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        }
+      ],
+      "excluded": []
+    },
+    {
+      "name": "homepage-goldman-release",
+      "branch": "codex/programmes-database",
+      "base": "d4f08e4592218c67822088f16904caff73d6f278",
+      "localPath": "C:/Users/Home/Documents/Codex/2026-11-05/where-is-my-repositiory-stuff/work/homepage-goldman-release",
+      "files": [],
+      "excluded": []
+    },
+    {
+      "name": "integration-my-desk",
+      "branch": "codex/community",
+      "base": "1019026a7f67b0adc52e87fdd6ae354e14cf4852",
+      "localPath": "C:/Users/Home/Documents/Codex/2026-11-05/where-is-my-repositiory-stuff/work/integration-my-desk",
+      "files": [
+        {
+          "path": "PROJECT-TODO.md",
+          "sha256": "15e1fab604c48aa46fc60199692abab55734925c714ad9aa6e1dcd9e8dde23a1",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        }
+      ],
+      "excluded": []
+    },
+    {
+      "name": "knowledge-export",
+      "branch": "knowledge-export",
+      "base": "cb88eb662b08db569f5d6864c6c76a2841e34660",
+      "localPath": "C:/Users/Home/Documents/Codex/2026-11-05/where-is-my-repositiory-stuff/work/knowledge-export",
+      "files": [],
+      "excluded": []
+    },
+    {
+      "name": "knowledge-imports",
+      "branch": "codex/knowledge-imports",
+      "base": "12a0b2ae12922d8f1f5bdfbe53dae2c4bf80e8f9",
+      "localPath": "C:/Users/Home/Documents/Codex/2026-11-05/where-is-my-repositiory-stuff/work/knowledge-imports",
+      "files": [],
+      "excluded": []
+    },
+    {
+      "name": "live-2026-11-09",
+      "branch": "codex/live-2026-11-09",
+      "base": "03a4f0456f1de51d470d4e5fb5319f44467fe622",
+      "localPath": "C:/Users/Home/Documents/Codex/2026-11-05/where-is-my-repositiory-stuff/work/live-2026-11-09",
+      "files": [],
+      "excluded": []
+    },
+    {
+      "name": "member-calls-dec11",
+      "branch": "codex/member-calls-dec11",
+      "base": "5b455ecd8e23ac0dd96d23a11628c3f0b7aea0cb",
+      "localPath": "C:/Users/Home/Documents/Codex/2026-11-05/where-is-my-repositiory-stuff/work/member-calls-dec11",
+      "files": [
+        {
+          "path": "api/stripe-webhook.js",
+          "sha256": "35a0c0dbe7b3212c09ba46e5cfca8716bd80fc22136bb9b5a73584a4705b7a55",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "lib/email.mjs",
+          "sha256": "06da9adcf0f2839fad4a37a7e3b8e96c4a215034d33fd91031e8c3e2b9df9be2",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "my.html",
+          "sha256": "fcd7d675290d3cec9ef081ea83481013a51cfa76e171ff46753cfbb2e991dfcb",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "vercel.json",
+          "sha256": "92a6ee5cc4d3fd34b33946d777b6e2d927b204e6c9d756bb811203e378bcdf61",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "api/member-call-jobs.js",
+          "sha256": "73e1b998676900eea5e8e63a8dbec8c03615a8bcaab6d9285d6adab62e173947",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "api/member-calls.js",
+          "sha256": "043f5432f58fcc1af1a8f9ea6851aed7bebfe92fb55ccc96108615558c5eb826",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "call-admin.html",
+          "sha256": "779b894bf749774f944eaeb1527f7909826f466c46cf72424eb9a976e6ffbc81",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "call-admin.js",
+          "sha256": "987bc23061dcd4bced638fb880ad038f65b372176ce1fb950fddc4b9f0141b8e",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "call-desk.html",
+          "sha256": "a3f05f02ad966029ae3b617f4aafc573aec57c4c35a02d1ae5b1ff873a3b2e0a",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "call-desk.js",
+          "sha256": "d78f6f0dfbac704202e56b8f3ea049abf6d8bb102a3c4671eb55c688eaec3c33",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "member-calls-dashboard.js",
+          "sha256": "4a1005de3f0cfe65caf50ed3bd99f29599057c752e953e7cf4dee6928e9a43a9",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "member-calls.css",
+          "sha256": "0977451fb467f9f52410c4b0f91c456923fcffbc717972c8bd6a7940f312caa9",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "member-calls.html",
+          "sha256": "7614c85f2b3759a6dce5b1fe3f5e8459c8b3585be729f36fa013ef9b3778fef0",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "member-calls.js",
+          "sha256": "c0200949accf5163251a324647304691e164aebe9a7003697d8e43e17c491b42",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "server/call-policy.mjs",
+          "sha256": "956c805ff5438cce181f4495cccdb8b7b3c656a4a23648ca9f41e3c0166e3e32",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "server/member-calls.mjs",
+          "sha256": "d6245a56cd91954d61d014af798ac0be1233a8d615b537338dd1bf486017c101",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "tests/call-policy.test.mjs",
+          "sha256": "ae92d53ca6d1edeeb48682f9a1fca936d2250123b67b842aa31466b3c8fbd0bb",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        }
+      ],
+      "excluded": []
+    },
+    {
+      "name": "parser-first-dec11",
+      "branch": "codex/parser-first-dec11",
+      "base": "a4adc257b98c98ebda450cda9d4bb6b7bc149d4a",
+      "localPath": "C:/Users/Home/Documents/Codex/2026-11-05/where-is-my-repositiory-stuff/work/parser-first-dec11",
+      "files": [],
+      "excluded": [
+        {
+          "path": "test/bank/REPORT.md",
+          "reason": "Generated output, local configuration, or potentially private sample/media"
+        }
+      ]
+    },
+    {
+      "name": "personal-tester-journey",
+      "branch": "codex/personal-tester-journey",
+      "base": "c4d9a1141c2f5e1e2b13d1b4645370fa63bb0145",
+      "localPath": "C:/Users/Home/Documents/Codex/2026-11-05/where-is-my-repositiory-stuff/work/personal-tester-journey",
+      "files": [
+        {
+          "path": "api/assessment-save.js",
+          "sha256": "661d462cf36d832dc3d7594d8c9adb65a3525df40f0477828cc322780437a21f",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "api/auth.js",
+          "sha256": "21696ed9153a26e9241cc3542105fa69f269d75ddf75565ed5c257ae13c0bdce",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "api/desk-home.js",
+          "sha256": "0559329023110fbf68356a4b6d9fd8c98c27559c847c6f61a2ebe39ac4967d33",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "api/free-try.js",
+          "sha256": "9a674304d3d4e8f1795fdbbfb8d1b12399c7b1d66c5ca4b2aaf72438eac4492f",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "api/interview-daily.js",
+          "sha256": "38d1c9d401f5f20cdbee299d8e1aafc552a6e61cc39a2b5da38d004d83feaf34",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "assessment-submit.js",
+          "sha256": "6eda0189f87f035c15f8c23ca8e9d82c267377255db00d10f0173abf88ccb931",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "desk-nav.js",
+          "sha256": "b1070ac5116c4bb896785bd036d319d480d08235b1042861207ccc52e76cb58f",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "desk-navigation-core.js",
+          "sha256": "6103631716940a5aea2350703d5188863d84a2e79683ae3a3118702dca9dc0f8",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "desk-navigation.css",
+          "sha256": "42e2bfe6031220fd34cd4d0cba79534e1722cb9c81c781f3b11394a6d2c10878",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "free-try.js",
+          "sha256": "0422934d861ae55c1fa323f206c45b6cef333e0bb255e7bb0f8f6e29f3aa4725",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "interview-daily-card.js",
+          "sha256": "7337a4574d95584b20aed8eedc0e16424a84171cc61945d36b98fc85d53c9a84",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "lib/accounts.mjs",
+          "sha256": "dd683d0b290baa26749b55b1c16d859ea71130f2f1140c6985bec0890e8e79f5",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "lib/free-tasters.mjs",
+          "sha256": "6526328d89095fe52c3ad8d40264808360a9f7474ab10ff10c2840eaaa5dcc1a",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "lib/free-try-content.mjs",
+          "sha256": "2b048ba4a1a810a583779ff69f73f56c928fb15c2778fbe5e406adb3a1651d1d",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "lib/free-try-question.mjs",
+          "sha256": "a02d155fc3d1580669b454720e202157c90ee7f7e9afb61e9dbd353ad05d4def",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "my.html",
+          "sha256": "cf7bb0145cdf0d04b586f5032bdcbc853d1bd71d8ede252f40e1f1cb3d32fcf0",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "public-session.js",
+          "sha256": "5d72eac6897b969c569abd25ea7f557ff3bccbdffe68db49374533360362bf83",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "result-entry.js",
+          "sha256": "5716a945cb982e1de39b72dcc8b8e5de69ca7a63f7784abd120e2da2738832a0",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "signup.html",
+          "sha256": "72853a2432a2b5a70eb21c6fab5bec737ecca596d298257295492dfb4da90ef4",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "signup.js",
+          "sha256": "c204b467e80718b3632eb72b1889c0b4a3d12907616803227e33e96415e5a5aa",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "tests/shared-dashboard-tiers.test.mjs",
+          "sha256": "779b1cca7e873ad447bfe2dad13eb9f1aa8c2acc2caf94fb20e4f13f2789bf9c",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "tests/tier-journey.test.mjs",
+          "sha256": "e794c830de3d3fd99e53d6e7e5ea622c08ef085fdc09972da2dbbabd31283ab5",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "vercel.json",
+          "sha256": "618d29879e245856768475c8487397f1741fe327fc2c1b027fe92254ca33a013",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "api/tool-entry.js",
+          "sha256": "79e3175d7828e11b78181b895115aec1b20867312e08af20227cc5b9724cc99c",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "api/trial-gap.js",
+          "sha256": "f0ae03d95c163913a67ca8596ab68194d365434a44fee05fc4a6d51ccc727410",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "api/trial-save.js",
+          "sha256": "fdcab5c4f58719aa484702c7fd86960b3a697b04ba2c47e6c8002a29aeac2363",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "dashboard-spacing.css",
+          "sha256": "bb0b513c5e9e48a225fef50f24b27bd8b36138f489ba06b06250f7494f2447c7",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "explore-prompt.js",
+          "sha256": "b976c4d6110c476522e3e782c1cc20f181bbc063ba2b4e26061434f1a491a904",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "lib/explore-desk.mjs",
+          "sha256": "a3874e2af7c8840b54e5854c34e9560c8774ce41ceab0fd480e0ec7fcdb28658",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "lib/tool-links.mjs",
+          "sha256": "5bcd650741f5aaacc2ed26a561e8f51beb271da00b0d9ceda2da4b6829b7dd87",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "lib/trial-analysis-guide.mjs",
+          "sha256": "4486224eb531acd46b5067c244f0cd932447eb76c7910ddfe9230936bdfdd353",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "lib/trial-content.mjs",
+          "sha256": "642dc70ab788a21eef9b529fcf9f339d6d707d1311c0c13e2ee5688977d80140",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "lib/trial-fixed-answer.mjs",
+          "sha256": "6167059687b6cef90f2d849b45760de672f81ab47386a6dc20cca95f84c1b46a",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "trial-carryover.js",
+          "sha256": "70bf1fba4e628d7104c0cb85aeb7f6d3cf3b8e2da60fad5e03a17484b499b82a",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "trial-mode.css",
+          "sha256": "19de9cc81839f0b49d6fd36e15a9d98ad319c577d676b82026ca61189fdcf9bd",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "trial-tool.html",
+          "sha256": "206a34b962d411ec3d17f2e5c8e0cb63e671515fe108f5546a3983367c1da606",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        }
+      ],
+      "excluded": []
+    },
+    {
+      "name": "phone-conversion-dec11",
+      "branch": "codex/phone-conversion-dec11",
+      "base": "927b000a495ed30cf67ee723861cc646c07eee14",
+      "localPath": "C:/Users/Home/Documents/Codex/2026-11-05/where-is-my-repositiory-stuff/work/phone-conversion-dec11",
+      "files": [],
+      "excluded": [
+        {
+          "path": "test/bank/REPORT.md",
+          "reason": "Generated output, local configuration, or potentially private sample/media"
+        }
+      ]
+    },
+    {
+      "name": "sidebar-consistency",
+      "branch": "codex/sidebar-consistency",
+      "base": "d554033d0c11098aedfa2fa81edaeec8dce87e84",
+      "localPath": "C:/Users/Home/Documents/Codex/2026-11-05/where-is-my-repositiory-stuff/work/sidebar-consistency",
+      "files": [
+        {
+          "path": "about.html",
+          "sha256": "3df5660ecfb3106ffe2dacb38ff01cb5375e36503b49ef16c7e9d9c2d203ce1d",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "ac-crib.html",
+          "sha256": "f2efc2ad0a1112765237f07126bac8471feded89ae35d9d2dd03558c468190da",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "amelia-result.html",
+          "sha256": "dac0b217367930f0a135e13641e6c2593c719be5d7966c1ec6254bdcb9ec3e89",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "api/membership.js",
+          "sha256": "386d66e579d3925533eb46c1018688166bbf1ac0934e4148b3036240859e2bfe",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "api/start-checkout.js",
+          "sha256": "4886af659ab9a254ee8b9526a18129ead753640668f94b5a1805e6a11b58e2d9",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "api/testing-analytics.js",
+          "sha256": "dc1f191895a3b415b90085b3109f91cd7c746c8626fb7ff02c6f4e702d5e6b91",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "application-help.html",
+          "sha256": "2cfddeb2102ed0d8df416dc71217e4172cef9e952538fdb6dd62ccfe708969a8",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "application-preview.html",
+          "sha256": "94eb573ecf7dbd7d2de76b74791a090129530e13e6291b95ac9c2c9c8283d011",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "application-questions-admin.html",
+          "sha256": "60e3a4ebdc8069a3f05a31637cdf34bdfa99dabe4e9c7ae0cc941d806917128b",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "applications.html",
+          "sha256": "f17ed755b76bdf56b564b82c269c363af0b80c4f924aa0d893c24c0a687cdfc5",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "assessment-centre-preview.html",
+          "sha256": "d9805c0044978ab0c65da58a457ace84a850e5275b01f3418b64d38745da0523",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "assessment-centre.html",
+          "sha256": "7c21e1107d20e123d7008848b14a054d822d6ea4ee5240d21f04971c25a091a6",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "assessment-focus.css",
+          "sha256": "ce1e6494b289a9925e723484024257e1115828fc090c4395643c180f0e6934d8",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "assessment-loading.js",
+          "sha256": "1a2742bff424764076fe54bd7f6693f4b5d5bb0480a6cf2e279265fe2f3a4d0f",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "assessment-targets.js",
+          "sha256": "35525eed9c2fdd0cb49ec60647ee893df90a08244de42b602a6e0343af53caec",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "assessment-trial.css",
+          "sha256": "f4c6f2401ee29f9fab1ea4d514d91a353479c876a11a7bd45954947860e1982b",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "book-call.html",
+          "sha256": "6efbdd6fa0e86fecb32ca22aa2b4504f3cb30fab7346a08c8895bb84d4b3e5c5",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "briefing.html",
+          "sha256": "91568cc307d79fcd2701ed1bcdcf5d9b18d0268b866421fbe82477b745db52f7",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "case-study.html",
+          "sha256": "a14256bec872cec20d5acf0135b92d749357942d920bd679fee1843bec1d14c8",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "challenge-admin.html",
+          "sha256": "1a32d40c5f21bbfa2ec05ba0b2bfaad60a3fbaccb0fb55d76aa434d8e6a3735d",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "challenge.html",
+          "sha256": "1e7a869290e9f835040780ef73e7ad2b454376d9314753e57946a0877e210d73",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "community-admin.html",
+          "sha256": "910476238e3c3240241fd09c6795fd66c45f9153c5ea4954dbd7af7ac516878b",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "community-question.html",
+          "sha256": "3d345a94884e3298f24babbca001a359291784bedc334aee7a805f598a112b5e",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "community.html",
+          "sha256": "8e65cf840e2d43314ff08d6ef1f29d42defb287f08b011899303273c26d9b6e6",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "cv-builder.html",
+          "sha256": "dd0334c0c4876ca6cb820cf2dc7678db7f0535b5643143b7c22ad2c97313dcee",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "data-delete.html",
+          "sha256": "30dacc27af113dc428918db1faa809cbb09508ac91d876a7817920dae2f42cc1",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "data/home-practitioners.mjs",
+          "sha256": "2e70982a8b21612f83a8979077a35e491985a0f7a9842ed88ed99455188f378e",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "data/testimonials.mjs",
+          "sha256": "30d74aca276331f9e3dd202555854fa45cd9023cd102b2a279dd93f4c1de72c4",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "db-briefing-unsubscribe.html",
+          "sha256": "e0c550ee48de1fb9bf2e988a6b25d31cf9e9ad895482746671218e7a434c125b",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "desk-section.html",
+          "sha256": "81dabf9455da6b549b162c9e84c27b061668d329229c2b3098a2c380ce5d0d08",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "deutsche-bank.html",
+          "sha256": "3ceff606abeb4312f203dffe0f2f63d48744cb4023cdd6ab99459ce3542dd33a",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "events-preview.html",
+          "sha256": "92c33f3cae8414b91161b5331d517cd51299781d739580b887cb66a00a16d386",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "events.html",
+          "sha256": "2397539e7e5470a06ba6b0c4a580ee610c5029c6e8c20eab62fd14daf1f32b9d",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "fc_demo.html",
+          "sha256": "aabdd22a3c1a4b6609a4df3bbb3e210f640b9b01b39ff719e0ec3cc8c3944f9a",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "feature-preview.html",
+          "sha256": "cdcff98b5f42454598bce2609eaf8be68063f04c0f53fb6e0475e6d6bc99cc5a",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "firm-interview-guides.html",
+          "sha256": "6c4b9fbf922c778a69c96b2bcfe22afae1dee6fa5fd02e59a92119c76ef78bc0",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "free-check-preview.html",
+          "sha256": "7b591d9cba92ba0f8e9dce4947e21488d9bcc20970eaa47a80db4a022ce1b4fa",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "free-try.html",
+          "sha256": "ca10d083afee4b4d2fdcf1693f031e77b844413bcaebabe71630726cc5cf6ba2",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "free-try.js",
+          "sha256": "3f2eb7b53575b628e644e3c5effeb28ad801f382cbd6d3a366dc5f59e50ba2a8",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "fullcycle-amelia.html",
+          "sha256": "9b328675fdde4421b789ed9ab652a688a8b3561fbcb3708e17f4f6eeb5053422",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "fullcycle-plan.html",
+          "sha256": "b02c3e74c872540c1f7c467026968b697f866b556df514c159f96d50a28344ed",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "fullcycle-report-v3-test.html",
+          "sha256": "292b72c2b08e16ab709930c41a7210d366563cdd443fee3a20c7de7efe032a7e",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "fullcycle-report.html",
+          "sha256": "cf0736dd66a5c0697b52b06acd928e106bc95a290ad227cf2d318a7586e7a845",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "fullcycle-ten-students.html",
+          "sha256": "fce32db717cb1f9d3d2c38d1c1563cbd6d999f19f08652d3fe32914003ee08b9",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "graduate-programmes.html",
+          "sha256": "25f41a26abba06241e013d1555f7c044382f84b5641f6c4e6ed9f1c653c51e3e",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "group-exercise.html",
+          "sha256": "14cd5dcce12ebf5cb4afe8289a39e9ee2ea97dbc56d226ca45fc2f0807614088",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "how-we-score.html",
+          "sha256": "5c345c4122ea7ba49b049e75076f1e79c57c190b2ec1e268c530b9e9a11e03ec",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "inbox-exercise.html",
+          "sha256": "5ca4801e8ce89c3cdc7dddd6d6cfd82897b432359dabd604c207fb078f0cfdd3",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "interview-preview.html",
+          "sha256": "e29ba244baea2ab2d4c9ca49a4b37101939f44e50c5e325d1f64b97b62f7ae9f",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "interview-start.html",
+          "sha256": "7f7288d6836538a42496526fa97fad9618d8044c0b1fdf23dc9a7572fd046d62",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "interview-teaser.html",
+          "sha256": "d50f8f1a7c4619de2f44e42ff639fdcb9ab8f9b00117168c8649c5060958abdb",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "interview.html",
+          "sha256": "890d3b95d17f4dc979d8a37e140e067485a4aaff5044f22bee02f3d8f9f14206",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "knowledge-admin.html",
+          "sha256": "940d64a737e341a1abd0f12886ba40853225a7cb6464a695692c740990b3eda4",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "lib/cv-fault-framework.mjs",
+          "sha256": "37c53d9de97a06092487b0ebac867a526146fba743ad8ff71ad58ea6256f0d72",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "lib/free-journey.mjs",
+          "sha256": "26c71f4c3b5fa0501542acd0b80d780f2c069b74246cf86d5a1ce9aa4019ad08",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "lib/loading-content.mjs",
+          "sha256": "72ca0653880073e2bec408dfcb2ddfa08021b06362232858039507219804f0a3",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "lib/payment-verification.mjs",
+          "sha256": "5affe31a7a4ea7c215c80a58bbf47ee487d28dea946c5e2667028b2e343286dd",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "library-preview.html",
+          "sha256": "9b706a9791e40273bef2babfcb5f7ce0234b637dee724e0d795d6eeb931a9aec",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "library.html",
+          "sha256": "50e989532d5b8a67edace47f025d933b7c6f16a8a194690aa8259c96c851556c",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "live-admin.html",
+          "sha256": "53b7ec4ff068f4817e2b9a32973a6cb00bbdc45635fd965a56c52bd0913c98ad",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "loading-insights.js",
+          "sha256": "c6cb6c8fd74deb64b868e8ac8c39d8d0e53cb0c26eec1a4ee8ad4da0e358365f",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "markets-snapshot.html",
+          "sha256": "e8c038d943398e12afaf171fe92d6f7c1ba1988bcef961145fba3a9cf23c8954",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "members-only.html",
+          "sha256": "1194e7a90ac5ea0fa03a1ea07e6ddee0775e0fd324ea2ac082140d4eab29a73e",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "mentor.html",
+          "sha256": "6b37615969db19b7894c92bc9718387a941d8ce64ae15b37bec5860599c8598c",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "mot-preview.html",
+          "sha256": "35c91358f029355fb4955d29b2addd5f412a525d7081bba0e8e3535f6da6f0d7",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "my.html",
+          "sha256": "3d95e51ea602ed4b32db348337d68a60f04603b26536baac4ae4a438318e4ba3",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "news.html",
+          "sha256": "2e051f601611025e1b0b8406b875e8ff708e93648f23e2f406029a43346e2cf5",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "practice-tests.html",
+          "sha256": "9b491b83d251f77217820b0ee02dc3a5e839690fdc028e61a1fa6285e5bcd71c",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "practitioner-answer.html",
+          "sha256": "0300780d52baafe9168aac6d135adb2dd70cdd31f037a4ab976faa1536efaded",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "practitioner-review.html",
+          "sha256": "6b6e5eedcc9d2f35850b4d2d8ba49fbd4db20dfe4cbe458e54307c832627a759",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "practitioners-preview.html",
+          "sha256": "1bbcee68638b0d6d132120c70fa6b4f80b88b6089128a755bb5ad8c4283344e8",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "privacy.html",
+          "sha256": "c0e158af2525abac1fd9cc7301b3d2653480771c335d38903619987e2c73ae11",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "programmes-admin.html",
+          "sha256": "d7987e396c1e95d788bb36005a175de96909ea85a6260a13c82bb5414aff9d44",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "proof-admin.html",
+          "sha256": "ebfabb9b7c7f7750d1adc9393c7dc5e38ebafb8f084465aa3dc16c010637b46f",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "rapid.html",
+          "sha256": "5a1906f15497ab4638895e4589f0fbbf94b9abe879f554ffe582187627494014",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "report-preview.html",
+          "sha256": "4d9b50984ece41075eb00ca9f75a667354be5d13685c625f44a71c029fc9aca8",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "report-sample.html",
+          "sha256": "242f30203d036b48285a41355ca323dfccaa63ca3d79a52b4339da948e953700",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "report.html",
+          "sha256": "1c8ad2091e52f9ae06c8c7495c6cd58663839977ad13ddd0cbf09e2d57a3efd4",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "result-concept-a.html",
+          "sha256": "07a921e1013c578c43c26490cd93f817056a25096a489aa29086dd767cdc3061",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "result-concept-b.html",
+          "sha256": "184f73c067ceac35eb84b39416f1cbc50d56a50a9f44ad5216c988490aa4fb49",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "result-concept-c.html",
+          "sha256": "886a7c99570a3e9922bb68bddb05055112a0d760138c36537aa09b330583610b",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "result-exact-mockup.html",
+          "sha256": "0101952acfba0c80f89ba6bfb832b7baf45ab3abd0f5e418f5b6813bb8922cb2",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "result-hook-preview.html",
+          "sha256": "d505faea3d51f031dfccefd704cf94e28f11f54cb5251efaba03473bd5ec1300",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "result-journey.css",
+          "sha256": "a86be0c13df2cfd7e74ee7c25ea141ff29b7c5c13a2f0b667f23e3e7a077a3a6",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "result-journey.js",
+          "sha256": "942cf68e2b2b0fe3ea691a8c82ceea6c2d2e57b72437571d34062447cf34d9c1",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "result-pixel-match.html",
+          "sha256": "4354518890673fc96250a0aeaa490b61e476953ae19a231842e30bf0d9cecac7",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "role-checker.html",
+          "sha256": "fa17d0675681c53d325c706662b18b7435ae35508f31fbe1250796e80d1050db",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "sample-access.html",
+          "sha256": "8dca6589a249fcb12a1773832fc3f9de557f1444b6e6d2a1aec518e552fb86c6",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "saved-answers.html",
+          "sha256": "f367ce94d415d390fe4dc3ea450608a5ebdb89a4e9769df7a34f24813960d0eb",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "scripts/build-site-meta.mjs",
+          "sha256": "91deff572b7bacff0a03e816d8dbadb7334106bb96f50376a10c8c539cac6e0c",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "signup.html",
+          "sha256": "b031124cbf95e219d7935632a40107efd949a362045787e45e8e3ac3442e6cd5",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "site-privacy.html",
+          "sha256": "1dbe8a2a3807bc92ab4c4a0521943beee1b53a920e23993c8a475a61fb6a9987",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "test-compare.html",
+          "sha256": "f2d97d286359105e0f58cb307567c57aeee1bb6c01ea9ab61e571e44f800c523",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "test-hub.html",
+          "sha256": "18b06dd04b83df7c81b57229567f31e961f826758b5050b55d7ee56f450fe704",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "test.html",
+          "sha256": "3331eae5d7ef707340604d544028b1634a2ac3069f9347d602cfb6a3685969b2",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "testing-analytics.js",
+          "sha256": "41b8a7741ff8905dc51c25a456df2af2e33a77a80643dcd0fd1af43fab98f687",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "testing-dashboard.html",
+          "sha256": "78f155b93b32b391229a26ffaba32fa16c6d8db4cbe6b5e0016e1301d087b41b",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "testing.html",
+          "sha256": "5a943e37e817bb437d48266f73e03b30113fc1d416ca25936c5d4388134c0627",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "tests-preview.html",
+          "sha256": "8e76bbf9c548dfcf559e54aca90030c40b4bf6584020759409559b0977b09b6a",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "tests.html",
+          "sha256": "756ccca4a236fa6031dfe133dd27f857ac55fa59bf712afe8b69fd7b8b43a546",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "tests/assessment-loading-speed.test.mjs",
+          "sha256": "00344b0fd9715253e0fd057398b56295ac0d7528520efb13aa1a0444bb2019f5",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "tests/free-journey.test.mjs",
+          "sha256": "cbc9acdcf49d0fb8c07ef7bd76257510d30953a3e0641e085b9f3ccd2d2c8c8f",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "tests/loading-content.test.mjs",
+          "sha256": "933e6ff8d66da46bcf48ec600fcf638c9e037bbced5f032fe8452a0ed2738b4d",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "tests/trial-hirevue.test.mjs",
+          "sha256": "12d150d0bc70fec2e04dd33b3ecba52ed08d97e1d6a0ba784572d4490632a10c",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "thedesk-result.html",
+          "sha256": "06a8f274c2fa5bf1c5b248c914b1d182c666788a03a496aae9022b12e80f47fe",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "thedesk_guides.html",
+          "sha256": "9ccfd303d3ad395a3ba8a545f18fd1d3b185530296721d7ceb8f20b92fdb9fab",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "thedesk_mot.html",
+          "sha256": "2682609cdbd612a4bb293b7003a1a1f5af352ce66374687621ca384084d7296a",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "tools.html",
+          "sha256": "870104e9a8a27c2a4865541bb067f1c3c727a2ac2d1daec9bb6004fd7933bf7c",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "tracker.html",
+          "sha256": "e2c35e3216b190d0893f21e4e235c2373bdfc97089fc702e6979c62472d9e8e7",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "trading-admin.html",
+          "sha256": "f988376993155413fbec003ba69b6210e001aef467f54fcb5610852794f58e98",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "trading-preview.html",
+          "sha256": "5ebc6bc24936d29da41cdd9f1898f63206606c55d61d2d3a53e0b0b106569afe",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "trading.html",
+          "sha256": "9b8737068baeab44066121969b4f0c4d1d5380ae7cf0221fb19b56cec257bc04",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "trending.html",
+          "sha256": "01ae9beb9ebf0644917fd84678d16526ab3ff9750a2a3c83e259977a0a5e5cf4",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "trial-tool.html",
+          "sha256": "9093d894762d1c722467b89ac45d894fe1ee90a91662932f128edf64c9b14806",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "try.html",
+          "sha256": "2341a0396613eaae83e061eabf0e3e6b1a17d39f45a5e778a74ff6467c607fa4",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "upgrade-return.html",
+          "sha256": "a4560ae80307cc1fb1d92c467ddbce6b3a4a40273f361f7c100186bec4950900",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "vercel.json",
+          "sha256": "8cfb74e0a6ddc9e7d1b2d5ee8055f549afd5ac006fb2eb3416cd3f01db1344a4",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "video-library.html",
+          "sha256": "2073011e98e47f73e3602df2482d8091ad7165bfab106137a4ae5a8f31c42880",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "web-analytics.js",
+          "sha256": "04121f7e2e2e8cd39ebe475f54e9e2adbb82d62ca7a3a450a1ab3f9a6126a8d9",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "webcam-practice.html",
+          "sha256": "d5e68b92527540ee6e02c61f0aa073649318d7b3b3d7f225e837eb09164ee2ed",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "your-story.html",
+          "sha256": "6f91d11e2b7bb5397273cde5bce3b73e48c1c661fab343719e01d6ea6880d0b3",
+          "untracked": false,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "admin-analytics.css",
+          "sha256": "38d46f1489bf79fa63c2f744417c92e737001ea3086b9b9fb0ec2553a0b39d92",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "admin-analytics.js",
+          "sha256": "cbd93b71bb002641245987efafad2d1d5057952aab01b2955ff4ad4d81b51159",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "admin-funnel.html",
+          "sha256": "f8f9d319535cfcca5b2445d0f71526228729ce24eb23d7d77238f874974b9974",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "admin-sessions.html",
+          "sha256": "bf99f03af649b1999cf819ab73ded14fa7b8d4f3a2e8a285454e8c0366aac6d2",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "application-preview-entry.js",
+          "sha256": "9b73bdb08e6c5abf2baadff9370860473547b7de0f3cc954b1a70a518352369b",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "assets/interview-practice-person.png",
+          "sha256": "8361d48447f80f725b639d68077fd461bcca63265c0ad6763838873ff892a957",
+          "untracked": true,
+          "hashMode": "raw bytes"
+        },
+        {
+          "path": "lib/anonymous-funnel.mjs",
+          "sha256": "263613ab3419032827b55451c37f82207fc422a5b598f0da626be303dce29e1a",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "lib/first-fix-gap.mjs",
+          "sha256": "31ef7b1694ce54b757415a103aa12e6910ae89af49613141594461375b74c91a",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "tests/first-fix-open.test.mjs",
+          "sha256": "b10f73439217626fd727ef561205148cf1d115f8ca044d486ba89176cf103193",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        },
+        {
+          "path": "tests/testimonial-matching.test.mjs",
+          "sha256": "decaf67367a9a95961e9f32ea3e83d5c25a1aef82b8997b36014484a5fb7539d",
+          "untracked": true,
+          "hashMode": "UTF-8, CRLF normalized to LF"
+        }
+      ],
+      "excluded": [
+        {
+          "path": "docs/verification/final-phone-30nov/interview.jpg",
+          "reason": "Generated output, local configuration, or potentially private sample/media"
+        },
+        {
+          "path": "docs/verification/final-phone-30nov/release.json",
+          "reason": "Generated output, local configuration, or potentially private sample/media"
+        },
+        {
+          "path": "docs/verification/visual-results-30nov/release.json",
+          "reason": "Generated output, local configuration, or potentially private sample/media"
+        },
+        {
+          "path": "docs/verification/why-answer-100/v11-independent.json",
+          "reason": "Generated output, local configuration, or potentially private sample/media"
+        },
+        {
+          "path": "docs/verification/why-answer-100/v11-summary.json",
+          "reason": "Generated output, local configuration, or potentially private sample/media"
+        },
+        {
+          "path": "docs/verification/why-answer-100/v12-writer-five.json",
+          "reason": "Generated output, local configuration, or potentially private sample/media"
+        }
+      ]
+    }
+  ]
+}

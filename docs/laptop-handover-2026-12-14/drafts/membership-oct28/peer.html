@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Peer mock interview | The Desk</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600&family=Source+Sans+3:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/desk-app.css">
+<link rel="stylesheet" href="/desk-community.css">
+<script src="/desk-track.js" defer></script>
+<script src="/desk-account.js"></script>
+<style>
+.round{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.qnav{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.qnav button{border:1px solid var(--rule2);background:var(--card);border-radius:6px;width:38px;height:38px;font-weight:700}
+.qnav button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.qnav button.done{border-color:var(--gr);color:var(--gr)}
+.ask{font-family:Lora,Georgia,serif;font-size:26px;line-height:1.3;margin:10px 0 0}
+.clock{font-size:34px;font-weight:800;font-variant-numeric:tabular-nums}
+.fu li{margin:6px 0}
+.rub{display:grid;grid-template-columns:1fr auto;gap:10px 16px;align-items:center;margin-top:12px}
+@media (max-width:640px){.ask{font-size:21px}.rub{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in"><a class="logo" href="/">The <i>Desk</i></a><nav class="nav" id="deskNav"></nav></div></header>
+<main id="app"><p class="mute">Loading…</p></main>
+<dialog id="dlg"></dialog>
+<script type="module">
+import { esc, initials, api, post, track, flagDialog } from '/desk-community.js';
+const app = document.getElementById('app');
+const qp = new URLSearchParams(location.search);
+const ID = qp.get('id') || '', K = qp.get('k') || '';
+const me = await window.deskAccount;
+const OPT = await api('/api/community?view=options');
+if(OPT.error || !Array.isArray(OPT.firms)){document.getElementById('app')?.replaceChildren(Object.assign(document.createElement('p'),{textContent:'Community settings could not load. Refresh this page to try again.'}));throw new Error('Community options unavailable');}
+const modeName = m => OPT.modes[m] || 'Interview';
+const dot = n => String(n || '').replace(/\.$/, '');
+const prefsLine = p => p ? `${esc(modeName(p.mode))}${p.firm ? ' · ' + esc(p.firm) : ''}${p.division ? ', ' + esc(p.division) : ''}` : '';
+const S = { q: 0, clockStart: 0, timer: null };
+let P;
+
+if (!me.signedIn) app.innerHTML = `<h1>Peer mock interview</h1><p class="lede">Sign in to open this peer mock.</p><div class="row"><a class="btn or" href="/signin.html">Sign in</a></div>`;
+else load();
+
+async function load() {
+  const CM = await api('/api/community?view=me');
+  if (!CM.joined) { app.innerHTML = `<h1>Peer mock interview</h1><p class="lede">Peer mocks are part of the community (18 and over). Join first, then come back to this link.</p><div class="row"><a class="btn or" href="/community.html">Join the community</a></div>`; return; }
+  P = await api('/api/community?view=peer&id=' + encodeURIComponent(ID) + (K ? '&k=' + encodeURIComponent(K) : ''));
+  if (P.error) { app.innerHTML = `<h1>Peer mock interview</h1><p class="lede">${esc(P.error)}</p><div class="row"><a class="btn" href="/community.html#peers">See open peer mocks</a></div>`; return; }
+  render();
+}
+function people() {
+  const card = (who, label) => who ? `<div class="card" style="display:flex;gap:12px;align-items:center"><span class="av">${esc(initials(who.name))}</span><div><b>${esc(who.name)}</b>${who.university ? ` <span class="mute">· ${esc(who.university)}</span>` : ''}<div class="mute" style="font-size:14px">${label}: ${prefsLine(who.prefs)}</div></div></div>` : `<div class="card"><span class="mute">Waiting for a partner…</span></div>`;
+  return `<div class="grid2" style="margin-top:18px">${card(P.host, 'Preparing for')}${card(P.guest, 'Preparing for')}</div>`;
+}
+function render() {
+  clearInterval(S.timer);
+  const inMock = P.role === 'host' || P.role === 'guest';
+  const partner = P.role === 'host' ? P.guest : P.host;
+  let body = '';
+  if (P.status === 'cancelled') body = `<div class="notice">This peer mock was cancelled.</div>`;
+  else if (!inMock && P.canJoin) body = joinForm();
+  else if (P.status === 'open') body = waiting();
+  else body = room(partner);
+  app.innerHTML = `<div class="eyebrow">Peer mock interview</div><h1 style="margin-top:8px">${P.status === 'open' && !inMock ? 'Pair up for a mock interview' : P.status === 'done' ? 'Mock finished' : partner ? 'You and ' + esc(partner.name) : 'Your peer mock'}</h1>${people()}${body}
+    ${inMock && partner ? `<p class="foot">Something wrong? <button class="linkbtn" id="flag">Report or block ${esc(dot(partner.name))}</button>. Leave any call that makes you uncomfortable. Our <a href="/community.html#settings">community guidelines</a> apply.</p>` : !inMock ? `<p class="foot"><button class="linkbtn" id="flag">Report this</button></p>` : ''}`;
+  bind();
+}
+function joinForm() {
+  const m = Object.entries(OPT.modes).map(([k, v]) => `<option value="${k}">${esc(v)}</option>`).join('');
+  return `<form class="card" id="jf" style="margin-top:18px;max-width:640px"><h3>What are you preparing for?</h3><p class="mute" style="font-size:15px;margin:4px 0 0">${esc(P.host.name)} will interview you with questions for this, and you’ll interview them for theirs.</p>
+    <label class="field"><span class="label">Interview</span><select id="jm">${m}</select></label>
+    <div class="grid2"><label class="field"><span class="label">Firm</span><select id="jfirm"><option value="">Any firm</option>${OPT.firms.map(f => `<option>${esc(f)}</option>`).join('')}</select></label>
+    <label class="field"><span class="label">Division</span><select id="jd"><option value="">Any division</option>${OPT.divisions.map(f => `<option>${esc(f)}</option>`).join('')}</select></label></div>
+    ${P.scheduledAt ? `<p style="margin:14px 0 0">Proposed time: <b>${new Date(P.scheduledAt).toLocaleString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' })}</b>. You can agree another once you’ve paired up.</p>` : ''}
+    <div class="row"><button class="btn or">Pair up</button></div><p class="mute" id="jmsg" role="status" style="font-size:15px;margin:8px 0 0"></p></form>`;
+}
+function waiting() {
+  const inv = P.invite || K;
+  const link = location.origin + '/peer.html?id=' + encodeURIComponent(P.id) + (inv ? '&k=' + encodeURIComponent(inv) : '');
+  return `<div class="card" style="margin-top:18px">${qp.get('new') ? '<div class="ok-note" style="margin-top:0">Posted.</div>' : ''}<h3>Waiting for a partner</h3>
+    <p class="mute" style="font-size:15px;margin:6px 0 0">${P.visibility === 'invite' ? 'Only someone with this link can pair up. Send it to a friend (they need to join the community too).' : P.visibility === 'club' ? 'Members of your society can see it on the community page. You can also send them this link.' : 'Anyone in the community can see it. You can also send this link.'} We’ll email you when someone pairs up.</p>
+    <div class="row"><input class="inp" id="link" readonly value="${esc(link)}" aria-label="Link to this peer mock"><button class="btn" id="copy">Copy link</button></div>
+    <div class="row"><button class="btn ghost" id="cancel">Cancel this mock</button></div></div>`;
+}
+function room(partner) {
+  const fbDone = P.feedbackGiven;
+  const qs = P.questionsToAsk || [];
+  const when = P.scheduledAt ? new Date(P.scheduledAt) : null;
+  const local = when ? new Date(when - when.getTimezoneOffset() * 60000).toISOString().slice(0, 16) : '';
+  return `<div class="card" style="margin-top:18px"><h3>1. Get on a call</h3>
+      <p class="mute" style="font-size:15px;margin:4px 0 0">Either of you can add a Google Meet, Microsoft Teams, Zoom or Whereby link, and agree a time.</p>
+      ${P.callUrl ? `<div class="row"><a class="btn or" href="${esc(P.callUrl)}" target="_blank" rel="noopener noreferrer">Join the call</a><span class="mute" style="font-size:14px;word-break:break-all">${esc(P.callUrl)}</span></div>` : ''}
+      <form class="row" id="cf"><input class="inp" id="curl" placeholder="https://meet.google.com/…" value="${esc(P.callUrl)}" aria-label="Video-call link"><input type="datetime-local" class="inp" id="cwhen" value="${local}" aria-label="Time" style="flex:0 1 220px"><button class="btn">Save</button></form><p class="mute" id="cmsg" role="status" style="font-size:15px;margin:6px 0 0"></p></div>
+    <div class="card" style="margin-top:16px"><h3>2. Take turns</h3>
+      <p class="mute" style="font-size:15px;margin:4px 0 0">${P.role === 'host' ? `You interview ${esc(partner.name)} first, then swap.` : `${esc(P.host.name)} interviews you first, then you interview them.`} Below are the questions <b>you</b> ask ${esc(partner.name)} (${prefsLine(partner.prefs)}). You can’t see the ones you’ll be asked.</p>
+      <div class="qnav" id="qnav">${qs.map((q, i) => `<button data-q="${i}" class="${i === S.q ? 'on' : ''}" aria-label="Question ${i + 1}">${i + 1}</button>`).join('')}</div>
+      <div id="qbox"></div></div>
+    <div class="card" style="margin-top:16px"><h3>3. Give feedback to ${esc(partner.name)}</h3>
+      ${fbDone ? '<div class="ok-note" style="margin-bottom:0">Sent. Thanks for helping.</div>' : feedbackForm()}</div>
+    <div class="card" style="margin-top:16px"><h3>Feedback from ${esc(partner.name)}</h3>${P.feedbackReceived ? received(P.feedbackReceived) : `<p class="mute" style="margin:0">Not yet. It’ll show here and on <a href="/community.html">My Desk</a>.</p>`}</div>
+    ${P.status === 'matched' ? '<div class="row"><button class="btn ghost" id="cancel">Cancel this mock</button></div>' : ''}`;
+}
+function question() {
+  const qs = P.questionsToAsk || []; const q = qs[S.q]; if (!q) return '<p class="mute">No questions.</p>';
+  return `${q.reported ? `<span class="rep" style="margin-top:14px">${esc(q.reported)}</span>` : ''}<div class="ask">“${esc(q.text)}”</div>
+    <div class="row" style="justify-content:space-between"><span class="clock" id="clock">0:00</span><span class="row" style="margin:0"><button class="btn" id="clockGo">Start timer</button></span></div>
+    <div class="grid2" style="margin-top:12px"><div><div class="label">Listen for</div><ul style="margin:0;padding-left:18px;font-size:15px">${q.lookFor.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
+    <div><div class="label">Then push back with one of these</div><ul class="fu" style="margin:0;padding-left:18px;font-size:15px">${q.followUps.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div></div>
+    <div class="row"><button class="btn ghost" id="prev" ${S.q ? '' : 'disabled'}>← Previous</button><button class="btn" id="next" ${S.q < qs.length - 1 ? '' : 'disabled'}>Next question →</button></div>`;
+}
+function feedbackForm() {
+  return `<p class="mute" style="font-size:15px;margin:4px 0 0">Be specific and kind. It only goes to ${esc(dot((P.role === 'host' ? P.guest : P.host).name))}.</p><form id="ff"><div class="rub">${OPT.rubric.map(r => `<div><b>${esc(r.label)}</b><div class="mute" style="font-size:14px">${esc(r.hint)}</div></div><div class="scale" role="radiogroup" aria-label="${esc(r.label)}">${[1, 2, 3, 4, 5].map(n => `<label><input type="radio" name="${r.key}" value="${n}"><span>${n}</span></label>`).join('')}</div>`).join('')}</div>
+    <label class="field"><span class="label">One thing they did well</span><textarea id="well" maxlength="300" style="min-height:70px"></textarea></label>
+    <label class="field"><span class="label">One thing to fix</span><textarea id="fix" maxlength="300" style="min-height:70px"></textarea></label>
+    <div class="row"><button class="btn or">Send feedback</button></div><p class="mute" id="fmsg2" role="status" style="font-size:15px;margin:8px 0 0"></p></form>`;
+}
+function received(f) {
+  return `<div class="rub">${OPT.rubric.map(r => `<span>${esc(r.label)}</span><b>${f.scores[r.key]}/5</b>`).join('')}</div>
+    <p style="margin:14px 0 0"><b>Did well:</b> ${esc(f.well)}</p><p style="margin:6px 0 0"><b>To fix:</b> ${esc(f.fix)}</p>`;
+}
+function bind() {
+  const $ = id => document.getElementById(id);
+  const partner = P.role === 'host' ? P.guest : P.host;
+  if ($('flag')) $('flag').onclick = () => flagDialog('peer', P.id, OPT.flagReasons, () => { location.href = '/community.html#peers'; });
+  if ($('jf')) $('jf').onsubmit = async e => { e.preventDefault(); const out = await post('/api/community', { action: 'peer-accept', id: P.id, k: K, mode: $('jm').value, firm: $('jfirm').value, division: $('jd').value }); if (out.error) { $('jmsg').textContent = out.error; return; } track('cm_peer_accept'); load(); };
+  if ($('copy')) $('copy').onclick = async () => { try { await navigator.clipboard.writeText($('link').value); $('copy').textContent = 'Copied'; } catch (e) { $('link').select(); } };
+  if ($('cancel')) $('cancel').onclick = async () => { if (!confirm('Cancel this peer mock?')) return; await post('/api/community', { action: 'peer-cancel', id: P.id }); location.href = '/community.html#peers'; };
+  if ($('cf')) $('cf').onsubmit = async e => { e.preventDefault(); const out = await post('/api/community', { action: 'peer-update', id: P.id, callUrl: $('curl').value.trim(), scheduledAt: $('cwhen').value ? new Date($('cwhen').value).toISOString() : null }); if (out.error) { $('cmsg').textContent = out.error; return; } P = await api('/api/community?view=peer&id=' + encodeURIComponent(ID)); render(); };
+  if ($('qbox')) { $('qbox').innerHTML = question(); bindQ(); }
+  if ($('ff')) $('ff').onsubmit = async e => {
+    e.preventDefault();
+    const scores = Object.fromEntries(OPT.rubric.map(r => [r.key, +((document.querySelector(`input[name=${r.key}]:checked`) || {}).value || 0)]));
+    const out = await post('/api/community', { action: 'peer-feedback', id: P.id, scores, well: $('well').value, fix: $('fix').value });
+    if (out.error) { $('fmsg2').textContent = out.error; return; }
+    track('cm_peer_feedback'); P = await api('/api/community?view=peer&id=' + encodeURIComponent(ID)); render();
+  };
+}
+function bindQ() {
+  const $ = id => document.getElementById(id);
+  document.querySelectorAll('[data-q]').forEach(b => b.onclick = () => { S.q = +b.dataset.q; stopClock(); refreshQ(); });
+  if ($('prev')) $('prev').onclick = () => { S.q--; stopClock(); refreshQ(); };
+  if ($('next')) $('next').onclick = () => { S.q++; stopClock(); refreshQ(); };
+  $('clockGo').onclick = () => { if (S.timer) { stopClock(); $('clockGo').textContent = 'Start timer'; return; } S.clockStart = Date.now(); $('clockGo').textContent = 'Stop'; S.timer = setInterval(() => { const s = Math.floor((Date.now() - S.clockStart) / 1000); const el = $('clock'); if (el) { el.textContent = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); el.style.color = s > 120 ? 'var(--or-ink)' : ''; } }, 250); };
+}
+function stopClock() { clearInterval(S.timer); S.timer = null; }
+function refreshQ() { document.querySelectorAll('[data-q]').forEach(b => b.classList.toggle('on', +b.dataset.q === S.q)); document.getElementById('qbox').innerHTML = question(); bindQ(); }
+</script>
+</body>
+</html>

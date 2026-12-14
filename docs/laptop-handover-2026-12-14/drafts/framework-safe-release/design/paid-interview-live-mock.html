@@ -1,0 +1,60 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+:root{--bg:#151412;--ink:#efe7da;--muted:#9b948a;--gold:#c9a14a;--line:#2c2924;--card:#1d1b18;--green:#6fbf8b;--red:#e0705c}
+*{box-sizing:border-box;margin:0}body{background:#e9e4dc;font-family:Figtree,Arial,sans-serif;padding:20px;display:flex;gap:20px;align-items:flex-start}
+.cap{font:600 13px Figtree,Arial;color:#444;margin-bottom:8px}
+.ph{width:375px;height:780px;background:var(--bg);color:var(--ink);border-radius:28px;padding:18px 18px;position:relative;overflow:hidden}
+.tabs{display:flex;gap:6px;overflow:hidden;margin:0 -18px 14px;padding:0 18px;white-space:nowrap}
+.tab{font-size:12.5px;padding:7px 11px;border-radius:99px;border:1px solid var(--line);color:var(--muted);flex:none}
+.tab.on{background:var(--ink);color:#151412;border-color:var(--ink);font-weight:600}.tab.done{color:var(--green);border-color:#2f4a38}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.sq{font-size:12.5px;color:var(--muted)}.sq2{font-size:17px;font-weight:600;margin-top:3px;line-height:1.3}
+.thumb{width:92px;height:120px;border-radius:14px;background:linear-gradient(160deg,#3a3630,#24211d);position:relative;flex:none}
+.thumb span{position:absolute;bottom:6px;left:0;right:0;text-align:center;font-size:11px}.thumb .r{position:absolute;top:6px;left:7px;font-size:10px;color:var(--red)}
+.chips{display:flex;gap:6px;margin:12px 0}
+.chip{font-size:12.5px;padding:6px 10px;border-radius:99px;border:1px solid var(--line);color:var(--muted)}.chip.ok{border-color:var(--green);color:var(--green)}.chip.ok:before{content:"✓ "}
+.live{border-top:1px solid var(--line);padding-top:10px}
+.live .l{font-size:10.5px;letter-spacing:.12em;color:var(--muted);margin-bottom:6px}
+.seg{display:flex;gap:9px;margin-bottom:8px;font-size:15px;line-height:1.4}
+.seg i{font-style:normal;font-size:11px;font-weight:700;color:var(--green);border:1px solid #2f4a38;border-radius:6px;padding:1px 5px;height:fit-content;margin-top:3px;flex:none}
+.seg.now{color:#b9b1a5}.cur{display:inline-block;width:2px;height:15px;background:var(--gold);vertical-align:-2px;margin-left:2px}
+.fin{position:absolute;left:18px;right:18px;bottom:22px;background:var(--ink);color:#151412;text-align:center;font-weight:600;padding:15px;border-radius:12px}
+.done-h{font-family:"EB Garamond",Georgia,serif;font-size:30px;font-weight:600;line-height:1.1;margin:30px 0 8px}
+.sub{color:var(--muted);font-size:14.5px;line-height:1.45}
+.choice{border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:14px;background:var(--card)}
+.choice b{font-size:17px;display:block}.choice p{color:var(--muted);font-size:13.5px;margin-top:4px;line-height:1.4}
+.choice.main{border-color:var(--gold)}
+.choice .q{margin-top:10px;font-size:14px;color:var(--gold)}
+</style></head><body>
+
+<div><div class="cap">Speaking (practice): your answer forms as you talk</div><div class="ph">
+<div class="tabs"><span class="tab done">✓ Why Barclays</span><span class="tab">Leadership</span><span class="tab on">Teamwork</span><span class="tab">Communication</span><span class="tab">Commercial</span></div>
+<div class="top"><div><div class="sq">Teamwork · 1:12 / 2:00</div><div class="sq2">Tell me about a time you worked in a team. What was your part?</div></div>
+<div class="thumb"><span class="r">● REC</span><span>You</span></div></div>
+<div class="chips"><span class="chip ok">S</span><span class="chip ok">T</span><span class="chip ok">A</span><span class="chip">R</span><span class="chip">+ Link</span></div>
+<div class="live"><div class="l">YOUR ANSWER, AS YOU SAY IT</div>
+<div class="seg"><i>S</i><span>In my first year at Leeds, our trading society had a week to pitch a UK retail stock.</span></div>
+<div class="seg"><i>T</i><span>My part was the valuation.</span></div>
+<div class="seg"><i>A</i><span>I built the comparables in Excel and checked every multiple with our analyst lead.</span></div>
+<div class="seg now"><span>and when two of us disagreed on the price I suggested we<span class="cur"></span></span></div>
+</div>
+<div class="fin">Finish answer</div>
+</div></div>
+
+<div><div class="cap">Finish answer → choose</div><div class="ph">
+<div class="tabs"><span class="tab done">✓ Why Barclays</span><span class="tab">Leadership</span><span class="tab on">Teamwork</span><span class="tab">Communication</span></div>
+<div class="done-h">Answer done.</div>
+<div class="sub">A real interviewer would push on one part of that. Want to try?</div>
+<div class="choice main"><b>Take a follow-up question</b><p>Like a live interview: one question on your weakest point. Then your grade.</p></div>
+<div class="choice"><b>See my grade</b><p>Your mark out of 10, what earned each point, and what to fix.</p></div>
+<div class="sub" style="position:absolute;left:18px;right:18px;bottom:24px;text-align:center">Next question → Communication</div>
+</div></div>
+
+<div><div class="cap">Follow-up (its own page)</div><div class="ph">
+<div class="tabs"><span class="tab done">✓ Why Barclays</span><span class="tab">Leadership</span><span class="tab on">Teamwork · follow-up</span></div>
+<div class="sq" style="margin-top:22px">FOLLOW-UP</div>
+<div class="done-h" style="margin-top:8px">“What changed because of you? Give me a number.”</div>
+<div class="sub">They’re checking your Result. Say what happened and how you know.</div>
+<div class="fin">Start answering</div>
+</div></div>
+</body></html>

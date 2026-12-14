@@ -1,0 +1,1 @@
+export function accountFirstName(value){const name=typeof value==='string'?value.trim():'';if(!name||[...name].length>20||!/^\p{L}[\p{L}'’\-]*$/u.test(name))throw Error('Add your first name using up to 20 letters, apostrophes or hyphens.');return name;}

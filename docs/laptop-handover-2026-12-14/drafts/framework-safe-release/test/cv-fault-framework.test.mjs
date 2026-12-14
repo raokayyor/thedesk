@@ -1,0 +1,879 @@
+import { runFramework, verdictFor, sectionsCheck, testGap } from '../lib/cv-fault-framework.mjs';
+import assert from 'node:assert/strict';
+const CVS = {
+james: `James Patel
+EDUCATION
+Leeds University Business School, BSc Accounting and Finance, 2023-2026. Predicted 2:1.
+A-levels: Maths A, Economics A, History B.
+EXPERIENCE
+Sales Assistant, Next (part-time), Sep 2023 - present
+- Helped customers and worked on the till
+- Responsible for stock
+- Worked weekends
+Summer Intern, Patel & Co Accountants (family friend's firm), July 2024
+- Helped with bookkeeping
+- Did data entry in Excel for client accounts
+- Shadowed the partner in client meetings
+POSITIONS
+Member, Leeds Finance Society
+Football team member
+SKILLS
+Excel, PowerPoint, good communication, team player, hard working
+Interests: investing, football, travelling`,
+amelia: `Amelia Chen
+EDUCATION
+University of Bristol, BSc Economics, 2023-2026. Predicted 2:1.
+EXPERIENCE
+Corporate Finance Intern, Redcliffe Partners, Jul-Aug 2025
+- Researched 12 UK software companies for a prospective acquisition screen
+- Recorded business descriptions, revenue and EBITDA in an Excel comparison table
+- Flagged 4 companies for further review because their recurring revenue models matched the screen brief
+- Presented the comparison table and selection reasons to an associate
+Team Member, Pho House (part-time), 2024-2025
+- Trained 3 new colleagues on ordering and till procedures
+- Worked 12 hours per week alongside university
+POSITIONS
+Member, Economics Society
+LVMH valuation, University Corporate Finance project, 2025
+- Built a DCF and trading-comparables valuation
+- Tested revenue growth assumptions of 3%, 5% and 7% and presented valuation sensitivity to a 4-person seminar team
+SKILLS
+Excel (DCF, comps, pivot tables), PowerPoint`,
+strong: `Priya Shah
+EDUCATION
+LSE, BSc Mathematics and Economics, 2023-2026. Predicted First.
+EXPERIENCE
+Spring Week, Goldman Sachs, Apr 2025
+- Built a 3-statement model for a consumer company and pitched a buy recommendation to 2 VPs, which was selected as the top team pitch
+Analyst Intern, Mid-market PE fund, Jul-Aug 2025
+- Screened 40 healthcare targets and recommended 3, 1 of which went to IC
+POSITIONS
+President, LSE Investment Society: led 25 analysts, grew membership 40%
+SKILLS
+Excel (LBO, DCF, VBA), Python`,
+sophie: `Sophie Grant
+EDUCATION
+University of Warwick, BSc Economics, 2023-2026. Predicted First.
+EXPERIENCE
+Spring Insight Programme, a UK investment bank, April 2025
+- Worked in a team of 5 to build a pitch for a mid-cap acquisition and presented it to 2 Vice Presidents; our team's pitch was ranked first of 8
+Audit Intern, regional accountancy firm, July-August 2025
+- Tested 40 revenue transactions for a manufacturing client and flagged 3 that were booked in the wrong period, which the senior adjusted before sign-off
+POSITIONS
+Treasurer, Warwick Investment Society, 2024-2025
+- Managed a £6,000 budget and organised 4 speaker events with 120+ attendees in total
+Member, university netball team
+SKILLS
+Excel (DCF, comps, pivot tables), Python (pandas)
+Interests: half-marathon running (1:52), writing a weekly markets newsletter for 300 subscribers`,
+none: `Tom Lee
+EDUCATION
+University of Kent, BA History, 2024-2027.
+EXPERIENCE
+Barista, Costa Coffee (part-time), Oct 2024 - present
+- Made drinks and served customers
+- Opened and closed the shop
+SKILLS
+Microsoft Office, hard working, team player
+Interests: reading, gym`,
+};
+for (const [k, cv] of Object.entries(CVS)) {
+  const r1 = runFramework(cv, { firm: 'Barclays' }), r2 = runFramework(cv, { firm: 'Barclays' });
+  assert.deepEqual(r1, r2, 'deterministic');
+  assert.equal(r1.reasons.length, 3, k + ' has 3 reasons');
+  console.log('\n=== ' + k.toUpperCase());
+  r1.reasons.forEach((r, i) => console.log(` ${i+1}${r.shown?'':' [hidden]'} (${r.points}) ${r.text}`));
+  r1.flaggedLines.forEach(l => console.log(`  ⚑ [${l.section}] "${l.text}" — ${l.why} (${l.faults.join(',')})`));
+  console.log('  +' + r1.moreFlagged + ' more · course:', r1.course.type, '·', r1.course.grade);
+}
+const so=runFramework(CVS.sophie,{firm:'Barclays'}); assert.ok(!so.flaggedLines.some(l=>l.tier==='hurting' && /ranked first of 8|adjusted before sign-off/.test(l.text)), 'strong lines are never flagged as hurting');
+const am=runFramework(CVS.amelia,{firm:'Barclays',route:'Investment banking'}); assert.equal(am.teaserLine.section,'internship','Amelia teaser comes from her internship, not a membership'); console.log('\nAmelia teaser:', am.teaserLine.text, '|', am.courseTeaser);
+const b4=runFramework(CVS.james,{route:'Big Four'}); assert.equal(b4.screener,'Big Four firms'); console.log('Big Four wording:', b4.courseTeaser);
+console.log('\n', verdictFor(34).headline, '|', verdictFor(58).headline);
+
+// sections check
+const js = sectionsCheck(CVS.james);
+assert.ok(js.find(r=>r.kind==='skills').change.includes('Did data entry in Excel for client accounts'), 'James Excel proof uses the line that names Excel');
+assert.ok(js.find(r=>r.kind==='interests').wrong.includes('Pitch me a stock'), 'investing -> pitch me a stock');
+assert.ok(!sectionsCheck(CVS.amelia).some(r=>r.kind==='skills'), 'backed skills (DCF, comps) are not flagged');
+assert.ok(sectionsCheck(CVS.sophie).find(r=>r.kind==='interests').wrong.includes('last piece'), 'newsletter beats markets');
+const banned=/leverage|showcase|passionate about|dynamic|robust|impactful/i;
+for (const cv of Object.values(CVS)) for (const r of sectionsCheck(cv)) assert.ok(!banned.test(r.wrong+r.change), 'no AI-speak');
+assert.equal(testGap({numerical:1,commercial:1}).id,'tests_weak'); assert.equal(testGap({numerical:3,commercial:3}),null);
+// Reason 1 is always a headline (never skills/interests/ordering)
+const { CV_GAPS, FALLBACK_GAPS } = await import('../lib/cv-fault-framework.mjs');
+const headlineIds = new Set([...CV_GAPS, ...FALLBACK_GAPS].filter(g=>g.headline).map(g=>g.id));
+for (const [k,cv] of Object.entries(CVS)) assert.ok(headlineIds.has(runFramework(cv,{firm:'Barclays'}).reasons[0].id), k+' reason 1 is a headline gap');
+const interestsOnly = `Sam Ray\nEDUCATION\nUniversity of Leeds, BSc Economics, 2023-2026. Predicted 2:1.\nEXPERIENCE\nAnalyst Intern, Northern Capital, Summer 2025\n- Built a DCF for 2 retail companies and recommended 1, which the team took to the client meeting\n- Led a team of 3 to update 40 comps\nPOSITIONS\nPresident, Leeds Investment Society, 2024-2025\n- Grew membership 30% and ran a stock pitch competition for 60 students\nSKILLS\nExcel (DCF, comps), Python\nInterests: reading, travelling`;
+const ir = runFramework(interestsOnly,{firm:'Barclays'}); assert.ok(ir.reasons[0].id!=='interests_generic', 'interests never lead'); console.log('Strong CV with generic interests -> reason 1:', ir.reasons[0].text);
+assert.ok(!/Audit Intern/.test(runFramework(CVS.sophie).teaserLine.role||''), 'society line not labelled as a job');
+for (const [k,cv] of Object.entries(CVS)) { const fl=runFramework(cv).flaggedLines; assert.ok(fl.length>=3, k+' has at least 3 lines (got '+fl.length+')'); console.log(k, fl.map(l=>'['+l.tier+'] '+l.text.slice(0,50)+' -> '+l.why)); }
+console.log('sections + test gap tests pass');
+// Strong CVs: never told their work "stops halfway" when it doesn't; always 3 TRUE reasons; route-correct wording.
+for (const k of ['strong','sophie']) { const r=runFramework(CVS[k],{route:'Investment banking',firms:['Goldman Sachs']}); assert.equal(r.mode,'strong',k+' is strong'); assert.equal(r.reasons.length,3,k+' 3 reasons'); }
+assert.ok(!runFramework(CVS.strong,{firms:['Goldman Sachs']}).reasons.some(r=>r.id==='firm_fit'),'firm already on CV -> no firm_fit');
+assert.ok(runFramework(CVS.james,{firms:['Barclays','J.P. Morgan']}).firms.join()==='Barclays,J.P. Morgan','firms passed through, never defaulted');
+// PDF-extracted text (real pdf-parse output): wrapped bullets, glued dates, contact lines, labelled lines
+import fs from 'node:fs';
+const pdfJ=fs.readFileSync(new URL('./fixtures/pdf-james.txt',import.meta.url),'utf8');
+const pj=runFramework(pdfJ,{route:'Investment banking',firms:['Barclays']});
+assert.equal(pj.teaserLine.label,'Summer Intern · Patel & Co Accountants','glued date stripped from role'); assert.equal(pj.reasons[0].id,'internship_tasks_only');
+assert.ok(pj.teaserLine.text.endsWith('retail and hospitality'),'wrapped bullet joined');
+const pc=(await import('../lib/cv-fault-framework.mjs')).parseCv(pdfJ); assert.ok(!pc.lines.some(l=>/@|07700|Page 1|Languages/.test(l.text)),'contact, page number and languages never judged');
+const ph=runFramework(fs.readFileSync(new URL('./fixtures/pdf-hannah.txt',import.meta.url),'utf8'),{route:'Consulting',firms:['Deloitte']});
+assert.ok(!ph.reasons.some(r=>/markets or deals|want finance|Banks/.test(r.text)),'consulting gets consulting reasons');
+assert.ok(!ph.flaggedLines.some(l=>/References|IT:/.test(l.text)),'no junk lines');
+const ps=runFramework(fs.readFileSync(new URL('./fixtures/pdf-sophie.txt',import.meta.url),'utf8'),{route:'Big Four',firms:['PwC']});
+assert.equal(ps.mode,'strong'); assert.ok(!ps.flaggedLines.some(l=>l.text.includes('netball') && /Treasurer/.test(l.label)),'standalone line not under previous role');
+console.log('strong-CV, route and PDF tests pass');
+// Competencies: never generous. A job title, module list or "team member" is never 'shown'.
+{ const { competencyCheck } = await import('../lib/cv-fault-framework.mjs');
+  for (const [k,cv] of Object.entries({...CVS, pdfJames: pdfJ})) { const c=competencyCheck(cv); console.log(k, c.headline, c.rows.map(r=>r.label+':'+r.status[0]).join(' '), '| Q:', c.question); }
+  const j=competencyCheck(pdfJ); assert.equal(j.shown,0,'James shows no competency clearly'); assert.equal(j.gap,'leadership');
+  assert.ok(!j.rows.some(r=>r.evidence && /Shadowed/.test(r.evidence)),'shadowing never counts');
+  assert.ok(!j.rows.some(r=>r.evidence && /^[•\-]/.test(r.evidence)),'clean evidence, no bullets');
+  const s=competencyCheck(CVS.sophie); assert.ok(s.shown>=4,'Sophie shows most');
+  console.log('competency tests pass'); }
+{ const { competencyFixes } = await import('../lib/cv-fault-framework.mjs');
+  const j=competencyFixes(pdfJ); assert.equal(j.fixes,6); assert.ok(j.rows.every(r=>r.howTo && r.uses),'every gap has a fix and a source');
+  assert.ok(!j.rows.some(r=>/showcase|leverage|passionate/i.test(r.howTo)),'no AI-speak');
+  const s=competencyFixes(CVS.sophie); const lines=s.rows.filter(r=>r.status==='shown').map(r=>r.evidence); assert.ok(new Set(lines).size>=4,'shown evidence uses different lines where possible'); assert.equal(s.shown,6,'Sophie: half-marathon = drive, newsletter = communication');
+  console.log('competency fix tests pass'); }
+{ const { atsCheck } = await import('../lib/cv-fault-framework.mjs'); const fs2=await import('node:fs');
+  const r={ james:atsCheck(pdfJ,{route:'Investment banking'}), tom:atsCheck(CVS.none,{route:'Investment banking'}), sophie:atsCheck(fs2.readFileSync(new URL('./fixtures/pdf-sophie.txt',import.meta.url),'utf8'),{route:'Big Four'}), amelia:atsCheck(CVS.amelia,{route:'Investment banking'}), hannah:atsCheck(fs2.readFileSync(new URL('./fixtures/pdf-hannah.txt',import.meta.url),'utf8'),{route:'Consulting'}) };
+  for (const [k,v] of Object.entries(r)) console.log('ATS', k, v.level, v.score, '|', v.topIssue);
+  assert.equal(r.james.level,'WEAK'); assert.equal(r.tom.level,'WEAK'); assert.notEqual(r.sophie.level,'WEAK');
+  console.log('ats tests pass'); }
+// Why-firm: assembled answer always passes the rubric; generic answers score low; nothing invented.
+{ const { buildWhyFirm, gradeWhyFirm } = await import('../lib/why-firm-answer.mjs');
+  const j = buildWhyFirm(pdfJ, 'barclays'); assert.ok(j.grade.checks.filter(c => c.id !== 'proof').every(c => c.got === c.max) && j.words <= 90, 'template passes rubric (all but proof full marks)');
+  assert.ok(!/helped with|great British|global reach|always wanted/i.test(j.answer), 'no weak or generic wording');
+  assert.ok(j.answer.includes('Patel & Co'), 'proof from CV');
+  assert.ok(gradeWhyFirm("Barclays is a great British bank with global reach and I've always wanted to work in banking.", 'barclays', pdfJ).score <= 3, 'generic answer scores low');
+  const a = buildWhyFirm(CVS.amelia, 'jpm'); assert.ok(a.answer.includes('4 companies'), 'keeps the student number');
+  console.log('why-firm tests pass'); }
+// Why-firm hard rules: every answer we show passes the validator; invented facts are rejected.
+{ const { buildWhyFirm, validateWhyFirm } = await import('../lib/why-firm-answer.mjs'); const fs3 = await import('node:fs');
+  const all = { ...CVS }; for (const f of ['pdf-james','pdf-sophie','pdf-hannah']) all[f] = fs3.readFileSync(new URL(`./fixtures/${f}.txt`, import.meta.url), 'utf8');
+  for (const [k, cv] of Object.entries(all)) for (const firm of ['barclays','jpm','pwc']) {
+    const r = buildWhyFirm(cv, firm);
+    if (r.unavailable) { assert.ok(firm === 'pwc', `${k}/${firm} unexpectedly unavailable: ${r.errors}`); continue; }
+    const v = validateWhyFirm(r.answer, firm, cv, r.proofLine); assert.ok(v.ok, `${k}/${firm}: ${v.errors}`);
+  }
+  const j = buildWhyFirm(all['pdf-james'], 'barclays');
+  assert.ok(!validateWhyFirm(j.answer.replace('Patel & Co Accountants', 'Goldman Sachs'), 'barclays', all['pdf-james'], j.proofLine).ok, 'invented employer rejected');
+  assert.ok(!validateWhyFirm(j.answer.replace('small business clients', '42 small business clients'), 'barclays', all['pdf-james'], j.proofLine).ok, 'invented number rejected');
+  assert.ok(!validateWhyFirm(j.answer + ' Barclays has a great reputation.', 'barclays', all['pdf-james'], j.proofLine).ok, 'extra sentence + banned phrase rejected');
+  console.log('why-firm hard-rule tests pass'); }
+// Briefing personalisation: matches only real overlaps
+{ const { personaliseBriefing } = await import('../lib/briefing-personal.mjs'); const fs4 = await import('node:fs');
+  const B = { date: '2026-12-01', routeAngles: { ib: 'x', big4: 'y' },
+    firmMentions: [{ firm: 'J.P. Morgan', line: 'J.P. Morgan Cazenove advises Vesuvius.' }],
+    concepts: [{ topic: 'EV/EBITDA', keys: ['ev/ebitda', 'ev / ebitda valuation'], line: 'Vesuvius at 8.9x EBITDA.' }],
+    sectors: [{ sector: 'retail', keys: ['retail', 'sales assistant', 'customers'], line: 'Shop prices rising.' }, { sector: 'hospitality', keys: ['hospitality', 'restaurant'], line: 'Food costs.' }] };
+  const pj = fs4.readFileSync(new URL('./fixtures/pdf-james.txt', import.meta.url), 'utf8');
+  const j = personaliseBriefing(B, { firstName: 'James', route: 'ib', firms: ['Barclays', 'J.P. Morgan'], cvText: pj, missedTopics: ['EV / EBITDA valuation', 'Enterprise value vs equity value'] });
+  assert.equal(j.greeting, 'James, your 2 minutes for Tuesday'); assert.ok(j.firm && j.concept && j.cv && j.route, 'James matches all four');
+  assert.ok(/Patel & Co|Next/.test(j.cv.label), 'CV link names his employer');
+  const s = personaliseBriefing(B, { firstName: 'Sophie', route: 'big4', firms: ['PwC'], cvText: CVS.sophie, missedTopics: ['Accruals'] });
+  assert.ok(!s.firm && !s.concept, 'no forced matches for Sophie');
+  console.log('briefing personalisation tests pass', JSON.stringify(j.cv)); }
+// Proof relevance: Barclays (UK businesses angle) picks the client/sector line, not data entry
+{ const { buildWhyFirm } = await import('../lib/why-firm-answer.mjs');
+  // full CV line names clients + sectors → chosen; the short test CV says only 'Helped with bookkeeping', so its client-accounts line wins (correct)
+  assert.ok(/bookkeeping for small business clients/.test(buildWhyFirm(pdfJ, 'barclays').parts.proof), 'Barclays proof = client/sector line');
+  assert.ok(/client accounts/.test(buildWhyFirm(CVS.james, 'barclays').parts.proof), 'short CV: the line that names clients');
+  assert.ok(/4 companies/.test(buildWhyFirm(CVS.amelia, 'jpm').parts.proof), 'J.P. Morgan proof keeps Amelia\'s screening line');
+  console.log('proof relevance tests pass'); }
+
+// ---- Fresh-CV bank (Dec 1): the framework must find what a reader would find ----
+{
+  const { competencyCheck: cc, runFramework: rf } = await import('../lib/cv-fault-framework.mjs');
+  const fs2 = await import('node:fs');
+  const read = f => fs2.readFileSync(new URL('./fixtures/' + f, import.meta.url), 'utf8');
+  const st = (r, id) => r.rows.find(x => x.id === id).status;
+  const priya = read('cv-priya-markets.txt'), tom = read('cv-tom-consulting.txt');
+  const cp = cc(priya), ct = cc(tom);
+  assert.equal(st(cp, 'leadership'), 'weak', 'Priya: Head of Research + runs a competition, no number or result = hinted, not proven (Rao: mark hard)');
+  assert.equal(st(cp, 'commercial'), 'weak', 'Priya: weekly market updates, no number or result = hinted');
+  assert.equal(st(cp, 'communication'), 'shown', 'Priya: tutoring = communication');
+  assert.equal(st(ct, 'leadership'), 'shown', 'Tom: captain / assistant manager = leadership');
+  assert.equal(st(ct, 'commercial'), 'shown', 'Tom: cut waste by 15% = commercial');
+  assert.equal(st(ct, 'drive'), 'shown', 'Tom: raised £4,000 / introduced a system = drive');
+  assert.equal(st(ct, 'analytical'), 'shown', 'Tom: analysed survey data from 1,200 residents');
+  const ft = rf(tom, { route: 'consulting' });
+  assert.ok(!ft.flaggedLines.some(l => l.tier === 'hurting' && /\d/.test(l.text) && !/^(helped|responsible|did|assisted)/i.test(l.text)), 'a line with a number and an action is never hurting');
+  assert.ok(!ft.flaggedLines.some(l => /cut waste by 15%|Raised £4,000|team of 8/.test(l.text) && l.tier === 'hurting'), 'Tom\'s strongest lines are not hurting');
+  // Same CV in, same result out.
+  assert.deepEqual(rf(priya, { route: 'markets' }), rf(priya, { route: 'markets' }));
+  assert.deepEqual(cc(tom), cc(tom));
+  console.log('ok - fresh CV bank (Priya, Tom)');
+}
+
+// ---- Consistency across CVs: weaker CVs must never look better than stronger ones ----
+{
+  const F = await import('../lib/cv-fault-framework.mjs');
+  const fs3 = await import('node:fs');
+  const rd = f => fs3.readFileSync(new URL('./fixtures/' + f, import.meta.url), 'utf8');
+  const run = (f, r) => ({ fw: F.runFramework(rd(f), { route: r }), ats: F.atsCheck(rd(f), { route: r }), comp: F.competencyCheck(rd(f)) });
+  const james = run('pdf-james.txt', 'ib'), priya = run('cv-priya-markets.txt', 'markets'), tom = run('cv-tom-consulting.txt', 'consulting'), sophie = run('pdf-sophie.txt', 'big4');
+  assert.ok(james.fw.hurtingCount > priya.fw.hurtingCount && priya.fw.hurtingCount > tom.fw.hurtingCount, 'hurting: James > Priya > Tom');
+  assert.equal(sophie.fw.hurtingCount, 0, 'strong CV has no hurting lines');
+  assert.ok(james.ats.score < priya.ats.score && james.ats.score < tom.ats.score && sophie.ats.score > priya.ats.score, 'ATS order matches CV quality');
+  assert.equal(james.ats.level, 'WEAK'); assert.notEqual(priya.ats.level, 'WEAK'); assert.notEqual(tom.ats.level, 'WEAK');
+  assert.ok(james.comp.shown < priya.comp.shown && james.comp.shown < tom.comp.shown, 'competencies order matches CV quality');
+  for (const x of [james, priya, tom, sophie]) assert.equal(x.fw.markedCount, x.fw.hurtingCount + x.fw.sharpenCount);
+  console.log('ok - cross-CV consistency');
+}
+
+// ---- "Why {route}?" — every student gets a full, valid answer ----
+{
+  const { buildWhyRoute, validateWhyFirm } = await import('../lib/why-firm-answer.mjs');
+  const { makeCv, render } = await import('./bank/generate.mjs');
+  const fs4 = await import('node:fs');
+  let n = 0;
+  for (let i = 0; i < 200; i++) { const cv = makeCv(5000 + i * 7919); const x = buildWhyRoute(render(cv), cv.route); assert.ok(!x.unavailable, `route answer for seed ${cv.seed}: ${x.errors}`); assert.ok(validateWhyFirm(x.answer, 'route:' + cv.route, render(cv), x.proofLine).ok); n++; }
+  const pr = buildWhyRoute(fs4.readFileSync(new URL('./fixtures/cv-priya-markets.txt', import.meta.url), 'utf8'), 'Markets');
+  assert.equal(pr.question, 'Why markets?'); assert.ok(/Trading Society/.test(pr.answer), 'Priya: proof is the markets-relevant line, not the barista job');
+  assert.ok(buildWhyRoute('X', 'Not sure yet').unavailable, 'no route → no answer');
+  console.log(`ok - why-route answers (${n} CVs)`);
+}
+
+// ---------- overall score (framework-only) ----------
+{
+  const { overallScore } = await import('../lib/cv-fault-framework.mjs');
+  const fsx = await import('node:fs');
+  const sc = (f, r) => overallScore(fsx.readFileSync(new URL('./fixtures/' + f, import.meta.url), 'utf8'), { route: r, tests: { numerical: 4, commercial: 4 } });
+  const j = sc('pdf-james.txt', 'big4'), p = sc('cv-priya-markets.txt', 'markets'), t = sc('cv-tom-consulting.txt', 'consulting'), so = sc('pdf-sophie.txt', 'big4');
+  if (!(j.score < p.score && p.score < t.score && t.score <= so.score)) throw new Error(`overall order wrong ${j.score} ${p.score} ${t.score} ${so.score}`);
+  if (j.score > 44 || so.score < 75) throw new Error('overall bands wrong');
+  if (so.score > 88) throw new Error('cap');
+  if (JSON.stringify(sc('pdf-james.txt', 'big4')) !== JSON.stringify(j)) throw new Error('not deterministic');
+  console.log('ok - overall score', j.score, p.score, t.score, so.score);
+}
+
+// ---------- CV questions: same model as Why {route} ----------
+{
+  const { cvQuestion } = await import('../lib/cv-questions.mjs');
+  const { buildWhyRoute } = await import('../lib/why-firm-answer.mjs');
+  const { makeCv, render } = await import('./bank/generate.mjs');
+  let n = 0;
+  for (let i = 0; i < 200; i++) {
+    const cv = makeCv(500000 + i * 7919); const t = render(cv);
+    const q = cvQuestion(t, cv.route), w = buildWhyRoute(t, cv.route);
+    if (q.unavailable) throw new Error('cv question unavailable seed ' + cv.seed);
+    if (!w.unavailable && q.proofLine !== w.proofLine) throw new Error(`question line ≠ why proof line seed ${cv.seed}`);
+    if (/undefined|null/.test(q.question)) throw new Error('bad question ' + q.question);
+    if (!t.includes(q.line)) throw new Error('question line not on CV');
+    for (const p of q.points) if (p.from === 'cv' && !p.text.replace(/\.$/, '').split(' · ').every(x => t.includes(x))) throw new Error(`point not from CV: ${p.text}`);
+    if (JSON.stringify(cvQuestion(t, cv.route)) !== JSON.stringify(q)) throw new Error('not deterministic');
+    n++;
+  }
+  console.log('ok - cv questions consistent with why-route (' + n + ' CVs)');
+}
+
+// ---------- industry experience: same CV, only the employer changes → Tier A > Tier B > none ----------
+{
+  const { overallScore, experienceCheck } = await import('../lib/cv-fault-framework.mjs');
+  const fsx = await import('node:fs');
+  const t = fsx.readFileSync(new URL('./stress/s05-very-strong.txt', import.meta.url), 'utf8').replace(/Spring Week, Lazard[\s\S]*?(?=POSITIONS)/, '');
+  const sc = (b, r) => overallScore(t.replace('Summer Analyst, Goldman Sachs, M&A', b), { route: r }).score;
+  const gs = sc('Summer Analyst, Goldman Sachs, M&A', 'ib'), pc = sc('Summer Intern, Patel & Co Accountants', 'ib'), nx = sc('Sales Assistant, Next', 'ib');
+  // 4 Dec: bar 15 → 14 only because ATS weight went 15 → 12 (completeness added). Experience part unchanged: 20 vs 4.
+  if (!(gs - pc >= 14 && pc > nx)) throw new Error(`IB: GS ${gs} Patel ${pc} Next ${nx}`);
+  const pcB = sc('Summer Intern, Patel & Co Accountants', 'big4'), nxB = sc('Sales Assistant, Next', 'big4');
+  if (!(pcB - nxB >= 8)) throw new Error(`Big Four: Patel ${pcB} Next ${nxB}`);
+  if (experienceCheck('EXPERIENCE\nPresident, Investment Society, 2024\n- Ran events').points !== 0) throw new Error('societies must not count as industry experience');
+  console.log('ok - industry experience', gs, pc, nx);
+}
+
+// ---------- experience fits the route: Big Four marked down for IB, Goldman marked down for Big Four ----------
+{
+  const { overallScore } = await import('../lib/cv-fault-framework.mjs');
+  const fsx = await import('node:fs');
+  const t = fsx.readFileSync(new URL('./stress/s05-very-strong.txt', import.meta.url), 'utf8').replace(/Spring Week, Lazard[\s\S]*?(?=POSITIONS)/, '');
+  const sc = (b, r) => overallScore(t.replace('Summer Analyst, Goldman Sachs, M&A', b), { route: r }).score;
+  const gs = 'Summer Analyst, Goldman Sachs, M&A', kp = 'Audit Intern, KPMG';
+  if (!(sc(gs, 'ib') - sc(kp, 'ib') >= 10)) throw new Error('KPMG audit should be marked down for IB');
+  if (!(sc(kp, 'big4') - sc(gs, 'big4') >= 10)) throw new Error('Goldman should be marked down for Big Four');
+  if (!(sc('M&A Intern, Deloitte', 'ib') >= sc(kp, 'ib') + 10)) throw new Error('Big Four deals role should count as advisory for IB');
+  console.log('ok - experience fits route', sc(gs, 'ib'), sc(kp, 'ib'), '|', sc(kp, 'big4'), sc(gs, 'big4'));
+}
+
+// ---------- tests count for 20 marks ----------
+{
+  const { overallScore } = await import('../lib/cv-fault-framework.mjs');
+  const fsx = await import('node:fs');
+  const t = fsx.readFileSync(new URL('./fixtures/pdf-sophie.txt', import.meta.url), 'utf8');
+  const sc = x => overallScore(t, { route: 'Big Four', tests: x });
+  const skip = sc(null), low = sc({ numerical: 1, commercial: 1 }), full = sc({ numerical: 5, commercial: 5 });
+  if (skip.parts.tests !== 0 || !skip.tests.skipped) throw new Error('skipped tests must score 0');
+  if (full.parts.tests !== 12 || low.parts.tests !== 2) throw new Error('tests marks wrong');   // 4 Dec: tests worth 12 (was 15)
+  if (!(skip.score < low.score && low.score < full.score)) throw new Error('better tests must score higher');
+  if (sc({ numerical: 9, commercial: 1 }).parts.tests !== 0) throw new Error('invalid test counts must not score');
+  console.log('ok - tests worth 20 marks', skip.score, low.score, full.score);
+}
+
+// ---------- competency story: every row says something, from the CV ----------
+{
+  const { competencyStory, competencyCheck } = await import('../lib/cv-fault-framework.mjs');
+  const { makeCv, render } = await import('./bank/generate.mjs');
+  for (let i = 0; i < 150; i++) { const t = render(makeCv(900000 + i * 7919)); const s = competencyStory(t), c = competencyCheck(t);
+    if (s.rows.length !== 6 || s.rows.some(r => !r.line || /undefined|null/.test(r.line))) throw new Error('story row empty');
+    if (s.counts.green !== c.shown) throw new Error('story disagrees with competencyCheck');
+    for (const r of s.rows) { const src = r.source || r.evidence; if (src && !t.includes(src.replace(/…$/, '').replace(/^Interests: /, '').split(' · ')[0])) throw new Error('evidence not from CV: ' + src); }
+    if (JSON.stringify(competencyStory(t)) !== JSON.stringify(s)) throw new Error('not deterministic'); }
+  console.log('ok - competency story (150 CVs)');
+}
+
+// ---------- ATS + tests stories ----------
+{
+  const { atsStory, atsCheck } = await import('../lib/cv-fault-framework.mjs');
+  const { testsStory } = await import('../lib/tests-story.mjs');
+  const { makeCv, render } = await import('./bank/generate.mjs');
+  for (let i = 0; i < 150; i++) { const cv = makeCv(700000 + i * 7919); const t = render(cv); const s = atsStory(t, { route: cv.route }), a = atsCheck(t, { route: cv.route });
+    if (s.big.n !== a.missingTerms.length) throw new Error('ats story count disagrees');
+    if (s.open?.line && !t.includes(s.open.line)) throw new Error('ats fix line not on CV');
+    if (s.open && !a.missingTerms.includes(s.open.term)) throw new Error('ats suggests a term that is not missing');
+    if (JSON.stringify(atsStory(t, { route: cv.route })) !== JSON.stringify(s)) throw new Error('ats story not deterministic'); }
+  const q = (a, t) => ({ question: 'Q', options: ['a', 'b', 'c', 'd'], answer: a, working: ['w'], trap: 'x', topic: t, timeSec: 60 });
+  const bank = { numerical: [0, 1, 2, 3, 0].map((a, i) => q(a, 'N' + i)), commercial: [1, 1, 1, 1, 1].map((a, i) => q(a, 'C' + i)) };
+  const sk = testsStory(bank, { skipped: true }); if (!sk.skipped || sk.big.n !== 0 || !sk.open) throw new Error('skipped tests story');
+  const t7 = testsStory(bank, { numerical: [0, 1, 2, 0, 0], commercial: [1, 1, 1, 0, 0] });
+  if (t7.correct !== 7 || t7.big.n !== 14 || t7.open.topic !== 'N3' || t7.open.yours !== 0) throw new Error('tests story marking wrong');
+  console.log('ok - ats + tests stories');
+}
+
+// ---------- academics: university + degree grade, by route ----------
+{
+  const { overallScore, academicsCheck } = await import('../lib/cv-fault-framework.mjs');
+  const fsx = await import('node:fs');
+  const base = fsx.readFileSync(new URL('./stress/s05-very-strong.txt', import.meta.url), 'utf8');
+  const as = (uni, grade) => base.replace('University of Cambridge, BA Economics, 2022 - 2025, First (top 10% of year)', `${uni}, BA Economics, 2022 - 2025, ${grade}`);
+  const sc = (u, g, r) => overallScore(as(u, g), { route: r, tests: { numerical: 4, commercial: 4 } }).score;
+  const ox = sc('University of Oxford', 'Predicted First', 'ib'), lds = sc('University of Leeds', 'Predicted 2:1', 'ib'), lm = sc('London Metropolitan University', 'Predicted 2:2', 'ib');
+  if (!(ox > lds && lds > lm)) throw new Error(`academics order wrong ${ox} ${lds} ${lm}`);
+  const gapIB = ox - lm, gapB4 = sc('University of Oxford', 'Predicted First', 'big4') - sc('London Metropolitan University', 'Predicted 2:2', 'big4');
+  if (!(gapB4 < gapIB)) throw new Error('academics should matter less for the Big Four');
+  if (academicsCheck('EDUCATION\nNottingham Trent University, BA Finance, 2023 - 2026, 2:1', { route: 'ib' }).tier !== 'C') throw new Error('Nottingham Trent is not Russell Group');
+  if (academicsCheck('EDUCATION\nUniversity of Derby, BSc Accounting\nACHIEVEMENTS\nDistinction in AAT Level 3', { route: 'big4' }).grade !== 'none') throw new Error('AAT distinction is not a degree grade');
+  console.log('ok - academics', ox, lds, lm, '| IB gap', gapIB, 'Big Four gap', gapB4);
+}
+
+// ---------- home truths: six items, every line filled, deterministic ----------
+{
+  const { homeTruths } = await import('../lib/cv-fault-framework.mjs');
+  const { makeCv, render } = await import('./bank/generate.mjs');
+  for (let i = 0; i < 100; i++) { const cv = makeCv(300000 + i * 7919); const t = render(cv); const h = homeTruths(t, { route: cv.route });
+    if (h.items.length !== 6 || h.items.some(x => !x.q || !x.a || !x.truth || !x.you || !x.help || /undefined|null/.test(x.you))) throw new Error('home truths item empty');
+    if (JSON.stringify(homeTruths(t, { route: cv.route })) !== JSON.stringify(h)) throw new Error('home truths not deterministic'); }
+  console.log('ok - home truths (100 CVs)');
+}
+
+// ---------- practitioners by route ----------
+{
+  const { practitionerFor, loadingPeople } = await import('../lib/practitioners.mjs');
+  const seen = new Set(); for (let i = 0; i < 200; i++) seen.add(practitionerFor('Investment Banking / IBD', 'id' + i).key);
+  if ([...seen].sort().join() !== 'darren,neil,peter,rao') throw new Error('IB should rotate Rao, Neil, Darren, Peter');
+  if (practitionerFor('Consulting / Advisory', 'x').key !== 'chris' || practitionerFor('Accounting / Audit', 'x').key !== 'chris') throw new Error('consulting/Big Four = Chris');
+  if (practitionerFor('Asset Management / Investing', 'x').key !== 'peter' || practitionerFor('Not sure yet', 'x').key !== 'rao') throw new Error('AM = Peter, unsure = Rao');
+  if (practitionerFor('Investment Banking / IBD', 'abc').key !== practitionerFor('Investment Banking / IBD', 'abc').key) throw new Error('must be stable per student');
+  // loading page: 3 different people once 3+ have approved quotes; until then only approved people (now: Rao alone)
+  const { quotedPractitionerFor } = await import('../lib/practitioners.mjs');
+  for (let i = 0; i < 200; i++) for (const r of ['Investment Banking / IBD', 'Consulting / Advisory', 'Accounting / Audit', 'Asset Management / Investing', 'Markets / Trading'])
+    if (quotedPractitionerFor(r, 'id' + i).key !== 'rao') throw new Error('quoted cards must fall back to Rao until others approve wording');
+  const lpq = loadingPeople('z'); if (lpq.length !== 1 || lpq[0].key !== 'rao') throw new Error('loading quotes: Rao only for now');
+  console.log('ok - practitioners by route');
+}
+
+// ---------- the example line on the lines screen is always a counted line ----------
+{
+  const { runFramework } = await import('../lib/cv-fault-framework.mjs');
+  const { makeCv, render } = await import('./bank/generate.mjs');
+  for (let i = 0; i < 200; i++) { const cv = makeCv(110000 + i * 7919); const f = runFramework(render(cv), { route: cv.route });
+    if (f.markedCount > 0) { const all = f._all.find(x => x.text === f.teaserLine.text); if (all && all.polish) throw new Error('teaser is a polish line while counted lines exist: ' + f.teaserLine.text); } }
+  console.log('ok - teaser is a counted line');
+}
+
+// ---------- one free built competency answer: from the CV only, grammatical, deterministic ----------
+{
+  const { buildCompetencyAnswer } = await import('../lib/competency-answer.mjs');
+  const { normaliseCvText } = await import('../lib/cv-fault-framework.mjs');
+  const { makeCv, render } = await import('./bank/generate.mjs');
+  const fsx = await import('node:fs');
+  const IRREG = /^I (ran|led|built|wrote|made|took|set|won|sold|taught|kept|grew|cut|held|sent|spent|met|gave|got|[a-z]+ed)\b/;
+  const texts = [];
+  for (let i = 0; i < 300; i++) { const cv = makeCv(910000 + i * 7919); texts.push([render(cv), cv.route]); }
+  for (const d of ['stress', 'fixtures']) for (const f of fsx.readdirSync(new URL('./' + d + '/', import.meta.url)).filter(x => x.endsWith('.txt'))) texts.push([fsx.readFileSync(new URL('./' + d + '/' + f, import.meta.url), 'utf8'), 'ib']);
+  let built = 0;
+  for (const [t, r] of texts) { const a = buildCompetencyAnswer(t, r); if (a.unavailable) continue; built++;
+    const core = a.parts.action.replace(/^(At|In) [^,]+, /, ''); const act = /^I /.test(core) ? core : 'I ' + core.charAt(0).toLowerCase() + core.slice(1);
+    if (!IRREG.test(act)) throw new Error('competency answer action is not "I + past tense": ' + a.parts.action);
+    for (const n of (a.answer.match(/\d[\d,.]*/g) || []).map(x => x.replace(/[.,]+$/, ''))) if (!t.includes(n)) throw new Error(`number ${n} not on the CV`);
+    if (!t.includes(a.proofLine) && !normaliseCvText(t).includes(a.proofLine)) throw new Error('proof line not on the CV: ' + a.proofLine);
+    if (/undefined|null/.test(a.answer)) throw new Error('broken answer');
+    if (JSON.stringify(buildCompetencyAnswer(t, r)) !== JSON.stringify(a)) throw new Error('not deterministic'); }
+  if (built < texts.length * 0.9) throw new Error(`only ${built}/${texts.length} CVs got a competency answer`);
+  console.log('ok - competency answer', built + '/' + texts.length);
+}
+
+// ---------- stacked headings: employer and title on their own lines are never scored (Aarav, 2 Dec) ----------
+{
+  const fs = await import('fs');
+  const { runFramework, parseCv, roleLabel } = await import('../lib/cv-fault-framework.mjs');
+  const { buildCompetencyAnswer } = await import('../lib/competency-answer.mjs');
+  const t = fs.readFileSync(new URL('./stress/s30-aarav-stacked.txt', import.meta.url), 'utf8');
+  const r = runFramework(t, { route: 'big4' });
+  const scored = r._all.map(f => f.text);
+  for (const bad of ['Participant', 'PwC Virtual Insight Programme', 'Leeds University Trading & Investment Society (LUTIS)', 'Equity Research Analyst'])
+    if (scored.includes(bad)) throw new Error('heading scored as a CV line: ' + bad);
+  if (r.teaserLine.text === 'Participant') throw new Error('teaser must be a real bullet');
+  const roles = [...new Set(parseCv(t).lines.filter(l => l.role).map(l => roleLabel(l.role)))];
+  if (!roles.includes('Equity Research Analyst · Leeds University Trading & Investment Society') || !roles.includes('Participant · PwC Virtual Insight Programme')) throw new Error('stacked roles: ' + roles.join(' / '));
+  const a = buildCompetencyAnswer(t, 'big4');
+  if (!/worked as an equity research analyst\./i.test(a.answer) || /as a leeds/i.test(a.answer)) throw new Error('scene wrong: ' + a.answer);
+  if (a.competency !== 'teamwork') throw new Error('"worked in a team… to the committee" is teamwork, not leadership');
+  console.log('ok - stacked headings (Aarav)');
+}
+
+// ---------- university name never keeps a date tail ("University of Leeds Sept", recurring; 2 Dec) ----------
+{
+  const { academicsCheck, cleanUniName } = await import('../lib/cv-fault-framework.mjs');
+  const tails = ['Sept 2025 – June 2028', ', Sept 2025 - June 2028', ' Sep. 2025 – Present', '(2025-2028)', 'Autumn 2025 – 2028', '09/2025 – 06/2028', '2025 – 2028', '| Expected 2028', ', September 2025 – present', 'Sept – June', "— Sept '25 – Jun '28", 'Oct 2024', 'Sept'];
+  for (const uni of ['University of Leeds', 'Imperial College London', 'City, University of London', 'Leeds University Business School']) for (const tail of tails) {
+    const t = `Aarav\nEDUCATION\n${uni} ${tail}\nBSc (Hons) Economics\nPredicted First\nEXPERIENCE\nTesco, Assistant, 2023-2025\n• Served customers`;
+    const got = academicsCheck(t).university;
+    if (got !== uni) throw new Error(`university name "${uni} ${tail}" → "${got}"`);
+  }
+  if (cleanUniName('Durham University') !== 'Durham University') throw new Error('plain name unchanged');
+  console.log('ok - university name has no date tail');
+}
+
+// ---------- 2 Dec batch: boutique M&A internship counts; virtual counts barely; title in brackets is a heading ----------
+{
+  const fs = await import('fs');
+  const { experienceCheck, runFramework } = await import('../lib/cv-fault-framework.mjs');
+  const { buildCompetencyAnswer } = await import('../lib/competency-answer.mjs');
+  const rd = f => fs.readFileSync(new URL('./stress/' + f, import.meta.url), 'utf8');
+  const ol = experienceCheck(rd('s32-oliver-ucl-boutique.txt'), { route: 'ib' });
+  if (ol.points < 10) throw new Error('M&A summer analyst at a boutique must count for IB: ' + ol.points);
+  const me = experienceCheck(rd('s33-megan-exeter-accounting.txt'), { route: 'big4' });
+  if (me.roles.find(r => /Deloitte/.test(r.role)).points > 3) throw new Error('virtual experience counts barely');
+  const mr = runFramework(rd('s33-megan-exeter-accounting.txt'), { route: 'big4' });
+  if (mr._all.some(f => /^Admin Assistant/.test(f.text))) throw new Error('"Admin Assistant (family friend\'s firm)" is a heading');
+  if (/Excel/.test(runFramework(rd('s32-oliver-ucl-boutique.txt'), { route: 'ib' }).teaserLine.text)) throw new Error('Excel proven by a DCF elsewhere: not an empty claim');
+  if (!/I was Head of Research\./.test(buildCompetencyAnswer(rd('s32-oliver-ucl-boutique.txt'), 'ib').answer)) throw new Error('society position reads "I was Head of Research"');
+  console.log('ok - 2 Dec batch (Oliver, Megan)');
+}
+
+// ---------- score pages: up-to score, biggest win, Rao line by band (3 Dec) ----------
+{
+  const fs = await import('fs');
+  const { scoreStory, upToScore, biggestWin, RAO_LINES } = await import('../lib/score-story.mjs');
+  const { overallScore } = await import('../lib/cv-fault-framework.mjs');
+  const rd = f => fs.readFileSync(new URL('./stress/' + f, import.meta.url), 'utf8');
+  for (const [f, route] of [['s31-zara-coventry-retail.txt', 'ib'], ['s32-oliver-ucl-boutique.txt', 'ib'], ['s33-megan-exeter-accounting.txt', 'big4'], ['s30-aarav-stacked.txt', 'ib'], ['s28-b5-d.txt', 'ib']]) {
+    const s = scoreStory(rd(f), { route, name: 'Test Student' });
+    const o = overallScore(rd(f), { route });
+    if (s.page1.score !== o.score) throw new Error('page 1 score must be overallScore');
+    if (!(s.page2.upTo >= s.page1.score && s.page2.upTo <= 88)) throw new Error('up-to must be between the score and 88: ' + f);
+    // up-to = the score you would get with every fixable part full and nothing else changed
+    if (Math.abs(s.page2.upTo - Math.min(88, Math.round(5 + 0.85 * (o.academics.points + o.experience.points * 0.8 + 60)))) > 0) throw new Error('up-to formula');
+    if (s.page2.win && !['lines', 'competencies', 'ats', 'tests'].includes(s.page2.win.part)) throw new Error('biggest win must be fixable');
+    const band = RAO_LINES.find(b => s.page1.score >= b.min && s.page1.score <= b.max);
+    if (s.page1.rao.text !== band.text) throw new Error('Rao line by band');
+    if (!s.page1.headline.startsWith('Test, ')) throw new Error('headline uses first name');
+    if (s.page2.team.people.length !== 6 || s.page2.team.people[5].name !== 'Amy Dowden') throw new Error('team row');
+  }
+  // skipped tests → tests is the biggest win (15 points) unless something else has more to gain
+  const z = scoreStory(rd('s31-zara-coventry-retail.txt'), { route: 'ib' });
+  if (z.page2.upTo !== 65) throw new Error('Zara up-to 65, got ' + z.page2.upTo);
+  console.log('ok - score pages (up-to, biggest win, Rao line)');
+}
+
+// ---------- second step: with an internship, and the 75 shortlist line (3 Dec) ----------
+{
+  const fs = await import('fs');
+  const { scoreStory } = await import('../lib/score-story.mjs');
+  const rd = f => fs.readFileSync(new URL('./stress/' + f, import.meta.url), 'utf8');
+  const z = scoreStory(rd('s31-zara-coventry-retail.txt'), { route: 'ib' }).page2;
+  if (z.upTo !== 65 || z.upToWithExperience !== 82 || z.shortlistAt !== 75) throw new Error('Zara 65 then 82: ' + JSON.stringify([z.upTo, z.upToWithExperience]));
+  const o = scoreStory(rd('s32-oliver-ucl-boutique.txt'), { route: 'ib' }).page2;
+  if (o.upTo < 75 && o.upToWithExperience == null) throw new Error('second step shows when below 75');
+  if (o.upTo >= 75 && o.upToWithExperience !== null) throw new Error('no second step when weeks already reach 75');
+  console.log('ok - up to with experience, shortlist line');
+}
+
+// ---------- free HireVue question: weakest competency from the CV, locked answer is real (3 Dec) ----------
+{
+  const fs = await import('fs');
+  const { freeInterviewQuestion } = await import('../lib/free-interview.mjs');
+  const { COMPETENCIES } = await import('../lib/cv-fault-framework.mjs');
+  const rd = f => fs.readFileSync(new URL('./stress/' + f, import.meta.url), 'utf8');
+  const none = freeInterviewQuestion('', 'ib');
+  if (none.competency !== 'teamwork' || none.locked.builtFromCv) throw new Error('no CV: teamwork, generic plan');
+  for (const f of fs.readdirSync(new URL('./stress/', import.meta.url)).filter(x => x.endsWith('.txt'))) {
+    const r = freeInterviewQuestion(rd(f), 'ib');
+    if (r.question !== COMPETENCIES.find(c => c.id === 'teamwork').question) throw new Error('one question for everyone: ' + f);
+    if (r.locked.builtFromCv && !r.locked.answer) throw new Error('locked answer must exist when promised: ' + f);
+    if (r.format !== 'hirevue') throw new Error('format');
+  }
+  console.log('ok - free HireVue question');
+}
+
+// ---------- free HireVue: teamwork or leadership only, marked by its own matrix (3 Dec) ----------
+{
+  const fs = await import('fs');
+  const { freeInterviewQuestion } = await import('../lib/free-interview.mjs');
+  const { markAnswer, MATRICES } = await import('../lib/competency-rubric.mjs');
+  for (const f of fs.readdirSync(new URL('./stress/', import.meta.url)).filter(x => x.endsWith('.txt'))) {
+    const r = freeInterviewQuestion(fs.readFileSync(new URL('./stress/' + f, import.meta.url), 'utf8'), 'ib');
+    if (r.competency !== 'teamwork') throw new Error('free question is always teamwork: ' + f + ' ' + r.competency);
+  }
+  for (const k of Object.keys(MATRICES)) if (MATRICES[k].reduce((n, r) => n + r.max, 0) + 1 !== 10) throw new Error('matrix must total 10: ' + k);
+  const generic = markAnswer('I thrive in collaborative environments. In a group project, we divided tasks, communicated effectively and delivered on time.', 'teamwork');
+  if (generic.score > 3) throw new Error('generic ChatGPT answer must score low: ' + generic.score);
+  const good = markAnswer("During my second-year group project, we had four days to build a valuation for a retail client. I was responsible for the comparable companies analysis. When two of us disagreed on which peers to use, I suggested we each tested our list and I checked both with the team on a call. We delivered on time and our group came first of 12 teams. I learned to settle a disagreement with the numbers, not opinions, and I would do that earlier next time.", 'teamwork');
+  if (good.score < 9) throw new Error('strong teamwork answer must score 9+: ' + good.score + ' ' + JSON.stringify(good.rows.map(r => [r.key, r.score])));
+  const lead = markAnswer("Last year at the Finance Society I took the lead on our first investment competition. I decided we would split into three sector teams and I assigned each person a company. I persuaded two reluctant members to present by pairing them with stronger speakers. We came second of 20 universities and raised £1,200 in sponsorship. I learned that giving people a clear part matters more than giving speeches, and I would plan the schedule earlier next time.", 'leadership');
+  if (lead.score < 9) throw new Error('strong leadership answer must score 9+: ' + lead.score + ' ' + JSON.stringify(lead.rows.map(r => [r.key, r.score])));
+  if (markAnswer(good.rows ? 'x' : '', 'teamwork').score !== 0) throw new Error('empty answer scores 0');
+  console.log('ok - free HireVue matrices (teamwork, leadership)');
+}
+
+// ---------- live run 3 Dec (Megan): counted work beats a duty line, in tiers and in the Why answer ----------
+{
+  const fs = await import('fs');
+  const { runFramework } = await import('../lib/cv-fault-framework.mjs');
+  const { buildWhyRoute } = await import('../lib/why-firm-answer.mjs');
+  const t = fs.readFileSync(new URL('./stress/s33-megan-exeter-accounting.txt', import.meta.url), 'utf8');
+  const r = runFramework(t, { route: 'big4' });
+  const tax = r._all.find(f => /15 personal tax returns/.test(f.text));
+  if (tax.tier === 'hurting') throw new Error('"Helped prepare 15 tax returns" must not rank worse than "Filed paperwork"');
+  if (!/15 personal tax returns/.test(buildWhyRoute(t, 'Accounting / Audit').answer)) throw new Error('Why answer must use the counted tax-returns line, not the paperwork line');
+  console.log('ok - live run 3 Dec (Megan)');
+}
+
+// ---------- member CV rewrite: built only from the line + the student's answers (3 Dec) ----------
+{
+  const fs = await import('fs');
+  const { rewriteLine, validateRewrite, linesForReview } = await import('../lib/cv-rewrite.mjs');
+  const r1 = rewriteLine('Responsible for stock checks', { did: 'checked stock levels for 3 departments every Saturday', who: 'the store manager', changed: 'cut missing stock by 20%' });
+  if (r1.after !== 'Checked stock levels for 3 departments every Saturday for the store manager, which cut missing stock by 20%.' || !r1.valid) throw new Error('rewrite: ' + r1.after);
+  const r2 = rewriteLine('Responsible for stock checks', {});
+  if (!r2.gaps.length || !/\[Add what changed/.test(r2.display) || /\d/.test(r2.after)) throw new Error('no answers → a gap, never an invented number');
+  if (rewriteLine('Helped customers', { did: 'Serving 200 customers a day' }).after.indexOf('Served 200') !== 0) throw new Error('gerund → past');
+  // an "AI polish" that adds a fact must be rejected
+  if (validateRewrite('Checked stock for 3 departments, cutting losses by £5,000.', 'Responsible for stock checks', { did: 'checked stock for 3 departments' }).valid) throw new Error('validator must reject an invented £5,000');
+  if (validateRewrite('Led a team of 12 analysts.', 'Worked in a team', {}).valid) throw new Error('validator must reject invented "Led … 12 analysts"');
+  // every line on every stress CV: the composer's own output always passes the validator, with or without answers
+  for (const f of fs.readdirSync(new URL('./stress/', import.meta.url)).filter(x => x.endsWith('.txt'))) {
+    for (const L of linesForReview(fs.readFileSync(new URL('./stress/' + f, import.meta.url), 'utf8'), { route: 'ib' })) {
+      if (!rewriteLine(L.text, {}).valid) throw new Error('composer added words: ' + L.text);
+      const words = L.text.split(/\s+/);
+      const a = { did: words.slice(0, 6).join(' '), who: '12 people', changed: 'saved 3 hours a week' };
+      const r = rewriteLine(L.text, a); if (!r.valid) throw new Error('composer added words with answers: ' + r.after + ' / ' + r.added);
+    }
+  }
+  console.log('ok - member CV rewrite (nothing invented)');
+}
+
+// ---------- deep review (member CV, beta): targeted questions, honest rewrites, score never goes down (3 Dec) ----------
+{
+  const fs = await import('fs');
+  const { deepReview, applyAnswers, exportCv, PROBES } = await import('../lib/deep-review.mjs');
+  const t = fs.readFileSync(new URL('./stress/s31-zara-coventry-retail.txt', import.meta.url), 'utf8');
+  const r = deepReview(t, { route: 'ib' });
+  for (const L of r.lines) {
+    if (!L.questions.length || L.questions.length > 3) throw new Error('1–3 questions per line');
+    for (const q of L.questions) if (q.fault !== 'polish' && !PROBES[q.fault]) throw new Error('every question must come from a flagged fault: ' + q.ask);
+  }
+  const stock = r.lines.find(l => /stock checks/.test(l.text));
+  if (!stock.questions.some(q => q.fault === 'duty_not_achievement')) throw new Error('"Responsible for…" must get the duty question');
+  const a = applyAnswers(t, { [stock.id]: { did: 'counted stock for the menswear floor every Sunday', who: '2,000 items a week', changed: 'cut stock errors by 15%' } }, { route: 'ib' });
+  const kept = a.results.find(x => x.id === stock.id);
+  if (!kept.kept || kept.tierAfter !== 'ready') throw new Error('a full answer must turn the line ready: ' + JSON.stringify(kept));
+  if (!(a.scoreAfter > a.scoreBefore)) throw new Error('score must go up after a real improvement: ' + a.scoreBefore + ' → ' + a.scoreAfter);
+  // a lazy answer that doesn't fix anything is not kept
+  const lazy = applyAnswers(t, { [stock.id]: { did: 'helped with stock' } }, { route: 'ib' });
+  if (lazy.results.find(x => x.id === stock.id).kept) throw new Error('a rewrite that is not better must not be kept');
+  if (lazy.scoreAfter < lazy.scoreBefore) throw new Error('score can never go down');
+  // across every stress CV: no answers → no change, and the score never goes down
+  for (const f of fs.readdirSync(new URL('./stress/', import.meta.url)).filter(x => x.endsWith('.txt'))) {
+    const tx = fs.readFileSync(new URL('./stress/' + f, import.meta.url), 'utf8');
+    const z = applyAnswers(tx, {}, { route: 'ib' }); if (z.scoreAfter !== z.scoreBefore) throw new Error('no answers must change nothing: ' + f);
+  }
+  const ex = exportCv(a.cv);
+  if (/\d{5}|07\d{3}/.test(JSON.stringify(ex.contact)) || ex.contact.phone !== '[Your phone]') throw new Error('export never carries a phone number');
+  if (!ex.sections.some(s => s.title === 'Work experience' && s.entries.some(i => i.bullets.some(l => /2,000 items/.test(l))))) throw new Error('export must carry the rewritten line');
+  console.log('ok - deep review (beta)');
+}
+// ---------- member interview: six matrices, weakest first, built answers, never scored (3 Dec) ----------
+{
+  const fs = await import('fs');
+  const { memberInterview, markMemberAnswer } = await import('../lib/member-interview.mjs');
+  const { MATRICES } = await import('../lib/competency-rubric.mjs');
+  for (const k of ['leadership', 'teamwork', 'communication', 'commercial', 'analytical', 'drive'])
+    if (!MATRICES[k] || MATRICES[k].reduce((n, r) => n + r.max, 0) !== 9) throw new Error('every matrix is 9 + 1 = 10: ' + k);
+  const good = {
+    communication: "During my internship at a bakery last summer, a new manager didn't understand why our waste figures were so high. I explained it step by step with a one page chart of daily waste. As a result she cut the order by 20% and waste fell to 5% within a month. I learned that one picture beats ten emails.",
+    analytical: "In my second year I had to work out why our society's ticket sales dropped. I pulled the sales data for 3 years of events into a spreadsheet and compared them by day and price. It showed that Friday events sold 40% fewer tickets, so we moved them to Thursdays. I learned to check the data before guessing.",
+    commercial: "Unilever announced it would sell its ice cream business because it wants to focus on faster growing brands. The business makes around £8bn of revenue a year. I think it makes sense, but the risk is that the spun-off company carries too much debt. Next I would watch the integration and whether margins improve.",
+    drive: "Last year I set myself the goal of passing my ACCA exams alongside a full-time degree. I studied 10 hours every week, early mornings and weekends. I failed my first attempt at one paper, so I changed my approach and did past papers every day. I passed with 78% on the second attempt. It taught me that a plan beats motivation.",
+  };
+  for (const [k, v] of Object.entries(good)) {
+    if (markMemberAnswer(v, k).score !== 10) throw new Error('a full answer must score 10: ' + k);
+    if (markMemberAnswer('I am a great communicator and team player who is passionate about finance.', k).score !== 0) throw new Error('filler must score 0: ' + k);
+    if (markMemberAnswer(v, k).score !== markMemberAnswer(v, k).score) throw new Error('deterministic');
+  }
+  const d = new URL('./stress/', import.meta.url);
+  for (const f of fs.readdirSync(d).filter(x => x.endsWith('.txt'))) {
+    const r = memberInterview(fs.readFileSync(new URL(f, d), 'utf8'), 'ib');
+    if (r.competencies.length !== 6) throw new Error('six questions: ' + f);
+    const rank = { missing: 0, weak: 1, shown: 2 };
+    for (let i = 1; i < 6; i++) if (rank[r.competencies[i].status] < rank[r.competencies[i - 1].status]) throw new Error('weakest first: ' + f);
+    for (const c of r.competencies) {
+      if (c.answer.builtFromCv && 'mark' in c.answer) throw new Error('a built draft is never given a score');
+      if (c.answer.builtFromCv && !/\S/.test(c.answer.text)) throw new Error('empty built answer');
+      if (!c.answer.builtFromCv && c.answer.plan.length !== 4) throw new Error('no line → the 4-step plan');
+    }
+    if (!r.whyRoute || !r.cvQuestion) throw new Error('why-route and CV question for every CV: ' + f);
+  }
+  const none = memberInterview('', 'ib');
+  if (none.competencies.some(c => c.answer.builtFromCv) || none.whyRoute || none.cvQuestion) throw new Error('no CV → plans only, nothing invented');
+  console.log('ok - member interview');
+}
+// ---------- deep review writing quality (4 Dec, Codex found glued answers: "Helped with the work; Built…") ----------
+{
+  const fs = await import('fs');
+  const { rewriteLine, writingCheck } = await import('../lib/cv-rewrite.mjs');
+  const { deepReview, applyAnswers } = await import('../lib/deep-review.mjs');
+  const a = rewriteLine('Helped with the work', { did: 'Helped with the work; Built Excel valuation models for four UK retailers', changed: 'which improved; Reduced weekly reporting time by two hours' });
+  if (a.after !== 'Built Excel valuation models for four UK retailers, which reduced weekly reporting time by two hours.') throw new Error('vague first answer must be replaced, not glued: ' + a.after);
+  if (!a.dropped.includes('Helped with the work')) throw new Error('dropped answers are reported');
+  const b = rewriteLine('Assisted the team', { did: ['helped out', 'Built a tracker for 40 client accounts'], changed: ['it improved', 'cut late payments by 15%'] });
+  if (b.after !== 'Built a tracker for 40 client accounts, which cut late payments by 15%.') throw new Error('arrays of answers: ' + b.after);
+  const c = rewriteLine('Responsible for stock checks', { did: 'counted stock for the menswear floor every Sunday', who: '2,000 items a week', changed: 'cut stock errors by 15%' });
+  if ((c.after.match(/\bfor\b/g) || []).length > 1) throw new Error('one "for" only: ' + c.after);
+  for (const bad of ['Helped with the work; Built models.', 'Built models, which improved; Reduced time by 2 hours.', 'Built a model which improved.', 'Built a model. Presented it.', 'Built the the model for 4 clients.'])
+    if (writingCheck(bad).ok) throw new Error('writing check must reject: ' + bad);
+  if (!writingCheck('Built a tracker for 40 client accounts, which cut late payments by 15%.').ok) throw new Error('clean line must pass');
+  // fuzz: vague first answers + good follow-ups on every line of every stress CV → every KEPT line passes the writing check
+  const d = new URL('./stress/', import.meta.url);
+  for (const f of fs.readdirSync(d).filter(x => x.endsWith('.txt'))) {
+    const t = fs.readFileSync(new URL(f, d), 'utf8'); const r = deepReview(t, { route: 'ib' }); const ans = {};
+    r.lines.forEach((L, i) => { ans[L.id] = { did: ['Helped with the work', `Built a tracker for ${10 + i} client accounts`], who: 'the operations team', changed: ['which improved', `Reduced weekly reporting time by ${i % 5 + 2} hours`] }; });
+    const out = applyAnswers(t, ans, { route: 'ib' });
+    for (const x of out.results.filter(x => x.kept)) { const q = writingCheck(x.after); if (!q.ok) throw new Error(`kept a badly written line (${f}): ${x.after} ${JSON.stringify(q.issues)}`); }
+    if (out.scoreAfter < out.scoreBefore) throw new Error('score can never go down: ' + f);
+  }
+  console.log('ok - deep review writing quality');
+}
+// ---------- The Desk CV template (4 Dec): UK banking standard export ----------
+{
+  const fs = await import('fs');
+  const { exportCv, renderCvHtml } = await import('../lib/deep-review.mjs');
+  const d = new URL('./stress/', import.meta.url);
+  const DATE_ONLY = /^\s*((jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)\w*\.?\s+|summer\s+)?(19|20)\d\d(\s*[–-]\s*.*)?\s*$/i;
+  for (const f of fs.readdirSync(d).filter(x => x.endsWith('.txt'))) {
+    const t = fs.readFileSync(new URL(f, d), 'utf8'); const e = exportCv(t);
+    if (e.contact.phone !== '[Your phone]') throw new Error('phone/town always placeholders: ' + f);
+    if (/07\d{3}|\+44/.test(JSON.stringify(e))) throw new Error('a phone number leaked into the export: ' + f);
+    for (const s of e.sections) for (const x of s.entries) for (const b of x.bullets) {
+      if (DATE_ONLY.test(b)) throw new Error(`date-only line left as a bullet (${f}): ${b}`);
+      if (/\.$/.test(b)) throw new Error('bullets have no full stops: ' + b);
+    }
+    for (const x of (e.sections.find(s => s.title === 'Work experience')?.entries || [])) if (!x.org) throw new Error('every job has an employer: ' + f);
+    const html = renderCvHtml(e); if (!/Times New Roman/.test(html) || /<table/i.test(html)) throw new Error('template: TNR, no tables');
+  }
+  const a = exportCv(fs.readFileSync(new URL('s30-aarav-stacked.txt', d), 'utf8'));
+  const edu = a.sections[0].entries;
+  if (edu[0].org !== 'University of Leeds' || edu[0].dates !== 'Sept 2025 – June 2028' || !/BSc/.test(edu[0].title)) throw new Error('stacked education: ' + JSON.stringify(edu[0]));
+  const lutis = a.sections.find(s => s.title === 'Work experience').entries[0];
+  if (lutis.dates !== 'Oct 2025 – Present') throw new Error('stacked role dates read from the next line: ' + JSON.stringify(lutis));
+  if (!a.sections.at(-1).entries[0].bullets.some(b => /^Interests:/.test(b))) throw new Error('keep the student\'s own labels');
+  console.log('ok - CV template');
+}
+// ---------- super template: boxes, layout notes, fills, missing truth (4 Dec) ----------
+{
+  const fs = await import('fs');
+  const { templateCheck, layoutCheck, fillSlots, missingTruth, slotQuestions, TYPOS } = await import('../lib/cv-template-check.mjs');
+  const { applyAnswers } = await import('../lib/deep-review.mjs');
+  const d = new URL('./stress/', import.meta.url);
+  for (const f of fs.readdirSync(d).filter(x => x.endsWith('.txt'))) {
+    const t = fs.readFileSync(new URL(f, d), 'utf8');
+    for (const route of ['ib', 'big4', 'markets']) {
+      const c = templateCheck(t, { route }); if (!(c.boxes >= 12 && c.pct >= 0 && c.pct <= 100)) throw new Error('template check shape: ' + f);
+      if (c.missing.some(m => m.weight < 1 || !m.because)) throw new Error('every missing box has a reason');
+      const mt = missingTruth(t, { route }); if (!mt.q || !mt.you || /undefined/.test(mt.you + mt.help)) throw new Error('missing truth: ' + f + ' ' + mt.you);
+      if (slotQuestions(t, { route }).some(q => !q.ask || !q.because)) throw new Error('slot questions need ask + because');
+    }
+    const z = applyAnswers(t, { slots: {} }, { route: 'ib' }); if (z.scoreAfter !== z.scoreBefore) throw new Error('empty slots change nothing');
+  }
+  const m = fs.readFileSync(new URL('s33-megan-exeter-accounting.txt', d), 'utf8');
+  const f = fillSlots(m, { linkedin: 'linkedin.com/in/megan-hughes', modules: 'Financial Accounting, Audit & Assurance', 'roleDates:Exeter Netball Club': 'Sept 2024 – Present', grade: 'banana', linkedin2: 'x' });
+  if (!f.applied.includes('linkedin') || !f.rejected.some(r => r.key === 'grade')) throw new Error('fills validated: ' + JSON.stringify(f));
+  if (templateCheck(f.text, { route: 'big4' }).pct <= templateCheck(m, { route: 'big4' }).pct) throw new Error('filling boxes raises completeness');
+  if (fillSlots(m, { linkedin: 'not a link' }).applied.length) throw new Error('LinkedIn must be a linkedin.com/in/ address');
+  const added = f.text.split('\n').filter(l => !m.includes(l.trim()) && l.trim());
+  for (const l of added) if (!/linkedin\.com\/in\/megan-hughes|Financial Accounting, Audit & Assurance|Sept 2024 – Present/.test(l)) throw new Error('a fill added something the student did not write: ' + l);
+  if (!layoutCheck('I recieved an award\n- a.\n- b').notes.some(n => n.key === 'typos')) throw new Error('typo check');
+  if (TYPOS.some(([b, g]) => b === g)) throw new Error('typo list sane');
+  if (!layoutCheck('x', { kind: 'pdf', pages: 2, producer: 'Canva', links: [] }).notes.some(n => n.key === 'design-tool')) throw new Error('pdf: design tool');
+  if (!layoutCheck('x', { kind: 'docx', documentXml: '<w:drawing></w:drawing><w:txbxContent>', appXml: '<Pages>2</Pages>' }).notes.filter(n => ['photo', 'textbox', 'pages'].includes(n.key)).length === 3) throw new Error('docx checks');
+  console.log('ok - super template');
+}
+{ const { layoutCheck } = await import('../lib/cv-template-check.mjs');
+  if (!layoutCheck('x', { kind: 'docx', documentXml: '<w:color w:val="1F4E79"/>' }).notes.some(n => n.key === 'colour')) throw new Error('colour check');
+  if (layoutCheck('x', { kind: 'docx', documentXml: '<w:color w:val="000000"/>' }).notes.some(n => n.key === 'colour')) throw new Error('black is fine');
+  console.log('ok - layout: colour'); }
+// ---------- tips: the human layer (4 Dec) ----------
+{ const { TIPS, tipFor } = await import('../lib/cv-tips.mjs'); const { SLOTS } = await import('../lib/cv-template-check.mjs'); const { LINE_FAULTS } = await import('../lib/cv-fault-framework.mjs');
+  const { APPROVED_QUOTES } = await import('../lib/practitioners.mjs');
+  const LAYOUT = ['order','profile','bullet-long','bullets-many','photo','columns','textbox','colour','design-tool','pages','length','linkedin','linkedin-link','align','dates','typos','headings'];
+  for (const t of TIPS) {
+    for (const on of t.on) { const [k, v] = on.split(':');
+      if (k === 'slot' && !SLOTS[v]) throw new Error('tip trigger has no slot: ' + on);
+      if (k === 'fault' && !LINE_FAULTS.some(f => f.id === v)) throw new Error('tip trigger has no fault: ' + on);
+      if (k === 'layout' && !LAYOUT.includes(v)) throw new Error('tip trigger has no layout note: ' + on);
+      if (!['slot','fault','layout','line','tests','score','export','download','tracker','ats','rewrite'].includes(k)) throw new Error('unknown tip trigger: ' + on); }
+    if (t.by && !(APPROVED_QUOTES.includes?.(t.by) || APPROVED_QUOTES[t.by])) throw new Error('a tip is attributed to someone who has not approved it: ' + t.id);
+    if (t.text.split(/\s+/).length > 34) throw new Error('tips stay short: ' + t.id);
+  }
+  if (tipFor('slot:linkedin').from !== 'From the team') throw new Error('unapproved tips carry no name');
+  console.log('ok - tips'); }
+// ---------- member applications (4 Dec) ----------
+{ const fs = await import('fs'); const { applicationSet, markApplicationAnswer } = await import('../lib/member-applications.mjs');
+  const d = new URL('./stress/', import.meta.url);
+  for (const f of fs.readdirSync(d).filter(x => x.endsWith('.txt'))) for (const [firm, route] of [['Barclays', 'ib'], ['Goldman Sachs', 'ib'], ['KPMG', 'big4'], ['Schroders', 'am'], ['', 'markets']]) {
+    const s = applicationSet(fs.readFileSync(new URL(f, d), 'utf8'), { route, firm });
+    if (s.questions.length < 6) throw new Error('at least the standard questions: ' + f);
+    for (const q of s.questions) {
+      if (!/\?\s*$|^Tell me|^A time|^A market|^Which/.test(q.question)) throw new Error('question text must be a question: ' + q.question);
+      if (/undefined|null/.test(JSON.stringify(q.draft?.text || ''))) throw new Error('broken draft: ' + f + ' ' + q.theme);
+      if (!q.draft && !q.plan) throw new Error('every question has a draft or a plan: ' + q.theme);
+      if (q.theme === 'whyFirm' && q.draft && firm && !['Barclays'].includes(firm) && !/^\[One specific thing about/.test(q.draft.text)) throw new Error('no checked facts → the firm part is a gap: ' + firm);
+      if (q.draft && /(^|[a-z0-9)]\.\s)(?!At\b)[A-Z][a-z]+, I\b/.test(q.draft.text)) throw new Error('scene split wrong: ' + q.draft.text.slice(0, 80));
+    }
+  }
+  const none = applicationSet('', { route: 'ib', firm: 'Barclays' }); if (none.questions.some(q => q.draft)) throw new Error('no CV → plans only');
+  if (markApplicationAnswer('I am passionate.', 'teamwork').score !== 0) throw new Error('filler scores 0');
+  console.log('ok - member applications'); }
+// ---------- marking real answers: spoken (unpunctuated) and the generic "AI" answer (4 Dec) ----------
+{ const { markAnswer } = await import('../lib/competency-rubric.mjs');
+  const spoken = 'so during my first year at leeds our trading society team of four had one week to pitch a uk retail stock my part was the valuation so i built the comparables in excel and checked every multiple with our analyst lead when two of us disagreed on the target price i suggested we test both cases and present the range as a result we placed second out of twelve teams i learned that showing your working ends arguments faster than opinions';
+  const m = markAnswer(spoken, 'teamwork'); if (m.score !== 10) throw new Error('spoken strong answer must score 10: ' + m.score);
+  if (m.rows.some(r => r.evidence && r.evidence.split(/\s+/).length > 30)) throw new Error('spoken evidence must be split into ideas');
+  if (markAnswer('I am a great team player and I thrive in collaborative environments. In a group project we divided tasks and communicated effectively and delivered on time.', 'teamwork').score !== 0) throw new Error('the generic AI answer scores 0');
+  console.log('ok - marking spoken + generic answers'); }
+// ---------- competency follow-ups + HireVue sessions (4 Dec) ----------
+{ const { followUp, markWithFollowUp, STRETCH } = await import('../lib/follow-ups.mjs'); const { hirevueSession } = await import('../lib/hirevue-set.mjs');
+  const { memberInterview } = await import('../lib/member-interview.mjs'); const fs = await import('fs');
+  const we = followUp('At uni we had a group project. We split the work, we met every week, we presented to the lecturer and we got a good mark. It went really well.', 'teamwork');
+  if (!/“we” \d+ times/.test(we.question)) throw new Error('we-heavy answer → the we follow-up: ' + we.question);
+  const strong = 'During my first year at Leeds, our trading society team of 4 had one week to pitch a UK retail stock. My part was the valuation, so I built the comparables in Excel and checked every multiple with our analyst lead. When two of us disagreed on the target price, I suggested we test both cases and present the range. As a result we placed 2nd of 12 teams. I learned that showing your working ends arguments faster than opinions.';
+  if (followUp(strong, 'teamwork').kind !== 'stretch' || !STRETCH.teamwork.includes(followUp(strong, 'teamwork').question)) throw new Error('strong → stretch question');
+  if (followUp(strong, 'teamwork').question !== followUp(strong, 'teamwork').question) throw new Error('deterministic');
+  const nn = 'During my first year at Leeds our society team of 4 pitched a retail stock. My part was the valuation, so I built the comparables in Excel. I suggested we test two cases when we disagreed. We did well in the end. I learned to show my working.';
+  const w = markWithFollowUp(nn, 'We placed 2nd out of 12 teams.', 'teamwork'); if (!w.fixed || w.after <= w.before) throw new Error('answering the follow-up must fix the row: ' + JSON.stringify(w.followUp));
+  for (const c of ['leadership', 'teamwork', 'communication', 'commercial', 'analytical', 'drive']) if (!followUp('I did some stuff.', c).question) throw new Error('every competency has a follow-up');
+  const cv = fs.readFileSync(new URL('./stress/s30-aarav-stacked.txt', import.meta.url), 'utf8');
+  if (memberInterview(cv, 'ib').competencies.some(c => c.likely?.length !== 2)) throw new Error('two likely follow-ups per competency');
+  const gs = hirevueSession(cv, { route: 'ib', firm: 'Goldman Sachs' }); if (gs.questions.length !== 6 || gs.format.answer !== 90 || gs.questions[0].confidence !== 'reported') throw new Error('GS HireVue format');
+  for (const f of ['UBS', 'Barclays', '', 'Schroders']) { const s = hirevueSession(cv, { route: 'ib', firm: f }); if (s.questions.length !== s.format.n || s.questions.some(q => !q.draft && !q.plan)) throw new Error('HireVue session: ' + f); }
+  if (hirevueSession('', { firm: 'UBS' }).questions.some(q => q.draft)) throw new Error('no CV → plans only');
+  console.log('ok - follow-ups + HireVue'); }
+// ---------- STAR+ and "what this question is really asking" (4 Dec) ----------
+{ const { markAnswer } = await import('../lib/competency-rubric.mjs'); const { INTENT, intentFor } = await import('../lib/question-intent.mjs');
+  const { memberInterview } = await import('../lib/member-interview.mjs'); const { hirevueSession } = await import('../lib/hirevue-set.mjs'); const { applicationSet } = await import('../lib/member-applications.mjs');
+  const fs = await import('fs'); const cv = fs.readFileSync(new URL('./stress/s30-aarav-stacked.txt', import.meta.url), 'utf8');
+  const linkOnly = 'During my first year at Leeds, our society team of 4 had a week to pitch a stock. My part was the valuation, so I built the comparables in Excel. When we disagreed I suggested we test both cases. We placed 2nd of 12 teams. That is exactly what an analyst on a deal team has to do.';
+  if (!markAnswer(linkOnly, 'teamwork').rows.find(r => r.key === 'learned').score) throw new Error('STAR+: linking to the job earns the +');
+  if (markAnswer(linkOnly, 'teamwork').rows.find(r => r.key === 'learned').label !== '+ Link it to the job') throw new Error('+ label');
+  const mi = memberInterview(cv, 'ib'); if (mi.competencies.some(c => !c.really?.text) || !mi.whyRoute.really || !mi.cvQuestion.really) throw new Error('every interview question says what it is really asking');
+  if (hirevueSession(cv, { route: 'ib', firm: 'Goldman Sachs' }).questions.some(q => !q.really)) throw new Error('HireVue: really');
+  if (applicationSet(cv, { route: 'ib', firm: 'KPMG' }).questions.some(q => !q.really)) throw new Error('applications: really');
+  for (const v of Object.values(INTENT)) { if (v.by !== 'rao') throw new Error('approved by Kayyor 4 Dec'); if (v.text.split(/\s+/).length > 32) throw new Error('keep it short'); }
+  if (intentFor('teamwork').person?.name !== 'Kayyor Rao' || !intentFor('teamwork').person.photo) throw new Error('approved → name + photo');
+  if (intentFor('teamwork', { approvedBy: [] }).person) throw new Error('no photo without approval');
+  console.log('ok - STAR+ and really-asking'); }
+{ const { memberInterview, FRAME_NOTE } = await import('../lib/member-interview.mjs'); const fs = await import('fs');
+  const d = new URL('./stress/', import.meta.url);
+  for (const f of fs.readdirSync(d).filter(x => x.endsWith('.txt'))) for (const c of memberInterview(fs.readFileSync(new URL(f, d), 'utf8'), 'ib').competencies) {
+    if (c.answer.builtFromCv && (c.answer.frame?.length !== 4 || c.answer.frame.some(x => !x.text) || c.answer.note !== FRAME_NOTE)) throw new Error('framework in 4 STAR+ parts: ' + f);
+    if (!c.answer.builtFromCv && !/STAR\+/.test(c.answer.label)) throw new Error('no CV line → how to answer (STAR+)'); }
+  console.log('ok - framework, not a script'); }
+{ const { exampleOptions, frameworkFor, memberInterview } = await import('../lib/member-interview.mjs'); const fs = await import('fs');
+  const d = new URL('./stress/', import.meta.url);
+  for (const f of fs.readdirSync(d).filter(x => x.endsWith('.txt'))) { const cv = fs.readFileSync(new URL(f, d), 'utf8'); const mi = memberInterview(cv, 'ib');
+    for (const c of mi.competencies) { const cur = c.answer.proofLine || null; const opts = exampleOptions(cv, c.competency, { exclude: cur });
+      if (cur && opts.some(o => o.text.replace(/\.$/, '') === cur.replace(/\.$/, ''))) throw new Error('other examples exclude the current one: ' + f);
+      for (const o of opts) { const fw = frameworkFor(cv, 'ib', c.competency, { line: o.text }); if (fw.error || fw.frame.length !== 4 || /undefined/.test(JSON.stringify(fw))) throw new Error(`framework from a chosen line (${f}, ${c.competency}): ${o.text}`); }
+      const own = frameworkFor(cv, 'ib', c.competency, { own: 'captained my college hockey team through a relegation season' });
+      if (own.source !== 'own' || !/^I captained/.test(own.frame[1].text) || /undefined/.test(JSON.stringify(own))) throw new Error('own example framework: ' + JSON.stringify(own.frame[1])); } }
+  if (!frameworkFor('', 'ib', 'teamwork', { own: 'x '.repeat(60) }).error) throw new Error('own example length limit');
+  console.log('ok - different examples (CV or own)'); }
+{ const { suggestAddToCv } = await import('../lib/member-interview.mjs'); const { addCvLine } = await import('../lib/cv-template-check.mjs'); const { overallScore } = await import('../lib/cv-fault-framework.mjs'); const fs = await import('fs');
+  const cv = fs.readFileSync(new URL('./stress/s31-zara-coventry-retail.txt', import.meta.url), 'utf8');
+  const s = suggestAddToCv('captained my college netball team through our first season in the league', 'Last year at Coventry I captained my college netball team in our first season in the league. My part was picking the team and running training twice a week. When two players fell out I sat them down and agreed new positions. As a result we finished 3rd of 10 teams. That is exactly what working on a deal team needs.', 'teamwork');
+  if (!s || /which finished/.test(s.line)) throw new Error('add-to-CV line keeps the subject: ' + s?.line);
+  if (suggestAddToCv('helped out', 'I helped out.', 'teamwork')) throw new Error('weak answers are not suggested for the CV');
+  const a = addCvLine(cv, s.line); if (!a.added || !/- Captained my college netball/.test(a.text)) throw new Error('line added to the CV');
+  if (overallScore(a.text, { route: 'ib' }).score < overallScore(cv, { route: 'ib' }).score) throw new Error('adding a strong line never lowers the score');
+  console.log('ok - add to CV from interview'); }
+// ---------- ElevenLabs transcription (mocked; real key needed live) ----------
+{ const { transcribeAnswer } = await import('../lib/interview-transcribe.mjs'); process.env.ELEVENLABS_API_KEY = process.env.ELEVENLABS_API_KEY || 'test-key';
+  let seen = null; const fetcher = async (url, opt) => { seen = { url, opt }; return { ok: true, json: async () => ({ language_code: 'en', text: '  so my part was   the valuation ' }) }; };
+  const out = await transcribeAnswer(Buffer.alloc(5000, 1), 'audio/webm;codecs=opus', { fetcher });
+  if (out.text !== 'so my part was the valuation') throw new Error('transcript cleaned');
+  if (seen.url !== 'https://api.elevenlabs.io/v1/speech-to-text' || seen.opt.headers['xi-api-key'] !== process.env.ELEVENLABS_API_KEY) throw new Error('endpoint + key header');
+  if (seen.opt.body.get('model_id') !== 'scribe_v2' || seen.opt.body.get('tag_audio_events') !== 'false' || !seen.opt.body.get('file')) throw new Error('form fields');
+  for (const [buf, mime] of [[Buffer.alloc(10), 'audio/webm'], [Buffer.alloc(5000), 'video/mp4'], [Buffer.alloc(9_000_000), 'audio/webm']]) { let threw = false; try { await transcribeAnswer(buf, mime, { fetcher }); } catch { threw = true; } if (!threw) throw new Error('guards: ' + mime + ' ' + buf.length); }
+  console.log('ok - transcription (mocked)'); }
+{ const { memberInterview } = await import('../lib/member-interview.mjs'); const fs = await import('fs');
+  const r = memberInterview(fs.readFileSync(new URL('./stress/s30-aarav-stacked.txt', import.meta.url), 'utf8'), 'ib');
+  if (r.competencies.some(c => c.spoken !== c.question)) throw new Error('no typed name → plain questions (never guessed from the CV)');
+  const { cleanFirstName } = await import('../lib/member-interview.mjs');
+  const n = memberInterview(fs.readFileSync(new URL('./stress/s30-aarav-stacked.txt', import.meta.url), 'utf8'), 'ib', { name: 'aarav patel' });
+  const named = n.competencies.filter(c => /Aarav/.test(c.spoken)).length; if (named < 3 || named > 4) throw new Error('typed name used every other question: ' + named);
+  if (n.competencies.some(c => /Aarav/.test(c.question))) throw new Error('screen shows the plain question');
+  for (const bad of ['', '123', 'x', '<script>', 'a'.repeat(30)]) if (cleanFirstName(bad)) throw new Error('bad typed name rejected: ' + bad);
+  console.log('ok - first name from the typed profile only'); }
+{ const { frameworkFor, editFramework } = await import('../lib/member-interview.mjs'); const { freeInterviewQuestion } = await import('../lib/free-interview.mjs'); const fs = await import('fs');
+  const cv = fs.readFileSync(new URL('./stress/s30-aarav-stacked.txt', import.meta.url), 'utf8'); const fw = frameworkFor(cv, 'ib', 'teamwork');
+  const r0 = editFramework(fw.frame, {}, 'teamwork', { cvLine: fw.line }); if (!r0.stillEmpty.includes('Result') || r0.cvWarning) throw new Error('as built: result empty, no warning');
+  const r1 = editFramework(fw.frame, { R: 'Our pitch on Tesco came 2nd of 12 teams.', A: 'I built the valuation for our pitch on Tesco with one other analyst.' }, 'teamwork', { cvLine: fw.line });
+  if (!(r1.score > r0.score) || !r1.cvWarning || r1.stillEmpty.length) throw new Error('edits raise the mark and warn when the CV part changes: ' + JSON.stringify(r1));
+  if (!editFramework(fw.frame, { A: 'word '.repeat(80) }, 'teamwork').error) throw new Error('length limit');
+  const f = freeInterviewQuestion(cv, 'ib'); if (!/STAR\+ framework/.test(f.locked.label) || f.locked.frame?.length < 3) throw new Error('free locked box names the STAR+ framework');
+  console.log('ok - editable framework + free lock'); }
+// ---------- framework prompts while answering (4 Dec) ----------
+{ const { frameworkFor, promptsFor, showPrompts, memberInterview } = await import('../lib/member-interview.mjs'); const fs = await import('fs');
+  const d = new URL('./stress/', import.meta.url);
+  for (const f of fs.readdirSync(d).filter(x => x.endsWith('.txt'))) { const cv = fs.readFileSync(new URL(f, d), 'utf8');
+    for (const c of memberInterview(cv, 'ib').competencies) { const fw = frameworkFor(cv, 'ib', c.competency); if (fw.error) continue;
+      const src = fw.frame.map(x => x.text).join(' ').toLowerCase();
+      for (const p of promptsFor(fw.frame)) { if (p.empty) continue;
+        if (p.prompt.split(/\s+/).length > 9) throw new Error(`prompts stay short (${f} ${c.competency}): ${p.prompt}`);
+        for (const w of p.prompt.toLowerCase().replace(/ · /g, ' ').split(/\s+/)) if (w && !src.includes(w)) throw new Error(`prompt word not from their framework (${f}): ${w}`);
+        if (/\b(and|or|but)$/i.test(p.prompt)) throw new Error('no dangling conjunction: ' + p.prompt); } } }
+  if (showPrompts({ mode: 'real' }) || !showPrompts({ attempt: 1 }) || showPrompts({ attempt: 2 }) || !showPrompts({ attempt: 2, toggle: true })) throw new Error('prompt rules');
+  console.log('ok - framework prompts'); }
+// ---------- firm-specific interview (4 Dec) ----------
+{ const { firmInterview, resolveFirm, firmList } = await import('../lib/firm-interview.mjs'); const fs = await import('fs');
+  const cv = fs.readFileSync(new URL('./stress/s30-aarav-stacked.txt', import.meta.url), 'utf8');
+  if (firmList().length < 15) throw new Error('firm packs loaded');
+  for (const [n, k] of [['Barclays', 'barclays'], ['gs', 'gs'], ['Goldman Sachs', 'gs'], ['PwC', 'pwc'], ['j.p. morgan', 'jpm']]) if (resolveFirm(n)?.key !== k) throw new Error('resolve ' + n);
+  for (const f of firmList()) { const r = firmInterview(cv, 'ib', { firm: f.label });
+    if (!r.firm || r.firmQuestions.length < 2 || r.firmQuestions.length > 3 || r.competencies.length !== 6) throw new Error('firm set: ' + f.label);
+    if (!/aren’t .*confirmed questions/i.test(r.firmNote)) throw new Error('firm questions are labelled as our view');
+    if (r.firmQuestions.some(q => !q.really || (!q.draft && !q.plan))) throw new Error('every firm question has really + draft/plan: ' + f.label); }
+  const none = firmInterview(cv, 'ib', { firm: 'McKinsey' }); if (none.firm || !/don’t have an interview pack/.test(none.firmNote)) throw new Error('unknown firm → standard set, said honestly');
+  console.log('ok - firm interviews'); }
+{ const { tagLive, liveChips, markAnswer } = await import('../lib/competency-rubric.mjs');
+  const t = 'In my first year at Leeds, our trading society had a week to pitch a UK retail stock. My part was the valuation. I built the comparables in Excel and checked every multiple with our analyst lead. When two of us disagreed on the price I suggested we test both cases. As a result we placed 2nd of 12 teams. That is exactly what a deal team needs.';
+  const tags = tagLive(t).map(x => x.tag).join(''); if (tags !== 'STAAR+') throw new Error('live tags: ' + tags);
+  if (liveChips(t).some(c => !c.ok)) throw new Error('all chips on a full answer');
+  if (markAnswer(t, 'teamwork').score < 9) throw new Error('chips and grade agree');
+  if (liveChips('I like teams.').some(c => c.ok)) throw new Error('no chips for nothing');
+  console.log('ok - live STAR+ tags'); }

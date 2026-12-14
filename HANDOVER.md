@@ -1,3 +1,7 @@
+# 14 December — laptop continuation backup
+
+Read START-HERE-LAPTOP.md first. Current release branch codex/free-practise-phone-dec11. Production rechecked READY:6cbab350816d8d64a920efb0f6e5aa1517d148a6/dpl_GbwBZXcZ5wHz83bRyUgmgaEGarGy. This batch is documentation/recovery backup only, no production deployment. 404 source/design recovery files plus manifest saved under docs/laptop-handover-2026-12-14/; local originals unchanged. Member-call draft stays disabled; transcription refinements and Gemini reader work are pending. Physical phone recording checks remain outstanding. Secrets/environment/private samples/logs/generated reports excluded. Sidebar branch diverges; do not force-push or merge pending reader merely to sync notes.
+
 # 11 Dec — DCF lesson Production VERIFIED
 
 Implementation6cbab350816d8d64a920efb0f6e5aa1517d148a6 / dpl_GbwBZXcZ5wHz83bRyUgmgaEGarGy READY allfiveprimaryaliases. FivepublicassetsHTTP200matchsource. Live signed-outDCFq1lessonreturnedfullanswer/workedexample; q2HTTP403; fullDCFvideorangeHTTP20632bytes; actualElevenLabsquestionPOSTHTTP200audio/mpeg. Browserliveverifiedfourstepanswer, video64.923seconds,no mediaerror. Local375allninePractisetiles132px. Physicalphonepermission/recordingstillnotrun. Noenginechanges. Releasebranchpushed;sidebarremotecontainspendingreaderenginechanges,notmerged/forcepushed.

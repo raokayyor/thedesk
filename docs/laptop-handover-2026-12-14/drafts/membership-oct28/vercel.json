@@ -1,0 +1,28 @@
+{
+  "functions": {
+    "api/analyse-mot.js": {
+      "maxDuration": 300
+    },
+    "api/full-cycle.js": {
+      "maxDuration": 300
+    },
+    "api/generate-cv.js": {
+      "maxDuration": 60
+    },
+    "api/community.js": {
+      "includeFiles": "tracker.html"
+    },
+    "api/account.js": {
+      "includeFiles": "tracker.html"
+    },
+    "api/auth.js": {
+      "includeFiles": "tracker.html"
+    },
+    "api/knowledge.js": {
+      "maxDuration": 120
+    },
+    "api/interview-feedback.js": {
+      "maxDuration": 60
+    }
+  }
+}
