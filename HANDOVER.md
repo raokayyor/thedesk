@@ -1,3 +1,11 @@
+# 14 Dec — desktop result reading flow
+
+Desktop >=1024px now opens the full single-page report by default, rather than the phone's narrow Next/Back steps. Sticky section navigation, wider summary with score alongside headline, three strengths across, two-column expandable7-part breakdown, direct section jumps. Legacy #score_2 expands the breakdown in place. Phone retains the three-screen flow; explicit ?view=report still opens its full report. Existing sections/order/locks/scores preserved. No account ownership changes. Desktop waits for layout before first result paint, preventing the old step-screen flash. CV quotes made readable on the paper background.
+
+Checked1366×900: report880px inside1280px workspace, no horizontal overflow; section nav jumps and stays visible. Phone375×812 still shows screen1 with no desktop nav. Screenshot desktop-reading-flow.jpg alongside the restoration audit. Required All8 checks,1346 bank recalculations,28 site checks pass; focused browser-import/preservation tests pass after final UI refinement.
+
+The user-supplied79-point result (id ending600dbdf) is a guest record not linked to Kayyor's account; current IAB has a different guest-owner cookie and receives the correct public read-only view. Ownership metadata was inspected only; no CV content logged, no reassignment or access expansion. Original guest browser can retain its own full access.
+
 # 14 Dec — result restoration LIVE verified
 
 Production fa291d54cbaf688a862cb0bd6332f17eab4cd117; deployment dpl_CwTju3KsL7kj5wcZtW44FxvcvnKJ READY on all5 primary domains. Eight served result/report/desk/lines assets match the tested build (line endings/trailing whitespace normalized). Read-only live owner test confirmed full report loads with the same score as Your lines, exactly one strengths block, one nextSteps block, one Home truths block and the existing profile warning. Your lines shows one engine section label, no Worth sharpening duplicate heading. No account CV/answer edits. Phone screenshots and historical audit are in docs/verification/result-restoration-2026-12-14.
