@@ -7,7 +7,7 @@ export const REFERENCE_SOURCES = {
   'real-1': { file: 'test/real/cv-01-stacked-combined.txt', profile: 'Penultimate year, Durham, Accounting & Finance; boutique M&A + audit internships', consent: true,   // consent confirmed by Kayyor 14 Dec
     floor: { score: 64, experience: 7, hurting: 1 } },
   'real-2': { file: 'test/real/cv-02-many-insights-preuni.txt', profile: 'First year, LSE, Economics; spring weeks at top firms + pre-university schemes', consent: true,   // consent confirmed by Kayyor 14 Dec
-    floor: { score: 70, experience: 17, hurting: 2 }   // 2 real padding lines ("Learnt about…", "Engaged monthly in workshops…") },
+    floor: { score: 70, experience: 17, hurting: 2 } },   // 2 real padding lines ("Learnt about…", "Engaged monthly in workshops…")
 };
 export const REFERENCE_LINES = [
   { cat: 'deal', match: /\b(m&a|sell-side|buy-side|deal|pitch|information memorand|teaser|data room|acquir|target)\b/i, src: 'real-1',
