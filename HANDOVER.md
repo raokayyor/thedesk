@@ -1,3 +1,7 @@
+# 14 Dec — membership release LIVE verified
+
+Production commit fa1827b73cea319557c5f9310b4040f4d605cad1, deployment dpl_AJmAibnYjPPG8yFHv7tPYY2ySxA2 READY on all five primary domains. Eleven served assets match the tested build, including home/signup membership copy, shared sheets, result bundle, and pinned CV engines. Private calibration returns 404. Re-score dry run: 151 assessments, 0 eligible, 0 changes. No student record needed rewriting.
+
 # 14 Dec — membership copy, next steps and house-template update
 
 Approved membership bullets now share the updated source in data/membership-plans.mjs and match home, signup and the free-desk offer. FIX unlock sheets/free-result closing use the exact finished-CV message from data/membership-copy.mjs; SHARPEN keeps practice/firm prep/desk review. Home decoder has Kayyor's approved ChatGPT final sentence. No claim that we write the student's CV.
