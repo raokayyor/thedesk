@@ -5,7 +5,7 @@ export const membershipBenefits=[
  ['Your CV, rebuilt.','Every weak line fixed using your own facts, in the format financial firms read easily. Download it as Word or PDF.','Your CV, rebuilt (Word or PDF)'],
  ['Firm-specific application answers.',"Stop staring at blank 250-word boxes: drafts for each firm's actual questions, built from your real experience.","Answers for each firm's questions"],
  ['Interviews, practised.',"Competency, video and technical questions, marked like a real interviewer, with the follow-ups they'll ask next.",'Interviews, marked, with follow-ups'],
- ['Know your firm cold.',`What ${membershipFirmCount} banks and asset managers ask, how they hire, and their latest results explained.`,`${membershipFirmCount} firms: what they ask, how they hire`],
+ ['Know your firm cold.','What financial firms ask, how they hire, and their latest results explained.','Firm guides: what they ask, how they hire'],
  ['Tests and assessment centres.','Numerical and situational tests, plus group exercises, case studies and inbox.','Tests and assessment centres'],
  ['Learning hub.','Finance concepts and commercial awareness explained simply, with videos, examples and practice questions.','Learning hub: commercial awareness'],
  ["Your question, answered by someone who's done it.","Ask our practitioner panel and get a written reply, usually within 48 hours. Plus live Q&A with Kayyor every Monday.",'Your question answered by a practitioner']
