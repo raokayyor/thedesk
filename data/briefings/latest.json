@@ -1,178 +1,177 @@
 {
- "date": "2026-12-11",
- "generatedAt": "2026-12-11T08:40:00Z",
- "headline": "UK economy stalls as AI funding fears drive global sell-off",
+ "date": "2026-12-14",
+ "generatedAt": "2026-12-14T08:26:08Z",
+ "headline": "BP sells North Sea business as asking prices slide before rate call",
  "summary3": [
-  "UK GDP flat in **October**; Bank of England decides on **17 December**.",
-  "**S&P 500** fell **2.9%**; FTSE 100 futures point **0.9%** lower.",
-  "**Melrose** at **666p** against Advent and Bain's **705.4p** proposal."
+  "Bank of England decides **Thursday**; **Barclays** expects a hold at **4.00%**.",
+  "FTSE 100 futures point **0.1%** lower after a **1.7%** weekly fall.",
+  "**BP** sells its UK North Sea business to **Serica** for up to **$3.6bn**."
  ],
  "roundup": [
   {
-   "tag": "UK growth",
-   "text": "The economy was flat in **October**, missing the **0.1%** growth most economists expected; services fell **0.1%** while construction grew **0.7%**. Growth over the three months to October was **0.6%**.",
+   "tag": "UK rates",
+   "text": "The Bank of England decides on **Thursday 17 December** with Bank Rate at **4.00%**. **Barclays** expects a hold, while Saxo says the Bank is expected to raise rates by **25bp** alongside the ECB.",
    "sources": [
-    "https://www.lbc.co.uk/article/f0abdbde2ce4477e8b656407a0664145-5HjdpJB_2/"
+    "https://www.share-talk.com/ftse-100-set-to-open-lower-as-bp-agrees-3-6bn-north-sea-sale/",
+    "https://home.saxo/en-gb/content/articles/macro/asia-market-quick-take--14-december-2026-14122026",
+    "https://thecompanychronicle.com/story/rightmove-asking-prices-drop-10479-2027-forecast-december-14-2026"
    ]
   },
   {
-   "tag": "UK rates",
-   "text": "Bank Rate is **4.00%** and the Bank decides on **17 December**; **30** of **56** economists in a Reuters poll expect a hold, but markets price a near **90%** chance of a hike. CPI inflation is **3.6%**.",
+   "tag": "UK prices",
+   "text": "Rightmove asking prices fell **2.9%** (**£10,479**) in December to **£353,791**, the biggest monthly drop since 2012, and are **1.2%** lower on the year. Two-year fixed mortgages average **5.45%**, against **4.25%** before the Iran war.",
    "sources": [
-    "https://whtc.com/2026/12/10/boe-to-hold-rates-at-4-00-on-december-17-says-narrow-majority-of-economists-reuters-poll/"
+    "https://www.rightmove.co.uk/news/house-price-index/uk-house-price-index-november-2026-2/",
+    "https://thecompanychronicle.com/story/rightmove-asking-prices-drop-10479-2027-forecast-december-14-2026"
    ]
   },
   {
    "tag": "FTSE",
-   "text": "The **FTSE 100** fell **0.9%** to **10,877.32** on Thursday and the **FTSE 250** lost **0.9%**; **Experian** dropped **4.7%** on a **Deutsche Bank** downgrade while **Frasers** rose **5.2%**. Futures point to a **0.9%** fall this morning.",
+   "text": "The **FTSE 100** fell **86.40** points to **10,790.92** on Friday, ending the week down **1.7%** as oil slid. Futures point to a **0.1%** dip to **10,776.72** this morning.",
    "sources": [
-    "https://www.share-talk.com/ftse-100-drops-101-points-as-us-rate-fears-hit-markets/",
-    "https://www.share-talk.com/ftse-100-set-for-sharp-decline-following-wall-street-losses/"
+    "https://www.share-talk.com/ftse-100-set-to-open-lower-as-bp-agrees-3-6bn-north-sea-sale/",
+    "https://home.saxo/en-gb/content/articles/macro/asia-market-quick-take--14-december-2026-14122026"
    ]
   },
   {
    "tag": "US overnight",
-   "text": "The **S&P 500** fell **2.9%** to **7,046.57**, the **Dow** **3.1%** and the **Nasdaq** **3.0%** after US inflation came in at **3.7%**. AI funding worries added to the pain: UK-based **Nscale** has paused its West Virginia data centre for lack of cash.",
+   "text": "On Friday the **S&P 500** rose **0.3%** and the **Nasdaq** **1.1%**, while the **Dow** slipped **0.3%**. Brent has recovered to **$85.80** from **$84.97** after Friday's **6%** slide, and the **Nikkei** is up **2.0%**.",
    "sources": [
-    "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-214633896.html",
-    "https://vistapglobal.com/stock-market-today-december-10-2026-dow-falls-1587-points-as-sticky-cpi-a-hawkish-fed-and-ai-funding-worries-rattle-wall-street-aapl-ant-avgo-bmy-cat-cost-eprx-googl-modd-nvda-psky/",
-    "https://finimize.com/content/your-daily-brief-for-december-11th-2026"
+    "https://www.share-talk.com/ftse-100-set-to-open-lower-as-bp-agrees-3-6bn-north-sea-sale/",
+    "https://newsquawk.com/headlines/newsquawk-daily-european-opening-news---14th-december-2026",
+    "https://home.saxo/en-gb/content/articles/macro/asia-market-quick-take--14-december-2026-14122026"
    ]
   },
   {
    "tag": "Deal",
-   "text": "**Melrose** has until **6 January 2027** for **Advent** and **Bain Capital** to firm up a **705.4p**-a-share proposal worth about **£8.79bn**. The shares rose to **666p** on Thursday, still well below the proposal.",
+   "text": "**BP** is selling ETAP, Clair, Clair Ridge and Glen Lyon to **Serica Energy** for up to **$3.6bn**: **$2.45bn** at completion plus up to **$1.15bn** tied to production and milestones. Serica takes on about **$1.3bn** of decommissioning provisions and is funding the deal with a **$2.5bn** bridge facility and a **£339m** equity raise.",
    "sources": [
-    "https://financeintime.com/news/2026/12/10/melrose-board-would-back-a-700p-a-share-advent-and-bain-buyout-if-a-firm-offer",
-    "https://www.share-talk.com/ftse-100-drops-101-points-as-us-rate-fears-hit-markets/"
+    "https://www.bp.com/press-and-publications/press-releases/bp-agrees-sale-of-north-sea-business-to-serica-energy",
+    "https://www.share-talk.com/ftse-100-set-to-open-lower-as-bp-agrees-3-6bn-north-sea-sale/",
+    "https://www.energyvoice.com/oilandgas/608403/bp-3-6bn-north-sea-business-serica/"
    ]
   }
  ],
- "macro": "The UK has stopped growing just as inflation stays sticky, which leaves the Bank of England stuck: hiking risks choking a flat economy, holding risks letting prices run. Markets lean towards a hike, and a hawkish Fed is pushing global borrowing costs higher.",
+ "macro": "Higher mortgage rates are now hitting house prices, just as the Bank of England weighs another rise against inflation risk from volatile oil. A hike on Thursday would deepen the housing squeeze; a hold would signal weak growth worries the Bank more than prices.",
  "takeaway": {
-  "everyday": "A flat economy with inflation still high is the worst mix for households: prices keep rising while pay and jobs growth slow. If the Bank raises rates next week, mortgages and business loans get dearer just as demand is already weak.",
-  "nuance": "The quiet tell in the AI sell-off is who is propping up whom. Nscale, which has paused its West Virginia site for lack of cash, is talking to Nvidia about a credit guarantee. A chipmaker guaranteeing a buyer's debt likely keeps orders flowing, but it ties the supplier's fortunes to the buyer's. I'd expect lenders to price AI data-centre debt off the weakest borrower, not the strongest supplier.",
+  "everyday": "Falling asking prices help first-time buyers on paper, but with two-year fixes far above pre-war levels, monthly mortgage costs are what decide affordability. In the North Sea, about 1,000 BP staff are due to transfer to Serica, so jobs move rather than vanish.",
+  "nuance": "The $3.6bn headline flatters BP: only $2.45bn is certain, and the rest depends on the fields performing, so BP keeps some exposure to the basin it is leaving. The bigger prize may be shedding roughly $1.3bn of decommissioning provisions, backed by Serica's uncapped indemnities. Serica is paying with a bridge loan, so I'd expect its banks to earn twice: now, and again when it refinances with bonds.",
   "divisions": [
    {
-    "division": "DCM",
-    "why": "J.P. Morgan expects record US investment-grade issuance next year; AI and data-centre borrowers needing funding mean underwriting fees, though at higher spreads."
+    "division": "M&A",
+    "why": "BP and Serica's advisers earn fees on a deal worth up to $3.6bn; the contingent $1.15bn is a classic way to close a valuation gap."
    },
    {
-    "division": "M&A",
-    "why": "Melrose's board and the Advent–Bain consortium are advised on a possible £8.79bn take-private; success fees depend on a firm offer by 6 January."
+    "division": "DCM",
+    "why": "Serica's $2.5bn bridge is due to be refinanced through a reserves-based loan and bond or other debt deals, each a separate fee for the banks."
+   },
+   {
+    "division": "ECM",
+    "why": "A £339m placing and fully underwritten rights issue pays underwriting fees, with the banks on risk if Serica's shares fall below the issue price."
    },
    {
     "division": "Sales & Trading",
-    "why": "A 3% fall on Wall Street, sticky US inflation and a live Bank of England decision mean heavy client volumes in equities, rates and FX."
-   },
-   {
-    "division": "Restructuring",
-    "why": "Cash-strapped AI infrastructure builders like Nscale, delaying projects and bills, are the kind of borrowers restructuring advisers watch for refinancing mandates."
+    "why": "Three central bank decisions this week and a 6% oil swing on Friday mean busy rates, FX and commodities desks."
    }
   ]
  },
  "deal": {
-  "name": "Advent International & Bain Capital consortium / Melrose Industries (possible offer, firm offer deadline 6 January 2027)",
+  "name": "Serica Energy / BP's UK North Sea business (ETAP, Clair, Clair Ridge, Glen Lyon)",
   "status": "announced",
-  "value": "Up to 705.4p per share (700p cash plus up to 5.4p final dividend), about £8.79bn",
+  "value": "Up to $3.6bn: about $2.45bn at completion plus up to $1.15bn contingent",
   "advisers": [],
-  "source": "https://financeintime.com/news/2026/12/10/melrose-board-would-back-a-700p-a-share-advent-and-bain-buyout-if-a-firm-offer"
+  "source": "https://www.bp.com/press-and-publications/press-releases/bp-agrees-sale-of-north-sea-business-to-serica-energy"
  },
- "pitch": "I've been following how rising rates are colliding with a stalling UK economy. This morning the ONS said GDP was flat in October, missing the 0.1% economists expected. Yet inflation is 3.6% and markets price a near 90% chance the Bank of England raises Bank Rate from 4% on 17 December. Overnight, the S&P 500 fell 2.9% after US inflation came in at 3.7%, and part of the worry is how AI data centres get funded: UK-based Nscale has paused a West Virginia site because it ran out of cash. That links to deals. Advent and Bain's proposal for Melrose, at up to 705.4p a share, needs debt, and dearer debt makes buyouts harder. Melrose closed at 666p, so investors still doubt a firm offer arrives by 6 January. I'd watch that gap and next week's Bank decision together.",
+ "pitch": "I've been following BP's sale of its UK North Sea business to Serica Energy, announced on Sunday. It's worth up to $3.6 billion, but only $2.45 billion is paid at completion; the other $1.15 billion depends on production and project milestones. Serica also takes on about $1.3 billion of decommissioning provisions, and it's funding the deal with a $2.5 billion bridge loan and a £339 million equity raise. What interests me is the link to rates. Serica plans to refinance that bridge with a reserves-based loan and bonds, so the cost depends on where rates settle. Meanwhile Rightmove says asking prices fell 2.9% in December, with two-year fixes at 5.45%, and the Bank of England decides on Thursday. So the same rate decision affects both homeowners and a heavily financed acquisition. I'd watch how Serica's refinancing is priced next year.",
  "followUp": {
-  "q": "Why would a central bank raise rates when the economy isn't growing?",
-  "a": "Because its job is to bring inflation back to target, and with inflation well above it the Bank worries that price rises become entrenched in wages and expectations. The trade-off is that higher rates can tip a flat economy into contraction, which is why economists are split on next week's decision."
+  "q": "Why would a buyer pay part of the price as contingent consideration?",
+  "a": "It bridges a valuation gap: the seller is paid more only if the assets perform as it claims, and the buyer pays less if they don't. It also cuts the cash the buyer must raise on day one, which matters when it is funding the deal with a bridge loan."
  },
  "firmMentions": [
   {
-   "firm": "Deutsche Bank",
-   "line": "Deutsche Bank downgraded Experian from buy to hold, sending the shares down 4.7% on Thursday.",
-   "source": "https://www.share-talk.com/ftse-100-drops-101-points-as-us-rate-fears-hit-markets/"
-  },
-  {
-   "firm": "Bank of America",
-   "line": "Bank of America described the Fed's new rate projections, pointing to more hikes in 2027, as \"strongly hawkish\".",
-   "source": "https://www.share-talk.com/ftse-100-drops-101-points-as-us-rate-fears-hit-markets/"
-  },
-  {
-   "firm": "J.P. Morgan",
-   "line": "JPMorgan expects a record $2.1 trillion of US investment-grade bond issuance next year.",
-   "source": "https://finimize.com/content/your-daily-brief-for-december-11th-2026"
-  },
-  {
-   "firm": "Investec",
-   "line": "Investec shares fell 5.7% to 550.50p on Thursday as the stock went ex-dividend.",
-   "source": "https://www.share-talk.com/ftse-100-drops-101-points-as-us-rate-fears-hit-markets/"
-  },
-  {
-   "firm": "Schroders",
-   "line": "Schroders' George Brown said the Fed has little reason to feel comfortable about inflation, with US CPI at 3.7%.",
-   "source": "https://vistapglobal.com/stock-market-today-december-10-2026-dow-falls-1587-points-as-sticky-cpi-a-hawkish-fed-and-ai-funding-worries-rattle-wall-street-aapl-ant-avgo-bmy-cat-cost-eprx-googl-modd-nvda-psky/"
+   "firm": "Barclays",
+   "line": "Barclays expects the Bank of England to hold Bank Rate at 4.00% on Thursday, while forecasting rate rises from the ECB and Bank of Japan.",
+   "source": "https://www.share-talk.com/ftse-100-set-to-open-lower-as-bp-agrees-3-6bn-north-sea-sale/"
   }
  ],
  "concepts": [
+  {
+   "topic": "Contingent consideration (earn-out)",
+   "keys": [
+    "contingent consideration",
+    "earn-out",
+    "earnout",
+    "deal structure",
+    "purchase price",
+    "valuation gap",
+    "m&a",
+    "mergers and acquisitions"
+   ],
+   "line": "BP gets $2.45bn at completion and up to $1.15bn more only if production and project milestones are met, taking the headline to $3.6bn.",
+   "source": "https://www.bp.com/press-and-publications/press-releases/bp-agrees-sale-of-north-sea-business-to-serica-energy"
+  },
+  {
+   "topic": "Enterprise vs equity value",
+   "keys": [
+    "enterprise value",
+    "enterprise vs equity value",
+    "equity value",
+    "debt-like items",
+    "net debt",
+    "ev to equity bridge",
+    "valuation"
+   ],
+   "line": "Serica assumes about $1.3bn of decommissioning provisions; like debt, these liabilities add to the true cost on top of the $2.45bn base price.",
+   "source": "https://www.bp.com/press-and-publications/press-releases/bp-agrees-sale-of-north-sea-business-to-serica-energy"
+  },
+  {
+   "topic": "Acquisition financing",
+   "keys": [
+    "acquisition financing",
+    "bridge loan",
+    "bridge financing",
+    "rights issue",
+    "equity raise",
+    "debt vs equity financing",
+    "capital structure",
+    "leveraged finance",
+    "dcm",
+    "ecm"
+   ],
+   "line": "Serica funds the deal with a $2.5bn bridge facility and a £339m placing and rights issue, then plans a reserves-based loan and bonds.",
+   "source": "https://www.energyvoice.com/oilandgas/608403/bp-3-6bn-north-sea-business-serica/"
+  },
   {
    "topic": "Inflation vs interest rates",
    "keys": [
     "inflation vs interest rates",
     "interest rates",
-    "inflation",
     "monetary policy",
     "bank rate",
-    "cpi",
-    "central banks",
     "bank of england",
-    "stagflation"
+    "mortgage rates",
+    "housing market",
+    "inflation"
    ],
-   "line": "UK CPI is 3.6% against a 4.00% Bank Rate while October GDP was flat: markets still price a near 90% chance of a 17 December hike.",
-   "source": "https://whtc.com/2026/12/10/boe-to-hold-rates-at-4-00-on-december-17-says-narrow-majority-of-economists-reuters-poll/"
-  },
-  {
-   "topic": "Merger arbitrage spread",
-   "keys": [
-    "merger arbitrage",
-    "merger-arbitrage spread",
-    "merger arb",
-    "risk arbitrage",
-    "deal spread",
-    "event-driven",
-    "takeover premium"
-   ],
-   "line": "Melrose closed at 666p against a 705.4p proposal; the gap prices the risk Advent and Bain don't make a firm offer by 6 January.",
-   "source": "https://www.share-talk.com/ftse-100-drops-101-points-as-us-rate-fears-hit-markets/"
-  },
-  {
-   "topic": "Bond yields and credit risk",
-   "keys": [
-    "bond yields",
-    "credit risk",
-    "credit spread",
-    "cost of debt",
-    "high yield",
-    "corporate bonds",
-    "debt financing",
-    "dcm"
-   ],
-   "line": "Riskier borrowers pay more: CoreWeave bondholders demanded up to 18% on 2031 bonds, and Nscale paused its site after struggling to arrange financing.",
-   "source": "https://finimize.com/content/your-daily-brief-for-december-11th-2026"
+   "line": "With Bank Rate at 4.00% and two-year fixes at 5.45%, Rightmove asking prices fell 2.9% in December before Thursday's decision.",
+   "source": "https://www.rightmove.co.uk/news/house-price-index/uk-house-price-index-november-2026-2/"
   }
  ],
  "sectors": [
   {
-   "sector": "technology",
+   "sector": "energy",
    "keys": [
-    "technology",
-    "tech",
-    "data centre",
-    "data center",
-    "software",
-    "it",
-    "computing",
-    "coding",
-    "data",
-    "ai"
+    "energy",
+    "oil",
+    "gas",
+    "oil and gas",
+    "offshore",
+    "north sea",
+    "petroleum",
+    "engineering",
+    "utilities"
    ],
-   "line": "Nscale paused its West Virginia data centre for lack of cash, and the Nasdaq fell 3.0% as AI funding fears spread."
+   "line": "BP is selling four North Sea assets to Serica, with about 1,000 staff transferring, while Brent swung 6% on Friday."
   },
   {
    "sector": "property and housebuilding",
@@ -183,86 +182,70 @@
     "real estate",
     "estate agent",
     "lettings",
-    "construction",
-    "mortgage"
+    "mortgage",
+    "surveyor",
+    "construction"
    ],
-   "line": "Barratt Redrow fell 3.9% after an RBC downgrade; construction output still grew 0.7% in October."
+   "line": "Asking prices fell 2.9% in December, the biggest monthly drop since 2012, and Rightmove expects a further 1% fall in 2027."
   },
   {
-   "sector": "retail",
+   "sector": "banking",
    "keys": [
-    "retail",
-    "shop",
-    "store",
-    "sales assistant",
-    "car dealership",
-    "customers",
-    "fashion",
-    "sportswear"
+    "banking",
+    "bank",
+    "mortgage adviser",
+    "lending",
+    "financial services",
+    "branch",
+    "customer service",
+    "credit"
    ],
-   "line": "Frasers rose 5.2% on profit guidance of £600m to £650m, while motor vehicle trade fell 4.6% in October."
-  },
-  {
-   "sector": "aerospace and defence",
-   "keys": [
-    "aerospace",
-    "defence",
-    "engineering",
-    "manufacturing",
-    "engineer",
-    "industrial",
-    "factory"
-   ],
-   "line": "Britain signed a £3.85bn contract with BAE Systems, and Melrose awaits a possible £8.79bn private equity offer."
+   "line": "Lenders face weaker housing demand with two-year fixes at 5.45%, while Serica's $2.5bn bridge brings fee-earning financing work."
   }
  ],
  "routeAngles": {
-  "ib": "Melrose is a live take-private with a 6 January deadline: know the 705.4p proposal, why the shares sit at 666p, and how dearer debt affects buyout financing.",
-  "markets": "A 2.9% S&P 500 fall, US CPI at 3.7% and a finely balanced Bank of England decision on 17 December make this a busy week for rates and equity desks.",
-  "am": "A fund manager must decide whether the AI sell-off is a buying chance or a warning about how data centres are funded, as Nscale's pause shows.",
-  "big4": "Flat GDP and high rates squeeze weaker companies, so expect more going-concern scrutiny in audits and more restructuring and refinancing advice in deals teams.",
-  "consulting": "Clients facing a flat economy and rising borrowing costs will ask consultants for cost-cutting and pricing work, while AI infrastructure firms need capital-planning help."
+  "ib": "Know the Serica–BP structure cold: $2.45bn upfront, up to $1.15bn contingent, about $1.3bn of decommissioning provisions, and a bridge-then-refinance funding plan.",
+  "markets": "Three central bank decisions this week, with the Bank of England split between hold and hike, plus a 6% oil swing, make rates and commodities the desks to watch.",
+  "am": "An energy fund must decide whether Serica's £339m equity raise is worth backing for a much larger producer, or whether the debt load makes the shares too risky.",
+  "big4": "Decommissioning provisions and uncapped indemnities are exactly what transaction services and audit teams test; expect due diligence on how Serica measures those liabilities.",
+  "consulting": "Serica must absorb about 1,000 transferring staff and run the enlarged business, while property clients rethink plans as asking prices fall."
  },
  "sources": [
   {
-   "title": "LBC (PA): Britain's economy flatlines in October (11 Dec)",
-   "url": "https://www.lbc.co.uk/article/f0abdbde2ce4477e8b656407a0664145-5HjdpJB_2/"
+   "title": "BP press release: bp agrees sale of North Sea business to Serica Energy (13 Dec)",
+   "url": "https://www.bp.com/press-and-publications/press-releases/bp-agrees-sale-of-north-sea-business-to-serica-energy"
   },
   {
-   "title": "Reuters via WHTC: BoE to hold rates at 4.00% on December 17, says narrow majority of economists (10 Dec)",
-   "url": "https://whtc.com/2026/12/10/boe-to-hold-rates-at-4-00-on-december-17-says-narrow-majority-of-economists-reuters-poll/"
+   "title": "Energy Voice: BP agrees $3.6bn deal to sell North Sea business to Serica Energy (13 Dec)",
+   "url": "https://www.energyvoice.com/oilandgas/608403/bp-3-6bn-north-sea-business-serica/"
   },
   {
-   "title": "Share Talk: FTSE 100 drops 101 points as US rate fears hit markets (10 Dec)",
-   "url": "https://www.share-talk.com/ftse-100-drops-101-points-as-us-rate-fears-hit-markets/"
+   "title": "The Company Chronicle: BP sells North Sea business to Serica for $2.45 billion up front (13 Dec)",
+   "url": "https://thecompanychronicle.com/story/bp-serica-north-sea-2-45-billion-deal-december-13-2026"
   },
   {
-   "title": "Share Talk: FTSE 100 set for sharp decline following Wall Street losses (11 Dec)",
-   "url": "https://www.share-talk.com/ftse-100-set-for-sharp-decline-following-wall-street-losses/"
+   "title": "Share Talk: FTSE 100 set to open lower as BP agrees $3.6bn North Sea sale (14 Dec)",
+   "url": "https://www.share-talk.com/ftse-100-set-to-open-lower-as-bp-agrees-3-6bn-north-sea-sale/"
   },
   {
-   "title": "Reuters via Euronext: FTSE 100 ends lower as financial, commodity-linked stocks drag (10 Dec)",
-   "url": "https://live.euronext.com/en/financial-news/ftse-100-ends-lower-financial-commodity-linked-stocks-drag"
+   "title": "Rightmove: House Price Index, December 2026 (14 Dec)",
+   "url": "https://www.rightmove.co.uk/news/house-price-index/uk-house-price-index-november-2026-2/"
   },
   {
-   "title": "Reuters via MarketScreener: UK stocks, factors to watch on December 11 (11 Dec)",
-   "url": "https://www.marketscreener.com/news/uk-stocks-factors-to-watch-on-december-11-ce7850d8dc8bf220"
+   "title": "The Company Chronicle: UK home asking prices drop £10,479 in a month (14 Dec)",
+   "url": "https://thecompanychronicle.com/story/rightmove-asking-prices-drop-10479-2027-forecast-december-14-2026"
   },
   {
-   "title": "AP via Yahoo Finance: How major US stock indexes fared Thursday 12/10/2026 (10 Dec)",
-   "url": "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-214633896.html"
+   "title": "Saxo: Asia Market Quick Take (14 Dec)",
+   "url": "https://home.saxo/en-gb/content/articles/macro/asia-market-quick-take--14-december-2026-14122026"
   },
   {
-   "title": "Vista Partners: Dow falls 1,587 points as sticky CPI, a hawkish Fed and AI funding worries rattle Wall Street (10 Dec)",
-   "url": "https://vistapglobal.com/stock-market-today-december-10-2026-dow-falls-1587-points-as-sticky-cpi-a-hawkish-fed-and-ai-funding-worries-rattle-wall-street-aapl-ant-avgo-bmy-cat-cost-eprx-googl-modd-nvda-psky/"
+   "title": "Newsquawk: Daily European Opening News (14 Dec)",
+   "url": "https://newsquawk.com/headlines/newsquawk-daily-european-opening-news---14th-december-2026"
   },
   {
-   "title": "Finimize: Your Daily Brief for December 11th (11 Dec)",
-   "url": "https://finimize.com/content/your-daily-brief-for-december-11th-2026"
-  },
-  {
-   "title": "Finance in Time: Melrose board would back a 700p-a-share Advent and Bain buyout if a firm offer follows (10 Dec)",
-   "url": "https://financeintime.com/news/2026/12/10/melrose-board-would-back-a-700p-a-share-advent-and-bain-buyout-if-a-firm-offer"
+   "title": "City AM: FTSE 100 Live: stocks to extend losses; BP exits North Sea (14 Dec)",
+   "url": "https://www.cityam.com/ftse-100-live-stocks-to-extend-losses-bp-exits-north-sea/"
   }
  ]
 }
