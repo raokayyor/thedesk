@@ -1363,3 +1363,26 @@ Languages: Gujarati (fluent)`;
     if (!F.runFramework(wrap(l), { route: 'ib' })._all.some(f => f.faults.includes('exposure_not_contribution'))) throw new Error('padding not caught: ' + l);
   if (F.runFramework(wrap('Engaged in DCF and LBO workshops, alongside producing a comparable companies analysis of 6 peers'), { route: 'ib' })._all.some(f => f.faults.includes('exposure_not_contribution'))) throw new Error('mixed line wrongly called padding');
   console.log('ok - padding a human sees through'); }
+// 14 Dec: next three steps come from the student's own gaps (fix side vs sharpen side).
+{ const F = await import('../lib/cv-fault-framework.mjs'); const M = { academics: 20, experience: 20, lines: 15, competencies: 15, ats: 12, tests: 12, complete: 6 };
+  const weak = F.nextSteps({ score: 52, hurtingCount: 3, partsMax: M, parts: { academics: 15, experience: 8, lines: 6, competencies: 7, ats: 7, tests: 0, complete: 4 } }).steps.map(x => x.key);
+  const strong = F.nextSteps({ score: 80, hurtingCount: 1, testsTaken: true, partsMax: M, parts: { academics: 20, experience: 19, lines: 12, competencies: 15, ats: 9, tests: 10, complete: 5 } }).steps.map(x => x.key);
+  if (weak.join() !== 'fix,tests,stories' || strong.join() !== 'sharpen,aware,interview') throw new Error('next steps: ' + weak + ' | ' + strong);
+  console.log('ok - next three steps from the student’s own gaps'); }
+// 14 Dec: fix lines get two questions, sharpen lines get one, for the one missing piece.
+{ const L = await import('../lib/line-rebuild.mjs');
+  if (L.probeFor(['duty_not_achievement', 'no_number']).questions.length !== 2) throw new Error('fix = 2 questions');
+  if (L.probeFor(['no_outcome']).questions.length !== 1 || L.probeFor(['no_number']).questions[0].key !== 'size') throw new Error('sharpen = 1 question');
+  const r = L.rebuildFromProbe('Pitched a buy recommendation for NEXT PLC', ['no_outcome'], { result: 'The panel picked it as the best pitch of 6' });
+  if (r.line !== 'Pitched a buy recommendation for NEXT PLC; the panel picked it as the best pitch of 6.') throw new Error('sharpen rebuild: ' + r.line);
+  const s = L.rebuildFromProbe('Built a comparable companies analysis', ['no_number'], { size: '8 peers' });
+  if (s.line !== 'Built a comparable companies analysis (8 peers).') throw new Error('size rebuild: ' + s.line);
+  console.log('ok - fix asks two questions, sharpen asks one'); }
+// 14 Dec: house style from the reference CVs — every role has its place and dates, written one way; single months collapse.
+{ const T = await import('../lib/cv-template.mjs'); const fs = await import('fs');
+  for (const f of ['cv-01-stacked-combined', 'cv-02-many-insights-preuni']) {
+    const ex = T.exportCv(fs.readFileSync(new URL(`./real/${f}.txt`, import.meta.url), 'utf8'));
+    for (const e of ex.sections.find(s => s.title === 'Work experience').entries) {
+      if (!e.location) throw new Error(`${f}: no location for ${e.org}`);
+      if (!/^(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) \d{4}( – ((Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) \d{4}|Present))?$/.test(e.dates)) throw new Error(`${f}: dates "${e.dates}" for ${e.org}`); } }
+  console.log('ok - template house style (place + dates on every role)'); }

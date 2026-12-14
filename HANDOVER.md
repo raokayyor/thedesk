@@ -1,3 +1,13 @@
+# 14 Dec — membership copy, next steps and house-template update
+
+Approved membership bullets now share the updated source in data/membership-plans.mjs and match home, signup and the free-desk offer. FIX unlock sheets/free-result closing use the exact finished-CV message from data/membership-copy.mjs; SHARPEN keeps practice/firm prep/desk review. Home decoder has Kayyor's approved ChatGPT final sentence. No claim that we write the student's CV.
+
+Exact pins: CV framework 26da437; template and main test d223694; line-rebuild d223694 (required additive probeFor/rebuildFromProbe exports used by the exact d223 test; existing rebuild functions unchanged). Other test/ and reference lines 05617ca; reference-targets 089fdd1; other garble files d9c461b. All 8 checks pass, bank numericalAnswersRecalculated 1346, 25 build checks pass.
+
+Your next three steps uses engine nextSteps without UI score calculations; after lines on result/report/desk. First free CV line only is usable; subsequent tools lock and open treatment-specific membership sheet. Server checks persisted first-line status.
+
+STILL TO COMPLETE from the preceding Your CV request: unify canonical account CV/revision and per-line Undo across legacy guided/list/download sessions; Your CV landing with three actions; layout comparison/choice; replace remaining student-facing Deep assessment language. Existing legacy session overwrite risk is documented below. Do not claim those architectural changes are released in this copy update. Kayyor's result video assets/captions still pending.
+
 # 14 Dec — corrected 05617ca + treatment-specific free video (final release candidate)
 
 User superseded the in-flight engine update. Deployment dpl_CZgRsZEDqw618R3QUFWWSzdCKkNj (5afedc39ecadfcb4ca88508c00e97106ed3f86e4) was explicitly canceled while BUILDING, before promotion. No re-score writes were made from it. Production verification follows in the next entry.
