@@ -1,0 +1,2 @@
+const box=document.getElementById('checks'),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+try{const r=await fetch('/api/output-checks',{cache:'no-store',credentials:'same-origin'}),d=await r.json();if(!r.ok)throw Error(d.error||'Unable to load checks.');box.innerHTML=d.items.length?d.items.map(x=>'<article><h3>'+esc(x.page)+' · '+esc(x.check)+'</h3><p>'+esc(x.at)+'</p><p>CV: '+esc(x.cvId||'Not yet assigned')+'</p></article>').join(''):'No text fallbacks logged.';}catch(e){box.textContent=e.message;}

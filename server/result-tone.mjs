@@ -1,0 +1,3 @@
+import {cvFocus} from './cv-focus.mjs';
+import {overallScore,runFramework,atsCheck} from '../lib/cv-fault-framework.mjs';import {cvTone} from '../result-tone.mjs';
+export function toneForCv(cv,{route='',tests=null,score=null,firm='',assessmentId='',member=false}={}){const o=overallScore(cv,{route,tests});if(!Number.isFinite(o.score))return null;const f=runFramework(cv,{route}),ats=atsCheck(cv,{route});return {...cvTone(Number.isFinite(score)?score:o.score,{parts:Object.entries(o.parts||{}).map(([part,n])=>({part,score:n,max:o.partsMax[part]})),allLines:f._all||[],hurtingCount:f.hurtingCount,missingDetails:[...(o.completeness?.missing||[]),...(ats.checks||[]).filter(x=>x.status==='fail').map(x=>x.label)],firm,assessmentId,member}),...cvFocus(cv,route)};}

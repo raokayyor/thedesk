@@ -1,3 +1,4 @@
+import {cvRoleLabel} from './cv-role-display.mjs';
 import {parseCv,runFramework,roleLabel} from './lib/cv-fault-framework.mjs';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // Coaching themes and ranking from Claude's bafaa12 coach layer. Scores/marks are unchanged.
@@ -49,7 +50,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
   };
 export function coachFor(cvText,q){
  const detected=themesFor(q.question||'',q.competency||q.theme||q.kind||''),map={drive:'pressure',analytical:'analysis',commercial:'analysis'},key=map[q.competency]||q.competency,primary=THEMES.find(t=>t.key===key),themes=primary?[primary,...detected.filter(t=>t.key!==primary.key)]:detected;
- const parsed=parseCv(cvText||'').lines,points=runFramework(cvText||'')._all.map(l=>{const p=parsed.find(p=>p.text===l.text)||{};return {text:l.text,source:p.role?roleLabel(p.role):'',section:p.section,confirm:/\[CONFIRM:/i.test(l.text)}}).filter(p=>!['skills','interests','profile','contact','languages'].includes(p.section)&&p.text.split(/\s+/).length>=5&&!/^(?:relevant )?modules?[:\s]|^predicted |^expected |^a-levels/i.test(p.text));
+ const parsed=parseCv(cvText||'').lines,points=runFramework(cvText||'')._all.map(l=>{const p=parsed.find(p=>p.text===l.text)||{};return {text:l.text,source:p.role?cvRoleLabel(cvText,p.text,p.role):'',section:p.section,confirm:/\[CONFIRM:/i.test(l.text)}}).filter(p=>!['skills','interests','profile','contact','languages'].includes(p.section)&&p.text.split(/\s+/).length>=5&&!/^(?:relevant )?modules?[:\s]|^predicted |^expected |^a-levels/i.test(p.text));
  const ranked=points.map(p=>({...p,...score(p,themes)})).filter(p=>p.why.some(w=>w!=='has a number you can quote')).sort((a,b)=>b.s-a.s),top=[],seen=new Set();
  for(const p of ranked){if(top.length===3)break;if(!seen.has(p.source)){top.push(p);seen.add(p.source)}}for(const p of ranked){if(top.length===3)break;if(!top.includes(p))top.push(p)}
  return {points:top,themes,label:q.competency?String(q.label||q.competency).toLowerCase():themes.slice(0,2).map(t=>t.label).join(' and '),listening:LISTEN[themes[0]?.key]||LISTEN.motivation};

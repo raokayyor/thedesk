@@ -463,7 +463,7 @@ console.log('strong-CV, route and PDF tests pass');
   const mr = runFramework(rd('s33-megan-exeter-accounting.txt'), { route: 'big4' });
   if (mr._all.some(f => /^Admin Assistant/.test(f.text))) throw new Error('"Admin Assistant (family friend\'s firm)" is a heading');
   if (/Excel/.test(runFramework(rd('s32-oliver-ucl-boutique.txt'), { route: 'ib' }).teaserLine.text)) throw new Error('Excel proven by a DCF elsewhere: not an empty claim');
-  if (!/I was Head of Research\./.test(buildCompetencyAnswer(rd('s32-oliver-ucl-boutique.txt'), 'ib').answer)) throw new Error('society position reads "I was Head of Research"');
+  if (!/I was the head of research\./.test(buildCompetencyAnswer(rd('s32-oliver-ucl-boutique.txt'), 'ib').answer)) throw new Error('society position reads "I was the head of research"');
   console.log('ok - 2 Dec batch (Oliver, Megan)');
 }
 
@@ -1326,3 +1326,34 @@ Languages: Gujarati (fluent)`;
   const r = L.rebuildLine(long, { did: 'I picked stocks', result: 'Up 14% over 18 months' });
   if (!r.line.startsWith(long) || !/up 14% over 18 months\.$/.test(r.line)) throw new Error('long line lost detail: ' + r.line);
   console.log('ok - long lines keep their detail'); }
+// 14 Dec: garble guard — the exact strings that made the product look like an AI wrapper must be caught.
+{ const G = await import('../lib/garble-guard.mjs');
+  for (const bad of ['Using: UK · Summer Analyst – M&A Advisory Jun 2025 – Jul 2025', 'At BC&A Chartered Accountants Portsmouth, UK, I performed', 'I’m studying at Durham University Durham, UK.',
+    'At College Boat Club, I was Captain.', 'I selected for two fund teams', 'At Audit, I performed variance analysis', 'Hello undefined', 'Studying  at Leeds'])
+    if (!G.garbled(bad).length) throw new Error('garble guard missed: ' + bad);
+  for (const ok of ['BC&A · Summer Analyst – M&A Advisory', 'I’m studying Accounting and Finance at Durham University.', 'At College Boat Club, I was the captain.', 'I was selected for two fund teams.'])
+    if (G.garbled(ok).length) throw new Error('garble guard false alarm: ' + ok + ' ' + G.garbled(ok));
+  if (G.displayRole({ org: 'UK', title: 'Summer Analyst – M&A Advisory Jun 2025 – Jul 2025' }).label !== 'Summer Analyst – M&A Advisory') throw new Error('displayRole: ' + G.displayRole({ org: 'UK', title: 'Summer Analyst – M&A Advisory Jun 2025 – Jul 2025' }).label);
+  console.log('ok - garble guard catches the AI-wrapper tells'); }
+// 14 Dec: reference lines from real strong CVs — matched to weak lines; never shown publicly without consent.
+{ const R = await import('../data/reference-lines.mjs');
+  if (R.referenceFor('Treasurer of the netball club', { internal: true })?.cat !== 'money') throw new Error('reference: treasurer → money');
+  if (R.referenceFor('Helped with an M&A pitch', { internal: true })?.cat !== 'deal') throw new Error('reference: M&A → deal');
+  if (R.referenceFor('Responsible for stock checks', { internal: true })) throw new Error('reference: stock checks is not a stock pitch');
+  if (!R.referenceFor('Helped with an M&A pitch')) throw new Error('reference lines are public now consent is given (14 Dec)');
+  console.log('ok - reference lines (matched, consent-gated)'); }
+// 14 Dec: lines that make the same points as the strong reference lines are recognised as good, however they're worded.
+{ const R = await import('../data/reference-lines.mjs'); const F = await import('../lib/cv-fault-framework.mjs');
+  const wrap = l => `EXPERIENCE\nFirm | Analyst | Jun 2025 – Aug 2025\n- ${l}`;
+  for (const r of R.REFERENCE_LINES) if (F.runFramework(wrap(r.line), { route: 'markets' }).markedCount) throw new Error('a reference line is flagged: ' + r.line.slice(0, 50));
+  const similar = ['Prepared the teaser and 2 sections of the IM for a live sell-side deal, and kept the data room up to date',
+    'Treasurer of the netball club, managing a £12,000 budget across fixtures and kit', 'Chosen as 1 of 10 from 150 applicants for the university fund, finishing 3rd of 9 teams in the stock pitch'];
+  for (const l of similar) { const fw = F.runFramework(wrap(l), { route: 'markets' }); if (fw.hurtingCount || !R.resemblesStrong(l)) throw new Error('similar strong line not recognised: ' + l); }
+  if (R.resemblesStrong('Responsible for filing and admin')) throw new Error('a duty line must not resemble a strong line');
+  console.log('ok - strong lines recognised by the points they make'); }
+// 14 Dec: 75 is the target; 75+ (or nothing hurting) gets the sharpen tone, never "something would stop you".
+{ const F = await import('../lib/cv-fault-framework.mjs');
+  const a = F.resultTone(80, 1), b = F.resultTone(72, 0), c = F.resultTone(60, 3);
+  if (a.treatment !== 'sharpen' || !/strong CV/.test(a.headline) || b.treatment !== 'sharpen' || c.treatment !== 'fix' || !/75/.test(c.sub)) throw new Error('result tone');
+  if (/not every line|stop you/.test(F.verdictFor(80).headline)) throw new Error('75+ headline must be positive');
+  console.log('ok - result tone (75 target, sharpen vs fix)'); }

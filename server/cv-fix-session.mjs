@@ -1,16 +1,17 @@
+import {orderFixSession} from './cv-focus.mjs';
 import {createHmac,timingSafeEqual} from 'node:crypto';
 import {startSession,nextStep,progress,workingCv,previewLine,saveLine,skipLine,saveSlot,undoLine} from '../lib/cv-session.mjs';
 import {exportCv,renderCvHtml} from '../lib/cv-template.mjs';
 import {addCvLine} from '../lib/cv-template-check.mjs';
 import {deepReview} from '../lib/deep-review.mjs';
-import {overallScore} from '../lib/cv-fault-framework.mjs';
+import {overallScore,resultTone} from '../lib/cv-fault-framework.mjs';
 const fail=(text,status=400)=>{throw Object.assign(Error(text),{status});};
 function secret(){const key=process.env.CV_FIX_SIGNING_SECRET||process.env.DATABASE_URL;if(!key)fail('CV review is temporarily unavailable.',503);return key;}
 function signature(text){return createHmac('sha256',secret()).update('desk-cv-fix-v1:'+String(process.env.VERCEL_ENV||'local')+':'+text).digest('base64url');}
 export function packFix(data){const text=Buffer.from(JSON.stringify({...data,expires:Date.now()+48*60*60*1000})).toString('base64url');return text+'.'+signature(text);}
 export function unpackFix(token,accountId,assessmentId){if(typeof token!=='string'||token.length>650000)fail('Reload your CV review to continue.');const [text,sig,...extra]=token.split('.');const expected=signature(text||'');if(extra.length||!sig||sig.length!==expected.length||!timingSafeEqual(Buffer.from(sig),Buffer.from(expected)))fail('Reload your CV review to continue.');let data;try{data=JSON.parse(Buffer.from(text,'base64url').toString());}catch{fail('Reload your CV review to continue.');}if(data.accountId!==accountId||data.assessmentId!==assessmentId||data.expires<Date.now()||data.session?.v!==1)fail('Reload your CV review to continue.');return data;}
 export function freshFix(accountId,row,cv,revision=0,consent=false){const session=startSession(cv,{route:row.input?.profile?.targetSector||row.input?.profile?.targetDivision||''});session.slots=session.slots.map(s=>({...s,key:s.key||s.id.replace(/^slot:/,'')}));return {accountId,assessmentId:row.id,revision,consent,session,cursor:null};}
-export function modelFix(data){const session=data.session,step=data.addition?{kind:'line',id:'addition',addition:true}:data.cursor||nextStep(session);return {token:packFix(data),session:data.addition?{...session,lines:[...session.lines,{...data.addition.line,id:'addition',core:false}]}:session,step,progress:progress(session),cvHtml:renderCvHtml(exportCv(workingCv(session))),consent:data.consent,revision:data.revision,failure:data.failure||null};}
+export function modelFix(data){const focus=orderFixSession(data.session);const session=data.session,step=data.addition?{kind:'line',id:'addition',addition:true}:data.cursor||nextStep(session);return {tone:resultTone(session.score,focus.focus.filter(l=>l.tier==='hurting').length),...focus,token:packFix(data),session:data.addition?{...session,lines:[...session.lines,{...data.addition.line,id:'addition',core:false}]}:session,step,progress:progress(session),cvHtml:renderCvHtml(exportCv(workingCv(session))),consent:data.consent,revision:data.revision,failure:data.failure||null};}
 export function lineAnswers(value){if(!value||typeof value!=='object'||Array.isArray(value)||Object.keys(value).some(k=>!['did','who','changed'].includes(k))||Object.values(value).some(v=>typeof v!=='string'||v.length>1500))fail('Keep each answer under 1,500 characters.');return value;}
 export function changeFix(data,action,body){let result=null;const session=data.session;
  if(action==='preview'){const preview=previewLine(data.addition&&body.id==='addition'?data.addition.session:session,data.addition&&body.id==='addition'?data.addition.line.id:body.id,lineAnswers(body.answers));if(!preview)fail('Choose a line from your review.');return {preview};}

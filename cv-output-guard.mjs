@@ -1,0 +1,6 @@
+import {safe,garbled,displayRole} from './lib/garble-guard.mjs';
+const seen=new Set();
+function event(check,context={}){if(typeof window==='undefined')return;const cvId=context.cvId||document.querySelector('[data-cv-id]')?.dataset.cvId||new URLSearchParams(location.search).get('id')||null,page=context.page||location.pathname,key=[page,check,cvId].join('|');if(seen.has(key))return;seen.add(key);fetch('/api/output-checks',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',keepalive:true,body:JSON.stringify({page,check,cvId:/^[a-f0-9]{48}$/.test(cvId||'')?cvId:null})}).catch(()=>{});}
+export function safeCvText(text,fallback='your most recent role',context={}){const result=safe(text,fallback);if(garbled(text).length)for(const check of garbled(text))event(check,context);return result;}
+export function safeCvRole(entry,context={}){const role=displayRole(entry);const result=safeCvText(role.label,'your most recent role',context);if(result==='your most recent role')event('role_fallback',context);return {...role,label:result,employer:role.employer?safeCvText(role.employer,'your most recent role',context):'',title:role.title?safeCvText(role.title,'your most recent role',context):''};}
+export function setCvOutputContext(root,id){if(root?.dataset&&/^[a-f0-9]{48}$/.test(id||''))root.dataset.cvId=id;}

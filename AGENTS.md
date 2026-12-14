@@ -15,3 +15,7 @@ After each completed batch:
 The handover's latest implementation commit may precede its documentation commit. Do not try to put a commit's own SHA inside itself; report the final batch SHA after pushing and use Git history to identify the handover revision.
 
 CV fault findings must come from lib/cv-fault-framework.mjs (CODEX-CV-FRAMEWORK.md), across free summary, full free assessment and member report. AI writes fixes, not independent fault lists. Use the fixed framework reason sentences, including strong-CV fallbacks; never add preparation-question labels and run test/cv-fault-framework.test.mjs plus integration checks after changes.
+
+## Permanent CV output rules (Kayyor, 14 Dec)
+
+Before any deployment run `node test/run-all.mjs`; require the literal `All 8 checks passed`, including OUTPUT SWEEP. No deployment on failure; send the output, never edit pinned engines to make it pass. Roles/employers must use `displayRole({org,title})` from `lib/garble-guard.mjs`. Every generated student-facing CV string goes through `safe(text, fallback)` before rendering. Use shared `cv-output-guard.mjs` / `server/cv-output-guard.mjs`; plain fallbacks only. Log fallback metadata `{page, check, cvId}` to the admin-only output checks table, never rejected text, CV content or secrets. Read `CODEX-GARBLE-GUARD.md`. Engines remain exact pinned upstream copies; fix UI/server adapters, not engines. New generated drafts/interview sets must be built from the current engine after deploy; preserve student edits.

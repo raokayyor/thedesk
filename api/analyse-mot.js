@@ -1,3 +1,4 @@
+import {targetRoute} from '../lib/assessment-targets.mjs';
 import {minimiseCv} from '../lib/cv-data-minimisation.mjs';
 import {verifiedCvUpload} from '../lib/cv-upload-proof.mjs';
 import {atsCheck} from '../lib/cv-fault-framework.mjs';
@@ -22,6 +23,7 @@ export default async function handler(req,res){
   cvText=req.body?.cv?.text;if(typeof cvText!=='string'||cvText.trim().length<100||cvText.length>40000)throw new Error('Provide a readable CV between 100 and 40,000 characters.');
   cvText=minimiseCv(cvText);if(cvText.length<100)throw Error('Add your CV experience without contact details.');
   profile={};for(const k of ['name','university','course','year','grade','targetSector','targetDivision','programme','targetFirm','financeKnowledge']){const v=req.body.profile?.[k];if(v!=null&&(typeof v!=='string'||v.length>200))throw new Error('Invalid profile field.');profile[k]=String(v||'').trim();}
+  const choice=req.body.profile?.targetRoute;if(choice){const route=targetRoute(choice);if(!route)throw Error('Choose a supported target route.');profile.targetRoute=route.key;profile.targetRouteLabel=route.label;profile.targetSector=profile.targetDivision=route.sector;}
   const firms=req.body.profile?.targetFirms;if(firms!=null&&(!Array.isArray(firms)||firms.length>3||firms.some(f=>typeof f!=='string'||f.length>100)))throw new Error('Invalid target firms.');profile.targetFirms=[...new Set((firms||[profile.targetFirm]).map(f=>String(f).trim()).filter(Boolean))];profile.targetFirm=profile.targetFirms[0]||'';
   if(!['','not_stated','limited_or_none'].includes(profile.financeKnowledge))throw Error('Invalid finance knowledge preference.');
   if(!profile.targetSector)throw new Error('Choose your target route.');

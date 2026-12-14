@@ -7,3 +7,5 @@ test/stress/*.txt text eol=lf
 # Exact upstream engine copies: preserve supplied bytes on Windows.
 lib/*.mjs -text
 test/** -text
+
+data/reference-lines.mjs -text

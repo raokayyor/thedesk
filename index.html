@@ -323,7 +323,8 @@ const allFirms=PRACTITIONERS.flatMap(p=>p.firms).filter(f=>{const mark=FIRM_LOGO
 document.getElementById('firm-history-logos').innerHTML=logos({firms:allFirms});
 document.getElementById('people').innerHTML = `<div class="people-proof-row"><div class="people-face-stack">${PRACTITIONERS.map(p=>p.photo?`<img src="${esc(p.photo)}" alt="${esc(p.name)}" width="48" height="48">`:`<span title="${esc(p.name)}" aria-label="${esc(p.name)}">${esc(p.init)}</span>`).join('')}</div><div><a href="/about.html">Meet the team →</a></div></div>`;
 </script>
-<script>
+<script type="module">
+import {TARGET_ROUTES} from '/lib/assessment-targets.mjs';
 (() => {
   const MAP = { ib: 'ib', pe: 'ib', corporate: 'ib', markets: 'markets', am: 'am', insurance: 'big4', big4: 'big4', unsure: 'start', start: 'start' };
   // The red-pen card: one weak CV line, what a practitioner thinks reading it, the question we ask, and the line rebuilt ONLY from the student's answer.
@@ -356,7 +357,7 @@ document.getElementById('people').innerHTML = `<div class="people-proof-row"><di
   redpen('start');
   const fold=document.querySelector('.proof-toggle');
   fold.addEventListener('click',()=>{const open=fold.getAttribute('aria-expanded')!=='true';fold.setAttribute('aria-expanded',String(open));document.getElementById('proof-steps').hidden=!open;fold.textContent=open?'Hide steps ↑':'See how ↓';});
-  const ROUTES = [['ib', 'Investment banking', 'investment banking'], ['markets', 'Sales & trading', 'markets'], ['am', 'Asset management', 'asset management'], ['pe', 'Private equity', 'private equity'], ['corporate', 'Corporate banking', 'corporate banking'], ['big4', 'Big Four & accounting', 'Big Four'], ['insurance', 'Insurance', 'insurance'], ['unsure', 'Not sure yet', '']];
+  const ROUTES = TARGET_ROUTES.map(r=>[r.key,r.label,r.key==='unsure'?'':r.label.toLowerCase()]);
   const chips = document.getElementById('chips'), cta = document.getElementById('cta');
   chips.innerHTML = ROUTES.map(([k, l]) => `<button type="button" aria-pressed="false" data-k="${k}">${l.replace('&', '&amp;')}</button>`).join('');
   matchMedia('(max-width:699px)').addEventListener('change',e=>{if(e.matches){cta.href=document.body.dataset.homeTarget||'/assessment-start.html';}});
@@ -364,7 +365,7 @@ document.getElementById('people').innerHTML = `<div class="people-proof-row"><di
     const b = e.target.closest('button'); if (!b) return;
     chips.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
     const r = ROUTES.find(x => x[0] === b.dataset.k);
-    const href = '/assessment-start.html' + (matchMedia('(min-width:1024px)').matches && r[0] !== 'unsure' ? '?route=' + r[0] : '');
+    const href = '/assessment-start.html' + (r[0] !== 'unsure' ? '?route=' + r[0] : '');
     cta.href = document.body.dataset.homeTarget||href; redpen(r[0]);
     document.getElementById('for').textContent = r[2] ? 'We’ll tailor your feedback to ' + r[2] + '.' : 'We’ll help you find your route as you go.';
   });

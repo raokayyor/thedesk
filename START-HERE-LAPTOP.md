@@ -1,3 +1,7 @@
+## Latest 14 Dec work
+
+The Your lines / engine-tone release is on this same release branch. Read the newest HANDOVER.md entry; deployment verification and re-score counts follow there. The older production SHA below is historical.
+
 # Laptop handover — 14 December 2026
 
 Start from branch **codex/free-practise-phone-dec11**, not main or codex/sidebar-consistency.

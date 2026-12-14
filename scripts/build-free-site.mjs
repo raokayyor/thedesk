@@ -3,7 +3,7 @@ import path from 'node:path';
 await import('./check-free-framework.mjs');
 const root=process.cwd(),out=path.join(root,'.site');
 await fs.mkdir(out,{recursive:true});
-const serverOnlyEngines=new Set(['lib/gemini.mjs','lib/cv-crosscheck.mjs','lib/cv-reading.mjs','lib/answer-review.mjs','lib/firm-results.mjs','lib/concept-questions.mjs','lib/learning-hub.mjs','lib/master-skills.mjs','lib/cheat-sheet.mjs','lib/concept-practice.mjs','lib/cv-tailor.mjs','lib/cv-session.mjs','lib/member-interview.mjs','lib/deep-review.mjs','lib/cv-rewrite.mjs','lib/member-applications.mjs','lib/how-to-answer.mjs','lib/hirevue-set.mjs','lib/firm-interview.mjs','lib/technical-answers.mjs','lib/firm-insight.mjs']);for(const rel of serverOnlyEngines)await fs.rm(path.join(out,rel),{force:true});
+const serverOnlyEngines=new Set(['lib/reference-targets.mjs','data/reference-lines.mjs','lib/gemini.mjs','lib/cv-crosscheck.mjs','lib/cv-reading.mjs','lib/answer-review.mjs','lib/firm-results.mjs','lib/concept-questions.mjs','lib/learning-hub.mjs','lib/master-skills.mjs','lib/cheat-sheet.mjs','lib/concept-practice.mjs','lib/cv-tailor.mjs','lib/cv-session.mjs','lib/member-interview.mjs','lib/deep-review.mjs','lib/cv-rewrite.mjs','lib/member-applications.mjs','lib/how-to-answer.mjs','lib/hirevue-set.mjs','lib/firm-interview.mjs','lib/technical-answers.mjs','lib/firm-insight.mjs']);for(const rel of serverOnlyEngines)await fs.rm(path.join(out,rel),{force:true});
 const privateLessonVideos=new Set(['dcf','wacc','terminal-value','bonds-rates','ebitda','pe-ratio','three-statements','rate-rise','three-ways'].map(s=>'video/'+s+'.mp4'));const previewOutput=path.resolve(out,'video/previews');if(!previewOutput.startsWith(path.resolve(out)+path.sep))throw Error('Invalid preview output');await fs.rm(previewOutput,{recursive:true,force:true});for(const rel of privateLessonVideos)await fs.rm(path.join(out,rel),{force:true});
 await fs.rm(path.join(out,'data/reviews'),{recursive:true,force:true});
 const excluded=new Set(['.git','.site','.vercel','node_modules','outputs','docs','design','test','tests','scripts','api','server','knowledge','.github']);
@@ -16,5 +16,13 @@ for(const name of await fs.readdir(root)){
 }
 console.log('Static site built; pending accounting and staff sources excluded.');
 
+// Publish a consent-filtered teaching projection, never the private source profiles or calibration module.
+const {publicReferenceModule}=await import('./public-reference-module.mjs');
+const {REFERENCE_LINES,REFERENCE_SOURCES,STRONG_TRAITS}=await import('../data/reference-lines.mjs');
+const publicReferences=publicReferenceModule(REFERENCE_LINES,REFERENCE_SOURCES,STRONG_TRAITS);
+await fs.mkdir(path.join(out,'data'),{recursive:true});
+await fs.writeFile(path.join(out,'data/reference-lines.mjs'),publicReferences);
+const publicReferencePlugin={name:'consented-reference-examples',setup(build){build.onLoad({filter:/[\\/]data[\\/]reference-lines\.mjs$/},()=>({contents:publicReferences,loader:'js'}));}};
+
 // Compile the result's complete browser dependency graph; missing exports fail the build.
-await (await import('esbuild')).build({entryPoints:['result-free.js','why-firm-sheet.js','firm-mark.js'].map(p=>path.join(root,p)),outdir:out,bundle:true,platform:'browser',format:'esm',target:'es2022'});
+await (await import('esbuild')).build({entryPoints:['result-free.js','why-firm-sheet.js','firm-mark.js'].map(p=>path.join(root,p)),outdir:out,bundle:true,platform:'browser',format:'esm',target:'es2022',plugins:[publicReferencePlugin]});
