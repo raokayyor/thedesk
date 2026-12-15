@@ -78,5 +78,16 @@ for (const [id, src] of Object.entries(REFERENCE_SOURCES)) {
 }
 { const weak = runFramework('EXPERIENCE\nTesco | Customer Assistant | Jun 2025 – Aug 2025\n- Responsible for stocking shelves\n- Helped customers\n- Attended team meetings', { route: 'markets' });
   if (weak.keep?.length) fails.push('weak CV got "leave this one" lines'); }
+// 15 Dec: practitioner insights. Real words only, short enough for a phone, and the right note beside the right fault.
+{ const { PRACTITIONER_INSIGHTS, insightForLine } = await import('../../data/practitioner-insights.mjs');
+  const ids = new Set();
+  for (const i of PRACTITIONER_INSIGHTS) { if (ids.has(i.id)) fails.push(`insight id repeated: ${i.id}`); ids.add(i.id);
+    if (i.note.split(/\s+/).length > 60) fails.push(`insight ${i.id} over 60 words`);
+    if (/\b(bullshit|nepo|hire you|hired)\b/i.test(i.note)) fails.push(`insight ${i.id} has unapproved wording`); }
+  const weak = runFramework('EXPERIENCE\nTesco | Customer Assistant | Jun 2025 – Aug 2025\n- Responsible for stocking shelves and the till\n- Attended team meetings', { route: 'markets' });
+  const first = weak.focus?.[0]; const n = insightForLine(first);
+  const { insightsForLines } = await import('../../data/practitioner-insights.mjs'); const ns = insightsForLines(weak.focus).filter(Boolean).map(x => x.id);
+  if (new Set(ns).size !== ns.length) fails.push('same practitioner note twice on one screen');
+  if (!n) fails.push('weak CV top line got no practitioner note'); }
 console.log(fails.length ? 'REAL CVs FAILED:\n' + fails.map(f => ' - ' + f).join('\n') : `REAL CVs: all ${CASES.length} pass (roles, sections, flagged lines, scores, unseen headings, employer swap)`);
 process.exit(fails.length && CI ? 1 : 0);
