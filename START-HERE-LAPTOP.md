@@ -1,3 +1,8 @@
+# 15 December update — Preview only
+
+Continue codex/free-practise-phone-dec11. Read the newest HANDOVER.md status before the historical14Dec notes below. Implementation cd8fe4f is pushed and READY on Preview https://thedesk-osa5k490x-raokayyor.vercel.app/assessment.html ; production remains ce8cee9. Protected-browser real save test is still outstanding.
+
+Latest explicit engine pin supersedes the older pins below: claude/assessment-test e5106dd, exact assessment engine/data overlay preserving current site/account/payment infrastructure as Kayyor approved. Free first fix, read-only keep lines, confirmed motivations and empty approved founder-note slots are implemented. All8checks pass. Keep all result sections. Review remaining student-tool conversion findings with Kayyor; no production promotion is authorised for this Preview batch.
 # Laptop start — current handover, 14 December 2026
 
 Continue https://github.com/raokayyor/thedesk on branch **codex/free-practise-phone-dec11**. Do not start from main or codex/sidebar-consistency.
