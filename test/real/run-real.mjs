@@ -69,5 +69,14 @@ for (const [id, src] of Object.entries(REFERENCE_SOURCES)) {
 // every reference line must itself pass our own line checks (a "strong example" that we'd flag would be nonsense)
 for (const r of REFERENCE_LINES) { const fw = runFramework(`EXPERIENCE\nFirm | Analyst | Jun 2025 – Aug 2025\n- ${r.line}`, { route: 'markets' });
   if (fw.hurtingCount) fails.push(`reference line flagged as hurting: ${r.line.slice(0, 50)}`); }
+// 15 Dec (human signals): strong CVs get "leave this one" lines; a keep line is never also flagged; a weak CV gets none.
+for (const [id, src] of Object.entries(REFERENCE_SOURCES)) {
+  const fw = runFramework(fs.readFileSync(new URL('../../' + src.file, import.meta.url), 'utf8'), { route: 'markets' });
+  if (!fw.keep?.length) fails.push(`reference ${id}: no "leave this one" lines`);
+  const flaggedText = new Set(fw._all.filter(f => f.tier !== 'ready').map(f => f.text));
+  for (const k of fw.keep || []) if (flaggedText.has(k.text)) fails.push(`reference ${id}: keep line is also flagged: ${k.text.slice(0, 50)}`);
+}
+{ const weak = runFramework('EXPERIENCE\nTesco | Customer Assistant | Jun 2025 – Aug 2025\n- Responsible for stocking shelves\n- Helped customers\n- Attended team meetings', { route: 'markets' });
+  if (weak.keep?.length) fails.push('weak CV got "leave this one" lines'); }
 console.log(fails.length ? 'REAL CVs FAILED:\n' + fails.map(f => ' - ' + f).join('\n') : `REAL CVs: all ${CASES.length} pass (roles, sections, flagged lines, scores, unseen headings, employer swap)`);
 process.exit(fails.length && CI ? 1 : 0);
