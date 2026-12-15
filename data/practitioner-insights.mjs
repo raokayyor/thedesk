@@ -56,3 +56,15 @@ export function insightsForLines(lines = []) {
   const used = new Set();
   return lines.map(l => { const n = insightForLine(l); if (!n || used.has(n.id)) return null; used.add(n.id); return n; });
 }
+
+// 15 Dec: Home truths (free result) carry up to 2 practitioner notes picked for THIS student, never the note already
+// shown under their teaser line. Order: something about their own CV (retail / founded), then tests if they did badly
+// or skipped them, then "walk me through your CV" (everyone faces it).
+export function homeTruthInsights({ cvLines = [], teaserLine = null, testsCorrect = null } = {}) {
+  const skip = insightForLine(teaserLine)?.id; const out = [];
+  const add = id => { if (out.length < 2 && id !== skip && !out.some(n => n.id === id)) { const n = insightById(id); if (n) out.push(n); } };
+  for (const i of PRACTITIONER_INSIGHTS.filter(i => i.lineMatch)) if (cvLines.some(l => i.lineMatch.test(typeof l === 'string' ? l : l.text || ''))) add(i.id);
+  if (testsCorrect == null || testsCorrect < 8) add('kr-online-tests');
+  add('kr-walk-me-through');
+  return out;
+}
