@@ -1,0 +1,1 @@
+Transcribe this recording word for word, in UK English. It is Kayyor Rao answering numbered questions about student CVs. Keep his exact words; remove only "um", "er" and false starts. If he says a question number, start a new line with that number. Mark any word you are unsure of as [?word]. Output only the transcript.
