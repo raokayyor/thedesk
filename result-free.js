@@ -97,7 +97,7 @@ async function load(){
  const blurred='<div class="blurred repair-placeholder" aria-hidden="true">Your repaired wording and the steps to make your evidence stronger.</div>';
  const finding=(title,copy)=>`<article class="finding"><b>${esc(title)}</b>${copy?`<p>${esc(copy)}</p>`:''}${blurred}<small class="lock-label">Your tailored fix, from your own experience</small></article>`;
  const terms=facts.atsTerms||{matched:[],missing:[]};
- const scoreHeadline=score<50?'Your experience isn’t coming through clearly enough yet.':score<75?'You’d get read, but not shortlisted yet.':'A strong starting point. Here’s what could make it stronger.';
+ const scoreHeadline=score<50?'Your experience isn’t coming through clearly enough yet.':score<75?'You’d get read, but not shortlisted yet.':'Here’s what to work on next.';
  const planRows=[
  ['CV repair',more?`${more} more ${more===1?'line':'lines'} identified for repair`:''],
  [`Example answers for ${competencyCount} competencies`,weakest.map(c=>`${c.name} ${c.score}/100`).join(' · ')],

@@ -1,0 +1,6 @@
+import {buildWhyFirm,buildWhyRoute} from '../lib/why-firm-answer.mjs';
+import {resolveFirm} from '../lib/firm-interview.mjs';
+import {safe} from '../lib/garble-guard.mjs';
+export function reasonFor(cv,{route='',firm='',theme='whyDivision'}={}){const fk=resolveFirm(firm)?.key;const answer=theme==='whyFirm'&&fk?buildWhyFirm(cv,fk):buildWhyRoute(cv,route);return answer?.reasonChoice?{...answer.reasonChoice,key:theme==='whyFirm'?'firm:'+fk:'route:'+answer.route}:null;}
+export function applyReason(answer,choice,confirmed){if(!choice)return answer;const selected=safe(String(confirmed||''),'');if(!selected)return {...answer,reasonChoice:choice};const original=choice.suggested;const key=Object.hasOwn(answer,'answer')?'answer':'text';return {...answer,[key]:String(answer[key]||'').replace(original,selected),...(answer.parts?{parts:{...answer.parts,link:selected}}:{}),reasonChoice:{...choice,suggested:selected,confirmed:true}};}
+export function applicationReasons(model,cv,confirmed={}){return {...model,questions:model.questions.map(q=>{if(!q.draft||!['whyFirm','whyDivision'].includes(q.theme))return q;const choice=reasonFor(cv,{route:model.route,firm:model.firm,theme:q.theme});return {...q,draft:applyReason(q.draft,choice,confirmed[choice?.key])};})};}

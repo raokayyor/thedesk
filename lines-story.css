@@ -29,3 +29,17 @@
 @media(max-height:740px){.stories-open #proof .rail .lines-e2{padding-top:10px}.lines-hero>strong{font-size:90px}.lines-hero h4{font-size:23px}.lines-groups>div{padding:7px 0}.lines-e2 .lines-split{margin-bottom:12px}.lines-e2 .lines-teaser{padding:12px}.lines-e2 .lines-note{font-size:17px}}
 
 .stories-open #proof .lines-e2 .card-title{color:#8f887b}
+.free-first-fix{border-top:1px solid #d6d0c4;padding-top:10px;margin-top:10px;font:400 14px/1.35 Figtree,sans-serif}
+.free-first-fix h5{font:700 11px/1.3 Figtree,sans-serif;letter-spacing:.04em;margin:0 0 6px;text-transform:uppercase}
+.first-fix-form{display:grid;gap:10px}.first-fix-form label{display:grid;gap:5px;font-size:14px;font-weight:600}
+.first-fix-form textarea,.university-confirm input{box-sizing:border-box;width:100%;font:400 16px/1.3 Figtree,sans-serif;border:1px solid #a69d8e;background:#fffdf8;color:#141210;border-radius:5px;padding:8px;resize:vertical}
+.free-first-fix button,.university-confirm button{min-height:44px;padding:10px 14px;border:0;border-radius:6px;background:#d76a30;color:#141210;font:700 14px/1.3 Figtree,sans-serif;cursor:pointer}
+.free-first-fix button:disabled{opacity:.5;cursor:default}.free-first-fix [role=status]{font-size:13px;margin:0;overflow-wrap:anywhere}
+.first-fix-new{font-size:16px;line-height:1.45;overflow-wrap:anywhere;margin:6px 0 12px}.first-fix-new mark{background:#d3e9cd;color:#19331d;padding:0 1px}
+.first-fix-gap{background:#ffe0a0;color:#674100;padding:1px 3px}.first-fix-gap-note{color:#674100;font-size:13px}
+.first-fix-before{font-size:13px;color:#665e52;margin:4px 0 12px}.first-fix-actions{display:flex;gap:8px}.first-fix-actions button{flex:1}.first-fix-actions [data-edit]{background:#d6d0c4}
+.first-fix-accuracy{font-weight:700;margin:8px 0}.first-fix-payoff{font-weight:700;margin:8px 0}.first-fix-membership{color:#713b18;text-underline-offset:3px;line-height:1.5}
+.first-fix-roles{font:400 13px/1.35 Figtree,sans-serif;margin-bottom:12px;color:#bfb7a9}.first-fix-roles summary{min-height:30px;cursor:pointer}.first-fix-roles .lines-groups{margin-top:6px}
+.university-confirm{display:grid;gap:6px;margin:12px 0;padding:12px;background:#29251f;border-radius:6px;font:400 13px/1.4 Figtree,sans-serif}.university-confirm label{display:grid;gap:6px}.university-confirm button{justify-self:start}.university-confirm p{margin:0}
+.confirmed-interview-example{padding:12px;background:#e2eddc;color:#18351e;margin:12px 0;font:400 15px/1.45 Figtree,sans-serif}.confirmed-interview-example b{font-size:12px;text-transform:uppercase}.confirmed-interview-example p{margin:6px 0}.confirmed-interview-example small{font-size:12px}
+@media(max-width:600px){.stories-open #proof .lines-e2:has(.free-first-fix) .lines-hero>strong{font-size:48px}.stories-open #proof .lines-e2:has(.free-first-fix) .lines-hero h4{font-size:21px}.stories-open #proof .lines-e2:has(.free-first-fix) .lines-split{margin:8px 0}.stories-open #proof .lines-e2:has(.free-first-fix) .lines-note{font-size:16px;margin:6px 0}.stories-open #proof .lines-e2:has(.free-first-fix) .lines-teaser{padding:12px}.stories-open #proof .lines-e2:has(.free-first-fix) .lines-opened{font-size:15px}.first-fix-form textarea{min-height:60px}.stories-open #proof .rail .lines-e2{padding-bottom:90px}}

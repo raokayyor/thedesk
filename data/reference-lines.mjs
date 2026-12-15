@@ -47,7 +47,12 @@ export const REFERENCE_LINES = [
 // The closest strong example for a weak line. internal:true ignores consent (calibration, reviews); the site must not.
 export function referenceFor(text, { internal = false } = {}) {
   const ok = REFERENCE_LINES.filter(r => internal || REFERENCE_SOURCES[r.src]?.consent);
-  const scored = ok.map(r => ({ r, n: (String(text).match(new RegExp(r.match.source, 'gi')) || []).length })).filter(x => x.n).sort((a, b) => b.n - a.n);
+  // 15 Dec (wrapper audit): an example that doesn't fit ("worked on the till" → a sportswear founder) reads like a canned
+  // template. Show one only when it clearly fits: two different matching words, or one that settles it on its own.
+  const DECISIVE = /\b(m&a|sell-side|buy-side|information memorand\w*|teaser|treasurer|budget|founded|founder|selected|out of|applicants|excel|vba|python|reconcil\w*|audit|variance|stock pitch|target price|portfolio|trading|simulation)\b/i;
+  const scored = ok.map(r => { const hits = new Set((String(text).match(new RegExp(r.match.source, 'gi')) || []).map(w => w.toLowerCase()));
+      return { r, n: hits.size, decisive: [...hits].some(h => DECISIVE.test(h)) }; })
+    .filter(x => x.n >= 2 || (x.n === 1 && x.decisive)).sort((a, b) => b.n - a.n);
   return scored[0]?.r || null;
 }
 

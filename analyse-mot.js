@@ -108,7 +108,7 @@ export default async function handler(req, res) {
     return res.status(200).json({ success: true, report, markdown });
   } catch (err) {
     console.error("Unhandled error in generate-fullcycle:", err);
-    return res.status(500).json({ success: false, error: "INTERNAL_ERROR", message: "Something went wrong generating the report." });
+    return res.status(500).json({ success: false, error: "INTERNAL_ERROR", message: "The report could not finish. Please retry." });
   }
 }
 
