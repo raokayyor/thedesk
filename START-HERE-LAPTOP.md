@@ -1,3 +1,7 @@
+# Current production — member CV homepage and overview
+
+Implementation 977b7cd is LIVE and READY at https://www.thedeskfinance.co.uk/ . CV sidebar overview: /desk-section.html?view=cv . Branch codex/free-practise-phone-dec11; engines/data remain the approved d618e32 overlay. Homepage has one visible compact CV tile with expandable detail. Overview includes progress/downloads and the two existing tool destinations. Read newest HANDOVER.md for release verification, tests and remaining signed-in phone visual check. This supersedes older Preview-only status below.
+
 # Current Preview — Firm guides label
 
 Latest implementation3cbed2df is pushed and READY at https://thedesk-3dk29b75t-raokayyor.vercel.app/desk-section.html?view=practise . It includes the existing d618e32 practitioner-insights work. The non-member tile now always says Firm guides. Production unchanged. Read newest HANDOVER.md for verification/status.
