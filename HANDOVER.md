@@ -1,3 +1,7 @@
+# 16 December — LIVE verified: larger CV pill
+
+Implementation 4c113c4df6d241f8f116b0b89fdbe8fdbd343275 is pushed and live at https://www.thedeskfinance.co.uk/ . Production deployment dpl_AavjdoxWcppu3sX2VZ7SDqoAG1hT READY, intended SHA and public aliases verified. Live result-band.css HTTP200 confirms larger48px/16px pill,6px gap under main action and12px tile bottom padding. Required All8/1346/28 release checks passed. CSS-only batch; current CV page/navigation/content retained. Signed-in phone visual check remains outstanding. This handover follow-up is documentation only.
+
 # 16 December — larger Go to my CV pill, tighter spacing
 
 Kayyor requested a slightly larger Go to my CV pill and less surrounding whitespace. CSS-only change: 16px label, 48px minimum touch height, rounded pill with light background and 10px/20px internal padding. Gap below the main action reduced from14px to6px; member CV tile bottom padding12px on phone/desktop. Existing overview destination, score, description, actions and breakdown content unchanged.

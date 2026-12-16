@@ -1,6 +1,6 @@
 # Current production — Go to my CV
 
-Implementation d4bf88b is LIVE and READY. Homepage Go to my CV links to /desk-section.html?view=cv; full breakdown is displayed on that CV overview beside progress/downloads and tool destinations. The earlier expandable-home design is superseded. Branch codex/free-practise-phone-dec11; engine pin unchanged. Read newest HANDOVER.md first.
+Implementation 4c113c4 is LIVE and READY (larger CV pill, tighter tile spacing). Homepage Go to my CV links to /desk-section.html?view=cv; full breakdown is displayed on that CV overview beside progress/downloads and tool destinations. The earlier expandable-home design is superseded. Branch codex/free-practise-phone-dec11; engine pin unchanged. Read newest HANDOVER.md first.
 
 # Current production — member CV homepage and overview
 
