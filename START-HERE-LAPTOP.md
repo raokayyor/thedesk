@@ -1,3 +1,7 @@
+# Latest Preview batch — practitioner insights
+
+Use codex/free-practise-phone-dec11 and d618e32 assessment-engine/data pin. Read newest HANDOVER entries for the17 approved notes, member gating, exact checks and deployment status. Preview only; keep all existing sections. Older e5106dd pins below are superseded. Browser automation currently fails to start; visual/member E2E remains unverified.
+
 # 15 December update — Preview only
 
 Continue codex/free-practise-phone-dec11. Read the newest HANDOVER.md status before the historical14Dec notes below. Implementation cd8fe4f is pushed and READY on Preview https://thedesk-osa5k490x-raokayyor.vercel.app/assessment.html ; production remains ce8cee9. Protected-browser real save test is still outstanding.

@@ -1,3 +1,4 @@
+import {insightForLine,insightById,PRACTITIONER_INSIGHTS} from '../data/practitioner-insights.mjs';
 import {reasonFor,applyReason} from './answer-reason.mjs';
 import {runFramework} from '../lib/cv-fault-framework.mjs';
 import {probeFor,rebuildFromProbe} from '../lib/line-rebuild.mjs';
@@ -29,7 +30,7 @@ export function withConfirmedFirstFix(entry,row){
  const confirmed=row.input?.freeLineFix;
  const university=safe(tidy(row.input?.profile?.confirmedUniversity||entry.university),'');
  entry={...entry,university:/^(?:your university|university not (?:found|stated|identified))$/i.test(university)?'':university};
- entry.universityRequired=!entry.university;const fw=runFramework(row.input.scoredText||row.input.cvText,{route:row.input.profile?.targetSector||''});entry.keep=fw.keep||[];if(entry.teaser)entry.teaser={...entry.teaser,faults:fw.teaserLine?.faults||[]};const choice=reasonFor(row.input.scoredText||row.input.cvText,{route:row.input.profile?.targetSector||''});if(entry.application)entry.application=applyReason(entry.application,choice,row.input.confirmedReasons?.[choice?.key]);
+ entry.universityRequired=!entry.university;const fw=runFramework(row.input.scoredText||row.input.cvText,{route:row.input.profile?.targetSector||''});entry.keep=fw.keep||[];entry.lineInsight=insightForLine(confirmed?.confirmed?{text:confirmed.original,faults:confirmed.faults||[]}:fw.teaserLine);entry.practitionerInsightCount=PRACTITIONER_INSIGHTS.length;entry.testInsight=insightById('kr-online-tests');if(entry.teaser)entry.teaser={...entry.teaser,faults:fw.teaserLine?.faults||[]};const choice=reasonFor(row.input.scoredText||row.input.cvText,{route:row.input.profile?.targetSector||''});if(entry.application)entry.application=applyReason(entry.application,choice,row.input.confirmedReasons?.[choice?.key]);
  if(entry.universityRequired&&entry.homeTruths)entry.homeTruths={...entry.homeTruths,items:entry.homeTruths.items.map(i=>i.q==='Does the university I go to count?'?{...i,you:'Confirm your university above so we can give you the right guidance.',help:'We will not guess which university you attend.'}:i)};
  if(!confirmed?.confirmed)return entry;
  const line=safe(confirmed.line,'');if(!line)return entry;

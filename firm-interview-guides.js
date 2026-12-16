@@ -1,3 +1,4 @@
+import {mountPractitionerInsight} from './practitioner-insights-ui.js';
 import {firmResultsHtml} from './firm-results-ui.js';
 import {firmGuidePractitioner,firmGuidePractitioners} from './data/firm-guide-practitioner.mjs';
 (async()=>{
@@ -49,6 +50,7 @@ function draw(){
  </aside></div>`;
 
  if(bank.preview){const note=document.createElement('p');note.innerHTML='Members get this for every firm. <a href="/signup.html?plan=member">Unlock every firm · £89</a>';document.querySelector('.fp-list').after(note);}
+ mountPractitionerInsight($('firmGuide').querySelector('h2'),{view:'context',id:'kr-research'});
  for(const b of document.querySelectorAll('[data-practitioner]'))b.onclick=()=>{chosenPractitioner=b.dataset.practitioner;draw();};
 }
 $('firmGuide').addEventListener('click',async e=>{const b=e.target.closest('[data-copy-results]');if(!b)return;try{await navigator.clipboard.writeText(bank.resultsReviews[firm].say);b.textContent='Copied ✓';}catch{b.textContent='Select the interview line to copy';}});

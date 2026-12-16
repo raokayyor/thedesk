@@ -39,7 +39,7 @@ export default async function handler(req,res){
   if(preview.hasGaps)return res.status(400).json({error:'Fill the amber gaps before confirming this line.'});
   const at=cv.indexOf(state.original);
   if(at<0||cv.indexOf(state.original,at+state.original.length)>=0)return res.status(409).json({error:'This line changed or appears twice. Open Your lines to check it.'});
-  const next=cv.slice(0,at)+preview.line+cv.slice(at+state.original.length),confirmed={original:state.original,line:preview.line,answers:preview.answers,confirmed:true,at:new Date().toISOString()};
+  const next=cv.slice(0,at)+preview.line+cv.slice(at+state.original.length),confirmed={original:state.original,faults:state.faults,line:preview.line,answers:preview.answers,confirmed:true,at:new Date().toISOString()};
   await initCvStore();
   await sql().query('CREATE TABLE IF NOT EXISTS desk_cv_line_states(assessment_id text NOT NULL,line_hash text NOT NULL,data jsonb NOT NULL,updated_at timestamptz NOT NULL DEFAULT clock_timestamp(),PRIMARY KEY(assessment_id,line_hash))');
   const lineHash=hash(state.original.replace(/^\s*[-•*]\s*/,'').replace(/\s+/g,' ').trim());
