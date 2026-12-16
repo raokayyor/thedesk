@@ -1,3 +1,9 @@
+# 16 December — larger Go to my CV pill, tighter spacing
+
+Kayyor requested a slightly larger Go to my CV pill and less surrounding whitespace. CSS-only change: 16px label, 48px minimum touch height, rounded pill with light background and 10px/20px internal padding. Gap below the main action reduced from14px to6px; member CV tile bottom padding12px on phone/desktop. Existing overview destination, score, description, actions and breakdown content unchanged.
+
+Branch codex/free-practise-phone-dec11. Diff reviewed; full release build passed All 8 checks, 1346 numerical recalculations and 28 site checks. No new tests for this reversible CSS-only edit; existing release checks apply. Production verification and implementation SHA follow in newest handover entry. Signed-in physical phone visual review remains outstanding.
+
 # 16 December — LIVE: Go to my CV, breakdown on overview
 
 Implementation d4bf88bd835339ae854eebfe2cba8a2b3f6f51f0 pushed to origin/codex/free-practise-phone-dec11 and PRODUCTION READY. Deployment dpl_Fe56Uewbr8GGKxbC9Jmeu94omsV8 has target production, exact intended SHA and all public domain aliases verified. Live https://www.thedeskfinance.co.uk/ serves result-band-ui.js HTTP200 with Go to my CV and no old home disclosure; cv-overview.js HTTP200 renders memberCvBreakdownMarkup in the overview; my.html HTTP200 has the updated shared-tile call. Destination: https://www.thedeskfinance.co.uk/desk-section.html?view=cv .

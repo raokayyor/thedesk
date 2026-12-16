@@ -11,7 +11,8 @@
 .member-cv-tile .member-cv-heading h2{font-size:26px;line-height:1.15;margin:7px 0 14px;overflow-wrap:anywhere}
 .member-cv-score{flex-shrink:0;font-size:38px;line-height:1.1;font-weight:600;font-variant-numeric:tabular-nums}
 .member-cv-score small{font-size:14px;font-weight:400}
-.member-cv-tile .member-cv-action{display:inline-block;margin:0 0 14px}
+.member-cv-tile .member-cv-action{display:inline-block;margin:0 0 6px}
 @media(max-width:767px){.paid-phone-desk .member-cv-tile .member-cv-heading h2{font-size:23px;margin:7px 0 14px}.member-cv-tile .member-cv-action{display:block;text-align:center;box-sizing:border-box;min-height:46px}.member-cv-score{font-size:34px}}
 
-.member-cv-link{display:block;border-top:1px solid var(--line,#e2ddd5);padding:14px 0 4px;min-height:44px;box-sizing:border-box;font-weight:600}
+.member-cv-link{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line,#d8d2c8);border-radius:999px;background:#f2eee7;padding:10px 20px;min-height:48px;box-sizing:border-box;font-size:16px;line-height:1.25;font-weight:600;text-decoration:none;margin:0}
+.member-cv-tile,.paid-phone-desk>.member-cv-tile{padding-bottom:12px}
