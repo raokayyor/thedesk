@@ -14,3 +14,18 @@ export function aimForMarkup(a){return a?'<aside class="cv-aim-for"><p>Aim for s
 export function toneLinesMarkup(t){const line=l=>'<article class="cv-tone-line"><p class="muted">'+text(l.role||'')+'</p><blockquote>'+text(l.text||l.original)+'</blockquote><p>'+text(l.why||l.issue||'Make your contribution and result clearer.')+'</p>'+aimForMarkup(l.aimFor)+'</article>';return '<section class="cv-tone-lines"><h3>'+esc(t.linesLabel)+'</h3>'+(t.sharpen?'<p>Polish the wording and make the outcome clearer.</p>':'')+(t.focus||t.lines.slice(0,5)).map(line).join('')+(t.focusMore?'<details><summary>'+t.focusMore+' more small polishes</summary>'+(t.moreLines||[]).map(line).join('')+'</details>':'')+(!(t.focus||t.lines).length?'<p>No lines to sharpen are flagged. Start practising.</p>':'')+'</section>';}
 export function reportToneMarkup(t){return '<section class="cv-tone-overview"><h1>'+esc(t.headline)+'</h1><p>'+esc(t.sub)+'</p><div class="member-score-number">'+esc(t.score)+'<small>/100</small></div>'+targetMarkup(t)+(!t.member?kayyorWordMarkup(t):'')+(t.sharpen?strengthsMarkup(t)+lastPointsMarkup(t)+toneLinesMarkup(t)+nextStepsMarkup(t)+beyondMarkup(t):toneLinesMarkup(t)+nextStepsMarkup(t)+'<a class="btn" href="/cv.html?mode=deep">Work on my lines →</a>'+beyondMarkup(t))+'<p><a href="/your-lines.html?id='+encodeURIComponent(t.assessmentId||'')+'">See all your lines →</a></p></section>';}
 export {kayyorWordMarkup};
+// The first member tile stays visible; only its detailed CV content is folded away.
+export function memberCvTileMarkup(d,next,{extraDetails=''}={}){
+ const t=d.cvTone,score=t?.score??d.readiness?.score;
+ const headline=t?safeCvText(t.headline,'Review your CV breakdown.'):'How a screener reads your CV today.';
+ const brief=headline.match(/^.*?[.!?](?:\s|$)/)?.[0].trim()||headline;
+ const report=d.report,assessmentId=t?.assessmentId||report?.assessmentId||'';
+ const details=(t?'<h3>'+text(headline)+'</h3><p>'+text(t.sub)+'</p>'+targetMarkup(t)+toneLinesMarkup(t)+nextStepsMarkup(t)+(t.sharpen?strengthsMarkup(t)+lastPointsMarkup(t)+beyondMarkup(t,{showHuman:false}):''):'<p>How a screener reads your CV today, out of 100.</p>')
+  +'<h3>Your next step</h3><p>'+esc(next.title||next.button)+'</p>'
+  +(next.note?'<p>'+esc(next.note)+'</p><p><a href="/interview.html?mode=member">Practise my interview →</a></p>':'')
+  +(report?'<p><a href="'+esc(report.url)+'">View report →</a></p>':'')
+  +(assessmentId?'<p><a href="/your-lines.html?id='+encodeURIComponent(assessmentId)+'">See all your lines →</a></p>':'')+extraDetails;
+ return '<section class="card member-cv-tile phone-next-step"><div class="member-cv-heading"><div><div class="kicker">Your CV</div><h2>'+esc(brief)+'</h2></div>'
+  +(Number.isFinite(score)?'<div class="member-cv-score" aria-label="CV score '+score+' out of 100">'+score+'<small>/100</small></div>':'')
+  +'</div><a class="btn member-cv-action" href="'+esc(next.href)+'">'+esc(next.button)+'</a><details class="member-cv-breakdown"><summary>CV breakdown</summary><div class="member-cv-detail">'+details+'</div></details></section>';
+}

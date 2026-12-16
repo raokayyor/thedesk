@@ -1,0 +1,11 @@
+.cv-overview-summary,.cv-overview-options>section{border:1px solid var(--line,#ded7cb);border-radius:10px;padding:22px;background:#fffdf9;margin:18px 0}
+.cv-overview-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.cv-overview-heading h2,.cv-overview-options h2{font:600 28px/1.15 'EB Garamond',Georgia,serif;margin:0 0 8px}
+.cv-overview-heading p{margin:0;color:#667075;font-size:13px}
+.cv-overview-score{font-size:42px;line-height:1.1;font-variant-numeric:tabular-nums;flex-shrink:0}.cv-overview-score small{font-size:14px}
+.cv-overview-progress{display:flex;gap:24px;flex-wrap:wrap;margin:20px 0 12px}.cv-overview-progress b,.cv-overview-progress span{display:block}.cv-overview-progress span,.cv-overview-note{font-size:13px;line-height:1.5;color:#667075}
+.cv-overview-summary progress{width:100%;height:8px;accent-color:#377653}
+.cv-overview-downloads{display:flex;gap:10px;flex-wrap:wrap}.cv-overview-downloads button,.cv-overview-summary button{font:600 14px Figtree,Arial,sans-serif;padding:12px 16px;min-height:44px;background:#1f2a2e;color:white;border:1px solid #1f2a2e;border-radius:6px;cursor:pointer}.cv-overview-downloads button:disabled{opacity:.6;cursor:wait}
+.cv-overview-document{border-top:1px solid #ded7cb;margin-top:16px}.cv-overview-document summary{cursor:pointer;padding:14px 0;min-height:44px;box-sizing:border-box}.cv-overview-document pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.6 Figtree,Arial,sans-serif;max-height:65vh;overflow:auto}
+.cv-overview-options{display:grid;grid-template-columns:1fr 1fr;gap:18px}.cv-overview-options>section{margin:0}.cv-overview-options p{line-height:1.5}.cv-overview-options a{display:inline-block;padding:10px 0;min-height:44px;box-sizing:border-box}
+@media(max-width:767px){.cv-overview-summary,.cv-overview-options>section{padding:17px}.cv-overview-heading h2{font-size:24px}.cv-overview-score{font-size:34px}.cv-overview-options{grid-template-columns:1fr;gap:12px}.cv-overview-downloads button{flex:1}.cv-overview-summary{margin:14px 0}}
