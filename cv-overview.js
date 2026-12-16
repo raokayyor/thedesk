@@ -1,3 +1,4 @@
+import {memberCvBreakdownMarkup} from './result-band-ui.js';
 import {safeCvText} from './cv-output-guard.mjs';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safe=s=>esc(safeCvText(s,'Open your CV assessment for the detail.'));
@@ -20,12 +21,13 @@ export function cvOverviewMarkup(d,model){
   +'<div class="cv-overview-options"><section><h2>Your lines</h2><p>See the lines to work on, what you’ve fixed and what to leave alone.</p><a class="desk-ink-button" href="/your-lines.html'+suffix+'">Open Your lines →</a></section>'
   +'<section><h2>Your CV &amp; assessment</h2><p>Work through your CV review, add missing details and update your CV.</p><a class="desk-ink-button" href="'+esc(d.member?'/cv.html?mode=deep':hasCv?d.report?.url||'/assessment-start.html':'/assessment-start.html')+'">'+(d.member?'Open CV review':'Open assessment')+' →</a>'
   +(hasCv&&d.report?.url?'<p><a href="'+esc(d.report.url)+'">Read my assessment →</a></p>':'')
-  +(d.member&&hasCv&&d.deep?.status!=='complete'?'<p><a href="/deep-assessment.html'+suffix+'">Continue my assessment →</a></p>':'')+'</section></div>';
+  +(d.member&&hasCv&&d.deep?.status!=='complete'?'<p><a href="/deep-assessment.html'+suffix+'">Continue my assessment →</a></p>':'')+'</section></div>'+(d.member&&d.cvTone?'<section class="cv-overview-summary cv-overview-breakdown"><h2>CV breakdown</h2>'+memberCvBreakdownMarkup(d)+'</section>':'');
 }
 
 export async function renderCvOverview(root,d){
  const run=++revision;
  document.title='Your CV | The Desk';
+ if(!document.querySelector('link[href="/result-band.css"]')){const css=document.createElement('link');css.rel='stylesheet';css.href='/result-band.css';document.head.append(css);}
  if(!document.querySelector('link[data-cv-overview]')){const css=document.createElement('link');css.rel='stylesheet';css.href='/cv-overview.css';css.dataset.cvOverview='';document.head.append(css);}
  root.innerHTML=cvOverviewMarkup(d);
  if(!d.signedIn){root.querySelector('#cvOverviewStatus').innerHTML='<a href="/signin.html?next=%2Fdesk-section.html%3Fview%3Dcv">Sign in to open your saved CV →</a>';return;}

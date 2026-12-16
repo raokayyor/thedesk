@@ -1,10 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import {toneForCv} from '../server/result-tone.mjs';
 import {cvOverviewMarkup,renderCvOverview} from '../cv-overview.js';
 import '../lib/tool-links.mjs';
 import '../desk-navigation-core.js';
-const d={member:true,signedIn:true,profile:{name:'Alex'},report:{assessmentId:'abc',url:'/fullcycle.html?id=abc'},deep:{status:'draft'},cvTone:{score:62,headline:'Your CV needs more evidence.'}};
+const d={member:true,signedIn:true,profile:{name:'Alex'},report:{assessmentId:'abc',url:'/fullcycle.html?id=abc'},deep:{status:'draft'},cvTone:{...toneForCv(fs.readFileSync('test/real/cv-01-stacked-combined.txt','utf8'),{route:'markets',member:true,assessmentId:'abc'}),score:62,headline:'Your CV needs more evidence.'}};
 const model={progress:{score:64,linesDone:2,linesTotal:5,slotsDone:1,slotsTotal:3},session:{cv:'Alex\nEducation\nA & B <script>not markup</script>'},tone:{headline:'Your CV needs more evidence.'},token:'owner-scoped-token',consent:true};
 
 test('CV overview shows real saved progress, downloads and both existing destinations',()=>{
