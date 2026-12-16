@@ -1,3 +1,7 @@
+# Current Preview — Firm guides label
+
+Latest implementation3cbed2df is pushed and READY at https://thedesk-3dk29b75t-raokayyor.vercel.app/desk-section.html?view=practise . It includes the existing d618e32 practitioner-insights work. The non-member tile now always says Firm guides. Production unchanged. Read newest HANDOVER.md for verification/status.
+
 # Current practitioner-insights Preview — READY
 
 Implementation a8281b61 is pushed on codex/free-practise-phone-dec11; d618e32 engines/data. Review https://thedesk-axrgcvwlu-raokayyor.vercel.app/insights.html . API verified17total/2free notes. All8checks and full build pass. Production unchanged; browser visual/member E2E not yet verified because runner fails startup. Read newest HANDOVER.md first.

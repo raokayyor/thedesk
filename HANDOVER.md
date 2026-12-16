@@ -1,3 +1,6 @@
+# Firm guides label — Preview READY
+
+Implementation3cbed2df01f63f54bace429dae6c5c519eb43c55 pushed to codex/free-practise-phone-dec11. Preview dpl_EKFuBKYZfysVLyEHoy5Q3TQsJdoX READY, intended SHA verified, targetnull. URL https://thedesk-3dk29b75t-raokayyor.vercel.app/desk-section.html?view=practise . Authenticated served free-practise-phone.mjs HTTP200 has Firm guides and no dynamic firm+pack heading. Existing firm selection/links retained;9practicechecks andfullAll8/1346/28buildchecks passed. Production unchanged. This status commit is documentation only.
 # Non-member Practise tile — Firm guides
 
 Branch codex/free-practise-phone-dec11. Renamed the firm tile in free-practise-phone.mjs to Firm guides for both fresh/explore visitors and guests with an existing chosen firm. Removed dynamic Barclays/other-firm pack heading, retaining the selected-firm destination and Change firm chooser. Existing homepage See tools -> Practise route retained. No other sections or pricing/scoring/engine files changed.
