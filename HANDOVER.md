@@ -1,3 +1,10 @@
+# Practitioner insights — pushed and Preview READY
+
+Implementation a8281b61d7c3048fb32af4af4574f4e325995e65 pushed successfully to origin/codex/free-practise-phone-dec11. Preview dpl_DzoA2v8V2DCNdA9vjfCc3oZBcb9w READY, target null, intended SHA verified, no production aliases. URL https://thedesk-axrgcvwlu-raokayyor.vercel.app/insights.html . Production not promoted.
+
+Authenticated Vercel connection verified deployed /insights.html and /insights.js HTTP200; client includes stage labels. Real deployed /api/practitioner-insights?view=library returns member:false,count17,notes2; member-only kr-test-week context returns notes0 to free viewer. Local server library likewise17total/2visible. Build output excludes full bank, private calibration and transcript. Existing CV guard preserves exact approved practitioner role and quote in both result and line-model note fields (checked against canonical note).
+
+All8 engine checks, full build1346numerical+28site checks, focused28integration checks and14preservation/score checks passed. Source/pins exact d618e32 with infrastructure exception retained. Git working tree clean after implementation. Codex open-browser panel queued for new Preview; user can click URL. Browser runner still exits before startup; do not claim screenshot, physical phone or signed-in real member E2E verification. Vercel protection remains enabled; Preview may require Vercel sign-in. Prior first-fix database save verification and paid-tool conversion audit limitations remain documented below.
 # Practitioner insights — d618e32 Preview batch
 
 Branch codex/free-practise-phone-dec11. Latest user pin d618e32186879e9824369062afd909509510718d supersedes e5106dd. Compared upstream lib/data: only the approved founder-note proxy, transcript and17-note practitioner bank changed; copied exactly. Existing account/payment/preview-isolation and site-only modules preserved per Kayyor's standing exception. All existing result sections, scores, prices and first-fix flow retained. PREVIEW ONLY; no production promotion requested.

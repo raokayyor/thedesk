@@ -1,3 +1,7 @@
+# Current practitioner-insights Preview — READY
+
+Implementation a8281b61 is pushed on codex/free-practise-phone-dec11; d618e32 engines/data. Review https://thedesk-axrgcvwlu-raokayyor.vercel.app/insights.html . API verified17total/2free notes. All8checks and full build pass. Production unchanged; browser visual/member E2E not yet verified because runner fails startup. Read newest HANDOVER.md first.
+
 # Latest Preview batch — practitioner insights
 
 Use codex/free-practise-phone-dec11 and d618e32 assessment-engine/data pin. Read newest HANDOVER entries for the17 approved notes, member gating, exact checks and deployment status. Preview only; keep all existing sections. Older e5106dd pins below are superseded. Browser automation currently fails to start; visual/member E2E remains unverified.
