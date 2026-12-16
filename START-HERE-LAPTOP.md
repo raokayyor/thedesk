@@ -1,3 +1,7 @@
+# Current production — Go to my CV
+
+Implementation d4bf88b is LIVE and READY. Homepage Go to my CV links to /desk-section.html?view=cv; full breakdown is displayed on that CV overview beside progress/downloads and tool destinations. The earlier expandable-home design is superseded. Branch codex/free-practise-phone-dec11; engine pin unchanged. Read newest HANDOVER.md first.
+
 # Current production — member CV homepage and overview
 
 Implementation 977b7cd is LIVE and READY at https://www.thedeskfinance.co.uk/ . CV sidebar overview: /desk-section.html?view=cv . Branch codex/free-practise-phone-dec11; engines/data remain the approved d618e32 overlay. Homepage has one visible compact CV tile with expandable detail. Overview includes progress/downloads and the two existing tool destinations. Read newest HANDOVER.md for release verification, tests and remaining signed-in phone visual check. This supersedes older Preview-only status below.
