@@ -89,5 +89,8 @@ for (const [id, src] of Object.entries(REFERENCE_SOURCES)) {
   const { insightsForLines } = await import('../../data/practitioner-insights.mjs'); const ns = insightsForLines(weak.focus).filter(Boolean).map(x => x.id);
   if (new Set(ns).size !== ns.length) fails.push('same practitioner note twice on one screen');
   if (!n) fails.push('weak CV top line got no practitioner note'); }
+// 16 Dec: "aim for" must never be the student's own line (Keshav was shown his own audit line as the target)
+for (const [id, src] of Object.entries(REFERENCE_SOURCES)) { const cv = fs.readFileSync(new URL('../../' + src.file, import.meta.url), 'utf8');
+  for (const f of runFramework(cv, { route: 'am' }).focus) if (f.aimFor && cv.replace(/\s+/g, ' ').includes(f.aimFor.line.slice(0, 50))) fails.push(`reference ${id}: aimFor is the student's own line`); }
 console.log(fails.length ? 'REAL CVs FAILED:\n' + fails.map(f => ' - ' + f).join('\n') : `REAL CVs: all ${CASES.length} pass (roles, sections, flagged lines, scores, unseen headings, employer swap)`);
 process.exit(fails.length && CI ? 1 : 0);
