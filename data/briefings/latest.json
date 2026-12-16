@@ -1,146 +1,148 @@
 {
- "date": "2026-12-15",
- "generatedAt": "2026-12-15T08:24:05Z",
- "headline": "Melrose trades at 700p bid price before any firm offer exists",
+ "date": "2026-12-16",
+ "generatedAt": "2026-12-16T08:30:11Z",
+ "headline": "AstraZeneca agrees $10.1bn Rhythm deal, with extra cash tied to approval",
  "summary3": [
-  "Unemployment rises to **4.7%**; markets still see roughly **80%** odds of a Thursday hike.",
-  "FTSE 100 futures point **0.3%** lower after Wall Street's technology and bank sell-off.",
-  "**Melrose** closes at **700p**, matching the cash in **Advent** and **Bain Capital's** possible offer."
+  "Inflation holds at **3.6%**, trimming odds of a Thursday rate rise to **78%**.",
+  "**FTSE 100** opens near **10,599** after banks led Tuesday's **1.4%** fall.",
+  "**AstraZeneca** agrees to buy **Rhythm** for **$10.1bn** upfront, plus a milestone payment."
  ],
  "roundup": [
   {
    "tag": "UK rates",
-   "text": "Markets put a roughly **80%** chance on the Bank of England raising Bank Rate from **4%** to **4.25%** on **Thursday 17 December**. **Goldman Sachs** and **Deutsche Bank** both expect a hike on a **5-4** vote.",
+   "text": "Traders see a roughly **78%** chance of the Bank of England lifting Bank Rate from **4%** to **4.25%** on **Thursday 17 December**, down from nearly **90%** before today's inflation data. The pound fell **0.45%** to **$1.278**.",
    "sources": [
-    "https://mymixfm.com/2026/12/15/uk-pay-growth-at-3-4-in-three-months-to-end-october/",
-    "https://pollar.news/en/event/uk-jobs-data-real-pay-stalls",
-    "https://uk.investing.com/news/economy-news/boe-preview-economists-expect-a-december-hike-but-split-on-2027-path-5034673"
+    "https://www.globalbankingandfinance.com/sterling-slips-november-inflation-data-dampens-boe-rate-hike/",
+    "https://www.lse.co.uk/news/london-market-close-banks-and-oil-majors-drag-ftse-100-lower-rela8yusho28meg.html",
+    "https://uk.finance.yahoo.com/news/london-apos-ftse-100-retreats-164840333.html"
    ]
   },
   {
    "tag": "UK prices",
-   "text": "Unemployment rose to **4.7%** in the three months to October and regular pay growth slowed to **3.4%** from **3.6%**, leaving real pay growth at zero. November CPI is due on Wednesday, with **3.7%** expected against October's **3.6%**.",
+   "text": "CPI inflation held at **3.6%** in November, below the **3.7%** economists expected, as cheaper motor fuel offset dearer food and clothing. Core inflation stayed at **2.8%** and services at **3.7%**.",
    "sources": [
-    "https://mymixfm.com/2026/12/15/uk-pay-growth-at-3-4-in-three-months-to-end-october/",
-    "https://pollar.news/en/event/uk-jobs-data-real-pay-stalls",
-    "https://www.lse.co.uk/news/uk-unemployment-rate-unexpectedly-rises-as-wage-growth-slows-cb21mqazk2dxcid.html"
+    "https://uk.news.yahoo.com/inflation-unexpectedly-holds-3-6-071512972.html",
+    "https://theintermediary.co.uk/2026/12/inflation-holds-at-3-6-in-november-ons/",
+    "https://moneyweek.com/economy/news/live/inflation-cpi-november-2026-report"
    ]
   },
   {
    "tag": "FTSE",
-   "text": "The **FTSE 100** fell **33.21** points to **10,757.71** on Monday as miners slid, and the **FTSE 250** lost **0.2%** to **24,215.32**. Futures pointed to a **0.3%** drop to **10,726.21** this morning on worries about AI spending.",
+   "text": "The **FTSE 100** opened at **10,599.06**, little changed from Tuesday's **10,604.86** close. On Tuesday it fell **1.4%** and the **FTSE 250** lost **0.8%** to **24,011.20**, with **Barclays** down **3.7%** and **Lloyds** **3.0%** after the **FCA** scrapped its **£9.1bn** car finance redress scheme.",
    "sources": [
-    "https://www.share-talk.com/ftse-100-falls-as-mining-shares-slide-and-pound-hits-one-year-low/",
-    "https://www.share-talk.com/ftse-100-set-for-lower-open-as-technology-fears-resurface/"
+    "https://www.lse.co.uk/news/london-briefing-uk-inflation-steady-bt-gets-talktalk-deal-approval-n6qc9iyzm6pl6dy.html",
+    "https://www.lse.co.uk/news/london-market-close-banks-and-oil-majors-drag-ftse-100-lower-rela8yusho28meg.html",
+    "https://www.cityam.com/lloyds-and-close-brothers-shares-tumble-as-fca-ditches-9bn-motor-finance-scheme/"
    ]
   },
   {
    "tag": "US overnight",
-   "text": "The **S&P 500** fell **1.15%**, the **Nasdaq** **1.18%** and the **Dow** **1.01%**, with technology shares weak and banks hit by cyberattack worries. Brent is at **$84.98**, and the pound has touched a 20-month low near **$1.2820**.",
+   "text": "The **S&P 500** fell **1.30%**, the **Nasdaq** **0.87%** and the **Dow** **1.62%** after a Federal Reserve official signalled more rate rises next year. Brent is at **$83.67** a barrel.",
    "sources": [
-    "https://www.stocktitan.net/articles/stock-market-today-live-december-14-2026",
-    "https://www.share-talk.com/ftse-100-set-for-lower-open-as-technology-fears-resurface/",
-    "https://finscans.com/news/2026/12/15/gbpusd-slips-to-20-month-lows-of-12820-on-weak-uk-labour"
+    "https://thecompanychronicle.com/story/stocks-close-dow-nasdaq-negative-for-2026-december-15-2026",
+    "https://www.share-talk.com/ftse-100-set-to-fall-as-wall-street-slides/"
    ]
   },
   {
    "tag": "Deal",
-   "text": "**Melrose**, owner of GKN Aerospace, closed at **700p**, level with the cash part of a possible **£8.8bn** offer from **Advent** and **Bain Capital** worth up to **705.4p** a share. No firm bid exists; **Apollo** and **CVC** are reportedly interested in parts of the group.",
+   "text": "**AstraZeneca** will pay **$128** a share in cash for US rare-disease company **Rhythm Pharmaceuticals**, about **$10.1bn**, plus up to **$14** a share if a regulatory milestone is met. That is **48%** above the price before talks were first reported, but only **0.2%** above Monday's close.",
    "sources": [
-    "https://www.share-talk.com/ftse-100-falls-as-mining-shares-slide-and-pound-hits-one-year-low/",
-    "https://www.asktraders.com/analysis/8-8bn-melrose-bid-draws-rival-interest-investor-anger-ft-says/",
-    "https://wisevoter.com/world/uk/2026/12/14/apollo-cvc-melrose-industries-takeover",
-    "https://gazewire.com/economy/capital-markets/melrose-industries-shares-rise-on-competing-buyout-interest"
+    "https://www.astrazeneca.com/media-centre/press-releases/2026/astrazeneca-to-acquire-rhythm-pharmaceuticals.html",
+    "https://www.globenewswire.com/news-release/2026/12/15/3421308/0/en/astrazeneca-to-acquire-rhythm-pharmaceuticals-expanding-its-rare-disease-platform-to-rare-obesity.html",
+    "https://www.insidearbitrage.com/2026/12/astrazeneca-to-acquire-rhythm-pharmaceuticals-for-10-10-billion/",
+    "https://insiderbuying.com/insights/editorial-astrazeneca-buys-rhythm-pharmaceuticals-up-2026-12-15"
    ]
   }
  ],
- "macro": "Jobs are weakening and pay is only keeping up with prices, which normally argues against higher rates. Markets still expect a rise because inflation worries them more. A hike into a softening jobs market would squeeze households, and the falling pound could lift import costs.",
+ "macro": "Inflation has stopped climbing, mostly because fuel got cheaper rather than because price pressure has gone. That makes tomorrow's rate decision closer, not settled. Higher rates would squeeze borrowers, while the weaker pound makes imports dearer, so the Bank has no painless option.",
  "takeaway": {
-  "everyday": "Pay is no longer growing faster than prices, so the average worker is not getting better off. If the Bank raises rates on Thursday, anyone remortgaging and any small business with a floating-rate loan is likely to feel it on top of a weaker jobs market.",
-  "nuance": "A share normally trades below a possible offer, because the bid might never arrive. Melrose trades level with the cash on offer, so I'd infer that buyers are paying for a chance of something better: a higher bid, or a break-up. Ninety One, a top-20 holder, wants at least 900p. The catch is that if everyone walks away, there is a long fall back towards 537.4p.",
+  "everyday": "Petrol is cheaper but food inflation is rising again, and the typical energy cap goes from £1,723 to £2,166 a year in January. Anyone remortgaging or running a business on floating-rate debt should watch Thursday: a hold would be a small relief, not the end of higher borrowing costs.",
+  "nuance": "Rhythm closed at $127.75 the night before, so most of the 48% premium was already in the price after talks were reported. The interesting part is the $14. When buyer and seller disagree on a drug's odds, they split the difference with a payment that arrives only if it works. It can't be traded, so I'd expect impatient holders to value it at less than its odds suggest.",
   "divisions": [
    {
     "division": "M&A",
-    "why": "Banks on both sides of Melrose would earn most of their fees only if a deal completes; rival interest would add more bidders needing advice."
+    "why": "Four banks advise AstraZeneca and Morgan Stanley alone advises Rhythm; most of an adviser's fee is typically paid only when the deal completes."
    },
    {
     "division": "DCM",
-    "why": "A buyout of this size would probably need a large debt package, so arranging and selling the loans and bonds would generate underwriting fees."
+    "why": "AstraZeneca is funding the deal with new debt backed by a committed bridge, so banks can earn commitment fees now and bond underwriting fees later."
    },
    {
     "division": "Sales & Trading",
-    "why": "A close Bank of England call, a sliding pound and a bid-driven share price bring client orders, and desks earn the spread on each trade."
+    "why": "A closer Bank of England call and a falling pound bring hedging and client orders, and desks earn the spread on each trade."
    },
    {
     "division": "FIG M&A",
-    "why": "State Street is reported to be exploring joint ventures with UBS units; advisers would earn fees if early ideas become a transaction."
+    "why": "Car finance redress is now open-ended for lenders; advisers could earn fees if some choose to sell loan books or raise capital, though none has been announced."
    }
   ]
  },
  "deal": {
-  "name": "Advent and Bain Capital / Melrose Industries (possible offer, no firm bid)",
-  "status": "reported",
-  "value": "About £8.8bn: up to 705.4p a share (700p cash plus a dividend of up to 5.4p)",
-  "advisers": [],
-  "source": "https://www.asktraders.com/analysis/8-8bn-melrose-bid-draws-rival-interest-investor-anger-ft-says/"
+  "name": "AstraZeneca / Rhythm Pharmaceuticals",
+  "status": "announced",
+  "value": "About $10.1bn upfront ($128 a share in cash), plus up to $14 a share (about $1.1bn) on a regulatory milestone",
+  "advisers": [
+   "PJT Partners (UK) Limited (AstraZeneca)",
+   "BofA Securities, Inc. (AstraZeneca)",
+   "Goldman Sachs International (AstraZeneca)",
+   "J.P. Morgan Securities plc (AstraZeneca)",
+   "Morgan Stanley & Co. LLC (Rhythm, exclusive)"
+  ],
+  "source": "https://www.astrazeneca.com/media-centre/press-releases/2026/astrazeneca-to-acquire-rhythm-pharmaceuticals.html"
  },
- "pitch": "I've been following Melrose, the FTSE 100 owner of GKN Aerospace. Advent and Bain Capital have made a possible offer worth up to 705.4p a share, or about £8.8 billion. It isn't a firm bid yet, and they have until 6 January to make one or walk away. What's interesting is the share price. It closed at 700p on Monday, level with the cash on offer, when you'd normally expect a discount for the risk. To me, that suggests investors hope for more, especially with Apollo and CVC reportedly looking at parts of the business. The macro link is rates. Unemployment has just risen to 4.7%, yet markets see roughly an 80% chance of a Bank of England hike to 4.25% on Thursday. Dearer debt limits what private equity can pay, so I'd watch whether financing costs cap the final price.",
+ "pitch": "I've been following AstraZeneca's agreed takeover of Rhythm Pharmaceuticals, a US rare-disease company. It's paying $128 a share in cash, about $10.1 billion, plus up to $14 more if a regulatory milestone is met. What interests me is the structure. The premium is 48% against the price before talks were reported, but Rhythm had already closed at $127.75 the night before. So the open question is that extra $14, which lets both sides agree a price without agreeing on the drug's chances. The macro link is funding. AstraZeneca is using new debt, backed by a bridge loan, when borrowing isn't cheap. UK inflation held at 3.6% in November, yet markets still see about a 78% chance of a Bank of England rise tomorrow. The deal also dilutes core earnings per share through 2029, so I'd watch how patient shareholders are.",
  "followUp": {
-  "q": "Why might a target's shares trade level with a possible offer?",
-  "a": "Investors are balancing the risk that no firm bid arrives against the chance of a higher one, and here the hope of a better price seems to be offsetting the risk. If the bidders walked away, the shares would probably fall back towards the 537.4p level seen before the approach."
+  "q": "Why use a contingent payment instead of simply offering a higher price?",
+  "a": "It shifts part of the risk to the seller: AstraZeneca pays the extra $14 a share only if a regulatory milestone is met, so it doesn't overpay if the drug disappoints. Rhythm's shareholders keep some of the upside, which helps close the gap when the two sides value the pipeline differently."
  },
  "firmMentions": [
   {
+   "firm": "Morgan Stanley",
+   "line": "Morgan Stanley is exclusive financial adviser to Rhythm Pharmaceuticals on its sale to AstraZeneca.",
+   "source": "https://www.globenewswire.com/news-release/2026/12/15/3421308/0/en/astrazeneca-to-acquire-rhythm-pharmaceuticals-expanding-its-rare-disease-platform-to-rare-obesity.html"
+  },
+  {
    "firm": "Goldman Sachs",
-   "line": "Goldman Sachs expects the Bank of England to raise rates by 25 basis points on Thursday, then hold at 4.25% throughout 2027.",
-   "source": "https://uk.investing.com/news/economy-news/boe-preview-economists-expect-a-december-hike-but-split-on-2027-path-5034673"
-  },
-  {
-   "firm": "Deutsche Bank",
-   "line": "Deutsche Bank calls Thursday's decision finely balanced but expects a hike, with one more to follow in the second quarter of 2027.",
-   "source": "https://uk.investing.com/news/economy-news/boe-preview-economists-expect-a-december-hike-but-split-on-2027-path-5034673"
-  },
-  {
-   "firm": "Barclays",
-   "line": "Barclays still forecasts unchanged UK rates this week, which puts it at odds with Goldman Sachs and Deutsche Bank.",
-   "source": "https://invezz.com/news/2026/12/14/ftse-100-make-or-break-week-boe-rate-decision"
-  },
-  {
-   "firm": "UBS",
-   "line": "State Street is exploring possible joint ventures with UBS's US banking subsidiary or asset management arm, the FT reports; no formal approach has been made.",
-   "source": "https://wtbx.com/2026/12/14/state-street-explores-deals-for-ubs-businesses-ft-reports/"
+   "line": "Goldman Sachs is advising AstraZeneca on Rhythm and is one of three lead underwriters of the debt financing.",
+   "source": "https://www.astrazeneca.com/media-centre/press-releases/2026/astrazeneca-to-acquire-rhythm-pharmaceuticals.html"
   },
   {
    "firm": "J.P. Morgan",
-   "line": "JPMorgan Chase shares closed down 2.91% on Monday as worries about cyberattacks on the financial system hit US banks.",
-   "source": "https://www.stocktitan.net/articles/stock-market-today-live-december-14-2026"
+   "line": "J.P. Morgan is advising AstraZeneca on Rhythm and is also a lead underwriter of the debt financing.",
+   "source": "https://www.astrazeneca.com/media-centre/press-releases/2026/astrazeneca-to-acquire-rhythm-pharmaceuticals.html"
   },
   {
    "firm": "Bank of America",
-   "line": "Bank of America shares closed down 2.36% on Monday in the same cyber-driven sell-off of US banks.",
-   "source": "https://www.stocktitan.net/articles/stock-market-today-live-december-14-2026"
+   "line": "BofA Securities is both a financial adviser to AstraZeneca on Rhythm and a lead underwriter of the debt financing.",
+   "source": "https://www.astrazeneca.com/media-centre/press-releases/2026/astrazeneca-to-acquire-rhythm-pharmaceuticals.html"
   },
   {
-   "firm": "Citi",
-   "line": "Citi upgraded Howden Joinery to buy from neutral on Monday, and the shares rose 1.8% in early trading.",
-   "source": "https://www.lse.co.uk/news/london-market-open-ftse-100-makes-slow-start-as-miners-fall-m5uxfwy57a3xiii.html"
+   "firm": "PJT Partners",
+   "line": "PJT Partners is advising AstraZeneca on Rhythm, the one adviser on the buy side not also named as a debt underwriter.",
+   "source": "https://www.astrazeneca.com/media-centre/press-releases/2026/astrazeneca-to-acquire-rhythm-pharmaceuticals.html"
+  },
+  {
+   "firm": "Lloyds",
+   "line": "Lloyds fell 3.0% on Tuesday; it has told investors it won't add to its £2bn car finance provision, sources told City AM.",
+   "source": "https://www.cityam.com/lloyds-tells-investors-it-wont-top-up-motor-finance-provisions-after-fca-scraps-scheme/"
+  },
+  {
+   "firm": "Barclays",
+   "line": "Barclays shares closed down 3.7% on Tuesday after the FCA dropped its car finance compensation scheme.",
+   "source": "https://www.lse.co.uk/news/london-market-close-banks-and-oil-majors-drag-ftse-100-lower-rela8yusho28meg.html"
+  },
+  {
+   "firm": "HSBC",
+   "line": "HSBC will hold its Bank of Communications stake at fair value from January, cutting equity by about $8.5bn with an immaterial capital impact.",
+   "source": "https://www.lse.co.uk/news/london-briefing-uk-inflation-steady-bt-gets-talktalk-deal-approval-n6qc9iyzm6pl6dy.html"
+  },
+  {
+   "firm": "NatWest",
+   "line": "NatWest shares fell 1.97% on Tuesday in the sell-off of UK banks that followed the FCA's car finance decision.",
+   "source": "https://uk.finance.yahoo.com/news/london-apos-ftse-100-retreats-164840333.html"
   }
  ],
  "concepts": [
-  {
-   "topic": "Merger-arbitrage spread",
-   "keys": [
-    "merger arbitrage",
-    "merger-arbitrage spread",
-    "merger arb",
-    "deal spread",
-    "arbitrage",
-    "offer price",
-    "event-driven"
-   ],
-   "line": "Melrose closed at 700p against a possible offer of up to 705.4p. The 5.4p gap is just the dividend, so the market is charging almost nothing for deal risk.",
-   "source": "https://wisevoter.com/world/uk/2026/12/14/apollo-cvc-melrose-industries-takeover"
-  },
   {
    "topic": "Takeover premium",
    "keys": [
@@ -149,11 +151,44 @@
     "acquisition premium",
     "offer premium",
     "premium",
+    "unaffected share price",
     "m&a",
     "mergers and acquisitions"
    ],
-   "line": "The proposal is worth up to 705.4p a share against 537.4p before the approach, a premium of more than 30%.",
-   "source": "https://www.asktraders.com/analysis/8-8bn-melrose-bid-draws-rival-interest-investor-anger-ft-says/"
+   "line": "AstraZeneca's $128 is 48% above Rhythm's $86.44 close before talks were reported, but just 0.2% above its last close. Always ask: premium to which price?",
+   "source": "https://www.insidearbitrage.com/2026/12/astrazeneca-to-acquire-rhythm-pharmaceuticals-for-10-10-billion/"
+  },
+  {
+   "topic": "Contingent consideration (CVR)",
+   "keys": [
+    "contingent consideration",
+    "contingent value right",
+    "cvr",
+    "earn-out",
+    "earnout",
+    "earn out",
+    "deal structure",
+    "deferred consideration"
+   ],
+   "line": "Rhythm holders get $128 now and up to $14 later if a milestone is met. William Blair puts the odds of that payment at 65-70%.",
+   "source": "https://www.investing.com/news/analyst-ratings/rhythm-pharmaceuticals-stock-rating-cut-by-william-blair-on-astrazeneca-deal-93CH-5089051"
+  },
+  {
+   "topic": "EPS accretion and dilution",
+   "keys": [
+    "accretion/dilution",
+    "accretion dilution",
+    "accretion",
+    "dilution",
+    "eps accretion",
+    "accretive",
+    "dilutive",
+    "earnings per share",
+    "eps",
+    "merger model"
+   ],
+   "line": "AstraZeneca expects Rhythm to dilute core EPS by a low- to mid-single-digit percentage through 2029, then add to it from 2030.",
+   "source": "https://www.astrazeneca.com/media-centre/press-releases/2026/astrazeneca-to-acquire-rhythm-pharmaceuticals.html"
   },
   {
    "topic": "Inflation vs interest rates",
@@ -167,39 +202,27 @@
     "bank of england",
     "cpi"
    ],
-   "line": "Unemployment is up to 4.7%, yet with October inflation at 3.6% markets still expect Bank Rate to go from 4% to 4.25%.",
-   "source": "https://pollar.news/en/event/uk-jobs-data-real-pay-stalls"
-  },
-  {
-   "topic": "Real vs nominal wage growth",
-   "keys": [
-    "real vs nominal",
-    "real wages",
-    "real wage growth",
-    "wage growth",
-    "real terms",
-    "nominal growth",
-    "labour market",
-    "unemployment"
-   ],
-   "line": "Regular pay grew 3.4% in nominal terms, but after inflation earnings growth was zero: bigger payslips that buy no more.",
-   "source": "https://pollar.news/en/event/uk-jobs-data-real-pay-stalls"
+   "line": "CPI came in at 3.6% against 3.7% expected, and the implied chance of a rate rise fell from nearly 90% to about 78%.",
+   "source": "https://www.globalbankingandfinance.com/sterling-slips-november-inflation-data-dampens-boe-rate-hike/"
   }
  ],
  "sectors": [
   {
-   "sector": "manufacturing and aerospace",
+   "sector": "pharma and healthcare",
    "keys": [
-    "manufacturing",
-    "aerospace",
-    "engineering",
-    "engineer",
-    "defence",
-    "factory",
-    "automotive",
-    "mechanical"
+    "pharma",
+    "pharmaceutical",
+    "healthcare",
+    "biotech",
+    "nhs",
+    "hospital",
+    "pharmacy",
+    "laboratory",
+    "biology",
+    "chemistry",
+    "medical"
    ],
-   "line": "Melrose, owner of GKN Aerospace, could be taken private or split up, with buyers reportedly interested in its airframes unit."
+   "line": "AstraZeneca is paying $10.1bn to expand in rare disease, showing large drugmakers will buy pipelines rather than only develop their own."
   },
   {
    "sector": "banking",
@@ -210,25 +233,14 @@
     "lending",
     "branch",
     "credit",
-    "mortgage adviser",
-    "cyber security"
+    "car finance",
+    "compliance",
+    "mortgage adviser"
    ],
-   "line": "US bank shares fell on cyberattack worries, while UK lenders wait to see whether Bank Rate rises on Thursday."
+   "line": "UK lenders must now handle car finance complaints without an industry-wide scheme, which leaves the final bill less certain."
   },
   {
-   "sector": "mining",
-   "keys": [
-    "mining",
-    "metals",
-    "commodities",
-    "geology",
-    "natural resources",
-    "materials"
-   ],
-   "line": "Miners led the FTSE 100 lower on weaker metal prices: Fresnillo fell 4.7% and Anglo American 4.0%."
-  },
-  {
-   "sector": "retail and hospitality",
+   "sector": "retail",
    "keys": [
     "retail",
     "shop",
@@ -237,82 +249,110 @@
     "sales assistant",
     "till",
     "customers",
-    "hospitality",
-    "restaurant",
-    "cafe",
-    "bar",
-    "pub",
-    "hotel",
-    "waiter",
-    "waitress",
-    "barista"
+    "fashion",
+    "clothing"
    ],
-   "line": "With real pay growth at zero and unemployment rising, customers have less room to spend, though slower wage growth eases staff costs."
+   "line": "Clothing retailers discounted less than last year, which protects margins but could test shoppers facing rising food and energy bills."
+  },
+  {
+   "sector": "energy",
+   "keys": [
+    "energy",
+    "oil",
+    "gas",
+    "petrol",
+    "utilities",
+    "power",
+    "renewables"
+   ],
+   "line": "Falling Brent pulled Shell down 2.4% on Tuesday, and cheaper motor fuel was the main drag on UK inflation."
+  },
+  {
+   "sector": "property and mortgages",
+   "keys": [
+    "property",
+    "housebuilding",
+    "construction",
+    "estate agent",
+    "lettings",
+    "real estate",
+    "mortgage",
+    "surveying"
+   ],
+   "line": "About 2.3m fixed-rate mortgages expire in 2027, so Thursday's decision feeds straight into what those households can afford."
   }
  ],
  "routeAngles": {
-  "ib": "Know where Melrose sits in the process: a possible offer with a 6 January deadline, a board minded to recommend it, and no firm bid. Be ready to explain why the shares trade at 700p.",
-  "markets": "Have a view on Thursday: markets see roughly an 80% chance of a hike even after weak jobs data. Say what a surprise hold would do to the pound and short-dated gilts.",
-  "am": "Ninety One, a top-20 Melrose holder, wants at least 900p against a 705.4p proposal. Be ready to argue whether you would sell at 700p today or hold out.",
-  "big4": "The Melrose bidders are still doing due diligence, which is work for deals teams. Think about how you would test earnings and cash flow across its engines and airframes units.",
-  "consulting": "Reported interest in separate parts of Melrose raises a classic case question: is the group worth more whole or broken up? Structure it around shared costs, customers and likely buyers."
+  "ib": "Be ready to explain why AstraZeneca split the price into $128 now and up to $14 later. Know who advises whom: Morgan Stanley for Rhythm; PJT, BofA, Goldman Sachs and J.P. Morgan for AstraZeneca.",
+  "markets": "Have a view on Thursday: odds of a rise fell from nearly 90% to about 78% on one inflation print, and the pound dropped with them. Say what a surprise hold would do to sterling.",
+  "am": "AstraZeneca says Rhythm dilutes core EPS through 2029 and adds from 2030. Argue whether a long-term holder should accept years of dilution for a rare-disease pipeline.",
+  "big4": "The FCA's U-turn leaves lenders judging their own car finance provisions, with more than £7.5bn set aside across the industry. Think about how an auditor would test whether that estimate is still reasonable.",
+  "consulting": "Lenders now have to run car finance redress firm by firm instead of through one scheme. Structure a case around finding affected customers, handling complaints within deadlines and controlling cost."
  },
  "sources": [
   {
-   "title": "Reuters via Mix FM: UK pay growth slows to 5-month low, ONS warns of data issues (15 Dec)",
-   "url": "https://mymixfm.com/2026/12/15/uk-pay-growth-at-3-4-in-three-months-to-end-october/"
+   "title": "Reuters via Global Banking & Finance: Sterling slips as November inflation data dampens BoE rate hike bets (16 Dec)",
+   "url": "https://www.globalbankingandfinance.com/sterling-slips-november-inflation-data-dampens-boe-rate-hike/"
   },
   {
-   "title": "Pollar: UK real pay stalls as unemployment rises to 4.7% (15 Dec)",
-   "url": "https://pollar.news/en/event/uk-jobs-data-real-pay-stalls"
+   "title": "The Intermediary: Inflation holds at 3.6% in November, ONS (16 Dec)",
+   "url": "https://theintermediary.co.uk/2026/12/inflation-holds-at-3-6-in-november-ons/"
   },
   {
-   "title": "Alliance News via LSE.co.uk: UK unemployment rate unexpectedly rises as wage growth slows (15 Dec)",
-   "url": "https://www.lse.co.uk/news/uk-unemployment-rate-unexpectedly-rises-as-wage-growth-slows-cb21mqazk2dxcid.html"
+   "title": "MoneyWeek live: UK inflation, November 2026 report (16 Dec)",
+   "url": "https://moneyweek.com/economy/news/live/inflation-cpi-november-2026-report"
   },
   {
-   "title": "Share Talk: FTSE 100 set for lower open as technology fears resurface (15 Dec)",
-   "url": "https://www.share-talk.com/ftse-100-set-for-lower-open-as-technology-fears-resurface/"
+   "title": "PA via Yahoo News UK: Inflation unexpectedly holds at 3.6% after petrol prices ease (16 Dec)",
+   "url": "https://uk.news.yahoo.com/inflation-unexpectedly-holds-3-6-071512972.html"
   },
   {
-   "title": "Share Talk: FTSE 100 falls as mining shares slide and pound hits one-year low (14 Dec)",
-   "url": "https://www.share-talk.com/ftse-100-falls-as-mining-shares-slide-and-pound-hits-one-year-low/"
+   "title": "Alliance News via LSE.co.uk: London briefing, UK inflation steady, BT gets TalkTalk deal approval (16 Dec)",
+   "url": "https://www.lse.co.uk/news/london-briefing-uk-inflation-steady-bt-gets-talktalk-deal-approval-n6qc9iyzm6pl6dy.html"
   },
   {
-   "title": "StockTitan: Stock Market Today, stocks close lower after early gains (14 Dec)",
-   "url": "https://www.stocktitan.net/articles/stock-market-today-live-december-14-2026"
+   "title": "Share Talk: FTSE 100 set to fall as Wall Street slides (16 Dec)",
+   "url": "https://www.share-talk.com/ftse-100-set-to-fall-as-wall-street-slides/"
   },
   {
-   "title": "FinScans: GBP/USD slips to 20-month lows on weak UK labour data (15 Dec)",
-   "url": "https://finscans.com/news/2026/12/15/gbpusd-slips-to-20-month-lows-of-12820-on-weak-uk-labour"
+   "title": "Alliance News via LSE.co.uk: London market close, banks and oil majors drag FTSE 100 lower (15 Dec)",
+   "url": "https://www.lse.co.uk/news/london-market-close-banks-and-oil-majors-drag-ftse-100-lower-rela8yusho28meg.html"
   },
   {
-   "title": "AskTraders: £8.8bn Melrose bid draws rival interest, investor anger, FT says (13 Dec, 23:12)",
-   "url": "https://www.asktraders.com/analysis/8-8bn-melrose-bid-draws-rival-interest-investor-anger-ft-says/"
+   "title": "MT Newswires via Yahoo Finance UK: London's FTSE 100 retreats; regulator scraps motor finance scheme (15 Dec)",
+   "url": "https://uk.finance.yahoo.com/news/london-apos-ftse-100-retreats-164840333.html"
   },
   {
-   "title": "Wisevoter: Apollo and CVC explore Melrose deals (14 Dec)",
-   "url": "https://wisevoter.com/world/uk/2026/12/14/apollo-cvc-melrose-industries-takeover"
+   "title": "The Company Chronicle: Dow drops 786 points, Dow and Nasdaq now down for 2026 (15 Dec)",
+   "url": "https://thecompanychronicle.com/story/stocks-close-dow-nasdaq-negative-for-2026-december-15-2026"
   },
   {
-   "title": "GazeWire: Melrose Industries jumps on Apollo, CVC bid interest (14 Dec)",
-   "url": "https://gazewire.com/economy/capital-markets/melrose-industries-shares-rise-on-competing-buyout-interest"
+   "title": "AstraZeneca press release: AstraZeneca to acquire Rhythm Pharmaceuticals (15 Dec)",
+   "url": "https://www.astrazeneca.com/media-centre/press-releases/2026/astrazeneca-to-acquire-rhythm-pharmaceuticals.html"
   },
   {
-   "title": "Investing.com: BoE preview, economists expect a December hike but split on 2027 path (14 Dec)",
-   "url": "https://uk.investing.com/news/economy-news/boe-preview-economists-expect-a-december-hike-but-split-on-2027-path-5034673"
+   "title": "Rhythm Pharmaceuticals press release via GlobeNewswire (15 Dec)",
+   "url": "https://www.globenewswire.com/news-release/2026/12/15/3421308/0/en/astrazeneca-to-acquire-rhythm-pharmaceuticals-expanding-its-rare-disease-platform-to-rare-obesity.html"
   },
   {
-   "title": "Invezz: Why this could be a make-or-break week for the FTSE 100 (14 Dec)",
-   "url": "https://invezz.com/news/2026/12/14/ftse-100-make-or-break-week-boe-rate-decision"
+   "title": "InsideArbitrage: AstraZeneca to acquire Rhythm Pharmaceuticals for $10.10 billion (15 Dec)",
+   "url": "https://www.insidearbitrage.com/2026/12/astrazeneca-to-acquire-rhythm-pharmaceuticals-for-10-10-billion/"
   },
   {
-   "title": "Alliance News via LSE.co.uk: London market open, FTSE 100 makes slow start as miners fall (14 Dec)",
-   "url": "https://www.lse.co.uk/news/london-market-open-ftse-100-makes-slow-start-as-miners-fall-m5uxfwy57a3xiii.html"
+   "title": "InsiderBuying: AstraZeneca buys Rhythm Pharmaceuticals for up to $11.2 billion (15 Dec)",
+   "url": "https://insiderbuying.com/insights/editorial-astrazeneca-buys-rhythm-pharmaceuticals-up-2026-12-15"
   },
   {
-   "title": "Reuters via WTBX: State Street explores deals for UBS businesses, FT reports (15 Dec)",
-   "url": "https://wtbx.com/2026/12/14/state-street-explores-deals-for-ubs-businesses-ft-reports/"
+   "title": "Investing.com: Rhythm rating cut by William Blair on AstraZeneca deal (16 Dec)",
+   "url": "https://www.investing.com/news/analyst-ratings/rhythm-pharmaceuticals-stock-rating-cut-by-william-blair-on-astrazeneca-deal-93CH-5089051"
+  },
+  {
+   "title": "City AM: Lloyds tells investors it won't top up motor finance provisions (15 Dec)",
+   "url": "https://www.cityam.com/lloyds-tells-investors-it-wont-top-up-motor-finance-provisions-after-fca-scraps-scheme/"
+  },
+  {
+   "title": "City AM: Lloyds and Barclays shares drop as car finance scheme scrapped (15 Dec)",
+   "url": "https://www.cityam.com/lloyds-and-close-brothers-shares-tumble-as-fca-ditches-9bn-motor-finance-scheme/"
   }
  ]
 }
