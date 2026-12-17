@@ -1,148 +1,167 @@
 {
- "date": "2026-12-16",
- "generatedAt": "2026-12-16T08:30:11Z",
- "headline": "AstraZeneca agrees $10.1bn Rhythm deal, with extra cash tied to approval",
+ "date": "2026-12-17",
+ "generatedAt": "2026-12-17T08:26:51Z",
+ "headline": "Imperial Brands rejects £38-a-share bid hours before Bank of England decision",
  "summary3": [
-  "Inflation holds at **3.6%**, trimming odds of a Thursday rate rise to **78%**.",
-  "**FTSE 100** opens near **10,599** after banks led Tuesday's **1.4%** fall.",
-  "**AstraZeneca** agrees to buy **Rhythm** for **$10.1bn** upfront, plus a milestone payment."
+  "Bank of England decides at noon; markets saw a **79%** chance of **4.25%**.",
+  "**FTSE 100** fell **1.0%** to **10,496.61** on Wednesday; futures pointed **0.3%** higher today.",
+  "**Imperial Brands** rejects a third proposal from **Altria** and **Japan Tobacco**, worth **£28.8bn**."
  ],
  "roundup": [
   {
    "tag": "UK rates",
-   "text": "Traders see a roughly **78%** chance of the Bank of England lifting Bank Rate from **4%** to **4.25%** on **Thursday 17 December**, down from nearly **90%** before today's inflation data. The pound fell **0.45%** to **$1.278**.",
+   "text": "The Bank of England announces its decision at **noon today**, with most forecasters expecting a rise from **4%** to **4.25%**. Traders put the chance at **79%** on Wednesday, and several economists expect a **5-4** vote.",
    "sources": [
-    "https://www.globalbankingandfinance.com/sterling-slips-november-inflation-data-dampens-boe-rate-hike/",
-    "https://www.lse.co.uk/news/london-market-close-banks-and-oil-majors-drag-ftse-100-lower-rela8yusho28meg.html",
-    "https://uk.finance.yahoo.com/news/london-apos-ftse-100-retreats-164840333.html"
+    "https://live.euronext.com/en/financial-news/ftse-100-falls-1-ahead-boe-rate-decision",
+    "https://www.fxstreet.com/news/boe-expected-to-hike-interest-rate-to-425-as-markets-monitor-policy-clues-202612170800",
+    "https://www.bbntimes.com/global-economy/bank-of-england-interest-rate-decision-today-will-rates-rise-to-4-25",
+    "https://www.lse.co.uk/news/london-market-close-stocks-hit-by-growth-worry-ahead-of-boe-rate-call-gknywwhpt79sqfl.html"
    ]
   },
   {
    "tag": "UK prices",
-   "text": "CPI inflation held at **3.6%** in November, below the **3.7%** economists expected, as cheaper motor fuel offset dearer food and clothing. Core inflation stayed at **2.8%** and services at **3.7%**.",
+   "text": "November CPI inflation held at **3.6%**, against the **3.7%** economists expected, which cut the odds of a rise from **84%**. The pound fell to **$1.2736** from **$1.2842**.",
    "sources": [
-    "https://uk.news.yahoo.com/inflation-unexpectedly-holds-3-6-071512972.html",
-    "https://theintermediary.co.uk/2026/12/inflation-holds-at-3-6-in-november-ons/",
-    "https://moneyweek.com/economy/news/live/inflation-cpi-november-2026-report"
+    "https://live.euronext.com/en/financial-news/ftse-100-falls-1-ahead-boe-rate-decision",
+    "https://www.lse.co.uk/news/london-market-close-stocks-hit-by-growth-worry-ahead-of-boe-rate-call-gknywwhpt79sqfl.html"
    ]
   },
   {
    "tag": "FTSE",
-   "text": "The **FTSE 100** opened at **10,599.06**, little changed from Tuesday's **10,604.86** close. On Tuesday it fell **1.4%** and the **FTSE 250** lost **0.8%** to **24,011.20**, with **Barclays** down **3.7%** and **Lloyds** **3.0%** after the **FCA** scrapped its **£9.1bn** car finance redress scheme.",
+   "text": "The **FTSE 100** closed down **1.0%** at **10,496.61** on Wednesday, a three-week low, and the **FTSE 250** lost **0.3%** to **23,940.83**. **HSBC** fell **2.2%** on an accounting change, while futures pointed to a **0.3%** higher open today.",
    "sources": [
-    "https://www.lse.co.uk/news/london-briefing-uk-inflation-steady-bt-gets-talktalk-deal-approval-n6qc9iyzm6pl6dy.html",
-    "https://www.lse.co.uk/news/london-market-close-banks-and-oil-majors-drag-ftse-100-lower-rela8yusho28meg.html",
-    "https://www.cityam.com/lloyds-and-close-brothers-shares-tumble-as-fca-ditches-9bn-motor-finance-scheme/"
+    "https://live.euronext.com/en/financial-news/ftse-100-falls-1-ahead-boe-rate-decision",
+    "https://www.lse.co.uk/news/london-market-close-stocks-hit-by-growth-worry-ahead-of-boe-rate-call-gknywwhpt79sqfl.html",
+    "https://finimize.com/content/ftse-100-eyes-a-higher-open-as-boe-decision-looms"
    ]
   },
   {
    "tag": "US overnight",
-   "text": "The **S&P 500** fell **1.30%**, the **Nasdaq** **0.87%** and the **Dow** **1.62%** after a Federal Reserve official signalled more rate rises next year. Brent is at **$83.67** a barrel.",
+   "text": "The **S&P 500** rose **1.17%**, the **Nasdaq** **1.48%** and the **Dow** **0.43%**, led by chipmakers after **Micron** won an **$8.5bn** order from **Apple**. Brent settled at **$86.18** a barrel after attacks on tankers.",
    "sources": [
-    "https://thecompanychronicle.com/story/stocks-close-dow-nasdaq-negative-for-2026-december-15-2026",
-    "https://www.share-talk.com/ftse-100-set-to-fall-as-wall-street-slides/"
+    "https://ceoeconomy.com/article/nyse-market-close-2026-12-16",
+    "https://thecompanychronicle.com/story/stocks-close-chips-jump-6-percent-10-year-4-90-december-16-2026",
+    "https://www.stl.news/stock-market-closing-report-december-16-2026/"
    ]
   },
   {
    "tag": "Deal",
-   "text": "**AstraZeneca** will pay **$128** a share in cash for US rare-disease company **Rhythm Pharmaceuticals**, about **$10.1bn**, plus up to **$14** a share if a regulatory milestone is met. That is **48%** above the price before talks were first reported, but only **0.2%** above Monday's close.",
+   "text": "**Imperial Brands** has rejected a third proposal from **Altria** and **Japan Tobacco**: **£38** a share in cash, or about **£28.8bn**, a **25.4%** premium to its price before bid interest emerged. The bidders have until **24 December** to make a firm offer or walk away.",
    "sources": [
-    "https://www.astrazeneca.com/media-centre/press-releases/2026/astrazeneca-to-acquire-rhythm-pharmaceuticals.html",
-    "https://www.globenewswire.com/news-release/2026/12/15/3421308/0/en/astrazeneca-to-acquire-rhythm-pharmaceuticals-expanding-its-rare-disease-platform-to-rare-obesity.html",
-    "https://www.insidearbitrage.com/2026/12/astrazeneca-to-acquire-rhythm-pharmaceuticals-for-10-10-billion/",
-    "https://insiderbuying.com/insights/editorial-astrazeneca-buys-rhythm-pharmaceuticals-up-2026-12-15"
+    "https://investor.altria.com/press-releases/news-details/2026/Altria-Update-on-Possible-Offer-for-Imperial-Brands-plc/default.aspx",
+    "https://www.investing.com/news/stock-market-news/imperial-brands-rejects-3674billion-takeover-bid-from-altria-japan-tobacco-5091796",
+    "https://www.investing.com/news/company-news/imperial-brands-rejects-38-pershare-cash-takeover-bid-from-altria-japan-tobacco-5091764"
    ]
   }
  ],
- "macro": "Inflation has stopped climbing, mostly because fuel got cheaper rather than because price pressure has gone. That makes tomorrow's rate decision closer, not settled. Higher rates would squeeze borrowers, while the weaker pound makes imports dearer, so the Bank has no painless option.",
+ "macro": "Inflation has stopped rising, but the Bank may still lift rates because it worries about what comes next, including dearer energy. Growth looks weak, so a rise would squeeze an economy already slowing. A close vote would suggest the Bank is nearly done.",
  "takeaway": {
-  "everyday": "Petrol is cheaper but food inflation is rising again, and the typical energy cap goes from £1,723 to £2,166 a year in January. Anyone remortgaging or running a business on floating-rate debt should watch Thursday: a hold would be a small relief, not the end of higher borrowing costs.",
-  "nuance": "Rhythm closed at $127.75 the night before, so most of the 48% premium was already in the price after talks were reported. The interesting part is the $14. When buyer and seller disagree on a drug's odds, they split the difference with a payment that arrives only if it works. It can't be traded, so I'd expect impatient holders to value it at less than its odds suggest.",
+  "everyday": "A rise would lift costs quickly for people on tracker mortgages and firms with floating-rate loans, while savers could earn a little more. It would land just before regulated energy bills rise by more than 25% in January, so household budgets face two squeezes at once.",
+  "nuance": "Imperial closed at £36.02 on Wednesday with £38 in cash on the table. That gap is the market saying a proposal isn't an offer. Going public lets the bidders speak to shareholders over the board's head. The board says it remains open to another proposal, which reads to me less like a no than a request for a higher number. I'd expect haggling, though walking away is a real risk.",
   "divisions": [
    {
     "division": "M&A",
-    "why": "Four banks advise AstraZeneca and Morgan Stanley alone advises Rhythm; most of an adviser's fee is typically paid only when the deal completes."
+    "why": "Deutsche Bank and Perella Weinberg advise Altria and Citi advises Japan Tobacco; most of a bid adviser's fee typically depends on the deal completing."
    },
    {
     "division": "DCM",
-    "why": "AstraZeneca is funding the deal with new debt backed by a committed bridge, so banks can earn commitment fees now and bond underwriting fees later."
+    "why": "An all-cash bid of about £28.8bn would probably need large borrowing, so banks could earn loan and bond fees; no financing details are public yet."
    },
    {
     "division": "Sales & Trading",
-    "why": "A closer Bank of England call and a falling pound bring hedging and client orders, and desks earn the spread on each trade."
-   },
-   {
-    "division": "FIG M&A",
-    "why": "Car finance redress is now open-ended for lenders; advisers could earn fees if some choose to sell loan books or raise capital, though none has been announced."
+    "why": "A close Bank of England call and a live bid both drive client trading in sterling, rates and Imperial shares, and desks earn the spread."
    }
   ]
  },
  "deal": {
-  "name": "AstraZeneca / Rhythm Pharmaceuticals",
-  "status": "announced",
-  "value": "About $10.1bn upfront ($128 a share in cash), plus up to $14 a share (about $1.1bn) on a regulatory milestone",
+  "name": "Altria and Japan Tobacco / Imperial Brands",
+  "status": "reported",
+  "value": "About £28.8bn (£38 a share in cash). Non-binding third proposal, confirmed by both sides and rejected by Imperial's board; no firm offer has been made",
   "advisers": [
-   "PJT Partners (UK) Limited (AstraZeneca)",
-   "BofA Securities, Inc. (AstraZeneca)",
-   "Goldman Sachs International (AstraZeneca)",
-   "J.P. Morgan Securities plc (AstraZeneca)",
-   "Morgan Stanley & Co. LLC (Rhythm, exclusive)"
+   "Deutsche Bank Securities Inc. (Altria)",
+   "Perella Weinberg Partners LP (Altria)",
+   "Citigroup Global Markets Limited (Japan Tobacco)"
   ],
-  "source": "https://www.astrazeneca.com/media-centre/press-releases/2026/astrazeneca-to-acquire-rhythm-pharmaceuticals.html"
+  "source": "https://investor.altria.com/press-releases/news-details/2026/Altria-Update-on-Possible-Offer-for-Imperial-Brands-plc/default.aspx"
  },
- "pitch": "I've been following AstraZeneca's agreed takeover of Rhythm Pharmaceuticals, a US rare-disease company. It's paying $128 a share in cash, about $10.1 billion, plus up to $14 more if a regulatory milestone is met. What interests me is the structure. The premium is 48% against the price before talks were reported, but Rhythm had already closed at $127.75 the night before. So the open question is that extra $14, which lets both sides agree a price without agreeing on the drug's chances. The macro link is funding. AstraZeneca is using new debt, backed by a bridge loan, when borrowing isn't cheap. UK inflation held at 3.6% in November, yet markets still see about a 78% chance of a Bank of England rise tomorrow. The deal also dilutes core earnings per share through 2029, so I'd watch how patient shareholders are.",
+ "pitch": "I've been following the bid for Imperial Brands. Altria and Japan Tobacco have proposed £38 a share in cash, about £28.8 billion, and Imperial's board has now rejected them three times. The premium is 25.4% to the price before bid interest emerged, but the board says that significantly undervalues the company. What interests me is the share price. Imperial closed at £36.02 on Wednesday, below the proposal, because nothing is binding yet and investors are pricing the risk of no deal. The bidders have until 24 December to make a firm offer or walk away. The macro link is the cost of money. The Bank of England decides today, and markets saw about a 79% chance of a rise to 4.25%. When borrowing is expensive, every extra pound on a cash bid is harder to justify. So I'm watching whether they pay more or stay disciplined.",
  "followUp": {
-  "q": "Why use a contingent payment instead of simply offering a higher price?",
-  "a": "It shifts part of the risk to the seller: AstraZeneca pays the extra $14 a share only if a regulatory milestone is met, so it doesn't overpay if the drug disappoints. Rhythm's shareholders keep some of the upside, which helps close the gap when the two sides value the pipeline differently."
+  "q": "What happens if there is no firm offer by 24 December?",
+  "a": "Under the UK Takeover Code, the bidders must announce a firm offer or say they're walking away by 5pm that day, unless the Takeover Panel agrees to an extension. If they walk, they're generally locked out for six months, and I'd expect Imperial's shares to lose some of their bid premium."
  },
  "firmMentions": [
   {
-   "firm": "Morgan Stanley",
-   "line": "Morgan Stanley is exclusive financial adviser to Rhythm Pharmaceuticals on its sale to AstraZeneca.",
-   "source": "https://www.globenewswire.com/news-release/2026/12/15/3421308/0/en/astrazeneca-to-acquire-rhythm-pharmaceuticals-expanding-its-rare-disease-platform-to-rare-obesity.html"
+   "firm": "Deutsche Bank",
+   "line": "Deutsche Bank is financial adviser to Altria on its proposal for Imperial Brands.",
+   "source": "https://investor.altria.com/press-releases/news-details/2026/Altria-Update-on-Possible-Offer-for-Imperial-Brands-plc/default.aspx"
   },
   {
-   "firm": "Goldman Sachs",
-   "line": "Goldman Sachs is advising AstraZeneca on Rhythm and is one of three lead underwriters of the debt financing.",
-   "source": "https://www.astrazeneca.com/media-centre/press-releases/2026/astrazeneca-to-acquire-rhythm-pharmaceuticals.html"
+   "firm": "Perella Weinberg",
+   "line": "Perella Weinberg is acting exclusively as financial adviser to Altria on its proposal for Imperial Brands.",
+   "source": "https://investor.altria.com/press-releases/news-details/2026/Altria-Update-on-Possible-Offer-for-Imperial-Brands-plc/default.aspx"
   },
   {
-   "firm": "J.P. Morgan",
-   "line": "J.P. Morgan is advising AstraZeneca on Rhythm and is also a lead underwriter of the debt financing.",
-   "source": "https://www.astrazeneca.com/media-centre/press-releases/2026/astrazeneca-to-acquire-rhythm-pharmaceuticals.html"
-  },
-  {
-   "firm": "Bank of America",
-   "line": "BofA Securities is both a financial adviser to AstraZeneca on Rhythm and a lead underwriter of the debt financing.",
-   "source": "https://www.astrazeneca.com/media-centre/press-releases/2026/astrazeneca-to-acquire-rhythm-pharmaceuticals.html"
-  },
-  {
-   "firm": "PJT Partners",
-   "line": "PJT Partners is advising AstraZeneca on Rhythm, the one adviser on the buy side not also named as a debt underwriter.",
-   "source": "https://www.astrazeneca.com/media-centre/press-releases/2026/astrazeneca-to-acquire-rhythm-pharmaceuticals.html"
-  },
-  {
-   "firm": "Lloyds",
-   "line": "Lloyds fell 3.0% on Tuesday; it has told investors it won't add to its £2bn car finance provision, sources told City AM.",
-   "source": "https://www.cityam.com/lloyds-tells-investors-it-wont-top-up-motor-finance-provisions-after-fca-scraps-scheme/"
-  },
-  {
-   "firm": "Barclays",
-   "line": "Barclays shares closed down 3.7% on Tuesday after the FCA dropped its car finance compensation scheme.",
-   "source": "https://www.lse.co.uk/news/london-market-close-banks-and-oil-majors-drag-ftse-100-lower-rela8yusho28meg.html"
+   "firm": "Citi",
+   "line": "Citi is financial adviser to Japan Tobacco, which would buy Imperial's US business straight after a takeover.",
+   "source": "https://investor.altria.com/press-releases/news-details/2026/Altria-Update-on-Possible-Offer-for-Imperial-Brands-plc/default.aspx"
   },
   {
    "firm": "HSBC",
-   "line": "HSBC will hold its Bank of Communications stake at fair value from January, cutting equity by about $8.5bn with an immaterial capital impact.",
-   "source": "https://www.lse.co.uk/news/london-briefing-uk-inflation-steady-bt-gets-talktalk-deal-approval-n6qc9iyzm6pl6dy.html"
+   "line": "HSBC shares fell 2.2% on Wednesday after an accounting change on its Bank of Communications stake that will cut equity by $8.5bn.",
+   "source": "https://live.euronext.com/en/financial-news/ftse-100-falls-1-ahead-boe-rate-decision"
   },
   {
-   "firm": "NatWest",
-   "line": "NatWest shares fell 1.97% on Tuesday in the sell-off of UK banks that followed the FCA's car finance decision.",
-   "source": "https://uk.finance.yahoo.com/news/london-apos-ftse-100-retreats-164840333.html"
+   "firm": "J.P. Morgan",
+   "line": "J.P. Morgan economist Allan Monks thinks the Bank of England should leave rates on hold today.",
+   "source": "https://www.lse.co.uk/news/london-market-close-stocks-hit-by-growth-worry-ahead-of-boe-rate-call-gknywwhpt79sqfl.html"
+  },
+  {
+   "firm": "Barclays",
+   "line": "Barclays is among the forecasters expecting the Bank of England to hold rates today, against the majority view.",
+   "source": "https://www.nacionale.com/en/articles/will-bank-of-england-cut-interest-rates-thursday-what-time-december-17-2026"
+  },
+  {
+   "firm": "Goldman Sachs",
+   "line": "Goldman Sachs brought forward its forecast for a quarter-point Bank of England rise to December.",
+   "source": "https://www.fxstreet.com/news/boe-expected-to-hike-interest-rate-to-425-as-markets-monitor-policy-clues-202612170800"
+  },
+  {
+   "firm": "UBS",
+   "line": "UBS is among the banks expecting the Bank of England to raise rates to 4.25% today.",
+   "source": "https://www.fxstreet.com/news/boe-expected-to-hike-interest-rate-to-425-as-markets-monitor-policy-clues-202612170800"
+  },
+  {
+   "firm": "Investec",
+   "line": "Investec economist Philip Shaw predicts another quarter-point rise from the Bank of England.",
+   "source": "https://uk.headtopics.com/news/bank-of-england-predicted-to-raise-interest-rates-to-4-25-90810380"
+  },
+  {
+   "firm": "Bank of America",
+   "line": "Bank of America cut its WPP price target to 330p and kept an underperform rating; WPP shares fell 4.4% on Wednesday.",
+   "source": "https://www.share-talk.com/ftse-100-drops-108-points-ahead-of-interest-rate-decision/"
+  },
+  {
+   "firm": "Jefferies",
+   "line": "Jefferies analysts said Imperial Brands could command £41 a share in a takeover. That is a broker's view, not an offer.",
+   "source": "https://uk.finance.yahoo.com/news/markets-live-london-set-subdued-072100229.html"
   }
  ],
  "concepts": [
+  {
+   "topic": "Merger-arbitrage spread",
+   "keys": [
+    "merger arbitrage",
+    "merger arb",
+    "merger-arbitrage spread",
+    "merger arbitrage spread",
+    "deal spread",
+    "risk arbitrage",
+    "event driven",
+    "offer price vs share price"
+   ],
+   "line": "Imperial closed at £36.02 against a £38 cash proposal. Shares trade below a bid when investors doubt it will complete, or that it will become a firm offer.",
+   "source": "https://www.investing.com/news/stock-market-news/imperial-brands-rejects-3674billion-takeover-bid-from-altria-japan-tobacco-5091796"
+  },
   {
    "topic": "Takeover premium",
    "keys": [
@@ -152,43 +171,27 @@
     "offer premium",
     "premium",
     "unaffected share price",
+    "undisturbed share price",
     "m&a",
     "mergers and acquisitions"
    ],
-   "line": "AstraZeneca's $128 is 48% above Rhythm's $86.44 close before talks were reported, but just 0.2% above its last close. Always ask: premium to which price?",
-   "source": "https://www.insidearbitrage.com/2026/12/astrazeneca-to-acquire-rhythm-pharmaceuticals-for-10-10-billion/"
+   "line": "£38 is 25.4% above Imperial's £30.30 undisturbed close, but only 13.7% above its five-year high of £33.41. The base price you choose changes the argument.",
+   "source": "https://investor.altria.com/press-releases/news-details/2026/Altria-Update-on-Possible-Offer-for-Imperial-Brands-plc/default.aspx"
   },
   {
-   "topic": "Contingent consideration (CVR)",
+   "topic": "Operating leverage",
    "keys": [
-    "contingent consideration",
-    "contingent value right",
-    "cvr",
-    "earn-out",
-    "earnout",
-    "earn out",
-    "deal structure",
-    "deferred consideration"
+    "operating leverage",
+    "fixed costs",
+    "profit margin",
+    "operating margin",
+    "margins",
+    "income statement",
+    "p&l",
+    "revenue vs profit"
    ],
-   "line": "Rhythm holders get $128 now and up to $14 later if a milestone is met. William Blair puts the odds of that payment at 65-70%.",
-   "source": "https://www.investing.com/news/analyst-ratings/rhythm-pharmaceuticals-stock-rating-cut-by-william-blair-on-astrazeneca-deal-93CH-5089051"
-  },
-  {
-   "topic": "EPS accretion and dilution",
-   "keys": [
-    "accretion/dilution",
-    "accretion dilution",
-    "accretion",
-    "dilution",
-    "eps accretion",
-    "accretive",
-    "dilutive",
-    "earnings per share",
-    "eps",
-    "merger model"
-   ],
-   "line": "AstraZeneca expects Rhythm to dilute core EPS by a low- to mid-single-digit percentage through 2029, then add to it from 2030.",
-   "source": "https://www.astrazeneca.com/media-centre/press-releases/2026/astrazeneca-to-acquire-rhythm-pharmaceuticals.html"
+   "line": "Currys grew first-half revenue 6% to £4.47bn, but adjusted pre-tax profit 55% to £34m. With thin margins, small sales gains can move profit a lot.",
+   "source": "https://ca.investing.com/news/earnings/currys-h1-profit-rises-55-on-track-with-fullyear-outlook-5018214"
   },
   {
    "topic": "Inflation vs interest rates",
@@ -202,43 +205,11 @@
     "bank of england",
     "cpi"
    ],
-   "line": "CPI came in at 3.6% against 3.7% expected, and the implied chance of a rate rise fell from nearly 90% to about 78%.",
-   "source": "https://www.globalbankingandfinance.com/sterling-slips-november-inflation-data-dampens-boe-rate-hike/"
+   "line": "CPI of 3.6% against 3.7% expected cut the implied chance of a rate rise from 84% to 79%, and the pound fell.",
+   "source": "https://live.euronext.com/en/financial-news/ftse-100-falls-1-ahead-boe-rate-decision"
   }
  ],
  "sectors": [
-  {
-   "sector": "pharma and healthcare",
-   "keys": [
-    "pharma",
-    "pharmaceutical",
-    "healthcare",
-    "biotech",
-    "nhs",
-    "hospital",
-    "pharmacy",
-    "laboratory",
-    "biology",
-    "chemistry",
-    "medical"
-   ],
-   "line": "AstraZeneca is paying $10.1bn to expand in rare disease, showing large drugmakers will buy pipelines rather than only develop their own."
-  },
-  {
-   "sector": "banking",
-   "keys": [
-    "banking",
-    "bank",
-    "financial services",
-    "lending",
-    "branch",
-    "credit",
-    "car finance",
-    "compliance",
-    "mortgage adviser"
-   ],
-   "line": "UK lenders must now handle car finance complaints without an industry-wide scheme, which leaves the final bill less certain."
-  },
   {
    "sector": "retail",
    "keys": [
@@ -249,23 +220,51 @@
     "sales assistant",
     "till",
     "customers",
-    "fashion",
-    "clothing"
+    "electronics",
+    "convenience store"
    ],
-   "line": "Clothing retailers discounted less than last year, which protects margins but could test shoppers facing rising food and energy bills."
+   "line": "Currys grew first-half profit 55% and kept its full-year outlook, but says sales growth has slowed slightly since the period ended."
   },
   {
-   "sector": "energy",
+   "sector": "consumer goods",
    "keys": [
-    "energy",
-    "oil",
-    "gas",
-    "petrol",
-    "utilities",
-    "power",
-    "renewables"
+    "consumer goods",
+    "fmcg",
+    "tobacco",
+    "brand",
+    "brands",
+    "marketing",
+    "wholesale",
+    "distribution"
    ],
-   "line": "Falling Brent pulled Shell down 2.4% on Tuesday, and cheaper motor fuel was the main drag on UK inflation."
+   "line": "Altria and Japan Tobacco would split Imperial between them, showing how big consumer groups buy market share when growth is hard to find."
+  },
+  {
+   "sector": "recruitment",
+   "keys": [
+    "recruitment",
+    "recruiter",
+    "hr",
+    "human resources",
+    "talent",
+    "staffing",
+    "temp agency"
+   ],
+   "line": "Hays fell 3.6% and Michael Page 4.1% on Wednesday as investors worried about weaker hiring and business spending."
+  },
+  {
+   "sector": "banking",
+   "keys": [
+    "banking",
+    "bank",
+    "financial services",
+    "lending",
+    "branch",
+    "credit",
+    "mortgage adviser",
+    "cashier"
+   ],
+   "line": "Bank shares fell 1.7% on Wednesday, with HSBC among them, and today's rate decision feeds into what lenders earn on loans and deposits."
   },
   {
    "sector": "property and mortgages",
@@ -279,80 +278,92 @@
     "mortgage",
     "surveying"
    ],
-   "line": "About 2.3m fixed-rate mortgages expire in 2027, so Thursday's decision feeds straight into what those households can afford."
+   "line": "A rise to 4.25% would lift tracker mortgage costs and make buyers and developers more cautious about borrowing."
   }
  ],
  "routeAngles": {
-  "ib": "Be ready to explain why AstraZeneca split the price into $128 now and up to $14 later. Know who advises whom: Morgan Stanley for Rhythm; PJT, BofA, Goldman Sachs and J.P. Morgan for AstraZeneca.",
-  "markets": "Have a view on Thursday: odds of a rise fell from nearly 90% to about 78% on one inflation print, and the pound dropped with them. Say what a surprise hold would do to sterling.",
-  "am": "AstraZeneca says Rhythm dilutes core EPS through 2029 and adds from 2030. Argue whether a long-term holder should accept years of dilution for a rare-disease pipeline.",
-  "big4": "The FCA's U-turn leaves lenders judging their own car finance provisions, with more than £7.5bn set aside across the industry. Think about how an auditor would test whether that estimate is still reasonable.",
-  "consulting": "Lenders now have to run car finance redress firm by firm instead of through one scheme. Structure a case around finding affected customers, handling complaints within deadlines and controlling cost."
+  "ib": "Practise both sides of Imperial: why £38 might be fair at a 25.4% premium, and why a board would hold out. Know that a possible offer is not a firm offer, and that 24 December is the deadline.",
+  "markets": "Have a view before noon: with a 79% chance priced, a hold is the bigger surprise. Say what you'd expect it to do to the pound, and why the vote split matters as much as the decision.",
+  "am": "Put yourself in an Imperial shareholder's seat: sell at £36.02, or hold out for a better bid and risk the suitors leaving? Weigh the standalone plan against cash now.",
+  "big4": "The bidders still need due diligence, which Imperial hasn't granted. Think about what a deal team would test first, and how tax would work if Japan Tobacco buys the US business straight after completion.",
+  "consulting": "Japan Tobacco would take Imperial's US business while Altria keeps the rest. Structure a case on separating one company into two: shared costs, systems, supply contracts and people."
  },
  "sources": [
   {
-   "title": "Reuters via Global Banking & Finance: Sterling slips as November inflation data dampens BoE rate hike bets (16 Dec)",
-   "url": "https://www.globalbankingandfinance.com/sterling-slips-november-inflation-data-dampens-boe-rate-hike/"
+   "title": "Altria press release: Update on possible offer for Imperial Brands plc (16 Dec)",
+   "url": "https://investor.altria.com/press-releases/news-details/2026/Altria-Update-on-Possible-Offer-for-Imperial-Brands-plc/default.aspx"
   },
   {
-   "title": "The Intermediary: Inflation holds at 3.6% in November, ONS (16 Dec)",
-   "url": "https://theintermediary.co.uk/2026/12/inflation-holds-at-3-6-in-november-ons/"
+   "title": "Reuters via Investing.com: Imperial Brands rejects $36.74bn takeover bid (17 Dec)",
+   "url": "https://www.investing.com/news/stock-market-news/imperial-brands-rejects-3674billion-takeover-bid-from-altria-japan-tobacco-5091796"
   },
   {
-   "title": "MoneyWeek live: UK inflation, November 2026 report (16 Dec)",
-   "url": "https://moneyweek.com/economy/news/live/inflation-cpi-november-2026-report"
+   "title": "Investing.com: Imperial Brands rejects £38 per-share cash takeover bid (17 Dec)",
+   "url": "https://www.investing.com/news/company-news/imperial-brands-rejects-38-pershare-cash-takeover-bid-from-altria-japan-tobacco-5091764"
   },
   {
-   "title": "PA via Yahoo News UK: Inflation unexpectedly holds at 3.6% after petrol prices ease (16 Dec)",
-   "url": "https://uk.news.yahoo.com/inflation-unexpectedly-holds-3-6-071512972.html"
+   "title": "City AM: Imperial Brands rejects £29bn takeover bid from Marlboro maker (17 Dec)",
+   "url": "https://www.cityam.com/imperial-brands-rejects-29bn-takeover-bid-from-marlboro-maker/"
   },
   {
-   "title": "Alliance News via LSE.co.uk: London briefing, UK inflation steady, BT gets TalkTalk deal approval (16 Dec)",
-   "url": "https://www.lse.co.uk/news/london-briefing-uk-inflation-steady-bt-gets-talktalk-deal-approval-n6qc9iyzm6pl6dy.html"
+   "title": "Asian Trader: Imperial Brands rejects £28.8bn takeover bid as too low (17 Dec)",
+   "url": "https://www.asiantrader.biz/imperial-brands-rejects-altria-japan-tobacco-takeover-bid"
   },
   {
-   "title": "Share Talk: FTSE 100 set to fall as Wall Street slides (16 Dec)",
-   "url": "https://www.share-talk.com/ftse-100-set-to-fall-as-wall-street-slides/"
+   "title": "Reuters via Euronext: FTSE 100 falls 1% ahead of BoE rate decision (16 Dec)",
+   "url": "https://live.euronext.com/en/financial-news/ftse-100-falls-1-ahead-boe-rate-decision"
   },
   {
-   "title": "Alliance News via LSE.co.uk: London market close, banks and oil majors drag FTSE 100 lower (15 Dec)",
-   "url": "https://www.lse.co.uk/news/london-market-close-banks-and-oil-majors-drag-ftse-100-lower-rela8yusho28meg.html"
+   "title": "Alliance News via LSE.co.uk: Stocks hit by growth worry ahead of BoE rate call (16 Dec)",
+   "url": "https://www.lse.co.uk/news/london-market-close-stocks-hit-by-growth-worry-ahead-of-boe-rate-call-gknywwhpt79sqfl.html"
   },
   {
-   "title": "MT Newswires via Yahoo Finance UK: London's FTSE 100 retreats; regulator scraps motor finance scheme (15 Dec)",
-   "url": "https://uk.finance.yahoo.com/news/london-apos-ftse-100-retreats-164840333.html"
+   "title": "Share Talk: FTSE 100 drops 108 points ahead of interest rate decision (16 Dec)",
+   "url": "https://www.share-talk.com/ftse-100-drops-108-points-ahead-of-interest-rate-decision/"
   },
   {
-   "title": "The Company Chronicle: Dow drops 786 points, Dow and Nasdaq now down for 2026 (15 Dec)",
-   "url": "https://thecompanychronicle.com/story/stocks-close-dow-nasdaq-negative-for-2026-december-15-2026"
+   "title": "Finimize: FTSE 100 eyes a higher open as BoE decision looms (17 Dec)",
+   "url": "https://finimize.com/content/ftse-100-eyes-a-higher-open-as-boe-decision-looms"
   },
   {
-   "title": "AstraZeneca press release: AstraZeneca to acquire Rhythm Pharmaceuticals (15 Dec)",
-   "url": "https://www.astrazeneca.com/media-centre/press-releases/2026/astrazeneca-to-acquire-rhythm-pharmaceuticals.html"
+   "title": "FXStreet: BoE expected to hike interest rate to 4.25% (17 Dec)",
+   "url": "https://www.fxstreet.com/news/boe-expected-to-hike-interest-rate-to-425-as-markets-monitor-policy-clues-202612170800"
   },
   {
-   "title": "Rhythm Pharmaceuticals press release via GlobeNewswire (15 Dec)",
-   "url": "https://www.globenewswire.com/news-release/2026/12/15/3421308/0/en/astrazeneca-to-acquire-rhythm-pharmaceuticals-expanding-its-rare-disease-platform-to-rare-obesity.html"
+   "title": "Nacionale: What to expect from the Bank of England on 17 December (16 Dec)",
+   "url": "https://www.nacionale.com/en/articles/will-bank-of-england-cut-interest-rates-thursday-what-time-december-17-2026"
   },
   {
-   "title": "InsideArbitrage: AstraZeneca to acquire Rhythm Pharmaceuticals for $10.10 billion (15 Dec)",
-   "url": "https://www.insidearbitrage.com/2026/12/astrazeneca-to-acquire-rhythm-pharmaceuticals-for-10-10-billion/"
+   "title": "BBN Times: Bank of England interest rate decision today (17 Dec)",
+   "url": "https://www.bbntimes.com/global-economy/bank-of-england-interest-rate-decision-today-will-rates-rise-to-4-25"
   },
   {
-   "title": "InsiderBuying: AstraZeneca buys Rhythm Pharmaceuticals for up to $11.2 billion (15 Dec)",
-   "url": "https://insiderbuying.com/insights/editorial-astrazeneca-buys-rhythm-pharmaceuticals-up-2026-12-15"
+   "title": "LBC News via Head Topics: Bank of England predicted to raise rates to 4.25% (17 Dec)",
+   "url": "https://uk.headtopics.com/news/bank-of-england-predicted-to-raise-interest-rates-to-4-25-90810380"
   },
   {
-   "title": "Investing.com: Rhythm rating cut by William Blair on AstraZeneca deal (16 Dec)",
-   "url": "https://www.investing.com/news/analyst-ratings/rhythm-pharmaceuticals-stock-rating-cut-by-william-blair-on-astrazeneca-deal-93CH-5089051"
+   "title": "CEO Economy: S&P 500 climbs 1.17% as chipmakers lead rally (16 Dec)",
+   "url": "https://ceoeconomy.com/article/nyse-market-close-2026-12-16"
   },
   {
-   "title": "City AM: Lloyds tells investors it won't top up motor finance provisions (15 Dec)",
-   "url": "https://www.cityam.com/lloyds-tells-investors-it-wont-top-up-motor-finance-provisions-after-fca-scraps-scheme/"
+   "title": "The Company Chronicle: Stocks close higher, chip stocks jump 6% (16 Dec)",
+   "url": "https://thecompanychronicle.com/story/stocks-close-chips-jump-6-percent-10-year-4-90-december-16-2026"
   },
   {
-   "title": "City AM: Lloyds and Barclays shares drop as car finance scheme scrapped (15 Dec)",
-   "url": "https://www.cityam.com/lloyds-and-close-brothers-shares-tumble-as-fca-ditches-9bn-motor-finance-scheme/"
+   "title": "STL.News: Stock market closing report (16 Dec)",
+   "url": "https://www.stl.news/stock-market-closing-report-december-16-2026/"
+  },
+  {
+   "title": "Investing.com: Currys H1 profit rises 55%, on track with full-year outlook (17 Dec)",
+   "url": "https://ca.investing.com/news/earnings/currys-h1-profit-rises-55-on-track-with-fullyear-outlook-5018214"
+  },
+  {
+   "title": "Proactive via Yahoo Finance UK: Markets live (16 Dec)",
+   "url": "https://uk.finance.yahoo.com/news/markets-live-london-set-subdued-072100229.html"
+  },
+  {
+   "title": "Newzino: Altria and Japan Tobacco take Imperial Brands bid public (17 Dec)",
+   "url": "https://newzino.com/story/altria-jt-imperial-bid"
   }
  ]
 }

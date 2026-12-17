@@ -1,0 +1,369 @@
+{
+ "date": "2026-12-17",
+ "generatedAt": "2026-12-17T08:26:51Z",
+ "headline": "Imperial Brands rejects £38-a-share bid hours before Bank of England decision",
+ "summary3": [
+  "Bank of England decides at noon; markets saw a **79%** chance of **4.25%**.",
+  "**FTSE 100** fell **1.0%** to **10,496.61** on Wednesday; futures pointed **0.3%** higher today.",
+  "**Imperial Brands** rejects a third proposal from **Altria** and **Japan Tobacco**, worth **£28.8bn**."
+ ],
+ "roundup": [
+  {
+   "tag": "UK rates",
+   "text": "The Bank of England announces its decision at **noon today**, with most forecasters expecting a rise from **4%** to **4.25%**. Traders put the chance at **79%** on Wednesday, and several economists expect a **5-4** vote.",
+   "sources": [
+    "https://live.euronext.com/en/financial-news/ftse-100-falls-1-ahead-boe-rate-decision",
+    "https://www.fxstreet.com/news/boe-expected-to-hike-interest-rate-to-425-as-markets-monitor-policy-clues-202612170800",
+    "https://www.bbntimes.com/global-economy/bank-of-england-interest-rate-decision-today-will-rates-rise-to-4-25",
+    "https://www.lse.co.uk/news/london-market-close-stocks-hit-by-growth-worry-ahead-of-boe-rate-call-gknywwhpt79sqfl.html"
+   ]
+  },
+  {
+   "tag": "UK prices",
+   "text": "November CPI inflation held at **3.6%**, against the **3.7%** economists expected, which cut the odds of a rise from **84%**. The pound fell to **$1.2736** from **$1.2842**.",
+   "sources": [
+    "https://live.euronext.com/en/financial-news/ftse-100-falls-1-ahead-boe-rate-decision",
+    "https://www.lse.co.uk/news/london-market-close-stocks-hit-by-growth-worry-ahead-of-boe-rate-call-gknywwhpt79sqfl.html"
+   ]
+  },
+  {
+   "tag": "FTSE",
+   "text": "The **FTSE 100** closed down **1.0%** at **10,496.61** on Wednesday, a three-week low, and the **FTSE 250** lost **0.3%** to **23,940.83**. **HSBC** fell **2.2%** on an accounting change, while futures pointed to a **0.3%** higher open today.",
+   "sources": [
+    "https://live.euronext.com/en/financial-news/ftse-100-falls-1-ahead-boe-rate-decision",
+    "https://www.lse.co.uk/news/london-market-close-stocks-hit-by-growth-worry-ahead-of-boe-rate-call-gknywwhpt79sqfl.html",
+    "https://finimize.com/content/ftse-100-eyes-a-higher-open-as-boe-decision-looms"
+   ]
+  },
+  {
+   "tag": "US overnight",
+   "text": "The **S&P 500** rose **1.17%**, the **Nasdaq** **1.48%** and the **Dow** **0.43%**, led by chipmakers after **Micron** won an **$8.5bn** order from **Apple**. Brent settled at **$86.18** a barrel after attacks on tankers.",
+   "sources": [
+    "https://ceoeconomy.com/article/nyse-market-close-2026-12-16",
+    "https://thecompanychronicle.com/story/stocks-close-chips-jump-6-percent-10-year-4-90-december-16-2026",
+    "https://www.stl.news/stock-market-closing-report-december-16-2026/"
+   ]
+  },
+  {
+   "tag": "Deal",
+   "text": "**Imperial Brands** has rejected a third proposal from **Altria** and **Japan Tobacco**: **£38** a share in cash, or about **£28.8bn**, a **25.4%** premium to its price before bid interest emerged. The bidders have until **24 December** to make a firm offer or walk away.",
+   "sources": [
+    "https://investor.altria.com/press-releases/news-details/2026/Altria-Update-on-Possible-Offer-for-Imperial-Brands-plc/default.aspx",
+    "https://www.investing.com/news/stock-market-news/imperial-brands-rejects-3674billion-takeover-bid-from-altria-japan-tobacco-5091796",
+    "https://www.investing.com/news/company-news/imperial-brands-rejects-38-pershare-cash-takeover-bid-from-altria-japan-tobacco-5091764"
+   ]
+  }
+ ],
+ "macro": "Inflation has stopped rising, but the Bank may still lift rates because it worries about what comes next, including dearer energy. Growth looks weak, so a rise would squeeze an economy already slowing. A close vote would suggest the Bank is nearly done.",
+ "takeaway": {
+  "everyday": "A rise would lift costs quickly for people on tracker mortgages and firms with floating-rate loans, while savers could earn a little more. It would land just before regulated energy bills rise by more than 25% in January, so household budgets face two squeezes at once.",
+  "nuance": "Imperial closed at £36.02 on Wednesday with £38 in cash on the table. That gap is the market saying a proposal isn't an offer. Going public lets the bidders speak to shareholders over the board's head. The board says it remains open to another proposal, which reads to me less like a no than a request for a higher number. I'd expect haggling, though walking away is a real risk.",
+  "divisions": [
+   {
+    "division": "M&A",
+    "why": "Deutsche Bank and Perella Weinberg advise Altria and Citi advises Japan Tobacco; most of a bid adviser's fee typically depends on the deal completing."
+   },
+   {
+    "division": "DCM",
+    "why": "An all-cash bid of about £28.8bn would probably need large borrowing, so banks could earn loan and bond fees; no financing details are public yet."
+   },
+   {
+    "division": "Sales & Trading",
+    "why": "A close Bank of England call and a live bid both drive client trading in sterling, rates and Imperial shares, and desks earn the spread."
+   }
+  ]
+ },
+ "deal": {
+  "name": "Altria and Japan Tobacco / Imperial Brands",
+  "status": "reported",
+  "value": "About £28.8bn (£38 a share in cash). Non-binding third proposal, confirmed by both sides and rejected by Imperial's board; no firm offer has been made",
+  "advisers": [
+   "Deutsche Bank Securities Inc. (Altria)",
+   "Perella Weinberg Partners LP (Altria)",
+   "Citigroup Global Markets Limited (Japan Tobacco)"
+  ],
+  "source": "https://investor.altria.com/press-releases/news-details/2026/Altria-Update-on-Possible-Offer-for-Imperial-Brands-plc/default.aspx"
+ },
+ "pitch": "I've been following the bid for Imperial Brands. Altria and Japan Tobacco have proposed £38 a share in cash, about £28.8 billion, and Imperial's board has now rejected them three times. The premium is 25.4% to the price before bid interest emerged, but the board says that significantly undervalues the company. What interests me is the share price. Imperial closed at £36.02 on Wednesday, below the proposal, because nothing is binding yet and investors are pricing the risk of no deal. The bidders have until 24 December to make a firm offer or walk away. The macro link is the cost of money. The Bank of England decides today, and markets saw about a 79% chance of a rise to 4.25%. When borrowing is expensive, every extra pound on a cash bid is harder to justify. So I'm watching whether they pay more or stay disciplined.",
+ "followUp": {
+  "q": "What happens if there is no firm offer by 24 December?",
+  "a": "Under the UK Takeover Code, the bidders must announce a firm offer or say they're walking away by 5pm that day, unless the Takeover Panel agrees to an extension. If they walk, they're generally locked out for six months, and I'd expect Imperial's shares to lose some of their bid premium."
+ },
+ "firmMentions": [
+  {
+   "firm": "Deutsche Bank",
+   "line": "Deutsche Bank is financial adviser to Altria on its proposal for Imperial Brands.",
+   "source": "https://investor.altria.com/press-releases/news-details/2026/Altria-Update-on-Possible-Offer-for-Imperial-Brands-plc/default.aspx"
+  },
+  {
+   "firm": "Perella Weinberg",
+   "line": "Perella Weinberg is acting exclusively as financial adviser to Altria on its proposal for Imperial Brands.",
+   "source": "https://investor.altria.com/press-releases/news-details/2026/Altria-Update-on-Possible-Offer-for-Imperial-Brands-plc/default.aspx"
+  },
+  {
+   "firm": "Citi",
+   "line": "Citi is financial adviser to Japan Tobacco, which would buy Imperial's US business straight after a takeover.",
+   "source": "https://investor.altria.com/press-releases/news-details/2026/Altria-Update-on-Possible-Offer-for-Imperial-Brands-plc/default.aspx"
+  },
+  {
+   "firm": "HSBC",
+   "line": "HSBC shares fell 2.2% on Wednesday after an accounting change on its Bank of Communications stake that will cut equity by $8.5bn.",
+   "source": "https://live.euronext.com/en/financial-news/ftse-100-falls-1-ahead-boe-rate-decision"
+  },
+  {
+   "firm": "J.P. Morgan",
+   "line": "J.P. Morgan economist Allan Monks thinks the Bank of England should leave rates on hold today.",
+   "source": "https://www.lse.co.uk/news/london-market-close-stocks-hit-by-growth-worry-ahead-of-boe-rate-call-gknywwhpt79sqfl.html"
+  },
+  {
+   "firm": "Barclays",
+   "line": "Barclays is among the forecasters expecting the Bank of England to hold rates today, against the majority view.",
+   "source": "https://www.nacionale.com/en/articles/will-bank-of-england-cut-interest-rates-thursday-what-time-december-17-2026"
+  },
+  {
+   "firm": "Goldman Sachs",
+   "line": "Goldman Sachs brought forward its forecast for a quarter-point Bank of England rise to December.",
+   "source": "https://www.fxstreet.com/news/boe-expected-to-hike-interest-rate-to-425-as-markets-monitor-policy-clues-202612170800"
+  },
+  {
+   "firm": "UBS",
+   "line": "UBS is among the banks expecting the Bank of England to raise rates to 4.25% today.",
+   "source": "https://www.fxstreet.com/news/boe-expected-to-hike-interest-rate-to-425-as-markets-monitor-policy-clues-202612170800"
+  },
+  {
+   "firm": "Investec",
+   "line": "Investec economist Philip Shaw predicts another quarter-point rise from the Bank of England.",
+   "source": "https://uk.headtopics.com/news/bank-of-england-predicted-to-raise-interest-rates-to-4-25-90810380"
+  },
+  {
+   "firm": "Bank of America",
+   "line": "Bank of America cut its WPP price target to 330p and kept an underperform rating; WPP shares fell 4.4% on Wednesday.",
+   "source": "https://www.share-talk.com/ftse-100-drops-108-points-ahead-of-interest-rate-decision/"
+  },
+  {
+   "firm": "Jefferies",
+   "line": "Jefferies analysts said Imperial Brands could command £41 a share in a takeover. That is a broker's view, not an offer.",
+   "source": "https://uk.finance.yahoo.com/news/markets-live-london-set-subdued-072100229.html"
+  }
+ ],
+ "concepts": [
+  {
+   "topic": "Merger-arbitrage spread",
+   "keys": [
+    "merger arbitrage",
+    "merger arb",
+    "merger-arbitrage spread",
+    "merger arbitrage spread",
+    "deal spread",
+    "risk arbitrage",
+    "event driven",
+    "offer price vs share price"
+   ],
+   "line": "Imperial closed at £36.02 against a £38 cash proposal. Shares trade below a bid when investors doubt it will complete, or that it will become a firm offer.",
+   "source": "https://www.investing.com/news/stock-market-news/imperial-brands-rejects-3674billion-takeover-bid-from-altria-japan-tobacco-5091796"
+  },
+  {
+   "topic": "Takeover premium",
+   "keys": [
+    "takeover premium",
+    "control premium",
+    "acquisition premium",
+    "offer premium",
+    "premium",
+    "unaffected share price",
+    "undisturbed share price",
+    "m&a",
+    "mergers and acquisitions"
+   ],
+   "line": "£38 is 25.4% above Imperial's £30.30 undisturbed close, but only 13.7% above its five-year high of £33.41. The base price you choose changes the argument.",
+   "source": "https://investor.altria.com/press-releases/news-details/2026/Altria-Update-on-Possible-Offer-for-Imperial-Brands-plc/default.aspx"
+  },
+  {
+   "topic": "Operating leverage",
+   "keys": [
+    "operating leverage",
+    "fixed costs",
+    "profit margin",
+    "operating margin",
+    "margins",
+    "income statement",
+    "p&l",
+    "revenue vs profit"
+   ],
+   "line": "Currys grew first-half revenue 6% to £4.47bn, but adjusted pre-tax profit 55% to £34m. With thin margins, small sales gains can move profit a lot.",
+   "source": "https://ca.investing.com/news/earnings/currys-h1-profit-rises-55-on-track-with-fullyear-outlook-5018214"
+  },
+  {
+   "topic": "Inflation vs interest rates",
+   "keys": [
+    "inflation vs interest rates",
+    "inflation vs rates",
+    "interest rates",
+    "inflation",
+    "monetary policy",
+    "bank rate",
+    "bank of england",
+    "cpi"
+   ],
+   "line": "CPI of 3.6% against 3.7% expected cut the implied chance of a rate rise from 84% to 79%, and the pound fell.",
+   "source": "https://live.euronext.com/en/financial-news/ftse-100-falls-1-ahead-boe-rate-decision"
+  }
+ ],
+ "sectors": [
+  {
+   "sector": "retail",
+   "keys": [
+    "retail",
+    "shop",
+    "store",
+    "supermarket",
+    "sales assistant",
+    "till",
+    "customers",
+    "electronics",
+    "convenience store"
+   ],
+   "line": "Currys grew first-half profit 55% and kept its full-year outlook, but says sales growth has slowed slightly since the period ended."
+  },
+  {
+   "sector": "consumer goods",
+   "keys": [
+    "consumer goods",
+    "fmcg",
+    "tobacco",
+    "brand",
+    "brands",
+    "marketing",
+    "wholesale",
+    "distribution"
+   ],
+   "line": "Altria and Japan Tobacco would split Imperial between them, showing how big consumer groups buy market share when growth is hard to find."
+  },
+  {
+   "sector": "recruitment",
+   "keys": [
+    "recruitment",
+    "recruiter",
+    "hr",
+    "human resources",
+    "talent",
+    "staffing",
+    "temp agency"
+   ],
+   "line": "Hays fell 3.6% and Michael Page 4.1% on Wednesday as investors worried about weaker hiring and business spending."
+  },
+  {
+   "sector": "banking",
+   "keys": [
+    "banking",
+    "bank",
+    "financial services",
+    "lending",
+    "branch",
+    "credit",
+    "mortgage adviser",
+    "cashier"
+   ],
+   "line": "Bank shares fell 1.7% on Wednesday, with HSBC among them, and today's rate decision feeds into what lenders earn on loans and deposits."
+  },
+  {
+   "sector": "property and mortgages",
+   "keys": [
+    "property",
+    "housebuilding",
+    "construction",
+    "estate agent",
+    "lettings",
+    "real estate",
+    "mortgage",
+    "surveying"
+   ],
+   "line": "A rise to 4.25% would lift tracker mortgage costs and make buyers and developers more cautious about borrowing."
+  }
+ ],
+ "routeAngles": {
+  "ib": "Practise both sides of Imperial: why £38 might be fair at a 25.4% premium, and why a board would hold out. Know that a possible offer is not a firm offer, and that 24 December is the deadline.",
+  "markets": "Have a view before noon: with a 79% chance priced, a hold is the bigger surprise. Say what you'd expect it to do to the pound, and why the vote split matters as much as the decision.",
+  "am": "Put yourself in an Imperial shareholder's seat: sell at £36.02, or hold out for a better bid and risk the suitors leaving? Weigh the standalone plan against cash now.",
+  "big4": "The bidders still need due diligence, which Imperial hasn't granted. Think about what a deal team would test first, and how tax would work if Japan Tobacco buys the US business straight after completion.",
+  "consulting": "Japan Tobacco would take Imperial's US business while Altria keeps the rest. Structure a case on separating one company into two: shared costs, systems, supply contracts and people."
+ },
+ "sources": [
+  {
+   "title": "Altria press release: Update on possible offer for Imperial Brands plc (16 Dec)",
+   "url": "https://investor.altria.com/press-releases/news-details/2026/Altria-Update-on-Possible-Offer-for-Imperial-Brands-plc/default.aspx"
+  },
+  {
+   "title": "Reuters via Investing.com: Imperial Brands rejects $36.74bn takeover bid (17 Dec)",
+   "url": "https://www.investing.com/news/stock-market-news/imperial-brands-rejects-3674billion-takeover-bid-from-altria-japan-tobacco-5091796"
+  },
+  {
+   "title": "Investing.com: Imperial Brands rejects £38 per-share cash takeover bid (17 Dec)",
+   "url": "https://www.investing.com/news/company-news/imperial-brands-rejects-38-pershare-cash-takeover-bid-from-altria-japan-tobacco-5091764"
+  },
+  {
+   "title": "City AM: Imperial Brands rejects £29bn takeover bid from Marlboro maker (17 Dec)",
+   "url": "https://www.cityam.com/imperial-brands-rejects-29bn-takeover-bid-from-marlboro-maker/"
+  },
+  {
+   "title": "Asian Trader: Imperial Brands rejects £28.8bn takeover bid as too low (17 Dec)",
+   "url": "https://www.asiantrader.biz/imperial-brands-rejects-altria-japan-tobacco-takeover-bid"
+  },
+  {
+   "title": "Reuters via Euronext: FTSE 100 falls 1% ahead of BoE rate decision (16 Dec)",
+   "url": "https://live.euronext.com/en/financial-news/ftse-100-falls-1-ahead-boe-rate-decision"
+  },
+  {
+   "title": "Alliance News via LSE.co.uk: Stocks hit by growth worry ahead of BoE rate call (16 Dec)",
+   "url": "https://www.lse.co.uk/news/london-market-close-stocks-hit-by-growth-worry-ahead-of-boe-rate-call-gknywwhpt79sqfl.html"
+  },
+  {
+   "title": "Share Talk: FTSE 100 drops 108 points ahead of interest rate decision (16 Dec)",
+   "url": "https://www.share-talk.com/ftse-100-drops-108-points-ahead-of-interest-rate-decision/"
+  },
+  {
+   "title": "Finimize: FTSE 100 eyes a higher open as BoE decision looms (17 Dec)",
+   "url": "https://finimize.com/content/ftse-100-eyes-a-higher-open-as-boe-decision-looms"
+  },
+  {
+   "title": "FXStreet: BoE expected to hike interest rate to 4.25% (17 Dec)",
+   "url": "https://www.fxstreet.com/news/boe-expected-to-hike-interest-rate-to-425-as-markets-monitor-policy-clues-202612170800"
+  },
+  {
+   "title": "Nacionale: What to expect from the Bank of England on 17 December (16 Dec)",
+   "url": "https://www.nacionale.com/en/articles/will-bank-of-england-cut-interest-rates-thursday-what-time-december-17-2026"
+  },
+  {
+   "title": "BBN Times: Bank of England interest rate decision today (17 Dec)",
+   "url": "https://www.bbntimes.com/global-economy/bank-of-england-interest-rate-decision-today-will-rates-rise-to-4-25"
+  },
+  {
+   "title": "LBC News via Head Topics: Bank of England predicted to raise rates to 4.25% (17 Dec)",
+   "url": "https://uk.headtopics.com/news/bank-of-england-predicted-to-raise-interest-rates-to-4-25-90810380"
+  },
+  {
+   "title": "CEO Economy: S&P 500 climbs 1.17% as chipmakers lead rally (16 Dec)",
+   "url": "https://ceoeconomy.com/article/nyse-market-close-2026-12-16"
+  },
+  {
+   "title": "The Company Chronicle: Stocks close higher, chip stocks jump 6% (16 Dec)",
+   "url": "https://thecompanychronicle.com/story/stocks-close-chips-jump-6-percent-10-year-4-90-december-16-2026"
+  },
+  {
+   "title": "STL.News: Stock market closing report (16 Dec)",
+   "url": "https://www.stl.news/stock-market-closing-report-december-16-2026/"
+  },
+  {
+   "title": "Investing.com: Currys H1 profit rises 55%, on track with full-year outlook (17 Dec)",
+   "url": "https://ca.investing.com/news/earnings/currys-h1-profit-rises-55-on-track-with-fullyear-outlook-5018214"
+  },
+  {
+   "title": "Proactive via Yahoo Finance UK: Markets live (16 Dec)",
+   "url": "https://uk.finance.yahoo.com/news/markets-live-london-set-subdued-072100229.html"
+  },
+  {
+   "title": "Newzino: Altria and Japan Tobacco take Imperial Brands bid public (17 Dec)",
+   "url": "https://newzino.com/story/altria-jt-imperial-bid"
+  }
+ ]
+}
