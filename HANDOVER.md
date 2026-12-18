@@ -1,3 +1,6 @@
+# 18 Dec — Applying card headlines
+
+Copy-only refinement requested by Kayyor: Application question help becomes Build stronger application answers. Build my competency answers becomes Prove your skills with real examples; description now Build clear competency answers from what you actually did. Links, layout and all other copy retained. Nine focused tests, All 8 required checks, 1346 recalculations, 37 site checks and build passed. Publishing from codex/member-desk-redesign-dec18.
 # 18 Dec — stage-specific tools LIVE verified
 
 Production dpl_7r4jJcXJei1FNADppvhXBFW9L4yY READY on exact source 5d7c1604f686c4dd2b8ab1f5c4fc483ba58b0f99, all primary aliases assigned, no alias error. Live renderer, bank page and interview entry module returned200 with intended changes. Signed-in live QA confirmed Applying has Application question help and lower competency/interview cards with no daily question; Interviews has Got an interview/HireVue/Technical plus daily-question/question-bank pair, no CV or Learning hub tiles. Left Applying open and refreshed for Kayyor.
