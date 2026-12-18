@@ -1,3 +1,8 @@
+# Current release — 18 December 2026
+
+Continue on **codex/member-desk-redesign-dec18** for current My Desk refinements. Read the newest HANDOVER.md entries. Member redesign is LIVE at https://www.thedeskfinance.co.uk/my.html : production dpl_HKc7oW3kV8iJUZeTm3xZPqJDsxi1, source d0195179615f92087623cf4798cd451da31efa6b, runtime implementation 487b376. Eight checks passed. Account-backed live dials/tabs and served assets verified. The 14 December notes below describe older flow work/recovery snapshots; keep their preservation rules, but their production SHA and starting branch are superseded by this entry.
+
+---
 # Current production — Go to my CV
 
 Implementation 4c113c4 is LIVE and READY (larger CV pill, tighter tile spacing). Homepage Go to my CV links to /desk-section.html?view=cv; full breakdown is displayed on that CV overview beside progress/downloads and tool destinations. The earlier expandable-home design is superseded. Branch codex/free-practise-phone-dec11; engine pin unchanged. Read newest HANDOVER.md first.
