@@ -1,3 +1,6 @@
+# 18 Dec — desktop swap LIVE verified
+
+Production dpl_3XJjcS72G3BBtqomYoqUMWU6ugzp READY on source 26ff007b267e83adaa83e3028c5f38dae6bd4b4b, all primary aliases and no alias error. Live renderer HTTP200 contains the checked desktop order and responsive breakpoint handler. Refreshed owner's live dashboard and confirmed both Applying and Interviews now show the CV/add-interview/Learning hub cards directly under the black card, then the daily question, then practice/1:1/firm-pack links. Left Interviews open for Kayyor. Phone order verified unchanged locally at375px. No score/data changes.
 # 18 Dec — desktop card/action swap
 
 Kayyor requested swapping the selected practice/1:1/firm-pack rows with the Your CV / next round / Learning hub card row. Desktop now shows readiness, black tracker card, three cards, question of the day, then the action rows. Phone remains action rows then compact daily question; three desktop cards remain absent on phone. Renderer responds to breakpoint changes and uses matching DOM order, not a CSS-only visual reorder. Learning tab unchanged. No engine/data/auth changes.
