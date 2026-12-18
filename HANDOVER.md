@@ -1,3 +1,10 @@
+# 18 Dec — member redesign Preview verified
+
+Runtime 487b376a73245f4f18ce2cfb3aa4142bb79411d3 is pushed on codex/member-desk-redesign-dec18. Vercel Preview dpl_CyAdL16rpvb1BDX4QjfCTVYF7zKh READY, target null (Preview), exact SHA verified. URL: https://thedesk-4yq1bmfjv-raokayyor.vercel.app/my.html . Shared branch alias: https://thedesk-git-codex-member-desk-redesign-dec18-raokayyor.vercel.app/my.html . Production was not promoted.
+
+Verified HTTP 200 for member-desk-view.mjs/CSS, desk-nav.js, my.html and anonymous api/desk-home. Renderer/CSS/navigation match checked source; my.html matches after removing Vercel's injected Preview feedback script. Anonymous desk API does not expose memberDesk. Member data aggregation and all states were checked with fictional local data; a signed-in member session on the Preview origin is still needed for account-backed end-to-end review. Use normal sign-in; no entitlement bypass or student-account changes were performed.
+
+Final phone spacing includes 44px action targets, retained shell and bottom navigation. Original account first-name prompt remains when due. Current member body replaces the old layout intentionally; other pages and free body remain. Last build: All 8 checks passed, 1346 recalculations, 37 build-gated site tests; 22 targeted shared-dashboard/insights/readiness tests also passed. Remaining: Kayyor visual review of Preview against his private Claude mock and live-member data. No production deployment yet.
 # Member My Desk redesign — 18 December 2026
 
 Preview branch: codex/member-desk-redesign-dec18, based on the latest release cc3b333. This replaces ONLY the member My Desk body, plus the explicitly requested site-wide five-destination navigation. Free desk rendering and tool section pages remain. No Production promotion is authorized by this batch: Preview first.
