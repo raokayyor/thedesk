@@ -1,3 +1,9 @@
+# Latest batch LIVE verified
+
+Production dpl_FSoy2wc4DAabA6QRzahjk6L3U2Dz READY at exact SHA 4a73ee69d7a79e30b96460edf7f59517a5a7be66; all five primary aliases assigned. Signed-in live 375px check: six practitioner photos all loaded, no horizontal overflow, Applying support order Firm guides then Learning hub, no Got an interview card. Interviews has Arrange a 1:1 interview linking one-to-one.html, no old practitioner/firm-pack text rows. Learning screenshot confirms photo in top row; heading/body/Read CTA share one left edge with consistent padding. All 8 framework checks and 12 dashboard checks passed for final batch; earlier full build passed 45 site checks and 1346 numerical recalculations. Viewport reset; user live My Desk tab left Applying.
+
+Pending unchanged: numbered-part application/competency redesign (untracked answer-parts.mjs/api/application-builder.js preserved), any recurring CV flashing not yet reproduced. Current branch codex/member-desk-redesign-dec18; no live auth/storage changes.
+
 # Applying lower tiles — latest user order
 
 Remove Got an interview coming up from Applying on phone and desktop. Lower support area: Firm guides, How to answer (existing interview question/answer bank), then Learning hub at bottom. Existing six-face screeners tile retained after Competency answers on phone. Interviews keeps its own tools and new Arrange a 1:1 interview card.
