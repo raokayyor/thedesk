@@ -1,3 +1,9 @@
+# Phone screener insight link
+
+Applying phone view: immediately after Competency answers, Kayyor photo + What screeners really look for + Read Kayyor’s take. Links to existing insights.html?person=Kayyor%20Rao, now honors person filter. These are approved transcriptions of recordings, not newly generated advice or invented audio. Desktop unchanged. All 8 required checks and 12 dashboard checks passed.
+
+Prior production dpl_B8CBrS8uXggzKeJGuvYnvh9XiKTK READY at f56c017893536d1a8bd868517541d38e33b93bdb with all primary aliases. Live signed-in UI verified simplified breakdown includes photo/table and no removed explanations; Learning shows Kayyor photo, Read link and Concepts explained first. New phone link publishing separately.
+
 # Current batch — dashboard/CV spacing and member practice
 
 User requested immediate production push. Simplified score dialog to Kayyor photo, total and parts table; removed calculation prose and ageing/zero explanations. Black CV tile now has readable unclipped text, consistent padding and action spacing. CV overview waits for its stylesheet before rendering and has aligned typography/buttons and shorter headings. Learning briefing has Kayyor photo, Read CTA, and Concepts explained first. Desktop interview practice stack aligns with readiness card. Tests remove firm banner and default to numerical; interview setup uses explicit Load firm and guidance/real choices. New member competency page uses exact pinned engines, owned saved gap/line state and spoken practice handoff; auth infrastructure retained.
