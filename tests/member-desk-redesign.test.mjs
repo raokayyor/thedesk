@@ -58,3 +58,11 @@ test('readiness uses upstream labels and colours with no duplicate inner header 
  const m=buildMemberDesk({now});
  for(const tab of ['applying','interview']){const h=memberDeskMarkup({memberDesk:m},{tab});assert.ok(h.includes(tab==='interview'?'Interview readiness':'Application readiness'));assert.ok(h.includes(m[tab].colour));assert.ok(!h.includes('md-title'));assert.ok(!h.includes('Record one practice answer'));assert.ok(!h.includes('10-minute numeracy drill'));assert.ok(tab!=='applying'||h.includes('Competency answers'));}
 });
+
+test('next CV action uses the selected owned line and direct fixer link, with useful empty states',()=>{
+ const id='a'.repeat(48),hash='b'.repeat(64),m=buildMemberDesk({assessmentId:id,now});assert.equal(m.assessmentId,id);
+ const cvLines={member:true,assessmentId:id,focus:[{locked:false,lineHash:hash,text:'Prepared monthly revenue reports.',why:'Add the result of your work.',tier:'sharpen'}]};
+ const html=memberDeskMarkup({memberDesk:m},{tab:'applying',desktop:true,wide:true,cvLines});assert.ok(html.includes('Prepared monthly revenue reports.'));assert.ok(html.includes('Add the result of your work.'));assert.ok(html.includes('/deep-assessment.html?id='+id+'&amp;line='+hash));assert.ok(html.includes('Improve this line'));
+ const done=memberDeskMarkup({memberDesk:m},{tab:'applying',wide:true,cvLines:{...cvLines,focus:[]}});assert.ok(done.includes('No priority lines left'));
+ const fresh=memberDeskMarkup({memberDesk:m},{tab:'applying',wide:true});assert.ok(fresh.includes('Get your CV score'));assert.ok(!fresh.includes('Start fixing'));
+});

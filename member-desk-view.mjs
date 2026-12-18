@@ -1,3 +1,4 @@
+import {safeCvText} from './cv-output-guard.mjs';
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export const DIAL_LINKS = {cv:'/your-lines.html',numeracy:'/tests.html?section=numerical',commercial:'/tests.html?section=commercial',hirevue:'/interview.html?mode=member&format=hirevue',general:'/interview.html?mode=member&format=competency',interview:'/interview.html?mode=member&format=competency',technical:'/interview.html?mode=member&format=technical'};
 const arrow = '<span aria-hidden="true">→</span>';
@@ -25,11 +26,18 @@ function learningCard() {
   return '<a class="md-card md-bank-card" href="/learn.html"><svg class="md-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M12 5c-3-2-7-2-10-1v15c3-1 7-1 10 1 3-2 7-2 10-1V4c-3-1-7-1-10 1Zm0 0v15"/></svg><h2>Learning hub</h2><p>Understand financial concepts.</p><span class="md-text-link">Open the hub '+arrow+'</span></a>';
 }
 function applyingSupportRow() { return '<div class="md-applying-row">'+learningCard()+interviewHelpCard(true)+'</div>'; }
+function cvActionCard(m,linesData=null) {
+ const id=linesData?.assessmentId||m.assessmentId||'',context={page:'/my.html',cvId:id};
+ const line=linesData?.focus?.find(l=>!l.locked&&typeof l.text==='string'&&/^[a-f0-9]{64}$/.test(l.lineHash));
+ if(line){const text=safeCvText(line.text,'Check this line in your CV.',context),why=safeCvText(line.why||'Explain what you did and what changed.','Explain what you did and what changed.',context);return '<section class="md-card md-cv-card md-next-cv" data-cv-action-card><span class="md-eyebrow">Your next CV '+(line.tier==='hurting'?'fix':'polish')+'</span><h3>Make this line stronger</h3><blockquote>“'+esc(text)+'”</blockquote><p>'+esc(why)+'</p><div class="md-cv-actions"><a class="md-cv-primary" href="/deep-assessment.html?id='+encodeURIComponent(id)+'&amp;line='+encodeURIComponent(line.lineHash)+'">Improve this line '+arrow+'</a><a href="/your-lines.html?id='+encodeURIComponent(id)+'">See all your lines '+arrow+'</a></div></section>';}
+ if(linesData)return '<section class="md-card md-cv-card md-next-cv" data-cv-action-card><span class="md-eyebrow">Your CV</span><h3>No priority lines left</h3><p>Review your changes or download your updated CV.</p><div class="md-cv-actions"><a class="md-cv-primary" href="/desk-section.html?view=cv">Open your CV '+arrow+'</a><a href="/your-lines.html?id='+encodeURIComponent(id)+'">See all your lines '+arrow+'</a></div></section>';
+ return '<a class="md-card md-cv-card" data-cv-action-card href="'+(m.dials.cv==null?'/assessment.html':'/your-lines.html')+'"><span class="md-eyebrow">Your CV</span><h3>'+(m.dials.cv==null?'Get your CV score':'Improve your next CV line')+'</h3><p>'+(m.dials.cv==null?'Upload your CV to see what needs work.':'Work through your flagged lines using your own facts.')+'</p><span class="md-text-link">'+(m.dials.cv==null?'Check my CV':'Open your lines')+' '+arrow+'</span></a>';
+}
 function interviewCards() {
  const items=[['/interview.html?mode=member&format=hirevue','HireVue','Practise timed video questions.','Practise HireVue'],['/interview.html?mode=member&format=technical','Technical interview','Explain concepts and work through the numbers.','Practise technicals'],['/interview.html?mode=member&format=competency','Build my own','Build and practise answers from your own experience.','Build my answers'],['/interview-questions.html','Interview question bank','Browse questions and understand a good answer.','Open question bank']];
  return '<div class="md-desktop-cards md-interview-cards">'+items.map(([href,title,text,cta])=>'<a class="md-card" href="'+esc(href)+'"><h3>'+title+'</h3><p>'+text+'</p><span class="md-text-link">'+cta+' '+arrow+'</span></a>').join('')+'</div>';
 }
-export function memberDeskMarkup(data, {tab, firstVisit=false, initials='', desktop=false, wide=false} = {}) {
+export function memberDeskMarkup(data, {tab, firstVisit=false, initials='', desktop=false, wide=false, cvLines=null} = {}) {
   const m=data.memberDesk; if(!m)return '<p role="status">Your desk is refreshing. <button data-member-desk-retry>Try again</button></p>';
   tab=['applying','interview','learning'].includes(tab)?tab:m.stage;
   const r=m[tab]||m.applying, interviews=tab==='interview';
@@ -40,7 +48,7 @@ export function memberDeskMarkup(data, {tab, firstVisit=false, initials='', desk
   const interviewExtras=interviews?'<div class="md-interview-extras"><a href="/one-to-one.html">1:1 with a practitioner · 60 min, £199 '+arrow+'</a><a href="/firm-interview-guides.html">Read the firm pack · 10 min '+arrow+'</a></div>':'';
   const cards=interviews?interviewCards():`<div class="md-desktop-cards"><a class="md-card md-cv-card" href="/your-lines.html"><span class="md-eyebrow">Your CV</span><b class="md-cv-number">${m.dials.cv??'–'}</b><span class="md-progress" style="--value:${m.dials.cv??0}"></span><p>${m.lines} lines to sharpen</p><span class="md-text-link">Open your lines ${arrow}</span></a><a class="md-card md-application-card" href="/applications.html"><svg class="md-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM15 3v4h4M9 12h7M9 16h5"/></svg><h3>Application answers</h3><p>Build firm-specific answers from your own experience.</p><span class="md-text-link">Work on an answer ${arrow}</span></a><a class="md-card md-tests-card" href="/tests.html"><svg class="md-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M14 11h2M8 15h2M14 15h2M8 18h2M14 18h2"/></svg><h3>Test practice</h3><p><span class="md-test-desktop-copy">Practise numerical and commercial tests, then review the working.</span><span class="md-test-phone-copy">Numeracy and commercial testing.</span></p><span class="md-text-link">Practise tests ${arrow}</span></a></div>`;
   const bank='<a class="md-card md-bank-card" href="/interview-questions.html"><span class="md-eyebrow">Prepare your answers</span><h2>Interview question bank</h2><p>Browse the questions, understand a good answer, then say it out loud.</p><span class="md-text-link">Open question bank '+arrow+'</span></a>';
-  const competencyCard='<a class="md-card md-competency-card" href="/interview.html?mode=member&amp;format=competency"><h3>Competency answers</h3><p>Build answers from your own experience.</p><span class="md-text-link">Build my answers '+arrow+'</span></a>';
+  const competencyCard='<a class="md-card md-competency-card" href="/interview.html?mode=member&amp;format=competency"><svg class="md-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M4 4h16v12H9l-5 4V4Z"/><path d="M8 8h8M8 12h5"/></svg><h3>Competency answers</h3><p>Build answers from your own experience.</p><span class="md-text-link">Build my answers '+arrow+'</span></a>';
   const phoneCards=cards.replace('</div>',competencyCard+'</div>');
   const supportRow=interviews?'':applyingSupportRow();
   const below=interviews?cards+interviewExtras:desktop?cards+supportRow+todayLine:phoneCards+todayLine+supportRow;
@@ -48,7 +56,7 @@ export function memberDeskMarkup(data, {tab, firstVisit=false, initials='', desk
   const trackerCard=`<section class="md-black"><div class="md-black-heading"><h2>${interviews?'Your interviews':'Deadlines'}</h2><a href="${tracker}" aria-label="Open application tracker">${arrow}</a></div>${rows.length?rows.map(a=>`<a class="md-application" href="${tracker}"><span><strong>${esc(a.firm)}</strong><small>${esc(wide?a.programme:interviews?a.stage:a.programme)}</small>${wide&&a.stage?`<small class="md-tracker-status">${esc(a.stage)}</small>`:''}</span><b class="${!interviews&&a.days<=7?'md-urgent':''}">${interviews?(a.date?esc(new Date(a.date).toLocaleDateString('en-GB',{day:'numeric',month:'short'})):'Waiting'):(a.days===0?'Today':a.days+' days')}</b></a>`).join(''):`<a class="md-empty" href="${tracker}">${interviews?'No interviews tracked yet':'No deadlines tracked yet'} · Add a firm ${arrow}</a>`}</section>`;
   const wideLearning=learningCard().replace('<span class="md-text-link">','<div class="md-concept-chips"><span>DCF</span><span>EV vs equity</span><span>Rates</span></div><span class="md-text-link">');
   const retainedTools=interviews?cards.replace(interviewHelpCard(),'').replace('</div>',bank+'</div>'):cards;
-  const desktopCv=interviews?'':`<a class="md-card md-cv-card" href="${m.dials.cv==null?'/assessment.html':'/your-lines.html'}"><span class="md-eyebrow">Your CV${m.dials.cv==null?'':' · '+m.dials.cv+'/100'}</span><h3>${m.dials.cv==null?'Get your CV score':'Fix your CV line by line'}</h3><p>${m.dials.cv==null?'Upload your CV to see what needs work.':m.lines?m.lines+' lines to work through. Add what you did and the result.':'Work through your CV using your own facts.'}</p><span class="md-text-link">${m.dials.cv==null?'Check my CV':'Start fixing'} ${arrow}</span></a>`;
+  const desktopCv=interviews?'':cvActionCard(m,cvLines);
   const desktopTests=interviews?'':(cards.match(/<a class="md-card md-tests-card"[\s\S]*?<\/a>/)?.[0]||'').replace('<h3>Test practice</h3>','<h3>Tests</h3>');
   const desktopApplication=interviews?'':(cards.match(/<a class="md-card md-application-card"[\s\S]*?<\/a>/)?.[0]||'').replace('<h3>Application answers</h3>','<h3>Application help</h3>');
   const wideContent=interviews?'<div class="md-wide-top">'+readiness+'<div class="md-wide-tracker">'+trackerCard+interviewExtras+'</div></div>'+cards:'<div class="md-wide-top">'+readiness+'<div class="md-wide-tracker">'+trackerCard+desktopCv+'</div></div><div class="md-wide-actions">'+desktopTests+desktopApplication+competencyCard+'</div><div class="md-wide-bottom">'+interviewHelpCard(true)+wideLearning+'</div>';
@@ -56,7 +64,7 @@ export function memberDeskMarkup(data, {tab, firstVisit=false, initials='', desk
   return `<div class="md-page"><div class="md-tabs" role="tablist" aria-label="Your preparation stage">${[['applying','Applying'],['interview','Interviews'],['learning','Learning']].map(([key,label])=>`<button type="button" role="tab" id="md-tab-${key}" aria-controls="md-panel" aria-selected="${tab===key}" tabindex="${tab===key?0:-1}" data-desk-tab="${key}">${label}</button>`).join('')}</div><div id="md-panel" role="tabpanel" aria-labelledby="md-tab-${tab}">${content}</div></div>`;
 }
 export function mountMemberDesk(root, data, {firstName=''} = {}) {
-  let tab=data.memberDesk?.stage||'applying';
+  let tab=data.memberDesk?.stage||'applying',cvLines=null,cvRequest=null,disposed=false;
   const desktopMedia=matchMedia('(min-width:768px)');
   const wideMedia=matchMedia('(min-width:1024px)');
   const initials=firstName?firstName.slice(0,1).toUpperCase():'';
@@ -64,14 +72,19 @@ export function mountMemberDesk(root, data, {firstName=''} = {}) {
   let seen=false;try{seen=!!localStorage.getItem(seenKey);}catch{}
   function draw(focusTab=false){
     const firstVisit=data.memberDesk?.stage==='interview'&&tab==='interview'&&!seen;
-    root.innerHTML=memberDeskMarkup(data,{tab,firstVisit,initials,desktop:desktopMedia.matches,wide:wideMedia.matches});
+    root.innerHTML=memberDeskMarkup(data,{tab,firstVisit,initials,desktop:desktopMedia.matches,wide:wideMedia.matches,cvLines});
     if(firstVisit){try{localStorage.setItem(seenKey,'1');}catch{}seen=true;}
     if(focusTab)root.querySelector('[aria-selected="true"]')?.focus();
+    loadCvAction();
+  }
+  function loadCvAction(){
+   const id=data.memberDesk?.assessmentId;if(disposed||cvLines||cvRequest||!wideMedia.matches||tab!=='applying'||!id||data.memberDesk?.dials.cv==null)return;
+   cvRequest=fetch('/api/your-lines?id='+encodeURIComponent(id),{credentials:'same-origin',cache:'no-store',signal:AbortSignal.timeout(8000)}).then(async response=>{if(!response.ok)return;const result=await response.json();if(disposed||result.member!==true||result.assessmentId!==id||!Array.isArray(result.focus))return;cvLines=result;const card=root.querySelector('[data-cv-action-card]');if(card&&tab==='applying'&&wideMedia.matches)card.outerHTML=cvActionCard(data.memberDesk,cvLines);}).catch(()=>{});
   }
   root.addEventListener('click',onClick);
   root.addEventListener('keydown',onKey);
   function onClick(e){if(e.target.closest('[data-score-breakdown]'))root.querySelector('#md-score-breakdown')?.showModal();if(e.target.closest('[data-close-score]'))root.querySelector('#md-score-breakdown')?.close();const button=e.target.closest('[data-desk-tab]');if(button){tab=button.dataset.deskTab;draw(true);}if(e.target.closest('[data-member-desk-retry]'))location.reload();}
   function onKey(e){if(!e.target.matches('[data-desk-tab]')||!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();const tabs=['applying','interview','learning'];tab=e.key==='Home'?tabs[0]:e.key==='End'?tabs[2]:tabs[(tabs.indexOf(tab)+(e.key==='ArrowRight'?1:2))%3];draw(true);}
   const onResize=()=>draw();desktopMedia.addEventListener('change',onResize);wideMedia.addEventListener('change',onResize);
-  draw(); return ()=>{desktopMedia.removeEventListener('change',onResize);wideMedia.removeEventListener('change',onResize);root.removeEventListener('click',onClick);root.removeEventListener('keydown',onKey);};
+  draw(); return ()=>{disposed=true;desktopMedia.removeEventListener('change',onResize);wideMedia.removeEventListener('change',onResize);root.removeEventListener('click',onClick);root.removeEventListener('keydown',onKey);};
 }

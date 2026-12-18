@@ -43,7 +43,7 @@ export function deskApplications(apps = [], now = new Date()) {
     interviews: active.filter(a => interviewStages.test(String(a.stage || '').trim())).map(project),
   };
 }
-export function buildMemberDesk({cvText = '', route, applications = [], attempts = [], now = new Date()} = {}) {
+export function buildMemberDesk({assessmentId = '', cvText = '', route, applications = [], attempts = [], now = new Date()} = {}) {
   const history = datedAttempts(attempts);
   const dials = {cv: cvText.trim() ? cvDial(overallScore(cvText, {route})) : null};
   for (const key of Object.keys(history)) dials[key] = practiceDial(history[key], now);
@@ -51,7 +51,7 @@ export function buildMemberDesk({cvText = '', route, applications = [], attempts
   const ids = conceptsWithQuestions(), all = ids.flatMap(id => conceptQuestions(id, {member:true}).items);
   const day = Math.floor(Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate()) / 86400000);
   const question = all.length ? all[day % all.length] : null;
-  return {stage, dials, applying: deskReady({stage:'applying', dials}), interview: deskReady({stage:'interview', dials}),
+  return {assessmentId, stage, dials, applying: deskReady({stage:'applying', dials}), interview: deskReady({stage:'interview', dials}),
     ...deskApplications(applications, now), lines: framework?.focus?.length || 0, insights: PRACTITIONER_INSIGHTS.length,
     question: question ? {id:question.id, text:question.q, href:'/interview.html?concept=' + encodeURIComponent(question.id)} : null};
 }
