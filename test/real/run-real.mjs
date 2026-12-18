@@ -96,9 +96,9 @@ for (const [id, src] of Object.entries(REFERENCE_SOURCES)) { const cv = fs.readF
 { const { deskReady, practiceDial, cvDial } = await import('../../lib/desk-ready.mjs');
   const a = deskReady({ stage: 'applying', dials: { cv: 74, numeracy: 58, commercial: 66 } });
   if (a.score !== 68 || a.weakest !== 'numeracy' || a.today.key !== 'numeracy') fails.push(`deskReady applying wrong: ${a.score} ${a.weakest}`);
-  const i = deskReady({ stage: 'interview', dials: { interview: 52, technical: 60, commercial: 66 } });
-  if (i.score !== 59 || i.weakest !== 'interview' || i.parts.some(p => p.key === 'cv')) fails.push(`deskReady interview wrong: ${i.score} ${i.weakest}`);
-  if (deskReady({ stage: 'interview', dials: { technical: 80, commercial: 80 } }).weakest !== 'interview') fails.push('not-started part should be weakest');
+  const i = deskReady({ stage: 'interview', dials: { hirevue: 52, technical: 60, general: 66 } });
+  if (i.score !== 60 || i.weakest !== 'hirevue' || i.label !== 'Interview ready' || i.parts.some(p => p.key === 'cv')) fails.push(`deskReady interview wrong: ${i.score} ${i.weakest}`);
+  if (deskReady({ stage: 'interview', dials: { technical: 80, general: 80 } }).weakest !== 'hirevue') fails.push('not-started part should be weakest');
   if (deskReady({ stage: 'applying', dials: { cv: 80, numeracy: 80, commercial: 80 } }).ready !== true) fails.push('80s should be ready');
   const now = new Date('2026-12-18');
   if (practiceDial([{ score: 70, at: '2026-12-10' }, { score: 50, at: '2026-12-15' }], now) !== 70) fails.push('practiceDial recent best');
