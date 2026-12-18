@@ -64,5 +64,5 @@ test('next CV action uses the selected owned line and direct fixer link, with us
  const cvLines={member:true,assessmentId:id,focus:[{locked:false,lineHash:hash,text:'Prepared monthly revenue reports.',why:'Add the result of your work.',tier:'sharpen'}]};
  const html=memberDeskMarkup({memberDesk:m},{tab:'applying',desktop:true,wide:true,cvLines});assert.ok(html.includes('Prepared monthly revenue reports.'));assert.ok(html.includes('Add the result of your work.'));assert.ok(html.includes('/deep-assessment.html?id='+id+'&amp;line='+hash));assert.ok(html.includes('Improve this line'));
  const done=memberDeskMarkup({memberDesk:m},{tab:'applying',wide:true,cvLines:{...cvLines,focus:[]}});assert.ok(done.includes('No priority lines left'));
- const fresh=memberDeskMarkup({memberDesk:m},{tab:'applying',wide:true});assert.ok(fresh.includes('Get your CV score'));assert.ok(!fresh.includes('Start fixing'));
+ const fresh=memberDeskMarkup({memberDesk:m},{tab:'applying',wide:true});assert.ok(fresh.includes('<h3>Your CV</h3>'));assert.ok(fresh.includes('Upload your CV'));assert.ok(!fresh.includes('Start fixing'));
 });
