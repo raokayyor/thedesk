@@ -30,7 +30,7 @@ function interviewCards() {
   const numbers='<svg class="md-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M14 11h2M8 15h2M14 15h2M8 18h2M14 18h2"/></svg>';
   return '<div class="md-desktop-cards">'+interviewHelpCard()+'<a class="md-card" href="/interview.html?mode=member&amp;format=hirevue">'+camera+'<h3>HireVue practice</h3><p>Practise timed video questions, one take at a time.</p><span class="md-text-link">Practise HireVue '+arrow+'</span></a><a class="md-card" href="/interview.html?mode=member&amp;format=technical">'+numbers+'<h3>Technical interview</h3><p>Explain concepts, work through the numbers and get marked.</p><span class="md-text-link">Practise technicals '+arrow+'</span></a></div>';
 }
-export function memberDeskMarkup(data, {tab, firstVisit=false, initials='', desktop=false} = {}) {
+export function memberDeskMarkup(data, {tab, firstVisit=false, initials='', desktop=false, wide=false} = {}) {
   const m=data.memberDesk; if(!m)return '<p role="status">Your desk is refreshing. <button data-member-desk-retry>Try again</button></p>';
   tab=['applying','interview','learning'].includes(tab)?tab:m.stage;
   const r=m[tab]||m.applying, interviews=tab==='interview';
@@ -45,20 +45,24 @@ export function memberDeskMarkup(data, {tab, firstVisit=false, initials='', desk
   const phoneCards=cards.replace('</div>',competencyCard+'</div>');
   const supportRow=interviews?(desktop?'<div class="md-question-row">'+questionCard(m.question)+bank+'</div>':questionCard(m.question)):applyingSupportRow();
   const below=desktop?cards+supportRow+todayLine+interviewExtras:interviews?supportRow+interviewExtras:phoneCards+todayLine+supportRow;
-  const content=tab==='learning'?learning(m):`<section class="md-readiness" aria-label="${esc(readinessLabel)}"><h1>${esc(readinessLabel)}</h1><button type="button" class="md-score-ring" data-score-breakdown aria-haspopup="dialog" aria-label="See ${esc(readinessLabel.toLowerCase())} score breakdown" style="--value:${r.score};--ring-ink:${r.colour}"><div><b>${r.score}</b><span>target ${r.target}</span></div></button><button class="md-breakdown-link" type="button" data-score-breakdown>See score breakdown</button><p class="md-score-gap">${interviews&&firstVisit?'<span class="md-stage-note">New stage, new score.</span>':''}${esc(r.ready?r.line:r.gap+' points to go')}</p><div class="md-bars">${r.parts.map(dial).join('')}</div></section>
-    <section class="md-black"><div class="md-black-heading"><h2>${interviews?'Your interviews':'Deadlines'}</h2><a href="${tracker}" aria-label="Open application tracker">${arrow}</a></div>${rows.length?rows.map(a=>`<a class="md-application" href="${tracker}"><span><strong>${esc(a.firm)}</strong><small>${esc(interviews?a.stage:a.programme)}</small></span><b class="${!interviews&&a.days<=7?'md-urgent':''}">${interviews?(a.date?esc(new Date(a.date).toLocaleDateString('en-GB',{day:'numeric',month:'short'})):'Waiting'):(a.days===0?'Today':a.days+' days')}</b></a>`).join(''):`<a class="md-empty" href="${tracker}">${interviews?'No interviews tracked yet':'No deadlines tracked yet'} · Add a firm ${arrow}</a>`}</section>
-    ${below}${scoreBreakdown(r,readinessLabel)}`;
+  const readiness=`<section class="md-readiness" aria-label="${esc(readinessLabel)}"><h1>${esc(readinessLabel)}</h1><button type="button" class="md-score-ring" data-score-breakdown aria-haspopup="dialog" aria-label="See ${esc(readinessLabel.toLowerCase())} score breakdown" style="--value:${r.score};--ring-ink:${r.colour}"><div><b>${r.score}</b><span>target ${r.target}</span></div></button><button class="md-breakdown-link" type="button" data-score-breakdown>See score breakdown</button><p class="md-score-gap">${interviews&&firstVisit?'<span class="md-stage-note">New stage, new score.</span>':''}${esc(r.ready?r.line:r.gap+' points to go')}</p><div class="md-bars">${r.parts.map(dial).join('')}</div></section>`;
+  const trackerCard=`<section class="md-black"><div class="md-black-heading"><h2>${interviews?'Your interviews':'Deadlines'}</h2><a href="${tracker}" aria-label="Open application tracker">${arrow}</a></div>${rows.length?rows.map(a=>`<a class="md-application" href="${tracker}"><span><strong>${esc(a.firm)}</strong><small>${esc(wide?a.programme:interviews?a.stage:a.programme)}</small>${wide&&a.stage?`<small class="md-tracker-status">${esc(a.stage)}</small>`:''}</span><b class="${!interviews&&a.days<=7?'md-urgent':''}">${interviews?(a.date?esc(new Date(a.date).toLocaleDateString('en-GB',{day:'numeric',month:'short'})):'Waiting'):(a.days===0?'Today':a.days+' days')}</b></a>`).join(''):`<a class="md-empty" href="${tracker}">${interviews?'No interviews tracked yet':'No deadlines tracked yet'} · Add a firm ${arrow}</a>`}</section>`;
+  const wideLearning=learningCard().replace('<span class="md-text-link">','<div class="md-concept-chips"><span>DCF</span><span>EV vs equity</span><span>Rates</span></div><span class="md-text-link">');
+  const retainedTools=interviews?cards.replace(interviewHelpCard(),'').replace('</div>',bank+'</div>'):cards;
+  const wideContent='<div class="md-wide-top">'+readiness+'<div class="md-wide-tracker">'+trackerCard+(interviews?interviewExtras:todayLine)+'</div></div>'+questionCard(m.question)+'<div class="md-wide-bottom">'+interviewHelpCard(true)+wideLearning+'</div><details class="md-wide-tools"><summary>Your tools</summary>'+retainedTools+'</details>';
+  const content=tab==='learning'?learning(m):(wide?wideContent:readiness+trackerCard+below)+scoreBreakdown(r,readinessLabel);
   return `<div class="md-page"><div class="md-tabs" role="tablist" aria-label="Your preparation stage">${[['applying','Applying'],['interview','Interviews'],['learning','Learning']].map(([key,label])=>`<button type="button" role="tab" id="md-tab-${key}" aria-controls="md-panel" aria-selected="${tab===key}" tabindex="${tab===key?0:-1}" data-desk-tab="${key}">${label}</button>`).join('')}</div><div id="md-panel" role="tabpanel" aria-labelledby="md-tab-${tab}">${content}</div></div>`;
 }
 export function mountMemberDesk(root, data, {firstName=''} = {}) {
   let tab=data.memberDesk?.stage||'applying';
   const desktopMedia=matchMedia('(min-width:768px)');
+  const wideMedia=matchMedia('(min-width:1024px)');
   const initials=firstName?firstName.slice(0,1).toUpperCase():'';
   const seenKey='desk-interview-stage-seen:'+data.sessionKey;
   let seen=false;try{seen=!!localStorage.getItem(seenKey);}catch{}
   function draw(focusTab=false){
     const firstVisit=data.memberDesk?.stage==='interview'&&tab==='interview'&&!seen;
-    root.innerHTML=memberDeskMarkup(data,{tab,firstVisit,initials,desktop:desktopMedia.matches});
+    root.innerHTML=memberDeskMarkup(data,{tab,firstVisit,initials,desktop:desktopMedia.matches,wide:wideMedia.matches});
     if(firstVisit){try{localStorage.setItem(seenKey,'1');}catch{}seen=true;}
     if(focusTab)root.querySelector('[aria-selected="true"]')?.focus();
   }
@@ -66,6 +70,6 @@ export function mountMemberDesk(root, data, {firstName=''} = {}) {
   root.addEventListener('keydown',onKey);
   function onClick(e){if(e.target.closest('[data-score-breakdown]'))root.querySelector('#md-score-breakdown')?.showModal();if(e.target.closest('[data-close-score]'))root.querySelector('#md-score-breakdown')?.close();const button=e.target.closest('[data-desk-tab]');if(button){tab=button.dataset.deskTab;draw(true);}if(e.target.closest('[data-member-desk-retry]'))location.reload();}
   function onKey(e){if(!e.target.matches('[data-desk-tab]')||!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();const tabs=['applying','interview','learning'];tab=e.key==='Home'?tabs[0]:e.key==='End'?tabs[2]:tabs[(tabs.indexOf(tab)+(e.key==='ArrowRight'?1:2))%3];draw(true);}
-  const onResize=()=>draw();desktopMedia.addEventListener('change',onResize);
-  draw(); return ()=>{desktopMedia.removeEventListener('change',onResize);root.removeEventListener('click',onClick);root.removeEventListener('keydown',onKey);};
+  const onResize=()=>draw();desktopMedia.addEventListener('change',onResize);wideMedia.addEventListener('change',onResize);
+  draw(); return ()=>{desktopMedia.removeEventListener('change',onResize);wideMedia.removeEventListener('change',onResize);root.removeEventListener('click',onClick);root.removeEventListener('keydown',onKey);};
 }
