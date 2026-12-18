@@ -21,7 +21,7 @@ function learningCard() {
   return '<a class="md-card md-bank-card" href="/learn.html"><svg class="md-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M12 5c-3-2-7-2-10-1v15c3-1 7-1 10 1 3-2 7-2 10-1V4c-3-1-7-1-10 1Zm0 0v15"/></svg><h2>Learning hub</h2><p>Understand the concepts behind the questions, with videos and worked examples.</p><span class="md-text-link">Open the hub '+arrow+'</span></a>';
 }
 function applyingSupportRow() {
-  return '<div class="md-applying-row"><a class="md-card md-bank-card" href="/interview.html?mode=member&amp;format=competency"><span class="md-eyebrow">Your own experience</span><h2>Turn your experience into strong answers</h2><p>Build clear competency answers from what you actually did.</p><span class="md-text-link">Build my answers '+arrow+'</span></a>'+learningCard()+interviewHelpCard(true)+'</div>';
+  return '<div class="md-applying-row"><a class="md-card md-bank-card" href="/interview.html?mode=member&amp;format=competency"><span class="md-eyebrow">Your own experience</span><h2>Competency answers</h2><p>Build clear competency answers from what you actually did.</p><span class="md-text-link">Build my answers '+arrow+'</span></a>'+learningCard()+interviewHelpCard(true)+'</div>';
 }
 function interviewCards() {
   const camera='<svg class="md-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3"/></svg>';
