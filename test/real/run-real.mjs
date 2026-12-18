@@ -92,5 +92,21 @@ for (const [id, src] of Object.entries(REFERENCE_SOURCES)) {
 // 16 Dec: "aim for" must never be the student's own line (Keshav was shown his own audit line as the target)
 for (const [id, src] of Object.entries(REFERENCE_SOURCES)) { const cv = fs.readFileSync(new URL('../../' + src.file, import.meta.url), 'utf8');
   for (const f of runFramework(cv, { route: 'am' }).focus) if (f.aimFor && cv.replace(/\s+/g, ' ').includes(f.aimFor.line.slice(0, 50))) fails.push(`reference ${id}: aimFor is the student's own line`); }
+// 18 Dec: Desk ready — stage scores, weakest part drives today's action, fading practice, no academics in the CV dial.
+{ const { deskReady, practiceDial, cvDial } = await import('../../lib/desk-ready.mjs');
+  const a = deskReady({ stage: 'applying', dials: { cv: 74, numeracy: 58, commercial: 66 } });
+  if (a.score !== 68 || a.weakest !== 'numeracy' || a.today.key !== 'numeracy') fails.push(`deskReady applying wrong: ${a.score} ${a.weakest}`);
+  const i = deskReady({ stage: 'interview', dials: { interview: 52, technical: 60, commercial: 66 } });
+  if (i.score !== 59 || i.weakest !== 'interview' || i.parts.some(p => p.key === 'cv')) fails.push(`deskReady interview wrong: ${i.score} ${i.weakest}`);
+  if (deskReady({ stage: 'interview', dials: { technical: 80, commercial: 80 } }).weakest !== 'interview') fails.push('not-started part should be weakest');
+  if (deskReady({ stage: 'applying', dials: { cv: 80, numeracy: 80, commercial: 80 } }).ready !== true) fails.push('80s should be ready');
+  const now = new Date('2026-12-18');
+  if (practiceDial([{ score: 70, at: '2026-12-10' }, { score: 50, at: '2026-12-15' }], now) !== 70) fails.push('practiceDial recent best');
+  if (practiceDial([{ score: 80, at: '2026-10-01' }], now) !== 40) fails.push('practiceDial should fade to half');
+  if (practiceDial([], now) !== null) fails.push('practiceDial empty should be null');
+  const cv = fs.readFileSync(new URL('../../test/real/cv-01-stacked-combined.txt', import.meta.url), 'utf8');
+  const { overallScore } = await import('../../lib/cv-fault-framework.mjs');
+  const d = cvDial(overallScore(cv, { route: 'am' }));
+  if (!(d > 0 && d <= 100)) fails.push(`cvDial out of range: ${d}`); }
 console.log(fails.length ? 'REAL CVs FAILED:\n' + fails.map(f => ' - ' + f).join('\n') : `REAL CVs: all ${CASES.length} pass (roles, sections, flagged lines, scores, unseen headings, employer swap)`);
 process.exit(fails.length && CI ? 1 : 0);
