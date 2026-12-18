@@ -22,7 +22,7 @@ function interviewHelpCard(large=false) {
   return '<section class="md-card md-help-card '+(large?'md-bank-card':'')+'"><svg class="md-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21c0-5 3-8 8-8s8 3 8 8"/></svg><'+tag+'>Got an interview coming up?</'+tag+'><p>Practise your answers, or talk them through with a practitioner.</p><div class="md-help-actions"><a href="/interview.html?mode=member&amp;format=competency">Practise my interview '+arrow+'</a><a href="/one-to-one.html">Get 1:1 help '+arrow+'</a></div></section>';
 }
 function learningCard() {
-  return '<a class="md-card md-bank-card" href="/learn.html"><svg class="md-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M12 5c-3-2-7-2-10-1v15c3-1 7-1 10 1 3-2 7-2 10-1V4c-3-1-7-1-10 1Zm0 0v15"/></svg><h2>Learning hub</h2><p>Understand the concepts behind the questions, with videos and worked examples.</p><span class="md-text-link">Open the hub '+arrow+'</span></a>';
+  return '<a class="md-card md-bank-card" href="/learn.html"><svg class="md-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M12 5c-3-2-7-2-10-1v15c3-1 7-1 10 1 3-2 7-2 10-1V4c-3-1-7-1-10 1Zm0 0v15"/></svg><h2>Learning hub</h2><p>Understand financial concepts.</p><span class="md-text-link">Open the hub '+arrow+'</span></a>';
 }
 function applyingSupportRow() { return '<div class="md-applying-row">'+learningCard()+interviewHelpCard(true)+'</div>'; }
 function interviewCards() {
