@@ -2564,3 +2564,5 @@ LIVE a15d97368450bddb19cf48be2fa70281eec9e318 READY dpl_6vDeFo9ahUnmmzCQWNTtAgW5
 LIVE5a83b4183d41eabb552b348af662a2503e101b6c READY dpl_5fb2CLSc52siJw1hbTUswALEBTYp intendedSHA/allfivealiases/noaliaserror. Signed-in owner clicked22ring: modal showsCV43/100 weight50% contribution21.5; numeracy/commercialNotstarted25%each0; combined22rounded. Bothreadinessheadingsconfirmed. At375CVinkcolour confirmed,testcopyexact,ApplicationanswersaboveCompetencyanswers,ApplyingQODabsent. Dialogclose/tabswitchverified; viewportreset andApplyingleftopen. All8+1346+39passed. NoCV/tracker/accountwrite duringQA.
 
 18 Dec copy-only: shared Applying Learning hub tile description now Understand financial concepts. (phone+desktop). All8checks+1346+39/buildpassed; noothercopy/layout/engineschanged. Publishing.
+
+LIVE dadf38ae5ce32ca63f847b93fdd0cbff65872f33 READY dpl_4yewPvzsRKMw3aEi6uPNh9sTR8EA allprimaryaliases/intendedSHA/noaliaserror. Signed-in dashboard refreshed and visible Learning hub description Understand financial concepts. confirmed. Full8+1346+39passed. Sharedphone/desktopcopyonly; leftApplyingleftopen.
