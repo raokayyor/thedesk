@@ -8,20 +8,20 @@ export function cvOverviewMarkup(d,model){
  const id=d.report?.assessmentId||d.cvTone?.assessmentId||'',suffix=id?'?id='+encodeURIComponent(id):'';
  const score=model?.progress?.score??d.cvTone?.score??d.readiness?.score;
  const p=model?.progress,hasCv=!!d.report||!!model;
- const stage=!hasCv?'No CV uploaded yet':d.deep?.status==='complete'?'Assessment complete':'Assessment to finish';
+ const stage=!hasCv?'No CV uploaded yet':d.deep?.status==='complete'?'Your saved CV':'Your saved CV · edits saved as you go';
  const progress=p?'<div class="cv-overview-progress"><div><b>'+p.linesDone+' of '+p.linesTotal+'</b><span>lines fixed</span></div><div><b>'+p.slotsDone+' of '+p.slotsTotal+'</b><span>missing details added</span></div></div>'
   +(p.linesTotal?'<progress aria-label="CV lines fixed" value="'+p.linesDone+'" max="'+p.linesTotal+'"></progress>':'<p>No lines waiting for review.</p>')
   +'<p class="cv-overview-note">'+(model.consent?'Saved changes are included in your downloads.':'Downloads contain your current CV. Changes made during a review stay in that visit unless you choose to save them.')+'</p>':'';
  const downloads=model?'<div class="cv-overview-downloads"><button type="button" data-cv-download="docx">Download Word</button><button type="button" data-cv-download="pdf">Download PDF</button></div>':'';
- return '<div class="desk-section-kicker">Your CV</div><h1>Your CV, in one place.</h1><section class="cv-overview-summary"><div class="cv-overview-heading"><div><h2>'+esc(d.profile?.name?d.profile.name+'’s CV':'Your current CV')+'</h2><p>'+stage+'</p></div>'
+ return '<div class="desk-section-kicker">Your CV</div><h1>Your CV</h1><section class="cv-overview-summary"><div class="cv-overview-heading"><div><h2>'+esc(d.profile?.name?d.profile.name+'’s CV':'Your current CV')+'</h2><p>'+stage+'</p></div>'
   +(Number.isFinite(score)?'<div class="cv-overview-score" aria-label="CV score '+score+' out of 100">'+score+'<small>/100</small></div>':'')+'</div>'
   +(hasCv?'<p>'+safe(model?.tone?.headline||d.cvTone?.headline||'Your saved CV and assessment are ready to review.')+'</p>':'<p>Upload your CV to get your score, review your lines and build a version you can download.</p><a class="desk-ink-button" href="/assessment-start.html">Start my assessment →</a>')
   +progress+downloads+'<p id="cvOverviewStatus" role="status"></p>'
   +(model?'<details class="cv-overview-document"><summary>View current CV</summary><pre>'+esc(model.session.cv)+'</pre></details>':'')+'</section>'
   +'<div class="cv-overview-options"><section><h2>Your lines</h2><p>See the lines to work on, what you’ve fixed and what to leave alone.</p><a class="desk-ink-button" href="/your-lines.html'+suffix+'">Open Your lines →</a></section>'
-  +'<section><h2>Your CV &amp; assessment</h2><p>Work through your CV review, add missing details and update your CV.</p><a class="desk-ink-button" href="'+esc(d.member?'/cv.html?mode=deep':hasCv?d.report?.url||'/assessment-start.html':'/assessment-start.html')+'">'+(d.member?'Open CV review':'Open assessment')+' →</a>'
+  +'<section><h2>Fix it line by line</h2><p>Work through your CV review, add missing details and update your CV.</p><a class="desk-ink-button" href="'+esc(d.member?'/cv.html?mode=deep':hasCv?d.report?.url||'/assessment-start.html':'/assessment-start.html')+'">'+(d.member?'Open CV review':'Open assessment')+' →</a>'
   +(hasCv&&d.report?.url?'<p><a href="'+esc(d.report.url)+'">Read my assessment →</a></p>':'')
-  +(d.member&&hasCv&&d.deep?.status!=='complete'?'<p><a href="/deep-assessment.html'+suffix+'">Continue my assessment →</a></p>':'')+'</section></div>'+(d.member&&d.cvTone?'<section class="cv-overview-summary cv-overview-breakdown"><h2>CV breakdown</h2>'+memberCvBreakdownMarkup(d)+'</section>':'');
+  +(d.member&&hasCv&&d.deep?.status!=='complete'?'<p><a href="/deep-assessment.html'+suffix+'">Continue editing →</a></p>':'')+'</section></div>'+(d.member&&d.cvTone?'<section class="cv-overview-summary cv-overview-breakdown"><h2>CV breakdown</h2>'+memberCvBreakdownMarkup(d)+'</section>':'');
 }
 
 export async function renderCvOverview(root,d){
@@ -29,6 +29,9 @@ export async function renderCvOverview(root,d){
  document.title='Your CV | The Desk';
  if(!document.querySelector('link[href="/result-band.css"]')){const css=document.createElement('link');css.rel='stylesheet';css.href='/result-band.css';document.head.append(css);}
  if(!document.querySelector('link[data-cv-overview]')){const css=document.createElement('link');css.rel='stylesheet';css.href='/cv-overview.css';css.dataset.cvOverview='';document.head.append(css);}
+ const overviewCss=document.querySelector('link[data-cv-overview]');
+ if(overviewCss&&!overviewCss.sheet)await new Promise(resolve=>{overviewCss.addEventListener('load',resolve,{once:true});overviewCss.addEventListener('error',resolve,{once:true});setTimeout(resolve,2000);});
+ if(run!==revision||!root.isConnected)return;
  root.innerHTML=cvOverviewMarkup(d);
  if(!d.signedIn){root.querySelector('#cvOverviewStatus').innerHTML='<a href="/signin.html?next=%2Fdesk-section.html%3Fview%3Dcv">Sign in to open your saved CV →</a>';return;}
  if(!d.member){root.querySelector('#cvOverviewStatus').textContent='Your free assessment is saved here. CV editing and Word/PDF downloads are included with membership.';return;}

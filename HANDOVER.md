@@ -1,3 +1,11 @@
+# Current batch — dashboard/CV spacing and member practice
+
+User requested immediate production push. Simplified score dialog to Kayyor photo, total and parts table; removed calculation prose and ageing/zero explanations. Black CV tile now has readable unclipped text, consistent padding and action spacing. CV overview waits for its stylesheet before rendering and has aligned typography/buttons and shorter headings. Learning briefing has Kayyor photo, Read CTA, and Concepts explained first. Desktop interview practice stack aligns with readiness card. Tests remove firm banner and default to numerical; interview setup uses explicit Load firm and guidance/real choices. New member competency page uses exact pinned engines, owned saved gap/line state and spoken practice handoff; auth infrastructure retained.
+
+Checked: All 8 checks passed; 1346 numerical answers recalculated; 45 site tests passed; static build passed. Upstream duplicate lead-key warning retained (pinned engine, same value). Branch codex/member-desk-redesign-dec18. Publishing now; READY/live verification pending.
+
+Outstanding: application/competency latest numbered-part builder redesign remains in progress; untracked answer-parts.mjs and api/application-builder.js are deliberately excluded from this release. Do not lose them. CV repeated flashing was not reproduced live; initial async next-line replacement is one-time in mount code. User suggests Firm guides with photo/advice in Applying right-column gap; proposal given, not built yet. Need verify phone typography and any ongoing flashing live.
+
 # 18 Dec — headline copy LIVE
 
 Production dpl_ANH7GMrFfPmDxWiKU35FRZYfDVYp READY at86e0a02006eb003e5df82271a4387a5daf4ea4a4 with all primary aliases. Live renderer200 and signed-in refreshed Applying view confirm Build stronger application answers and Prove your skills with real examples; competency description retained explicitly. Links/layout/scores unchanged. Prior checks all passed. Current branch codex/member-desk-redesign-dec18.
