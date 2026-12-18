@@ -1,3 +1,7 @@
+# Practitioner photos — phone screener tile
+
+User requested five/six photos instead of single Kayyor photo. Tile now has six existing panel headshots (Kayyor, Peter, Darren, Michael, Vikram, Chris), with What screeners really look for and final CTA Read our practitioners’ take. All assets exist locally. Link remains insights.html.
+
 # Copy update
 
 User final CTA: Read our practitioners’ take →. Phone screener tile opens the full existing insights page. Earlier person-filter support retained. Copy/link-only update; full eight checks passed immediately before this wording edit.

@@ -53,3 +53,5 @@ button.md-score-ring{border:0;padding:0;color:var(--md-ink);font:inherit;cursor:
 .md-wide-tracker>.md-cv-card{padding:22px 24px;gap:0}.md-next-cv blockquote{display:block;-webkit-line-clamp:unset;margin:8px 0 14px;line-height:1.55}.md-next-cv>p{display:block;-webkit-line-clamp:unset;margin:0 0 16px;line-height:1.55}.md-next-cv .md-cv-actions{gap:12px 18px}.md-black-heading{gap:16px}.md-black .md-empty{padding:8px 0;line-height:1.5}.md-black .md-application{gap:18px}
 
 .md-screener-card{display:none}@media(max-width:767px){.md-desktop-cards>.md-screener-card{display:flex;grid-column:1/-1;order:5;min-height:140px;gap:10px}.md-screener-card>img{width:42px;height:42px;border-radius:50%;object-fit:cover}.md-screener-card h3{margin:0}.md-screener-card .md-text-link{padding-top:6px}}
+
+.md-practitioner-faces{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.md-practitioner-faces img{display:block;width:36px;height:36px;border-radius:50%;object-fit:cover;border:2px solid #fbfaf7}
