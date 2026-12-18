@@ -8,7 +8,7 @@ const closedStages = /^(?:offer|unsuccessful|rejected|withdrawn|closed)$/i;
 const percent = (got, max) => Number.isFinite(got) && Number.isFinite(max) && max > 0 ? Math.max(0, Math.min(100, 100 * got / max)) : null;
 export function stageFor(apps = []) { return apps.some(a => interviewStages.test(String(a.stage || '').trim())) ? 'interview' : 'applying'; }
 export function datedAttempts(rows = []) {
-  const out = {numeracy: [], commercial: [], interview: [], technical: []};
+  const out = {numeracy: [], commercial: [], hirevue: [], general: [], technical: []};
   const add = (key, score, at) => { if (Number.isFinite(score) && at && Number.isFinite(new Date(at).getTime())) out[key].push({score, at}); };
   for (const row of rows) {
     const d = row.data || {}, at = row.createdAt || row.created_at;
@@ -20,13 +20,15 @@ export function datedAttempts(rows = []) {
     } else if (['markets-quiz','firm-quiz'].includes(row.kind)) {
       add('commercial', Number.isFinite(d.correct) ? percent(d.correct,d.total) : percent(d.score,d.outOf||100),at);
     } else if (row.kind === 'desk-mark') {
-      if (['interview', 'technical', 'commercial'].includes(d.dial)) add(d.dial, percent(d.score, d.outOf), at);
+      const key=d.dial==='interview'||d.dial==='commercial'?'general':d.dial;
+      if (['hirevue','general','technical'].includes(key)) add(key, percent(d.score, d.outOf), at);
     } else if (row.kind === 'hub-completion') add('technical', percent(d.score, d.max || 5), at);
     else if (row.kind === 'concept-test') add('technical', percent(d.correct, d.total), at);
     else if (row.kind === 'interview') {
       const type = d.kind || d.input?.kind;
       // Legacy feedback.overall is already /100; never multiply it by ten.
-      if (type === 'competency') add('interview', percent(d.feedback?.overall, 100), at);
+      if (d.format==='hirevue'||d.input?.format==='hirevue'||type==='hirevue') add('hirevue',percent(d.feedback?.overall,100),at);
+      else if (['competency','motivation','commercial','markets','whyFirm','general'].includes(type)) add('general', percent(d.feedback?.overall, 100), at);
       else if (type === 'technical') add('technical', percent(d.feedback?.overall, 100), at);
     }
   }

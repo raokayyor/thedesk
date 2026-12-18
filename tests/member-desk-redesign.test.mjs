@@ -18,11 +18,11 @@ test('unattempted dials stay null, attempted zero stays zero',()=>{
 });
 test('dated engine scores are normalized by their own scale',()=>{
   const a=datedAttempts([row('test',{numerical:{correct:8,total:10},commercial:{correct:3,total:5}}),row('desk-mark',{dial:'interview',score:7,outOf:10}),row('desk-mark',{dial:'technical',score:4,outOf:5}),row('interview',{kind:'technical',feedback:{overall:61}})]);
-  assert.equal(a.numeracy[0].score,80);assert.equal(a.commercial[0].score,60);assert.equal(a.interview[0].score,70);assert.deepEqual(a.technical.map(x=>x.score),[80,61]);
+  assert.equal(a.numeracy[0].score,80);assert.equal(a.commercial[0].score,60);assert.equal(a.general[0].score,70);assert.deepEqual(a.technical.map(x=>x.score),[80,61]);
 });
 test('undated, invalid and unrelated marks never fabricate evidence',()=>{
   const a=datedAttempts([{kind:'desk-mark',data:{dial:'technical',score:4,outOf:5}},row('desk-mark',{dial:'cv',score:5,outOf:5}),row('interview',{feedback:{overall:100}})]);
-  assert.equal(a.technical.length,0);assert.equal(a.interview.length,0);
+  assert.equal(a.technical.length,0);assert.equal(a.general.length,0);
 });
 test('older attempts fade through the exact engine',()=>{
   const attempts=[row('desk-mark',{dial:'technical',score:5,outOf:5},'2026-10-01T00:00:00Z')];
@@ -46,4 +46,15 @@ test('tab previews keep both engine stages and learning has no score',()=>{
 test('unsafe tracker text is escaped and daily question links to the chosen concept',()=>{
   const m=buildMemberDesk({now,applications:[{firm:'<script>bad</script>',stage:'Interview',deadline:'2026-12-19'}]});
   const html=memberDeskMarkup({memberDesk:m},{tab:'interview',desktop:true});assert.ok(!html.includes('<script>'));assert.ok(html.includes('&lt;script&gt;'));assert.ok(html.includes(m.question.href));
+});
+
+test('HireVue marks stay separate from general answers and commercial tests',()=>{
+ const a=datedAttempts([row('desk-mark',{dial:'hirevue',score:8,outOf:10}),row('desk-mark',{dial:'interview',score:6,outOf:10}),row('interview',{kind:'motivation',feedback:{overall:72}}),row('interview',{kind:'commercial',feedback:{overall:81}}),row('interview',{kind:'competency',format:'hirevue',feedback:{overall:90}}),row('test',{commercial:{correct:5,total:5}})]);
+ assert.deepEqual(a.hirevue.map(x=>x.score),[80,90]);assert.deepEqual(a.general.map(x=>x.score),[60,72,81]);assert.deepEqual(a.commercial.map(x=>x.score),[100]);
+ const m=buildMemberDesk({now,attempts:[row('desk-mark',{dial:'hirevue',score:8,outOf:10}),row('desk-mark',{dial:'general',score:6,outOf:10})]});
+ assert.deepEqual(m.interview.parts.map(p=>p.label),['HireVue','Technical','General']);assert.equal(m.dials.hirevue,80);assert.equal(m.dials.general,60);
+});
+test('readiness uses upstream labels and colours with no duplicate inner header or removed task rows',()=>{
+ const m=buildMemberDesk({now});
+ for(const tab of ['applying','interview']){const h=memberDeskMarkup({memberDesk:m},{tab});assert.ok(h.includes(m[tab].label));assert.ok(h.includes(m[tab].colour));assert.ok(!h.includes('md-title'));assert.ok(!h.includes('Record one practice answer'));assert.ok(!h.includes('10-minute numeracy drill'));assert.ok(!h.includes('Competency answers'));}
 });
