@@ -1,3 +1,8 @@
+# 18 Dec — stage-specific tools LIVE verified
+
+Production dpl_7r4jJcXJei1FNADppvhXBFW9L4yY READY on exact source 5d7c1604f686c4dd2b8ab1f5c4fc483ba58b0f99, all primary aliases assigned, no alias error. Live renderer, bank page and interview entry module returned200 with intended changes. Signed-in live QA confirmed Applying has Application question help and lower competency/interview cards with no daily question; Interviews has Got an interview/HireVue/Technical plus daily-question/question-bank pair, no CV or Learning hub tiles. Left Applying open and refreshed for Kayyor.
+
+Live bank loaded the existing EV questions; opening one displayed the existing answer, explanation, worked example, testing points, mistakes, follow-ups and practice links. Selecting WACC loaded its six questions. Membership recognized normally. No grading requests, CV edits or tracker changes during verification. All prior required checks passed; ready for further refinement.
 # 18 Dec — distinct Applying/Interviews tiles
 
 Kayyor clarified that the first annotations applied only to Interviews. Interviews desktop row now: Got an interview coming up? / HireVue practice / Technical questions. CV and Learning hub tiles removed only from that tab. Its lower row is split between the daily question and Interview question bank. Applying row now: Your CV / Application question help / Learning hub; its daily question is replaced by Build my competency answers plus Got an interview coming up?, including compact phone support cards. Learning tab unchanged. All existing score/stage/tracker/auth behavior retained.
