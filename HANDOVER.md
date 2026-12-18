@@ -1,3 +1,19 @@
+# Member My Desk redesign — 18 December 2026
+
+Preview branch: codex/member-desk-redesign-dec18, based on the latest release cc3b333. This replaces ONLY the member My Desk body, plus the explicitly requested site-wide five-destination navigation. Free desk rendering and tool section pages remain. No Production promotion is authorized by this batch: Preview first.
+
+Imported 99 engine/content files byte-for-byte from claude/assessment-test 1ca9e78982ddf9e97954f8978fb3d581bf3b7c33. Kayyor explicitly confirmed retaining live account infrastructure. Preserved lib/accounts, db-news, email, knowledge, membership-pricing, outcomes, payment-verification, report-store, value-accounts and youtube-transcript; retained site-only files absent upstream. No pinned engine edits. Source reviews remain excluded from the public build.
+
+member-desk-view.mjs/CSS render Applying, Interviews and Learning. Server/member-desk.mjs uses the exact deskReady/cvDial/practiceDial engine; no university/grades in the CV dial. Attempts are dated, normalized by source scale, unattempted values stay null and real zero remains zero. Original dated assessment tests count. New competency/follow-up/concept grades are recomputed and saved server-side to the existing account/persona-scoped items store; no transcript is stored by the new mark recorder. Locally marked competency grades still display immediately. No historical grades or CVs have been changed by this build.
+
+Stage comes from any active tracked video interview/interview/assessment centre/superday. Previewing tabs changes no tracker state. Deadlines are real tracked dates, sorted, past/closed excluded, maximum three. Interviews use explicit interview dates or Waiting. First actual interview-stage visit gets the one-time message, keyed by session/account/persona. Learning has no scores. Daily question is drawn from the engine and rotates by UTC date; direct destination parameters are protected from the legacy link rewriter.
+
+Desktop: centered 720px body, score/dials in one row, daily question, three lower cards. Phone: stacked readiness, tracked card, today line, interview-only links, compact question, retained five-item bottom bar. Desktop sidebar has just logo + Desk/Practise/CV/Community/More; section tools were not deleted.
+
+Verification: required All 8 checks passed; numericalAnswersRecalculated 1346; full build passed with 37 site tests; additional shared dashboard/insights checks passed. Local CUA: 375x812 and 1366x900, Applying/Interviews/Learning/all-unstarted states, retained five navigation destinations, proper direct concept link, zero horizontal overflow. Interview phone question was above bottom navigation after spacing adjustment. Physical device checks were not performed. Claude artifact link requires sign-in, so styling followed the complete written spec rather than claiming an unseen visual match.
+
+Existing upstream duplicate lead key warning in why-firm-answer is unchanged (both values identical); no engine edit was made. Remaining verification: Vercel Preview READY, intended SHA and served assets; account-backed member API read on Preview requires a normal member session. Production unchanged.
+
 # 16 December — LIVE verified: larger CV pill
 
 Implementation 4c113c4df6d241f8f116b0b89fdbe8fdbd343275 is pushed and live at https://www.thedeskfinance.co.uk/ . Production deployment dpl_AavjdoxWcppu3sX2VZ7SDqoAG1hT READY, intended SHA and public aliases verified. Live result-band.css HTTP200 confirms larger48px/16px pill,6px gap under main action and12px tile bottom padding. Required All8/1346/28 release checks passed. CSS-only batch; current CV page/navigation/content retained. Signed-in phone visual check remains outstanding. This handover follow-up is documentation only.

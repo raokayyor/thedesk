@@ -1,0 +1,46 @@
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+export const DIAL_LINKS = {cv:'/your-lines.html',numeracy:'/tests.html?section=numerical',commercial:'/tests.html?section=commercial',interview:'/interview.html?mode=member&format=competency',technical:'/interview.html?mode=member&format=technical'};
+const arrow = '<span aria-hidden="true">→</span>';
+function dial(p) {
+  return `<a class="md-dial${p.weakest?' md-weakest':''}" href="${DIAL_LINKS[p.key]}"><span class="md-small-ring${p.value==null?' md-unstarted':''}" style="--value:${p.value??0}"><b>${p.value??'–'}</b></span><strong>${esc(p.label)}</strong><small>${p.value==null?'Not started':p.weakest?'Weakest':'out of 100'}</small></a>`;
+}
+function questionCard(q) { return q ? `<section class="md-question"><span class="md-eyebrow">Question of the day</span><h2>${esc(q.text)}</h2><p>Two minutes. Then see how a practitioner would answer.</p><a class="md-orange" href="${esc(q.href)}">Answer it ${arrow}</a></section>` : ''; }
+function learning(m) {
+  return `<p class="md-learning-intro">The markets, firm and interview knowledge that carries you through every stage.</p><section class="md-black md-read"><span class="md-eyebrow">Read today</span><h2>Today's market briefing</h2><p>What moved, and what an interviewer might ask you about it.</p><a class="md-orange" href="/briefing.html">Read in 3 min ${arrow}</a></section><div class="md-learning-grid">${[
+    ['/insights.html','From the desk','Practitioner insights',m.insights+' notes'],
+    ['/firm-interview-guides.html','Firm packs','Know the firm before you go','By firm'],
+    ['/learn.html','Concepts explained','Understand it, then say it out loud','Learning hub'],
+    ['/tests.html?section=commercial','Commercial check','10 quick questions','5 min'],
+  ].map(([href,title,copy,meta])=>`<a class="md-learning-row" href="${href}"><span><strong>${title}</strong><small>${copy}</small></span><span class="md-row-meta">${esc(meta)} ${arrow}</span></a>`).join('')}</div>`;
+}
+export function memberDeskMarkup(data, {tab, firstVisit=false, initials=''} = {}) {
+  const m=data.memberDesk; if(!m)return '<p role="status">Your desk is refreshing. <button data-member-desk-retry>Try again</button></p>';
+  tab=['applying','interview','learning'].includes(tab)?tab:m.stage;
+  const r=m[tab], interviews=tab==='interview';
+  const rows=interviews?m.interviews:m.deadlines;
+  const tracker='/tracker.html';
+  const content=tab==='learning'?learning(m):`<section class="md-readiness" aria-label="Desk readiness"><div class="md-main-score"><div class="md-score-ring" style="--value:${r.score}"><div><b>${r.score}</b><span>Desk ready</span></div></div><p>${interviews&&firstVisit?'<span class="md-stage-note">New stage, new score.</span>':''}${esc(r.line)}</p></div><div class="md-dials">${r.parts.map(dial).join('')}</div></section>
+    <section class="md-black"><div class="md-black-heading"><h2>${interviews?'Your interviews':'Deadlines'}</h2><a href="${tracker}" aria-label="Open application tracker">${arrow}</a></div>${rows.length?rows.map(a=>`<a class="md-application" href="${tracker}"><span><strong>${esc(a.firm)}</strong><small>${esc(interviews?a.stage:a.programme)}</small></span><b class="${!interviews&&a.days<=7?'md-urgent':''}">${interviews?(a.date?esc(new Date(a.date).toLocaleDateString('en-GB',{day:'numeric',month:'short'})):'Waiting'):(a.days===0?'Today':a.days+' days')}</b></a>`).join(''):`<a class="md-empty" href="${tracker}">${interviews?'No interviews tracked yet':'No deadlines tracked yet'} · Add a firm ${arrow}</a>`}</section>
+    <div class="md-today"><strong>${esc(r.today.title)}</strong><a href="${DIAL_LINKS[r.today.key]}">${esc(r.today.cta)} ${arrow}</a></div>
+    ${interviews?'<div class="md-interview-extras"><a href="/one-to-one.html">1:1 with a practitioner · 60 min, £199 '+arrow+'</a><a href="/firm-interview-guides.html">Read the firm pack · 10 min '+arrow+'</a></div>':''}
+    ${questionCard(m.question)}
+    <div class="md-desktop-cards"><a class="md-card" href="/your-lines.html"><span class="md-eyebrow">Your CV</span><b class="md-cv-number">${m.dials.cv??'–'}</b><span class="md-progress" style="--value:${m.dials.cv??0}"></span><p>${m.lines} lines to sharpen</p><span class="md-text-link">Open your lines ${arrow}</span></a><a class="md-card md-add" href="${tracker}"><span class="md-plus" aria-hidden="true">+</span><h3>${interviews?'Next round booked?':'Got an interview coming up?'}</h3><p>${interviews?'Log it and your prep switches to that firm':'Tell us and your desk switches to interview prep'}</p><span class="md-text-link">${interviews?'Update':'Add an interview'} ${arrow}</span></a><a class="md-card" href="/learn.html"><svg class="md-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M12 5c-3-2-7-2-10-1v15c3-1 7-1 10 1 3-2 7-2 10-1V4c-3-1-7-1-10 1Zm0 0v15"/></svg><h3>Learning hub</h3><div class="md-concept-chips"><span>DCF</span><span>EV vs equity</span><span>Rates</span></div><span class="md-text-link">Open the hub ${arrow}</span></a></div>`;
+  return `<div class="md-page"><div class="md-title"><h1>My Desk</h1><a class="md-avatar" href="/desk-section.html?view=account" aria-label="Your account">${esc(initials||'M')}</a></div><div class="md-tabs" role="tablist" aria-label="Your preparation stage">${[['applying','Applying'],['interview','Interviews'],['learning','Learning']].map(([key,label])=>`<button type="button" role="tab" id="md-tab-${key}" aria-controls="md-panel" aria-selected="${tab===key}" tabindex="${tab===key?0:-1}" data-desk-tab="${key}">${label}</button>`).join('')}</div><div id="md-panel" role="tabpanel" aria-labelledby="md-tab-${tab}">${content}</div></div>`;
+}
+export function mountMemberDesk(root, data, {firstName=''} = {}) {
+  let tab=data.memberDesk?.stage||'applying';
+  const initials=firstName?firstName.slice(0,1).toUpperCase():'';
+  const seenKey='desk-interview-stage-seen:'+data.sessionKey;
+  let seen=false;try{seen=!!localStorage.getItem(seenKey);}catch{}
+  function draw(focusTab=false){
+    const firstVisit=data.memberDesk?.stage==='interview'&&tab==='interview'&&!seen;
+    root.innerHTML=memberDeskMarkup(data,{tab,firstVisit,initials});
+    if(firstVisit){try{localStorage.setItem(seenKey,'1');}catch{}seen=true;}
+    if(focusTab)root.querySelector('[aria-selected="true"]')?.focus();
+  }
+  root.addEventListener('click',onClick);
+  root.addEventListener('keydown',onKey);
+  function onClick(e){const button=e.target.closest('[data-desk-tab]');if(button){tab=button.dataset.deskTab;draw(true);}if(e.target.closest('[data-member-desk-retry]'))location.reload();}
+  function onKey(e){if(!e.target.matches('[data-desk-tab]')||!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();const tabs=['applying','interview','learning'];tab=e.key==='Home'?tabs[0]:e.key==='End'?tabs[2]:tabs[(tabs.indexOf(tab)+(e.key==='ArrowRight'?1:2))%3];draw(true);}
+  draw(); return ()=>{root.removeEventListener('click',onClick);root.removeEventListener('keydown',onKey);};
+}

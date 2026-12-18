@@ -43,3 +43,5 @@ body.member-dashboard .desk-group-nav{display:block!important}body.desk-nav-away
 .desk-account-avatar.desk-login-link{width:auto;height:auto;min-width:0;border:0;border-radius:0;background:none;color:var(--ink,#1f2a2e)!important;padding:6px 0;font:600 13px Figtree,Arial,sans-serif;text-decoration:underline}
 
 .desk-tool-tiles{grid-auto-rows:1fr}.desk-tool-tiles .desk-tool-tile{height:100%;min-height:112px;box-sizing:border-box}
+
+@media(min-width:1024px){.desk-group-items{display:none!important}.desk-nav-group{margin-bottom:10px}.desk-group-link{min-height:48px}.desk-groups{display:grid;grid-template-columns:1fr;gap:0}}
