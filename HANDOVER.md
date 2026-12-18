@@ -1,3 +1,7 @@
+# Copy update
+
+User final CTA: Read our practitioners’ take →. Phone screener tile opens the full existing insights page. Earlier person-filter support retained. Copy/link-only update; full eight checks passed immediately before this wording edit.
+
 # Phone screener insight link
 
 Applying phone view: immediately after Competency answers, Kayyor photo + What screeners really look for + Read Kayyor’s take. Links to existing insights.html?person=Kayyor%20Rao, now honors person filter. These are approved transcriptions of recordings, not newly generated advice or invented audio. Desktop unchanged. All 8 required checks and 12 dashboard checks passed.
