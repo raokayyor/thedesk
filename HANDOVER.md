@@ -1,3 +1,7 @@
+# Applying lower tiles — latest user order
+
+Remove Got an interview coming up from Applying on phone and desktop. Lower support area: Firm guides, How to answer (existing interview question/answer bank), then Learning hub at bottom. Existing six-face screeners tile retained after Competency answers on phone. Interviews keeps its own tools and new Arrange a 1:1 interview card.
+
 # Briefing alignment correction
 
 Live 375px inspection showed photo beside heading displaced title from body/button left edge. Reworked top row to Read today + photo right; heading, description and Read CTA now share left edge with consistent 20px phone padding and explicit vertical gaps. No content removal.
@@ -2610,3 +2614,5 @@ LIVE4af93b959ec4f6a02d1d787a6f776ff07bff3b26 READYdpl_EadjziTsAL3pbrZfeh1qH1STAi
 18 Dec nextrefinementafter5cf9693READY:desktopCVcardnowloadsnextrealopenfocuslinefromexistingowned/api/your-lines?id=selectedscoreassessmentId;usesdone/ignoredstateandexistingguard,quotesline+enginewhy,Improve-this-lineexact/deep-assessment?id&linehashlink,Seealllinessecondary.NoextraCVscorehero. Loading/failurefallbackremainsfunctional;noCV=>upload,focusnone=>review/download. Fetchasync8scapdoesnotblockdashboard,disposedmountguard,tab/resizepreserved;assessmentIdaddedfromscoreRowtobuildMemberDesk. CompetencycardgetsoutlinebubbleSVGsameclass/styleasadjacenticons. Localfictionalownedlinepreview/directlink/iconverified. All8+1346+40passed,12focusedincllinehref/emptystate. Noengine/auth/scoringrules/datawrites. Pendingliveverification.
 
 18 Dec latestannotations:desktopInterviewsrightcolumnnowYourinterviewsblackthenHireVue/Technicalinterview/Buildmyowncompactstack.Old1:1/firmtextrowsremovedondesktop;fullrowbelow=Interviewquestionbank/Firmguides/Want1:1help. Phoneretains4interviewtiles+oldextras(singlecolumn). CVcardheadlineallstatesnowYourCV32px;realnextline/why/directfixerremainunderneath;noFixlinebylineheading. CompetencySVGbubblepreserved. Localdesktopconfirmedquick3right/resources3below/nooldlinks,YourCV32px/actualfixturelineload/icon.All8+1346+40passed;12focusedafterheadingpassed. Pendinglatestproductionverification.
+
+Final correction: user cancelled How to answer. Do not add it. Firm guides then Learning hub only.

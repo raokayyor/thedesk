@@ -26,7 +26,8 @@ function interviewHelpCard(large=false) {
 function learningCard() {
   return '<a class="md-card md-bank-card" href="/learn.html"><svg class="md-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M12 5c-3-2-7-2-10-1v15c3-1 7-1 10 1 3-2 7-2 10-1V4c-3-1-7-1-10 1Zm0 0v15"/></svg><h2>Learning hub</h2><p>Understand financial concepts.</p><span class="md-text-link">Open the hub '+arrow+'</span></a>';
 }
-function applyingSupportRow() { return '<div class="md-applying-row">'+learningCard()+interviewHelpCard(true)+'</div>'; }
+function applyingGuideCards(){return [['/firm-interview-guides.html','Firm guides','Know the firm before you apply.','Explore firm guides']].map(([href,title,copy,cta])=>'<a class="md-card md-bank-card" href="'+href+'"><h2>'+title+'</h2><p>'+copy+'</p><span class="md-text-link">'+cta+' '+arrow+'</span></a>').join('');}
+function applyingSupportRow() { return '<div class="md-applying-row md-applying-guides">'+applyingGuideCards()+learningCard()+'</div>'; }
 function cvActionCard(m,linesData=null) {
  const id=linesData?.assessmentId||m.assessmentId||'',context={page:'/my.html',cvId:id};
  const line=linesData?.focus?.find(l=>!l.locked&&typeof l.text==='string'&&/^[a-f0-9]{64}$/.test(l.lineHash));
@@ -66,7 +67,7 @@ export function memberDeskMarkup(data, {tab, firstVisit=false, initials='', desk
  ['/firm-interview-guides.html','Firm guides','Know the firm and prepare for its interviews.','Open firm guides'],
  ['/one-to-one.html','Arrange a 1:1 interview','Practise your interview with a practitioner.','Choose a practitioner']
  ].map(([href,title,text,cta])=>'<a class="md-card" href="'+href+'"><h3>'+title+'</h3><p>'+text+'</p><span class="md-text-link">'+cta+' '+arrow+'</span></a>').join('')+'</div>';
-  const wideContent=interviews?'<div class="md-wide-top md-interview-top">'+readiness+'<div class="md-wide-tracker">'+trackerCard+interviewCards({practiceOnly:true})+'</div></div>'+interviewResources:'<div class="md-wide-top">'+readiness+'<div class="md-wide-tracker">'+trackerCard+desktopCv+'</div></div><div class="md-wide-actions">'+desktopTests+desktopApplication+competencyCard+'</div><div class="md-wide-bottom">'+interviewHelpCard(true)+wideLearning+'</div>';
+  const wideContent=interviews?'<div class="md-wide-top md-interview-top">'+readiness+'<div class="md-wide-tracker">'+trackerCard+interviewCards({practiceOnly:true})+'</div></div>'+interviewResources:'<div class="md-wide-top">'+readiness+'<div class="md-wide-tracker">'+trackerCard+desktopCv+'</div></div><div class="md-wide-actions">'+desktopTests+desktopApplication+competencyCard+'</div><div class="md-wide-bottom md-applying-guides">'+applyingGuideCards()+wideLearning+'</div>';
   const content=tab==='learning'?learning(m):(wide?wideContent:readiness+trackerCard+below)+scoreBreakdown(r,readinessLabel);
   return `<div class="md-page"><div class="md-tabs" role="tablist" aria-label="Your preparation stage">${[['applying','Applying'],['interview','Interviews'],['learning','Learning']].map(([key,label])=>`<button type="button" role="tab" id="md-tab-${key}" aria-controls="md-panel" aria-selected="${tab===key}" tabindex="${tab===key?0:-1}" data-desk-tab="${key}">${label}</button>`).join('')}</div><div id="md-panel" role="tabpanel" aria-labelledby="md-tab-${tab}">${content}</div></div>`;
 }

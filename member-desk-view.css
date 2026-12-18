@@ -59,3 +59,5 @@ button.md-score-ring{border:0;padding:0;color:var(--md-ink);font:inherit;cursor:
 .md-arrange-interview{margin-top:14px;min-height:140px;gap:10px}.md-arrange-interview h3{margin:0}.md-arrange-interview .md-text-link{padding-top:8px}
 
 .md-page .md-read{padding:22px 24px}.md-brief-top{display:flex;align-items:center;justify-content:space-between;gap:16px}.md-brief-top img{display:block;width:40px;height:40px;border-radius:50%;object-fit:cover;flex-shrink:0}.md-page .md-read>h2{margin:14px 0 12px;line-height:1.1}.md-page .md-read>p{margin:0 0 20px;line-height:1.5}.md-page .md-read>.md-orange{position:static;transform:none;margin:0;line-height:1.25;gap:10px;padding:12px 18px;min-height:44px}@media(max-width:767px){.md-page .md-read{padding:20px}.md-page .md-read>h2{font-size:28px}.md-page .md-read>.md-orange{font-size:16px}}
+
+.md-applying-guides>a:last-child{grid-column:1/-1}@media(max-width:767px){.md-applying-guides>.md-card p{display:none}.md-applying-guides>.md-card{min-height:130px}}
