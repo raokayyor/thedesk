@@ -100,6 +100,7 @@ for (const [id, src] of Object.entries(REFERENCE_SOURCES)) { const cv = fs.readF
   if (i.score !== 60 || i.weakest !== 'hirevue' || i.label !== 'Interview ready' || i.parts.some(p => p.key === 'cv')) fails.push(`deskReady interview wrong: ${i.score} ${i.weakest}`);
   if (deskReady({ stage: 'interview', dials: { technical: 80, general: 80 } }).weakest !== 'hirevue') fails.push('not-started part should be weakest');
   if (deskReady({ stage: 'applying', dials: { cv: 80, numeracy: 80, commercial: 80 } }).ready !== true) fails.push('80s should be ready');
+  if (a.band !== 'amber' || a.parts.find(p => p.key === 'numeracy').band !== 'red' || deskReady({ stage: 'applying', dials: { cv: 80, numeracy: 80, commercial: 80 } }).band !== 'green') fails.push('RAG bands wrong');
   const now = new Date('2026-12-18');
   if (practiceDial([{ score: 70, at: '2026-12-10' }, { score: 50, at: '2026-12-15' }], now) !== 70) fails.push('practiceDial recent best');
   if (practiceDial([{ score: 80, at: '2026-10-01' }], now) !== 40) fails.push('practiceDial should fade to half');
