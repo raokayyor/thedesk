@@ -1,3 +1,8 @@
+# 18 Dec — desktop card/action swap
+
+Kayyor requested swapping the selected practice/1:1/firm-pack rows with the Your CV / next round / Learning hub card row. Desktop now shows readiness, black tracker card, three cards, question of the day, then the action rows. Phone remains action rows then compact daily question; three desktop cards remain absent on phone. Renderer responds to breakpoint changes and uses matching DOM order, not a CSS-only visual reorder. Learning tab unchanged. No engine/data/auth changes.
+
+Local browser verified desktop interview card order and unchanged 375px phone order. All 8 checks, 1346 bank recalculations, 37 site checks and build passed. Publishing from codex/member-desk-redesign-dec18; live verification follows below/next entry.
 # 18 Dec — member My Desk redesign LIVE verified
 
 Kayyor explicitly approved the production rollout after Preview. Production deployment dpl_HKc7oW3kV8iJUZeTm3xZPqJDsxi1 is READY at source d0195179615f92087623cf4798cd451da31efa6b (runtime implementation 487b376). target=production; all five primary public aliases assigned, no alias error. Production was rebuilt for its proper environment, not pointed at Preview's isolated schema.
