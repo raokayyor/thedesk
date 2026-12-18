@@ -1,3 +1,10 @@
+# 18 Dec — distinct Applying/Interviews tiles
+
+Kayyor clarified that the first annotations applied only to Interviews. Interviews desktop row now: Got an interview coming up? / HireVue practice / Technical questions. CV and Learning hub tiles removed only from that tab. Its lower row is split between the daily question and Interview question bank. Applying row now: Your CV / Application question help / Learning hub; its daily question is replaced by Build my competency answers plus Got an interview coming up?, including compact phone support cards. Learning tab unchanged. All existing score/stage/tracker/auth behavior retained.
+
+Added interview-questions.html/JS/CSS as a working destination using the existing gated learning-hub API and shared questionAnswerHtml renderer. Concept selector shows the existing technical question/answer bank, with links to firm questions and competency practice; no new model answers or marking rules. Locked answers remain withheld by the existing server. Interview setup now honors hirevue and competency format deep links as well as technical, so the new tiles preselect the correct format.
+
+Local browser checked distinct desktop tabs and zero phone horizontal overflow at375px. All 8 required checks, 1346 numerical recalculations, 37 site checks and build passed. Nine focused readiness tests passed. Pinned engines unchanged. Publishing on codex/member-desk-redesign-dec18; verify live bank loading and tab layouts after READY.
 # 18 Dec — desktop swap LIVE verified
 
 Production dpl_3XJjcS72G3BBtqomYoqUMWU6ugzp READY on source 26ff007b267e83adaa83e3028c5f38dae6bd4b4b, all primary aliases and no alias error. Live renderer HTTP200 contains the checked desktop order and responsive breakpoint handler. Refreshed owner's live dashboard and confirmed both Applying and Interviews now show the CV/add-interview/Learning hub cards directly under the black card, then the daily question, then practice/1:1/firm-pack links. Left Interviews open for Kayyor. Phone order verified unchanged locally at375px. No score/data changes.

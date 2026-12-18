@@ -19,7 +19,7 @@ import {liveChips,tagLive,markAnswer,MATRICES} from './lib/competency-rubric.mjs
 const micLevel=createInterviewMicLevel();
 const root=document.getElementById('memberTool'),$=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let model,questions=[],selected=0,practice=new URLSearchParams(location.search).get('format')==='technical'?'technical':'',mode='practice',chosenFirm='',stage='start',stream,local,timer,recognition,audio,audioUrl='',version=0,leaving=false,playback='',transcript='',firstTranscript='',followRecording=false,pendingFollow=null,allQuestions=[],briefShown=false;
+let model,questions=[],selected=0,practice=['hirevue','competency','technical'].includes(new URLSearchParams(location.search).get('format'))?new URLSearchParams(location.search).get('format'):'',mode='practice',chosenFirm='',stage='start',stream,local,timer,recognition,audio,audioUrl='',version=0,leaving=false,playback='',transcript='',firstTranscript='',followRecording=false,pendingFollow=null,allQuestions=[],briefShown=false;
 let playbackHasVideo=false,firmLoading=false,firmRequest=0;
 let technicalTopic='all',builderCleanup=()=>{};
 const attempts=new Map(),answered=new Set();

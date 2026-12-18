@@ -44,6 +44,6 @@ test('tab previews keep both engine stages and learning has no score',()=>{
   const interview=memberDeskMarkup({memberDesk:m},{tab:'interview',firstVisit:true});assert.ok(interview.includes('New stage, new score.'));assert.ok(interview.includes('Waiting'));
 });
 test('unsafe tracker text is escaped and daily question links to the chosen concept',()=>{
-  const m=buildMemberDesk({now,applications:[{firm:'<script>bad</script>',deadline:'2026-12-19'}]});
-  const html=memberDeskMarkup({memberDesk:m});assert.ok(!html.includes('<script>'));assert.ok(html.includes('&lt;script&gt;'));assert.ok(html.includes(m.question.href));
+  const m=buildMemberDesk({now,applications:[{firm:'<script>bad</script>',stage:'Interview',deadline:'2026-12-19'}]});
+  const html=memberDeskMarkup({memberDesk:m},{tab:'interview',desktop:true});assert.ok(!html.includes('<script>'));assert.ok(html.includes('&lt;script&gt;'));assert.ok(html.includes(m.question.href));
 });
