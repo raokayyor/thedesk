@@ -109,5 +109,20 @@ for (const [id, src] of Object.entries(REFERENCE_SOURCES)) { const cv = fs.readF
   const { overallScore } = await import('../../lib/cv-fault-framework.mjs');
   const d = cvDial(overallScore(cv, { route: 'am' }));
   if (!(d > 0 && d <= 100)) fails.push(`cvDial out of range: ${d}`); }
+// 18 Dec: Competency answers page — six competencies from the CV, no garbled text, no "At a <Proper Name>", lines not reused,
+// leadership built from a line where they actually led.
+{ const { competencySet } = await import('../../lib/competency-set.mjs'); const { garbled } = await import('../../lib/garble-guard.mjs');
+  for (const [id, src] of Object.entries(REFERENCE_SOURCES)) {
+    const set = competencySet(fs.readFileSync(new URL('../../' + src.file, import.meta.url), 'utf8'), 'am');
+    if (set.items.length !== 6) fails.push(`${id}: competencySet should list 6`);
+    const lines = set.items.map(i => i.line).filter(Boolean);
+    if (new Set(lines).size !== lines.length) fails.push(`${id}: competency answers reuse a CV line`);
+    for (const i of set.items) if (i.answer) {
+      if (/\bAt an? [a-z]+ [a-z]+ [A-Z]/.test(i.answer) || /\bAt a [aeiou]/i.test(i.answer) || /\bI did an? [\w ]*\b(participant|attendee|delegate)\b/i.test(i.answer)) fails.push(`${id} ${i.id}: bad "At a" opener: ${i.answer.slice(0, 60)}`);
+      const g = garbled(i.answer.replace(/\s*\[[^\]]*\]/g, '')); if (g && g.length) fails.push(`${id} ${i.id}: garbled (${g}): ${i.answer.slice(0, 60)}`);
+    }
+    const lead = set.items.find(i => i.id === 'leadership');
+    if (lead?.line && !/\b(founded|led|captain|chair|president|head of|manager)/i.test(lead.line)) fails.push(`${id}: leadership built from a non-leading line: ${lead.line.slice(0, 50)}`);
+  } }
 console.log(fails.length ? 'REAL CVs FAILED:\n' + fails.map(f => ' - ' + f).join('\n') : `REAL CVs: all ${CASES.length} pass (roles, sections, flagged lines, scores, unseen headings, employer swap)`);
 process.exit(fails.length && CI ? 1 : 0);
