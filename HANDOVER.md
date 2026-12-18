@@ -1,3 +1,11 @@
+# Briefing alignment correction
+
+Live 375px inspection showed photo beside heading displaced title from body/button left edge. Reworked top row to Read today + photo right; heading, description and Read CTA now share left edge with consistent 20px phone padding and explicit vertical gaps. No content removal.
+
+# Interview booking tile
+
+User replaces phone Interviews bottom 1:1 practitioner and Read firm pack text rows with one Arrange a 1:1 interview tile linking one-to-one.html. Desktop existing 1:1 resource tile uses same heading/CTA; Firm guides resource tile retained (only text row removed).
+
 # Practitioner photos — phone screener tile
 
 User requested five/six photos instead of single Kayyor photo. Tile now has six existing panel headshots (Kayyor, Peter, Darren, Michael, Vikram, Chris), with What screeners really look for and final CTA Read our practitioners’ take. All assets exist locally. Link remains insights.html.
