@@ -1,3 +1,7 @@
+# Numerical homepage illustration — publishing
+
+Replaced Read the figures / Work it out with accessible inline SVG: bars40->50 and calculator25%, arithmetic correct, colours match site. Phone123 placeholder replaced with calculator icon. Existing title/copy/chips/routes retained. Cache-busted sample-tools.css. Desktop screenshot:170px aligned preview/no overflow; phone28x32calculator/no page overflow. Required full build checks pass (All8,1346,70site,published graph audit). Publishing next.
+
 # LIVE verified — free tools batch
 
 Production hostname www.thedeskfinance.co.uk verified READY at exact a5d262394a1fa65c20acd163697115d22d800168, production deployment dpl_9dbDPYX3VKaMiT2DC2c4gMvPg4nw, all5 primary aliases. Live phone homepage shows Free CV check / HireVue interview / Numerical testing, no AC card. Actual /applications.html?trial=1&explore=1 opens step1 even with a guest CV saved; Skip -> three programme choices -> labelled Amelia sample; real re-mark7->8 after own-research detail. No live account drafts/CV changed. Live free-interview-result bundle verified served/current/no private interruption quote. All8 checks+1346 calculations+70 site tests pass. Implementation pushed a5d26239; this note-only commit is later. Phone homepage tab90 left open at #tools. Temporary QA8322 stopped; original8318 retained.
