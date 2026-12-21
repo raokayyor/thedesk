@@ -42,3 +42,18 @@
 @media(max-width:699px){.home-tools-v3 .home-tools-more{padding-bottom:20px;line-height:1.6;row-gap:14px}}
 
 @media(min-width:700px) and (max-width:899px){.home-tools-v3 .home-tools-heading h2{font-size:30px}}
+
+.home-tool-ring{flex:none;width:46px;height:46px;border-radius:50%;background:conic-gradient(#c98a2b 0 62%,#e2ddd5 62% 100%);display:none;align-items:center;justify-content:center}
+.home-tool-ring span{width:36px;height:36px;border-radius:50%;background:#fbfaf7;display:flex;align-items:center;justify-content:center;font-family:'EB Garamond',Georgia,serif;font-size:18px;font-weight:600;color:#1f2a2e}
+.home-tool-cv-copy{display:contents}
+@media(max-width:899px){
+ .home-tool-cv{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px 14px}
+ .home-tool-cv .home-tool-preview,.home-tool-cv .home-tool-description,.home-tool-cv .home-tool-meta{display:none}
+ .home-tool-cv .home-tool-body{display:grid;grid-template-columns:1fr;column-gap:12px;align-items:center;padding:0}
+ .home-cv-example .home-tool-cv .home-tool-body{grid-template-columns:46px 1fr}
+ .home-cv-example .home-tool-cv .home-tool-body>.home-tool-ring{display:flex;grid-row:1/span 2}
+ .home-tool-cv-copy{display:flex;flex-direction:column;gap:3px;min-width:0}
+ .home-tool-cv .home-tool-phone-description{display:block}
+ .home-tool-cv .home-tool-phone-arrow{display:block;padding:0}
+}
+@media(min-width:900px){.home-tool-cv .home-tool-preview{position:relative}.home-cv-example .home-tool-ring-desk{display:flex;position:absolute;top:12px;right:12px}}

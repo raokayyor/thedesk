@@ -1,3 +1,7 @@
+# Homepage CV-only example ring — publishing
+
+Added62amber decorative ring first in CV body and duplicate top-rightdesktoppreview. PhoneCVpreview hidden (desktopunchanged) forcompact73.4px tile, ring46left/text+arrowright. Desktop1280ringdoesnotoverlapstruckline. Other2tiles,people/photos/allcopy bytecomparison unchanged. New isolated home-cv-example module defaults hidden; requires desk session signedInfalse/noownassessment/report AND authoritative membership401. Thus hidden even when free account desk-home erroneously returns explorefalseidentity; status200 alwayshides. Unknown/failurehidden. Focus/BFcache recheck both session+membership andhideimmediately; sessionlogin/pagehide hide and invalidate stale requests. No authinfrastructurechanges. Fixtureguest390visible73.4px,1280topright; signedinfreebothringshidden,phone70.4px/nooverflow. Eligibilitytest passes andaddedtoCI. Full8/1346/70sitebuildaudit passed plus1eligibilityguard separately; remoteCIwillrun71. Publishing next.
+
 # LIVE heading consistency + orange CV action verified
 
 Production hostname READY dpl_5343o61qouSSXMyVZWu3i1qTagnB at exact ed933c12ca9359686234a9a249f437ac366e4ba4, targetproduction/all5aliases. Live390bothsame-answer/toolsheadings EBGaramond600/30px/33line;1280both600/40px/44line. Live sample UsemyCV orange rgb19686 42,height50,font16; carries preceding6fc1d941change. All8/1346/70site checks passed. QA8322stopped,8318kept,temporarybrowsertabsclosed/viewportreset. This noteonlycommit followsliveimplementation.
