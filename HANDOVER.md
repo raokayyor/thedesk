@@ -1,3 +1,7 @@
+# Remove Open Apply follow-up — publishing
+
+User requested removal of Open Apply beneath Apply bars. Removed from free and member desk Apply view, preserving the Interview link and shared Apply nav/hub; current unit assertions updated for explicit new requirement. Carries free readiness headings and desktop renderer fix plus homepage quote/hero edits. All8/1346/107passed desktopfix; focused tests rerun. Need final SHA deployready/livechecks; prior035ee75 deployment mayfinishfirst.
+
 # Free readiness headings follow-up — publishing
 
 User clarified free desk headings must say Application readiness / Interview readiness. Changed UI adapter only, phone+desktop; pinned lib/desk-ready remains exact, scoring unchanged, member headings unchanged. This copy follows desktoprendererfix1a3288f; deploy final combinedSHA. Full8/1346/107 alreadypassed desktopfix; focused free/hub tests rerun; remote releasegate reruns entirebuild. Carries homepage quote+audience+shortnote.

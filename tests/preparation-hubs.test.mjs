@@ -42,7 +42,7 @@ test('shared navigation classifies every hub and child consistently, including q
 test('desk tabs and whole bar links lead to the same hubs on both tiers',()=>{
  for(const tab of ['applying','interview']){
   const free=freeDeskMarkup(buildFreeDesk({now}),{tab}),member=memberDeskMarkup({memberDesk:buildMemberDesk({now})},{tab,wide:true});
-  for(const html of [free,member]){assert.ok(html.includes('Open '+(tab==='interview'?'Interview':'Apply')+' →'));for(const label of ['Apply','Interview','Learn'])assert.ok(html.includes('>'+label+'</button>'));assert.ok(!html.includes('>Applying</button>'));}
+  for(const html of [free,member]){assert.ok(!html.includes('Open Apply →'));if(tab==='interview')assert.ok(html.includes('Open Interview →'));for(const label of ['Apply','Interview','Learn'])assert.ok(html.includes('>'+label+'</button>'));assert.ok(!html.includes('>Applying</button>'));}
   assert.equal((free.match(/<a class="fd-bar-row" href=/g)||[]).length,3);assert.ok(!free.includes('<div class="fd-bar-row">'));
  }
 });
