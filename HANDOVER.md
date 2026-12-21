@@ -1,3 +1,7 @@
+# Homepage team heading follow-up — publishing
+
+User renamed c4 from Where our team has worked. to The team behind the framework. Only H2 text changed; logos/photos/people/testimonials untouched. Carries simplifiedhero5967670; its full8/1346/107/publicgraph passed, member/guest375/1280 checked. Need finalSHAready/liveverification.
+
 # Homepage hero simplified — publishing
 
 Latestuser removes homepage logo tagline, audience-above-H1 and generic-AI hero sentence. Homepage logo optout data-brand-no-tagline makes sharedbrand skip tagline only there; otherpagebrandingunchanged. Hero H1 then exact17px80%-ink subline For banking, markets, asset management, Big Four and insurance applications. Button/nocardnote unchanged; signed-in session now hideshero-cta-note and pendingstatehides ituntilaccountknown. Removed unused hidden coachpill tokeeprequestedorder. Carries quote removal, revised interview tick and Julia3rdtestimonial. Julia b4922af alreadyREADYallaliases dpl_GjVdVQkQnWPV2Sqw7BpEB11ySvKo, live1280+390verified3/3/noquote/correcttick; docsnotependingbecauseusersteeredhero. Full All8/1346/107/publicgraph passed. Local375guest logoonly/H1/exact17px80%-inksubline/CTA/note bottom354 fits; localmember BacktoMyDesk/notehidden displaynone;1280guest logoonly/notevisible/nooverflow. Need finalSHAready/allaliases/liveverify. Guest8329/session3060stopafter;8318session45931keep.
