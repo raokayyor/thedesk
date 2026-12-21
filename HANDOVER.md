@@ -1,3 +1,7 @@
+# LIVE one-section replacement verified
+
+Production hostname resolves READY dpl_FkBkCKYwYRCiozJyvcM42B6jhAva at exact d2c26f8b33ebca7b399c93d94126d32c1e2afeb2, target production, all5 primary aliases. Live390px check stacked cards,52x52roundphoto, no ChatGPT in section;1280px side-by-side. Hero and people section retained. Exact content outside replacement/new scoped CSS unchanged. All8/1346/70site checks pass. Temporary QA tabs closed; viewport reset. This note-only commit follows live implementation.
+
 # One-section homepage replacement — publishing
 
 User exact replacement of section.band.decoder with Every AI answer / sounds the same, two example cards, Kayyor52x52photo/byline and illustrative note. Added provided CSS scoped in index head; heading selector section.same-answer h2 ensures30px overrides existing section.band h2 without affecting any other section. Automated before/after string comparison confirmed every byte outside old section and added style unchanged: hero, people section/photos, numerical graphic, pricing all retained. No ChatGPT text in new section.390px stacked,1280px side-by-side470pxcards,photo52square/50%radius/cover/loaded,heading30px,nooverflow. All8,1346,70site and graphaudit pass. Publishing next; current branch codex/member-desk-redesign-dec18.
