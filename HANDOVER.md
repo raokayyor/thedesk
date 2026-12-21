@@ -1,3 +1,11 @@
+# Homepage founder quote follow-up — publishing
+
+User replaced same-answer photo caption with bold “Stop guessing what firms want to hear.”, second line “Twenty years on the desk. Now on your side.”, italic attribution “Kayyor Rao · ex-UBS, Commerzbank, Stifel”. Same existing photo, wrapper, styling and section preserved. Carries new sector subline. Required test/run-all.mjs completed: All 8 checks passed; final commit/deploy/live phone+desktop verification pending.
+
+# Homepage sector subline wording — publishing
+
+User replaced hero subline with “For investment banking, markets, asset management, accounting & insurance.” Expanded spelling, ampersand HTML-escaped. Only that paragraph text changed; same 17px style, hero order, button, note and all other sections remain unchanged. Run required checks and verify production SHA/aliases/live text before calling live. Keep original QA 8318/session45931.
+
 # LIVE green wording and additional gap trim verified
 
 Production dpl_FAcMbDG7r3PpwuBoBLh8rXRcwg2z READY at 53797ef43eb03c90c0e27c786a29f46dd760fe8c, all five primary aliases attached. Live desktop1280 computed hero bottom44px and same-answer top52px confirms another12px total reduction; green line reads exactly We know what stands out. Colour unchanged #237a47, phone375 checked on prior0ce414e, desktop-only media leaves phone unchanged. All8 required framework checks passed before publish; final Vercel gated build passed. QA tabs closed; no temporary viewport override or server left beyond original8318/session45931. Other sections unchanged.
