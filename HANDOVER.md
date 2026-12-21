@@ -1,3 +1,7 @@
+# Sample answer Use my CV emphasis — publishing
+
+Only sample result Use my CV action restyled from quiet text to dedicated orange button180x50,16px600type,centred with12/18pxmargins. Other copy/different-CV/copy-answer controls unchanged.390browser orange rgb19686 42,nooverflow,buttonreturnsstep1upload+skip. All8/1346/70site/buildaudit pass. Publishing next.
+
 # LIVE simplified application entry verified
 
 Production hostname READY dpl_39MXnMtVp6bAUCEJJm3LuZF3TtJ4 at exact1b1863c7f0fc921f648b3247f507a02541b92e55, targetproduction/all5aliases. Live390px: only two initial actions; AddCV orange rgb196,86,42 height60; outlined Skip48high immediatelybelowtop223visible; consenthidden. Skip->step2programme works. Localactualfilechooser selection reveals uncheckedconsent beforeupload; no studentaccountedited. All8/1346/70site checks passed. QA8322stopped; original8318kept. This notecommit follows liveimplementation.
