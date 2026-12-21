@@ -215,29 +215,36 @@ footer{border-top:1px solid var(--line);padding:24px 0 44px;font-size:13px;color
 <script src="/testing-analytics.js?v=20261118" data-testing-analytics defer></script><script defer src="/web-analytics.js"></script>
 <script type="module" src="/public-session.js?v=20261207-home-cv"></script><style>.hero-review-note .explore-first{font:inherit;color:inherit;text-decoration:underline;text-underline-offset:3px}@media(max-width:900px){.hero-review-note .explore-first{font-weight:700;color:var(--ink)}}</style><style>@media(max-width:900px){.hero-coach-pill,.hero-description{display:none!important}}</style><link rel="stylesheet" href="/brand-header.css?v=20261201-tagline" data-desk-brand-assets><script src="/brand-header.js?v=20261201-tagline" defer></script><link rel="stylesheet" href="/home-seminar-more.css?v=20261201-sessions"><link rel="stylesheet" href="/pricing-cards.css?v=20261203-plans"><link rel="stylesheet" href="/sample-tools.css?v=20261221-cv-ring"><script src="/home-tool-clicks.js?v=20261207-tools-v3" defer></script><style>.people-section .practitioner-heading h2{margin-bottom:0}.practitioner-subline{font:400 17px/1.45 Figtree,Arial,sans-serif;color:#5d676b;margin:6px 0 0}@media(min-width:1024px){.people-section>.practitioner-heading{grid-column:1;grid-row:2}.people-section .practitioner-heading h2{font-size:40px!important;margin:0!important}}</style><style>@media(max-width:699px){.top nav{gap:10px;font-size:12px;flex-wrap:wrap;justify-content:flex-end;max-width:220px}.home-tools-more{flex-wrap:wrap;gap:12px}}</style><link rel="stylesheet" href="/phone-conversion.css?v=20261211-next-step"><link rel="stylesheet" href="/membership-offer.css"><script type="module" src="/membership-offer.js"></script><style>.hero-yours{font:400 18px/1.4 Figtree,Arial,sans-serif;color:#6b747a;margin:14px 0 0}</style><style id="same-answer-styles">
 .same-answer{display:flex;flex-direction:column;gap:14px}
+.same-answer h2{margin:0;font-family:'EB Garamond',Georgia,serif;font-weight:600;font-size:32px;line-height:1.08}
 .sa-green-line{color:#2f5a45}
-@media(max-width:899px){section.same-answer #sameTitle{font-size:clamp(20px,5.6vw,30px)}}
-section.same-answer h2{font-family:'EB Garamond',Georgia,serif;font-weight:600;font-size:30px;line-height:1.1;margin:0;max-width:none}
-.sa-question{font:400 15px/1.4 Figtree,Arial,sans-serif;color:#6b747a;margin:0;grid-column:1/-1}
-.sa-card{display:flex;flex-direction:column;gap:6px;padding:16px;border-radius:16px}
-.sa-generic{background:#ebe6dd}
-.sa-generic p{margin:0;font-size:15px;line-height:1.45;color:#6b747a}
-.sa-generic s{text-decoration-color:#b3402a}
+.sa-q{align-self:flex-start;padding:10px 14px;border-radius:14px 14px 14px 4px;background:#1f2a2e;color:#fff;font-size:16px;font-weight:600}
+.sa-card{display:flex;flex-direction:column;gap:10px;padding:16px;border-radius:16px}
+.sa-generic{background:#fbfaf7;border:1px solid #e2ddd5}
 .sa-yours{background:#e4efe8}
-.sa-line{margin:0;font-family:'EB Garamond',Georgia,serif;font-size:21px;font-weight:600;line-height:1.3;color:#1f2a2e}
+.sa-card p{margin:0;font-size:17px;line-height:1.5;color:#1f2a2e}
 .sa-label{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
 .sa-bad{color:#b3402a}
 .sa-good{color:#2f5a45}
-.sa-who{display:flex;gap:12px;align-items:center}
-.sa-who img{flex:none;width:52px;height:52px;border-radius:50%;object-fit:cover}
-.sa-who p{margin:0;font-size:15px;line-height:1.4}
-.sa-who span{color:#6b747a}
-.sa-note{font-size:12px;color:#6b747a}
+mark.sa-red{background:#f6d9d2;color:#8f2f1f;border-radius:4px;padding:0 3px}
+mark.sa-green{background:#cfe5d8;color:#1f4a36;border-radius:4px;padding:0 3px;font-weight:600}
+.sa-tags{display:flex;gap:6px;flex-wrap:wrap}
+.sa-tags span{font-size:13px;font-weight:600;border-radius:12px;padding:4px 10px}
+.sa-tags .bad{color:#8f2f1f;background:#f6d9d2}
+.sa-tags .good{color:#1f4a36;background:#cfe5d8}
+.sa-arrow{align-self:center;font-size:14px;font-weight:600;color:#6b747a}
+.sa-who-row{display:flex;gap:12px;align-items:center}
+.sa-who-row img{flex:none;width:48px;height:48px;border-radius:50%;object-fit:cover}
+.sa-who-row p{margin:0;font-size:16px;line-height:1.4}
+.sa-who-row span{color:#6b747a}
 @media(min-width:900px){
- .same-answer{display:grid;grid-template-columns:1fr 1fr;gap:18px 20px;max-width:none;margin:0}section.same-answer{padding:48px 0}section.same-answer h2{font-size:40px}.same-answer .sa-card{padding:22px}.same-answer .sa-generic p{font-size:16px}.same-answer .sa-line{font-size:26px}
- .same-answer h2{grid-column:1/-1}
- .sa-who,.sa-note{grid-column:1/-1}
+ .same-answer{display:grid;grid-template-columns:1fr 1fr;column-gap:20px;row-gap:16px;max-width:980px;margin:0 auto}
+ .same-answer h2,.sa-q,.sa-who-row{grid-column:1/-1}
+ .sa-arrow{display:none}
+ .sa-generic{grid-column:1}
+ .sa-yours{grid-column:2}
 }
+/* Keep the supplied heading size clear of the site's general band heading rule. */
+section.band.same-answer h2{font-size:32px;line-height:1.08;max-width:none}
 </style><script type="module" src="/home-cv-example.mjs"></script><style id="home-trust-fixes">
 .hero{grid-template-columns:minmax(0,1fr)}.hero>div:first-child{max-width:680px}.hero h1{max-width:20ch}
 .hero .hero-cta{display:flex;align-items:center;justify-content:center;background:var(--ink);color:var(--card);height:56px;min-height:56px;border-radius:28px;text-decoration:none;font-weight:600;margin:20px 0 0;width:100%;max-width:480px}
@@ -281,18 +288,25 @@ section.same-answer h2{font-family:'EB Garamond',Georgia,serif;font-weight:600;f
 
 <section class="band same-answer" aria-labelledby="sameTitle">
   <h2 id="sameTitle">Every AI answer sounds the same.<br><span class="sa-green-line">We know what scores.</span></h2>
-  <p class="sa-question">“Tell me about a time you worked in a team.”</p>
+  <div class="sa-q">“Tell me about a time you worked in a team.”</div>
+
   <div class="sa-card sa-generic">
-    <span class="sa-label sa-bad">✗ The answer everyone pastes in</span>
-    <p><s>“I thrive in collaborative environments. In a group project, we divided tasks, communicated effectively and delivered on time.”</s></p>
+    <span class="sa-label sa-bad">✗ The AI answer</span>
+    <p>“I <mark class="sa-red">thrive in collaborative environments</mark>. In a group project, <mark class="sa-red">we</mark> divided tasks and <mark class="sa-red">communicated effectively</mark>.”</p>
+    <div class="sa-tags"><span class="bad">Could be anyone</span><span class="bad">No number</span></div>
   </div>
+
+  <div class="sa-arrow">↓ Rebuilt from your CV</div>
+
   <div class="sa-card sa-yours">
     <span class="sa-label sa-good">✓ Your CV + our experience</span>
-    <p class="sa-line">“Our society’s events were losing money. As treasurer, I split the venue and catering talks with two committee members. We cut costs by a fifth, enough to fund two extra speaker nights.”</p>
+    <p>“As treasurer, <mark class="sa-green">I</mark> renegotiated venue and catering with two committee members. Costs fell <mark class="sa-green">by a fifth</mark>, enough for <mark class="sa-green">two extra speaker nights</mark>.”</p>
+    <div class="sa-tags"><span class="good">What you did</span><span class="good">A number</span><span class="good">A result</span></div>
   </div>
-  <div class="sa-who">
-    <img src="/assets/kayyor-rao.jpg" alt="Kayyor Rao" width="52" height="52" onerror="this.onerror=null;this.src='/assets/people/kayyor-rao.jpg'">
-    <p>Your facts, shaped by people who’ve done the job.<br><span>Kayyor Rao · ex-UBS, Commerzbank, Stifel</span></p>
+
+  <div class="sa-who-row">
+    <img src="/assets/kayyor-rao.jpg" alt="Kayyor Rao" width="48" height="48" onerror="this.onerror=null;this.src='/assets/people/kayyor-rao.jpg'">
+    <p><b>Our tools build it from your CV. Our experience decides what good looks like.</b><br><span>Kayyor Rao · ex-UBS, Commerzbank, Stifel</span></p>
   </div>
 </section>
 
