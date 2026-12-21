@@ -96,6 +96,15 @@ for (const [id, src] of Object.entries(REFERENCE_SOURCES)) { const cv = fs.readF
 { const { deskReady, practiceDial, cvDial } = await import('../../lib/desk-ready.mjs');
   const a = deskReady({ stage: 'applying', dials: { cv: 74, numeracy: 58, commercial: 66 } });
   if (a.score !== 68 || a.weakest !== 'numeracy' || a.today.key !== 'numeracy') fails.push(`deskReady applying wrong: ${a.score} ${a.weakest}`);
+  // Partial (explore / free): started parts only, labelled; nothing started = null; members unchanged.
+  const pa = deskReady({ dials: { cv: 62 }, partial: true });
+  if (pa.score !== 62 || pa.line !== '13 points to go · from your CV so far') fails.push(`deskReady partial CV wrong: ${pa.score} ${pa.line}`);
+  const pn = deskReady({ dials: {}, partial: true });
+  if (pn.score !== null || pn.line !== 'Not started yet' || pn.band !== null) fails.push(`deskReady partial empty wrong: ${pn.score} ${pn.line}`);
+  const pf = deskReady({ dials: { cv: 62 } });
+  if (pf.score !== 31 || pf.basis) fails.push(`deskReady member score changed: ${pf.score}`);
+  const p2 = deskReady({ dials: { cv: 62, numeracy: 80 }, partial: true });
+  if (p2.score !== 68 || !/from your CV and numeracy so far/.test(p2.line)) fails.push(`deskReady partial two wrong: ${p2.score} ${p2.line}`);
   const i = deskReady({ stage: 'interview', dials: { hirevue: 52, technical: 60, general: 66 } });
   if (i.score !== 60 || i.weakest !== 'hirevue' || i.label !== 'Interview ready' || i.parts.some(p => p.key === 'cv')) fails.push(`deskReady interview wrong: ${i.score} ${i.weakest}`);
   if (deskReady({ stage: 'interview', dials: { technical: 80, general: 80 } }).weakest !== 'hirevue') fails.push('not-started part should be weakest');
