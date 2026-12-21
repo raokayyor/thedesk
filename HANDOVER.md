@@ -1,3 +1,7 @@
+# Homepage cleanup + width/spacing — publishing
+
+Removed only hero Live workshop aside and homepage home-open-session loader. Removed Example lines are illustrative note from same-answer. User supersedes exact prior960px/30px desktop sizing: same-answer now aligns full1100px with tools,40px heading,22pxcardpadding/26pxexample/16pxgeneric,48pxverticalpadding. Phone retained stack; tools-more gets20pxpadding below Finance concepts tests and more,1.6lineheight,14pxrowgap,desktop unchanged. Cache-busted CSS. Browser1280fullwidth alignment and390nooverflow verified; workshop/note absent,20pxgap below phone line. Required All8/1346/70site/fullbuild passed. Publishing next.
+
 # LIVE one-section replacement verified
 
 Production hostname resolves READY dpl_FkBkCKYwYRCiozJyvcM42B6jhAva at exact d2c26f8b33ebca7b399c93d94126d32c1e2afeb2, target production, all5 primary aliases. Live390px check stacked cards,52x52roundphoto, no ChatGPT in section;1280px side-by-side. Hero and people section retained. Exact content outside replacement/new scoped CSS unchanged. All8/1346/70site checks pass. Temporary QA tabs closed; viewport reset. This note-only commit follows live implementation.
