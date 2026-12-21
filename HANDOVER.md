@@ -1,3 +1,7 @@
+# Free application skip and homepage tools — release batch
+
+Explicit Skip for now opens a labelled Amelia sample without CV/account reads or saves; add research re-marks the sample with the unchanged engine. Demo POST remains same-origin, validates length; fixture verifies no persistence and existing ownership rules. Saved-CV flow now states Using your saved CV and offers Use a different CV, because guest browser ownership can load a saved assessment even while logged out. Homepage phone AND desktop: Free CV check, HireVue, Numerical testing replaces AC; other tools remain on Practise. Proper numerical click event added; historical AC analytics retained. All8 checks,1346 calculations,68 site checks and published graph audit passed. Final additional saved-CV explanatory link syntax checked. Pending production deployment/live UI verification. Current branch codex/member-desk-redesign-dec18.
+
 # Latest full release LIVE — verified
 
 Production hostname www.thedeskfinance.co.uk resolves to READY deployment dpl_3T25tjepdhZTNzEtJurmYtYrgtZq at exact source24d6b29e9fbb5e2c298ffa8171065685f8055666, target production. After rollback, Vercel held automatic promotion; explicitly promoted this NEW production-built artifact (never a Preview artifact). list_promote_aliases showed all5 primary domains completed; get_deployment by production hostname confirmed intended SHA. Compiled free-interview-result returned200/self-contained/only approved excerpt.

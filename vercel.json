@@ -75,6 +75,9 @@
     },
     "api/firm-guides.js": {
       "includeFiles": "{interview-bank.js,interview-firm-packs.js,firm-review-packs.js}"
+    },
+    "api/free-application.js": {
+      "includeFiles": "{data/firm-interview-packs.json,samples/amelia-report.json}"
     }
   },
   "crons": [
