@@ -1,3 +1,7 @@
+# LIVE homepage cleanup + byline verified
+
+Production dpl_Ab7TB7PXvvMqesbaviioLvB3ZTKs READY at exact f68fc5ae1a938649ed945faa976f8214d57ea4a5; all5 primary aliases assigned. Live390phone: workshopfalse/notefalse, byline Kayyor Rao · Over20years in investment banking (normal rendered spacing), toolsfooter20pxbottompadding,nooverflow.1280desktop: same-answer andtools both1100wide,heading40px. All previous approved sections retained. Full checks All8/1346/70site passed for underlying cleanup; finaladditional byline copy included in Vercel checked build. Current note-onlycommit followsimplementation.
+
 # Homepage byline correction
 
 Latest user correction: same-answer byline is Kayyor Rao · Over20years in investment banking (rendered with normal spacing). Adds to pending452be4fc release: workshop/note removals/fullwidth and mobiletools spacing. Copy-only change; no engine/CSS change. Prior complete release checks passed; verify final live byline with the whole batch.
