@@ -1,3 +1,7 @@
+# Homepage hero/comparison gap trim — publishing
+
+User requested a smidge less whitespace at the hero/comparison divider on desktop. At1024+ only, hero bottompadding56to50 and same-answer toppadding64to58: totalgap12pxless, divider6pxup. Phone/tabletandotherbands unchanged. Carries simplifiedhero+teamframeworkheading; previousfull8/1346/107passed, finalremoteCIgated. Need finalSHAready/liveCSSgap+hero/headlinecheck.
+
 # Homepage team heading follow-up — publishing
 
 User renamed c4 from Where our team has worked. to The team behind the framework. Only H2 text changed; logos/photos/people/testimonials untouched. Carries simplifiedhero5967670; its full8/1346/107/publicgraph passed, member/guest375/1280 checked. Need finalSHAready/liveverification.
