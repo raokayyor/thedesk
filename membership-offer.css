@@ -4,7 +4,3 @@
 
 .membership-offer .offer-yours{font:400 14px/1.45 Figtree,Arial,sans-serif;color:#6b747a;margin:14px 0}
 
-.mem-quote{display:flex;gap:12px;align-items:flex-start;padding-bottom:14px;border-bottom:1px solid #3a474c}
-.mem-quote img{flex:none;width:44px;height:44px;border-radius:50%;object-fit:cover}
-.mem-quote p{margin:0;font-family:'EB Garamond',Georgia,serif;font-size:20px;font-weight:600;line-height:1.3;color:#fff}
-.mem-quote span{display:block;margin-top:4px;font-family:Figtree,Arial,sans-serif;font-size:13px;font-weight:400;color:#cdd5d9}
