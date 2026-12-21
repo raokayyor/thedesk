@@ -6,11 +6,20 @@ import {firmList,resolveFirm} from '../lib/firm-interview.mjs';
 import {applicationRoute} from '../application-route.mjs';
 import {protectCvJson} from '../server/cv-output-guard.mjs';
 import {freeApplication,freeApplicationDemo} from '../server/free-application.mjs';
+import {minimiseCv} from '../lib/cv-data-minimisation.mjs';
 export default async function handler(req,res){
  res.setHeader('Cache-Control','private, no-store');res.setHeader('Vary','Cookie');
  if(!['GET','POST'].includes(req.method))return res.status(405).end();if(req.method==='POST'&&!sameOrigin(req,res))return;
  try{
   const b=req.method==='GET'?req.query||{}:req.body||{};
+  if(b.cvText!==undefined){
+   if(req.method!=='POST'||b.consent!==true)return res.status(400).json({error:'Confirm CV processing consent first.'});
+   if(typeof b.cvText!=='string'||b.cvText.trim().length<100||b.cvText.length>40000)return res.status(400).json({error:'Use a readable CV between 100 and 40,000 characters.'});
+   if(b.research!==undefined&&(typeof b.research!=='string'||b.research.length>3000))return res.status(400).json({error:'Keep your own detail under 3,000 characters.'});
+   const cv=minimiseCv(b.cvText);
+   protectCvJson(res,{page:'/application-help.html'});
+   return res.json({...freeApplication(cv,{firm:'Barclays',route:'ibd',research:String(b.research||'').trim()}),uploaded:true});
+  }
   if(b.demo==='1'){
    if(b.research!==undefined&&(typeof b.research!=='string'||b.research.length>3000))return res.status(400).json({error:'Keep your own detail under 3,000 characters.'});
    return res.json(await freeApplicationDemo({research:String(b.research||'').trim()}));
