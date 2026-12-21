@@ -1,15 +1,18 @@
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export const FREE_PRACTISE=[
  ['cv','Your CV score','See what a screener sees. You get your score and your first fix.','Free','10 min','/assessment-start.html','sheet'],
+ ['applications','Application answers','Build an answer from a real example.','Free preview','','/application-help.html?trial=1','sheet'],
  ['firms','Firm guides','What they ask, and why. First 3 answers open.','Preview','','/firm-interview-guides.html?preview=1','apps'],
  ['interview','Video interview','One question on camera, marked line by line.','Free','3 min','/interview-taster.html','cam'],
  ['group','Group exercise','A live task with three AI candidates.','Free','5 min','/assessment-centre.html?trial=1','group'],
  ['dcf','Technical questions','Walk me through a DCF. Learn it, then answer on camera.','Free','4 min','/concept-interview.html?concept=ib-1.q1&trial=1','calc'],
- ['numerical','Numerical tests','Five questions, marked with the working.','Free','5 questions','/tests.html?trial=1&section=numerical','calc'],
+ ['numerical','Numerical testing','Five questions, marked with the working.','Free','5 questions','/tests.html?trial=1&section=numerical','calc'],
  ['commercial','Commercial tests','Five questions on markets, accounting and business.','Free','5 questions','/tests.html?trial=1&section=commercial','calc'],
  ['learn','Learning hub','Learn the concepts for your sector.','Free preview','','/learn.html','sheet'],
  ['crib','Crib sheet','Your assessment-centre notes on one page.','Free','One page','/ac-crib.html?trial=1&sample=amelia&firm=barclays','sheet']
 ];
+const freeToolOrder=['cv','numerical','applications','interview','group'];
+FREE_PRACTISE.sort((a,b)=>(freeToolOrder.includes(a[0])?freeToolOrder.indexOf(a[0]):99)-(freeToolOrder.includes(b[0])?freeToolOrder.indexOf(b[0]):99));
 export function freePractiseMarkup(d,icon,{all=false}={}){
  const firm=!d.explore&&!d.sample?(d.profile?.targetFirm||d.profile?.targetFirms?.[0]||''):'';
  const cards=FREE_PRACTISE.map(([key,name,copy,tag,time,href,ic])=>{if(key==='firms'&&firm){href+='&firm='+encodeURIComponent(firm);}return '<div class="free-practise-wrap"><a class="free-practise-tile" href="'+esc(href)+'" '+(key==='firms'&&!firm?'data-pick-practise-firm':'')+'><span class="free-practise-icon">'+icon(ic)+'</span><span class="free-practise-content"><strong>'+esc(name)+'</strong><span class="free-practise-copy">'+esc(copy)+'</span><span class="free-practise-meta"><span class="free-practise-tag '+(tag==='Free'?'free':'preview')+'">'+tag+'</span><span>'+time+'</span></span></span></a>'+(key==='firms'&&firm?'<button class="free-practise-change" data-pick-practise-firm>Change firm</button>':'')+'</div>';}).join('');

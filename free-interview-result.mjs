@@ -1,0 +1,9 @@
+import {insightById} from './data/practitioner-insights.mjs';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+export function freeInterviewResult(mark){
+ const score=mark.score,band=score>=7?'strong':score>=5?'solid':'first',colour=score>=7?'#8fc4a6':score>=5?'#d9b25a':'#e0876a';
+ const rows=mark.rows||[],worked=rows.find(r=>r.score>0),fixes=rows.map((row,index)=>({...row,index,missing:row.max-row.score})).filter(r=>r.missing>0).sort((a,b)=>b.missing-a.missing||a.index-b.index).slice(0,2);
+ const failedPart=rows.some(r=>r.key==='part'&&r.score<r.max),insight=failedPart?insightById('kr-we'):null;
+ const firstSentence=insight?.note?.match(/^.*?[.!?](?:["”])?(?=\s|$)/s)?.[0]||insight?.note;
+ return '<div class="free-result-top"><div class="free-score-ring" aria-label="'+score+' out of 10" style="--free-score-fill:'+score*10+'%;--free-score-colour:'+colour+'"><div><b>'+score+'</b><small>out of 10</small></div></div><h1>'+({strong:'Strong answer.',solid:'A solid start.',first:'Good first go.'}[band])+'</h1><p>'+(score>=7?'One change would make it sharper.':'Two changes would lift this a lot.')+'</p></div>'+(worked?'<aside class="free-worked"><b>What worked:</b><p>'+esc(worked.label)+'</p></aside>':'')+(fixes.length?'<div class="free-priority-fixes"><h2>FIX THESE TWO FIRST</h2><p class="free-result-yours">Assessors hear the same polished answers all day. Your part is what stands out.</p>'+fixes.map((r,i)=>'<article><span>'+(i+1)+'</span><div><h3>'+esc(r.label)+'</h3><p>'+esc(r.fix)+'</p></div></article>').join('')+'</div>':'')+(insight?'<aside class="free-result-practitioner"><img src="/assets/kayyor-rao.jpg" alt="Kayyor Rao" width="40" height="40"><div><small>Kayyor Rao · 20 years in banking</small><p>'+esc(firstSentence)+'</p></div></aside>':'');
+}
