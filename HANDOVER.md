@@ -1,3 +1,7 @@
+# LIVE green wording and additional gap trim verified
+
+Production dpl_FAcMbDG7r3PpwuBoBLh8rXRcwg2z READY at 53797ef43eb03c90c0e27c786a29f46dd760fe8c, all five primary aliases attached. Live desktop1280 computed hero bottom44px and same-answer top52px confirms another12px total reduction; green line reads exactly We know what stands out. Colour unchanged #237a47, phone375 checked on prior0ce414e, desktop-only media leaves phone unchanged. All8 required framework checks passed before publish; final Vercel gated build passed. QA tabs closed; no temporary viewport override or server left beyond original8318/session45931. Other sections unchanged.
+
 # Homepage desktop gap tightened again — publishing
 
 User requests another small reduction between hero and same-answer. At1024px+ only, hero padding-bottom50to44 and comparison padding-top58to52: another12px total. Phone/tablet unchanged. Carries green wording We know what stands out., already READY/allaliases/live375greenverified at0ce414e / dpl_HqvLZcFHhwTyXTrH8mbbXdz6mWEv. Required test/run-all.mjs: All 8 checks passed; verify final SHA/aliases/live computed gap values.
