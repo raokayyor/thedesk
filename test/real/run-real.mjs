@@ -130,5 +130,10 @@ for (const [id, src] of Object.entries(REFERENCE_SOURCES)) { const cv = fs.readF
   const want = { '': 'teamwork', 'Spring Week': 'drive', 'Summer internship': 'teamwork', 'Graduate programme': 'leadership' };
   for (const [p, comp] of Object.entries(want)) { const q = freeInterviewQuestion(cv, 'markets', { programme: p });
     if (q.competency !== comp || !q.expect || q.tips?.length !== 2) fails.push(`free interview for "${p}" should be ${comp}, got ${q.competency}`); } }
+{ const { markFreeAnswer } = await import('../../lib/free-interview.mjs');
+  const sp = markFreeAnswer('I trained for a half marathon while working weekends. I missed two weeks injured, rebuilt slowly and finished. It taught me to keep going.', 'spring week');
+  if (sp.rows.find(r => r.key === 'learned').score < 1) fails.push('spring: "what you learnt" should count without a banking link');
+  const gr = markFreeAnswer('I led our society committee. I decided to move events online and got the team behind it. Attendance went up a lot and members were happier. It taught me to make the call.', 'graduate');
+  if (gr.rows.find(r => r.key === 'result').score >= 2) fails.push('graduate: result without a number should not get full marks'); }
 console.log(fails.length ? 'REAL CVs FAILED:\n' + fails.map(f => ' - ' + f).join('\n') : `REAL CVs: all ${CASES.length} pass (roles, sections, flagged lines, scores, unseen headings, employer swap)`);
 process.exit(fails.length && CI ? 1 : 0);
