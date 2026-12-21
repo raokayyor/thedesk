@@ -124,5 +124,11 @@ for (const [id, src] of Object.entries(REFERENCE_SOURCES)) { const cv = fs.readF
     const lead = set.items.find(i => i.id === 'leadership');
     if (lead?.line && !/\b(founded|led|captain|chair|president|head of|manager)/i.test(lead.line)) fails.push(`${id}: leadership built from a non-leading line: ${lead.line.slice(0, 50)}`);
   } }
+// 21 Dec: free interview question changes with the programme; default stays teamwork.
+{ const { freeInterviewQuestion } = await import('../../lib/free-interview.mjs');
+  const cv = fs.readFileSync(new URL('../../test/real/cv-01-stacked-combined.txt', import.meta.url), 'utf8');
+  const want = { '': 'teamwork', 'Spring Week': 'drive', 'Summer internship': 'teamwork', 'Graduate programme': 'leadership' };
+  for (const [p, comp] of Object.entries(want)) { const q = freeInterviewQuestion(cv, 'markets', { programme: p });
+    if (q.competency !== comp || !q.expect || q.tips?.length !== 2) fails.push(`free interview for "${p}" should be ${comp}, got ${q.competency}`); } }
 console.log(fails.length ? 'REAL CVs FAILED:\n' + fails.map(f => ' - ' + f).join('\n') : `REAL CVs: all ${CASES.length} pass (roles, sections, flagged lines, scores, unseen headings, employer swap)`);
 process.exit(fails.length && CI ? 1 : 0);
