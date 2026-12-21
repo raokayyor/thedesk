@@ -7,7 +7,7 @@
   const name=document.createElement('span');name.className='desk-wordmark-name';
   while(link.firstChild)name.append(link.firstChild);
   const tagline=document.createElement('span');tagline.className='desk-brand-tagline';tagline.textContent=label;
-  link.append(name,tagline);link.classList.add('desk-wordmark');link.href=target();
+  link.append(name);if(!link.hasAttribute('data-brand-no-tagline'))link.append(tagline);link.classList.add('desk-wordmark');link.href=target();
  }
  function refresh(){
   document.querySelectorAll('a.desk-wordmark,a.desk-side-logo').forEach(link=>link.setAttribute('href',target()));

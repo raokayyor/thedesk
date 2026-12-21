@@ -21,7 +21,7 @@ window.DeskSession.then(d=>{if(location.pathname==='/try.html'){if(d?.signedIn){
  }
  if(['/','/index.html'].includes(location.pathname)){
  const target=d.member?'/my.html':d.report?.url||'/assessment-start.html',label=d.member?'Back to My Desk':d.report?.url?'See my result':'Start my free assessment';document.body.dataset.homeTarget=target;
- document.querySelectorAll('.hero-review-note,.hero-privacy').forEach(el=>{el.hidden=true;el.style.display='none';});
+ document.querySelectorAll('.hero-review-note,.hero-privacy,.hero-cta-note').forEach(el=>{el.hidden=true;el.style.display='none';});
  if(d.member){document.body.classList.add('homepage-member');const pricing=document.getElementById('homepagePricing');if(pricing){pricing.removeAttribute('aria-labelledby');pricing.setAttribute('aria-label','Member daily question');pricing.innerHTML='<p class="signed-in-member-line"><a href="/interview.html?ready=1&daily=1">You’re a member. Today’s question is ready →</a></p>';}document.querySelectorAll('.final,.mobile-sticky-cta,.phone-pricing-links').forEach(el=>{el.hidden=true;el.style.display='none';});}
  document.querySelectorAll('a[href*="assessment-start"]').forEach(a=>{if(a.closest('#tools')||!d.member&&!d.report?.url)return;a.textContent=a.closest('#phoneScoreBar')?'Start →':label;a.href=target;});const hero=document.querySelector('.hero-cta');if(hero){hero.textContent='Back to My Desk';hero.href='/my.html';}const bar=document.querySelector('#phoneScoreBar>span');if(bar)bar.textContent=d.member?'Your Desk':d.report?.url?'Your saved result':'Free assessment · 10 mins';
  }
