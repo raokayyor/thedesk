@@ -1,3 +1,11 @@
+# Release packaging fix — publishing corrected batch
+
+Live check of54d6cafe caught free-interview-result importing data/practitioner-insights.mjs, intentionally excluded from public output. Source-tree tests/local fixture did not catch this. Rolled production back via Vercel request_rollback to working dpl_FVWMa4L71kFCTxdnkQiGhDEXUiRT / cb8d567; confirmed primary aliases and old functional free script. All new features remain committed on branch.
+
+Fix: scripts/public-interview-insight.mjs supplies ONLY approved kr-we first sentence. Build bundles free-interview-result.mjs to self-contained public module, keeping full insights source excluded. New regression loads actual bundle with no remaining imports and checks no other notes/private continuation. Build now also resolves interview-taster, member-applications and competency browser graphs against .site, where excluded files actually are absent. All8 checks,1346 recalculations,67 site checks pass; published graphs audit passes. Served .site itself on8321 and browser confirmed free question screen initializes/Start answering now present. Never record during QA.
+
+Corrected release publishing next. Original requested live free tab81 currently showed prior ready state; refresh only once fixed production is READY (no user recording in progress). Temporary artifact server8321 can stop after verification; user local8318 retained.
+
 # Answer builders + free tools + Make it yours — release batch
 
 Member application answers: tracked-firm chips and Add/route picker; real tracked deadline only; list statuses; numbered white/amber editable part cards from applicationSet. Server-owned saves scoped by account, assessment, CV hash, firm and route; missing parts + real word limit control readiness. Preview joins parts; existing Check/Copy/Improve and reason confirmation retained. Applying full improvement keeps still-unfilled personal prompts. Guard now explicitly preserves intentionally blank parts.text/prompt (not generated prose). CV/answer data remains server-owned; no live account/auth infrastructure changes.
