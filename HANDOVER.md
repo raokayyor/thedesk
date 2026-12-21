@@ -1,3 +1,7 @@
+# Homepage heading consistency — publishing
+
+User noticed Now see how youd score lighter/different sizing. Toolsheading now EB Garamond600,40pxdesktop/30pxbelow900,1.1lineheight,exactly matches same-answer h2. Browser390computed both30/600/33lineheight;1280both40/600/44. Only sample-tools headingrules +cachequery changed. Larger orange UsemyCV preceding6fc1d941 is READYproduction; finalcombinedreleasewillverifyboth. All8/1346/70site/buildaudit pass.
+
 # Sample answer Use my CV emphasis — publishing
 
 Only sample result Use my CV action restyled from quiet text to dedicated orange button180x50,16px600type,centred with12/18pxmargins. Other copy/different-CV/copy-answer controls unchanged.390browser orange rgb19686 42,nooverflow,buttonreturnsstep1upload+skip. All8/1346/70site/buildaudit pass. Publishing next.

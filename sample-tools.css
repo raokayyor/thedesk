@@ -1,7 +1,7 @@
 .home-sample-tools{min-width:0;max-width:100%;margin-top:28px;scroll-margin-top:20px}.hero>div:first-child{min-width:0}
 .home-tools-v3 .home-tools-heading{display:block;margin:0}
 .home-tools-v3 .home-tools-kicker{font:700 12px Figtree,Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#c4562a}
-.home-tools-v3 .home-tools-heading h2{font:500 40px/1.1 'EB Garamond',Georgia,serif;margin:8px 0 6px}
+.home-tools-v3 .home-tools-heading h2{font:600 40px/1.1 'EB Garamond',Georgia,serif;margin:8px 0 6px}
 .home-tools-v3 .home-tools-subline{color:#5d676b;font-size:16px;margin:0}
 .home-tool-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
 .home-tool-v3{min-width:0;background:#fffdfa;border:1px solid #e4ded4;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none;color:#1f2a2e}
@@ -18,7 +18,7 @@
 .home-tools-v3 .home-tool-phone-description,.home-tool-phone-icon,.home-tool-phone-arrow,.home-tools-more-phone{display:none}
 .home-tool-v3:focus-visible,.home-tools-more a:focus-visible{outline:3px solid #c4562a;outline-offset:3px}
 @media(max-width:699px){
- .home-tools-v3 .home-tools-heading h2{font-size:32px}.home-tools-v3 .home-tools-subline{display:none}
+ .home-tools-v3 .home-tools-heading h2{font-size:30px}.home-tools-v3 .home-tools-subline{display:none}
  .home-tool-grid{grid-template-columns:1fr;gap:10px;margin-top:20px}
  .home-tool-v3{position:relative;display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:14px;align-items:center;border-radius:14px;padding:14px}
  .home-tool-v3 .home-tool-preview,.home-tool-v3 .home-tool-description,.home-tool-v3 .home-tool-meta{display:none}
@@ -40,3 +40,5 @@
 .home-numerical-graphic{display:block;width:100%;height:74px;flex-shrink:0;overflow:visible}.home-tool-numerical .home-tool-phone-icon svg{display:block}
 
 @media(max-width:699px){.home-tools-v3 .home-tools-more{padding-bottom:20px;line-height:1.6;row-gap:14px}}
+
+@media(min-width:700px) and (max-width:899px){.home-tools-v3 .home-tools-heading h2{font-size:30px}}
