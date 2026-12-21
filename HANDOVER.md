@@ -1,3 +1,7 @@
+# LIVE simplified application entry verified
+
+Production hostname READY dpl_39MXnMtVp6bAUCEJJm3LuZF3TtJ4 at exact1b1863c7f0fc921f648b3247f507a02541b92e55, targetproduction/all5aliases. Live390px: only two initial actions; AddCV orange rgb196,86,42 height60; outlined Skip48high immediatelybelowtop223visible; consenthidden. Skip->step2programme works. Localactualfilechooser selection reveals uncheckedconsent beforeupload; no studentaccountedited. All8/1346/70site checks passed. QA8322stopped; original8318kept. This notecommit follows liveimplementation.
+
 # Free application entry simplification — publishing
 
 Step1 now only progress/title, large orange Add your CV button and prominent fullwidth outlined Skip for now immediately below. Native file control hidden; button opens actual chooser. Selecting a file reveals filename, consent, optional paste alternative and Continue. No CV sent before consent/Continue. Skip remains available and opens programme choice with sample mode, clears pendingCV. Members unchanged.390browser verified chooser selects anonymised fixture, consent initiallyabsent/reveals unchecked afterselection, skipwithoutconsent->programme. Full required All8/1346/70site/buildaudit pass. Publishing next.
