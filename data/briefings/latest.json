@@ -1,186 +1,286 @@
 {
- "date": "2026-12-18",
- "generatedAt": "2026-12-18T08:45:00Z",
- "headline": "Bank of England surprises with hold as Barclays buys Investec's brokers",
+ "date": "2026-12-21",
+ "generatedAt": "2026-12-21T08:31:33Z",
+ "headline": "Imperial's suitors raise bid to £38.50, but shares trade at 3,567p",
  "summary3": [
-  "Bank of England held at **4%** in a **5-4** vote; markets expected a rise.",
-  "**FTSE 100** rose **0.95%** to **10,596.25**; futures point **0.3%** higher today.",
-  "**Barclays** agrees to buy **Investec**'s UK corporate broking and equities business."
+  "Bank Rate is **4%**; final third-quarter GDP, due tomorrow, is forecast at **0.7%**.",
+  "**FTSE 100** slipped **0.11%** early; the **S&P 500** gained **1.5%** on Friday.",
+  "**Altria** and **Japan Tobacco** raise possible **Imperial Brands** offer to **£38.50** a share."
  ],
  "roundup": [
   {
    "tag": "UK rates",
-   "text": "The Bank of England held Bank Rate at **4%** on Thursday in a **5-4** vote, after markets had priced about an **80%** chance of a rise. Governor **Andrew Bailey** said the case for back-to-back rises wasn't strong enough, and the next decision is on **4 February**.",
+   "text": "Bank Rate stands at **4%** after last week's **5-4** vote to hold, with a February rise still possible. Final third-quarter GDP is due tomorrow, forecast at **0.7%** growth against **0.5%** in the second quarter.",
    "sources": [
-    "https://www.nacionale.com/en/articles/bank-of-england-rate-decision-december-17-2026",
-    "https://uk.finance.yahoo.com/news/bank-england-defy-market-expectations-120121045.html",
-    "https://www.newshub.co.uk/economy/2026/12/17/bank-of-england-holds-rates-at-4-by-a-single-vote/"
+    "https://www.fxstreet.com/news/gbp-usd-price-forecast-edges-higher-above-12750-as-oversold-conditions-temper-bearish-outlook-202612210547",
+    "https://www.livetradingnews.com/christmas-week-ahead-pce-gdp-and-the-santa-rally"
    ]
   },
   {
    "tag": "UK prices",
-   "text": "With CPI inflation at **3.6%**, shoppers still spent: November retail sales volumes rose **0.3%** against forecasts of a **0.3%** fall, helped by Black Friday, fuel and games consoles. October was revised down to **0.6%**.",
+   "text": "Oil is the inflation risk to watch: Brent rose **0.6%** to **$90.53** in early trading, after a **6%** gain last week. Attacks on Saudi facilities and tankers are worrying buyers about supply.",
    "sources": [
-    "https://www.investing.com/news/economic-indicators/uk-retail-sales-rebound-in-november-beating-forecasts-despite-cautious-consumers-5094381",
-    "https://www.fxstreet.com/news/united-kingdom-retail-sales-surprisingly-rises-03-mom-in-november-202612180702",
-    "https://uk.news.yahoo.com/black-friday-gta-vi-drive-080000469.html"
+    "https://www.brecorder.com/news/40454580/oil-prices-up-as-middle-east-attacks-stoke-supply-uncertainty"
    ]
   },
   {
    "tag": "FTSE",
-   "text": "The **FTSE 100** closed up **0.95%** at **10,596.25**, ending a five-day losing streak, with **Barclays** up **3.7%** and **Computacenter** up **4.5%**. Futures point to a **0.3%** higher open this morning.",
+   "text": "The **FTSE 100** was down **0.11%** at 08:13, after closing Friday at **10,684.84**. **Anglo American** fell nearly **2%** after a Chilean court ordered a **10-day** halt at its Los Bronces copper mine.",
    "sources": [
-    "https://www.ad-hoc-news.de/boerse/news/marktberichte/ftse-100-closes-0-95-prozent-higher-after-surprise-boe-hold/70683510",
-    "https://talkmarkets.com/article/ftse-rebounds-as-surprise-bank-of-england-rate-hold-halts-five-day-losing-streak",
-    "https://www.share-talk.com/ftse-100-set-to-rise-as-wall-street-surges/"
+    "https://ng.investing.com/news/stock-market-news/ftse-100-today-stocks-dip-as-investors-weigh-us-chip-export-curbs-2870675",
+    "https://www.share-talk.com/london-shares-set-to-slip-as-us-chip-curbs-weigh-on-sentiment/"
    ]
   },
   {
    "tag": "US overnight",
-   "text": "The **S&P 500** rose **3.19%**, the **Nasdaq** **4.14%** and the **Dow** **2.21%**, led by chipmakers including **Nvidia**. The US 10-year Treasury yield still rose to **4.99%**, and Brent was at **$89.25** this morning.",
+   "text": "On Friday the **S&P 500** rose **1.5%** and the **Dow** **1.2%**. Asia followed this morning, with South Korea's Kospi up **2.7%**, though London is weighing US plans for tighter AI chip export controls.",
    "sources": [
-    "https://ceoeconomy.com/article/nyse-market-close-2026-12-17",
-    "https://thecompanychronicle.com/story/stocks-close-sp500-up-3-2-percent-nasdaq-4-1-percent-chips-december-17-2026",
-    "https://www.share-talk.com/ftse-100-set-to-rise-as-wall-street-surges/"
+    "https://www.share-talk.com/london-shares-set-to-slip-as-us-chip-curbs-weigh-on-sentiment/",
+    "https://ng.investing.com/news/stock-market-news/ftse-100-today-stocks-dip-as-investors-weigh-us-chip-export-curbs-2870675"
    ]
   },
   {
    "tag": "Deal",
-   "text": "**Barclays** is buying **Investec**'s UK corporate broking and equities franchise, adding over **100** corporate clients; no price was disclosed. Barclays says the deal trims its CET1 ratio by only about **2–3bps**, with completion expected in **early 2027**.",
+   "text": "**Altria** and **Japan Tobacco** made a fourth possible offer for **Imperial Brands**: **£38.50** a share in cash, or up to **£39.77** with dividends. It isn't a firm bid, and they have until **5pm on 24 December** to make one or walk away.",
    "sources": [
-    "https://www.marketsmedia.com/barclays-to-buy-investecs-uk-corporate-broking-equities-franchise/",
-    "https://www.lse.co.uk/news/barclays-bulks-up-uk-investment-bank-with-investec-broking-deal-ei6blw7jg46y2r1.html"
+    "https://6ix.com/news/statement-re-possible-offer-98",
+    "https://www.cityam.com/imperial-brands-suitors-sweeten-offer-for-ftse-tobacco-giant/"
    ]
   }
  ],
- "macro": "The Bank blinked: inflation has stopped rising, so it chose to wait rather than squeeze a weak economy. But four members wanted a rise, so February is live. Firmer shopping figures help their case, though Black Friday flatters them.",
+ "macro": "The economy is growing, but the Bank is split on whether inflation is beaten. Dearer oil makes that harder, because it feeds into fuel and transport costs. If tomorrow's GDP holds up, I'd expect talk of a February rise to continue.",
  "takeaway": {
-  "everyday": "Borrowers on tracker mortgages and floating-rate business loans get a reprieve until at least February, and savers keep today's rates for now. For mid-sized listed UK companies, the Barclays deal means one fewer independent house broker to choose from.",
-  "nuance": "Barclays didn't disclose a price, and the telling number is the capital: about 2–3bps of CET1. Broking is a relationship business, so Barclays is really buying people and over 100 client boards it can then sell lending, bonds and M&A advice to. Investec exits the costly part, research and trading that pay little until a client raises equity. I'd expect more consolidation among mid-cap brokers.",
+  "everyday": "Drivers and hauliers could feel dearer oil at the pump, and tracker-mortgage borrowers still face a possible February rate rise. Imperial's staff and suppliers face months of uncertainty, because a deal would split the company between two owners.",
+  "nuance": "The bidders found a cheap way to look generous. Cash rises just 50p; the rest of the sweetener is a 43.35p dividend, paid only if the deal hasn't completed by 30 June 2027. That's effectively compensation for waiting, funded by Imperial itself. Yet the shares sit at 3,567p, below the cash price. My read: investors doubt a deal more than they fear missing a fifth bid.",
   "divisions": [
    {
-    "division": "ECM",
-    "why": "House brokers usually win the mandate when a client raises equity, so Barclays gains more FTSE 350 relationships that can turn into placing and IPO fees."
+    "division": "M&A",
+    "why": "Deutsche Bank and Perella Weinberg advise Altria and Citi advises Japan Tobacco; most of an adviser's fee typically depends on the deal completing."
    },
    {
-    "division": "M&A",
-    "why": "Corporate brokers often sit alongside advisers on bid defence and takeovers, giving Barclays a feed of mid-cap advisory fees."
+    "division": "DCM",
+    "why": "An all-cash bid worth about £29.1bn would likely need large loans and bonds, which earn arrangement and underwriting fees; the release gives no financing details."
    },
    {
     "division": "Sales & Trading",
-    "why": "Investec's research and equity sales move to Barclays, earning commissions; the surprise rate hold also drove client flows in gilts and sterling."
+    "why": "Merger-arbitrage funds trade the gap between 3,567p and £38.50, while oil and chip headlines drive client flows that earn commissions and spreads."
    }
   ]
  },
  "deal": {
-  "name": "Barclays / Investec Bank's UK corporate broking and equities franchise",
+  "name": "Altria and Japan Tobacco / Imperial Brands (possible offer, no firm bid yet)",
   "status": "announced",
-  "value": "Undisclosed. Barclays gave no price; it says the deal reduces its CET1 ratio by about 2–3bps. Completion expected in early 2027",
-  "advisers": [],
-  "source": "https://www.marketsmedia.com/barclays-to-buy-investecs-uk-corporate-broking-equities-franchise/"
+  "value": "About £29.1bn: £38.50 a share in cash, or up to £39.77 including dividends. Announced by the bidders under Rule 2.4; not agreed by Imperial's board",
+  "advisers": [
+   "Deutsche Bank Securities Inc. (Altria)",
+   "Perella Weinberg Partners LP (Altria)",
+   "Citigroup Global Markets Limited (Japan Tobacco)"
+  ],
+  "source": "https://6ix.com/news/statement-re-possible-offer-98"
  },
- "pitch": "I've been following Barclays' deal to buy Investec's UK corporate broking and equities business, announced on Thursday. Barclays didn't disclose a price, but it says the hit to its CET1 ratio is only about 2 to 3 basis points, so it's a capital-light way to add over 100 corporate clients and research on more than 300 stocks. What interests me is the logic. A house broker is the relationship that leads to equity raises and takeover mandates, so Barclays is really buying a pipeline of future fees in UK mid-caps, while Investec steps back from a costly business. The macro link is the Bank of England, which surprised markets by holding at 4% in a 5-4 vote. If rates are close to their peak, I'd expect more companies to raise capital next year, and that's exactly when a bigger broking franchise pays off.",
+ "pitch": "I've been following the bid battle for Imperial Brands. This morning Altria and Japan Tobacco made their fourth proposal, at £38.50 a share in cash, which values Imperial at about £29.1 billion. That's a 27.1% premium to the price just before the offer period began. What interests me is that the shares traded around 3,567p early on, below the offer. That tells me investors aren't sure a deal will happen: it's only a possible offer, the board rejected the last one, and the bidders have until 5pm on Christmas Eve to commit or walk away. The macro link is interest rates. The Bank of England is holding at 4%, but a February rise is possible, and higher rates make a big cash bid more expensive to finance. So I'm watching whether Imperial's board agrees to talk, and whether the bidders ask for more time.",
  "followUp": {
-  "q": "Why would Investec sell a business ranked top for mid-cap research?",
-  "a": "Research and trading are costly and pay well mainly when clients raise money or do deals, which has been rarer in London's mid-cap market. Selling lets Investec focus on private M&A advisory, financing and banking, as chief executive Fani Titi said it would."
+  "q": "Why would Imperial's shares trade below a £38.50 cash offer?",
+  "a": "Because it isn't a firm offer yet: the board could refuse, the bidders could walk away on 24 December, and shareholders would wait months for their cash. The gap is the market's price for that risk and delay, which merger-arbitrage funds try to earn."
  },
  "firmMentions": [
   {
-   "firm": "Barclays",
-   "line": "Barclays agreed to buy Investec's UK corporate broking and equities franchise; its shares rose 3.7% on Thursday.",
-   "source": "https://www.marketsmedia.com/barclays-to-buy-investecs-uk-corporate-broking-equities-franchise/"
-  },
-  {
-   "firm": "Investec",
-   "line": "Investec is selling its UK corporate broking and equities business to Barclays to focus on private M&A advisory, financing and banking.",
-   "source": "https://www.lse.co.uk/news/barclays-bulks-up-uk-investment-bank-with-investec-broking-deal-ei6blw7jg46y2r1.html"
-  },
-  {
    "firm": "Deutsche Bank",
-   "line": "Deutsche Bank's chief UK economist Sanjay Raja called the Bank of England's hold a surprise to markets.",
-   "source": "https://www.newshub.co.uk/economy/2026/12/17/bank-of-england-holds-rates-at-4-by-a-single-vote/"
+   "line": "Deutsche Bank is financial adviser to Altria on its fourth possible offer for Imperial Brands.",
+   "source": "https://6ix.com/news/statement-re-possible-offer-98"
   },
   {
-   "firm": "Schroders",
-   "line": "Schroders senior economist George Brown was among those commenting on the Bank of England's surprise decision to hold rates.",
-   "source": "https://uk.finance.yahoo.com/news/bank-england-defy-market-expectations-120121045.html"
+   "firm": "Perella Weinberg",
+   "line": "Perella Weinberg is also advising Altria on the £38.50-a-share Imperial Brands proposal.",
+   "source": "https://6ix.com/news/statement-re-possible-offer-98"
+  },
+  {
+   "firm": "Citi",
+   "line": "Citi is acting exclusively as financial adviser to Japan Tobacco, Altria's partner in the Imperial Brands proposal.",
+   "source": "https://6ix.com/news/statement-re-possible-offer-98"
+  },
+  {
+   "firm": "Goldman Sachs",
+   "line": "Goldman Sachs said on Friday that high oil shipping costs would probably last until the Middle East conflict is resolved.",
+   "source": "https://www.brecorder.com/news/40454580/oil-prices-up-as-middle-east-attacks-stoke-supply-uncertainty"
   }
  ],
  "concepts": [
   {
-   "topic": "Inflation vs interest rates",
-   "keys": ["inflation vs interest rates", "inflation vs rates", "interest rates", "inflation", "monetary policy", "bank rate", "bank of england", "cpi", "real interest rate"],
-   "line": "CPI is 3.6% and Bank Rate was held at 4%, a thin gap. Four of nine members wanted 4.25% to keep pressure on inflation.",
-   "source": "https://www.nacionale.com/en/articles/bank-of-england-rate-decision-december-17-2026"
+   "topic": "Merger-arbitrage spread",
+   "keys": [
+    "merger arbitrage",
+    "merger-arbitrage spread",
+    "merger arb",
+    "deal spread",
+    "risk arbitrage",
+    "arbitrage",
+    "offer price vs share price"
+   ],
+   "line": "Imperial traded at 3,567p against a £38.50 cash proposal. The gap is what investors would earn if the deal completes, and their payment for the risk it doesn't.",
+   "source": "https://mlq.ai/news/altria-and-japan-tobacco-raise-imperial-brands-offer-to-3850-a-share/"
   },
   {
-   "topic": "Market expectations and surprises",
-   "keys": ["market expectations", "priced in", "implied probability", "consensus", "consensus forecast", "surprise", "market pricing", "forward guidance"],
-   "line": "Markets priced about an 80% chance of a rise, so a 5-4 hold was a surprise. Retail sales also beat a forecast 0.3% fall.",
-   "source": "https://uk.finance.yahoo.com/news/bank-england-defy-market-expectations-120121045.html"
+   "topic": "Takeover premium",
+   "keys": [
+    "takeover premium",
+    "control premium",
+    "bid premium",
+    "acquisition premium",
+    "offer premium",
+    "undisturbed price",
+    "vwap"
+   ],
+   "line": "£38.50 is a 27.1% premium to Imperial's £30.30 undisturbed close, but 42.0% over its three-month average price. The reference date changes the story.",
+   "source": "https://6ix.com/news/statement-re-possible-offer-98"
   },
   {
-   "topic": "Bank capital (CET1)",
-   "keys": ["cet1", "cet1 ratio", "capital ratio", "bank capital", "tier 1", "regulatory capital", "basel", "capital-light", "capital light"],
-   "line": "Barclays says buying Investec's broking arm cuts its CET1 ratio by only about 2–3bps. Fee businesses tie up little capital, unlike lending.",
-   "source": "https://www.marketsmedia.com/barclays-to-buy-investecs-uk-corporate-broking-equities-franchise/"
+   "topic": "Equity value and diluted shares",
+   "keys": [
+    "equity value",
+    "enterprise value vs equity value",
+    "equity value vs enterprise value",
+    "fully diluted shares",
+    "diluted share count",
+    "market capitalisation",
+    "market cap",
+    "treasury stock method"
+   ],
+   "line": "£38.50 times 755,153,279 fully diluted shares gives about £29.1bn of equity value. Enterprise value would also add net debt.",
+   "source": "https://6ix.com/news/statement-re-possible-offer-98"
   },
   {
-   "topic": "Bond yields",
-   "keys": ["bond yields", "yield", "treasury yield", "gilt yields", "bond prices", "fixed income", "10-year yield", "interest rate risk"],
-   "line": "The US 10-year yield rose 9bp to 4.99% even as the S&P 500 jumped 3.19%. Yields rise when bond prices fall.",
-   "source": "https://ceoeconomy.com/article/nyse-market-close-2026-12-17"
+   "topic": "Interest rates and growth",
+   "keys": [
+    "interest rates",
+    "bank rate",
+    "monetary policy",
+    "bank of england",
+    "gdp",
+    "gdp growth",
+    "inflation vs interest rates",
+    "inflation vs rates"
+   ],
+   "line": "Bank Rate is 4% after a 5-4 vote. Growth forecast at 0.7% gives the Bank less reason to cut and more room to raise.",
+   "source": "https://www.livetradingnews.com/christmas-week-ahead-pce-gdp-and-the-santa-rally"
   }
  ],
  "sectors": [
   {
-   "sector": "banking",
-   "keys": ["banking", "bank", "financial services", "lending", "branch", "credit", "cashier", "stockbroking", "brokerage"],
-   "line": "Barclays rose 3.7% after buying Investec's broking arm, a capital-light way for a bank to grow fee income."
-  },
-  {
-   "sector": "retail",
-   "keys": ["retail", "shop", "store", "supermarket", "sales assistant", "till", "customers", "electronics", "gaming"],
-   "line": "November sales volumes rose 0.3% against an expected fall, helped by Black Friday and consoles, but Kingfisher fell 2.3% on Thursday."
-  },
-  {
-   "sector": "property and mortgages",
-   "keys": ["property", "housebuilding", "estate agent", "lettings", "real estate", "mortgage", "surveying", "mortgage adviser"],
-   "line": "The hold keeps tracker costs steady until February; a quarter-point move is about £30 a month on a £200,000 repayment mortgage."
+   "sector": "tobacco and consumer goods",
+   "keys": [
+    "tobacco",
+    "consumer goods",
+    "fmcg",
+    "brand",
+    "convenience store",
+    "newsagent",
+    "wholesale",
+    "vape"
+   ],
+   "line": "Imperial Brands could be split between two overseas owners, with Japan Tobacco set to take its US business."
   },
   {
    "sector": "mining",
-   "keys": ["mining", "metals", "commodities", "geology", "copper", "resources", "engineering"],
-   "line": "Glencore rose 2.4% and Antofagasta 3.4% on Thursday as metals prices climbed."
+   "keys": [
+    "mining",
+    "metals",
+    "commodities",
+    "copper",
+    "geology",
+    "resources",
+    "environmental"
+   ],
+   "line": "Anglo American fell nearly 2% after a court ordered a 10-day halt at a Chilean copper mine over river discharges."
   },
   {
    "sector": "energy",
-   "keys": ["energy", "oil", "gas", "utilities", "renewables", "petrol", "fuel", "shipping"],
-   "line": "Ithaca Energy rose 4.0% and energy stocks about 2% as attacks on tankers pushed oil higher."
+   "keys": [
+    "energy",
+    "oil",
+    "gas",
+    "utilities",
+    "petrol",
+    "fuel",
+    "shipping"
+   ],
+   "line": "Brent at $90.53 helps oil producers' revenues but raises costs for heavy fuel users."
+  },
+  {
+   "sector": "logistics and distribution",
+   "keys": [
+    "logistics",
+    "distribution",
+    "warehouse",
+    "delivery",
+    "driver",
+    "supply chain",
+    "transport"
+   ],
+   "line": "Logista, Imperial's Spanish distributor, fell 6.6% early: Altria plans to sell part of Imperial's stake if the deal goes ahead."
+  },
+  {
+   "sector": "technology",
+   "keys": [
+    "tech",
+    "technology",
+    "software",
+    "semiconductor",
+    "ai",
+    "computer science",
+    "data",
+    "engineering"
+   ],
+   "line": "US senators backed tighter AI chip export controls, yet Asian markets rose, with Taiwan's index up nearly 3%."
   }
  ],
  "routeAngles": {
-  "ib": "Explain why a bank pays for a corporate broking franchise with over 100 clients: it's an origination engine for ECM and M&A fees. Be ready to say why the price wasn't disclosed and why CET1 matters.",
-  "markets": "With an 80% chance of a rise priced, the hold was a genuine surprise. Explain what it did to short gilt yields and sterling, and why February is now the meeting to watch.",
-  "am": "A 5-4 split and stronger retail sales leave UK rates finely balanced. Think about how you'd position a portfolio: mid-cap UK equities that benefit if rates peak, against the risk of a February rise.",
-  "big4": "Carving a broking business out of Investec means transferring people, clients, systems and regulatory permissions. Think about what a transaction services or regulatory team would check before completion in early 2027.",
-  "consulting": "Structure a case on Investec's choice: keep a top-ranked but costly research and trading business, or sell it and focus on private M&A, financing and banking. What would you measure?"
+  "ib": "Be ready to explain the difference between a possible offer and a firm one, and why the 24 December deadline puts pressure on both sides. Then say what you'd advise Imperial's board: engage, or hold out for more?",
+  "markets": "Imperial at 3,567p against £38.50 is a live merger-arbitrage trade. Work out the upside if the deal completes and the downside if it collapses towards the £30.30 undisturbed price.",
+  "am": "If you held Imperial, would you sell now, wait for a higher bid or back the board? One shareholder, Framtiden, wants around £52 a share or no deal, so weigh that against the premium on offer.",
+  "big4": "The proposal depends on due diligence, and Japan Tobacco would take the US business. Think about how a transaction services team would separate those accounts, and what tax costs a split could trigger.",
+  "consulting": "The bidders themselves call cost synergies modest because their operations barely overlap. Structure a case on where the value comes from if it isn't cost savings."
  },
  "sources": [
-  {"title": "Markets Media: Barclays to buy Investec's UK corporate broking and equities franchise (reproduces Barclays release, 17 Dec)", "url": "https://www.marketsmedia.com/barclays-to-buy-investecs-uk-corporate-broking-equities-franchise/"},
-  {"title": "Reuters via LSE.co.uk: Barclays bulks up UK investment bank with Investec broking deal (17 Dec)", "url": "https://www.lse.co.uk/news/barclays-bulks-up-uk-investment-bank-with-investec-broking-deal-ei6blw7jg46y2r1.html"},
-  {"title": "Nacionale: Bank of England held at 4% in a 5-4 vote (17 Dec)", "url": "https://www.nacionale.com/en/articles/bank-of-england-rate-decision-december-17-2026"},
-  {"title": "The Independent via Yahoo Finance UK: Bank of England defies market expectations (17 Dec)", "url": "https://uk.finance.yahoo.com/news/bank-england-defy-market-expectations-120121045.html"},
-  {"title": "Newshub: Bank of England holds rates at 4% by a single vote (17 Dec)", "url": "https://www.newshub.co.uk/economy/2026/12/17/bank-of-england-holds-rates-at-4-by-a-single-vote/"},
-  {"title": "Reuters via Kitco: FTSE 100 extends gains after BoE holds rates at 4% (17 Dec)", "url": "https://www.kitco.com/news/off-the-wire/2026-12-17/ftse-100-extends-gains-after-boe-holds-rates-4"},
-  {"title": "Ad-hoc-news: FTSE 100 closes 0.95% higher after surprise BoE hold (17 Dec)", "url": "https://www.ad-hoc-news.de/boerse/news/marktberichte/ftse-100-closes-0-95-prozent-higher-after-surprise-boe-hold/70683510"},
-  {"title": "TalkMarkets: FTSE rebounds as surprise BoE hold halts five-day losing streak (17 Dec)", "url": "https://talkmarkets.com/article/ftse-rebounds-as-surprise-bank-of-england-rate-hold-halts-five-day-losing-streak"},
-  {"title": "Alliance News via MarketScreener: Stocks push higher after surprise BoE rate hold (17 Dec)", "url": "https://www.marketscreener.com/news/stocks-push-higher-after-surprise-boe-rate-hold-ce7850ddda8ef22c"},
-  {"title": "Share Talk: FTSE 100 set to rise as Wall Street surges (18 Dec)", "url": "https://www.share-talk.com/ftse-100-set-to-rise-as-wall-street-surges/"},
-  {"title": "Investing.com: UK retail sales rebound in November, beating forecasts (18 Dec)", "url": "https://www.investing.com/news/economic-indicators/uk-retail-sales-rebound-in-november-beating-forecasts-despite-cautious-consumers-5094381"},
-  {"title": "FXStreet: UK retail sales surprisingly rise 0.3% in November (18 Dec)", "url": "https://www.fxstreet.com/news/united-kingdom-retail-sales-surprisingly-rises-03-mom-in-november-202612180702"},
-  {"title": "PA via Yahoo News UK: Black Friday and GTA VI drive UK retail sales rise (18 Dec)", "url": "https://uk.news.yahoo.com/black-friday-gta-vi-drive-080000469.html"},
-  {"title": "CEO Economy: S&P 500 jumps 3.19% as Nasdaq surges 4.14% (17 Dec)", "url": "https://ceoeconomy.com/article/nyse-market-close-2026-12-17"},
-  {"title": "The Company Chronicle: Stocks close sharply higher as chip stocks surge (17 Dec)", "url": "https://thecompanychronicle.com/story/stocks-close-sp500-up-3-2-percent-nasdaq-4-1-percent-chips-december-17-2026"}
+  {
+   "title": "Altria and Japan Tobacco Rule 2.4 announcement, RNS via 6ix (21 Dec)",
+   "url": "https://6ix.com/news/statement-re-possible-offer-98"
+  },
+  {
+   "title": "MLQ: Altria and Japan Tobacco raise Imperial offer, with early share prices (21 Dec)",
+   "url": "https://mlq.ai/news/altria-and-japan-tobacco-raise-imperial-brands-offer-to-3850-a-share/"
+  },
+  {
+   "title": "StockAnalysis: fourth offer for Imperial Brands (21 Dec)",
+   "url": "https://stockanalysis.com/news/altria-japan-tobacco-fourth-imperial-brands-bid/"
+  },
+  {
+   "title": "City AM: Imperial Brands suitors sweeten offer (21 Dec)",
+   "url": "https://www.cityam.com/imperial-brands-suitors-sweeten-offer-for-ftse-tobacco-giant/"
+  },
+  {
+   "title": "Reuters via Investing.com: Imperial bid raised for fourth time (21 Dec)",
+   "url": "https://ng.investing.com/news/stock-market-news/altria-japan-tobacco-raise-imperial-brands-bid-for-fourth-time-to-2987-billion-2870651"
+  },
+  {
+   "title": "Investing.com: FTSE 100 today (21 Dec)",
+   "url": "https://ng.investing.com/news/stock-market-news/ftse-100-today-stocks-dip-as-investors-weigh-us-chip-export-curbs-2870675"
+  },
+  {
+   "title": "Share Talk: London shares set to slip as US chip curbs weigh (21 Dec)",
+   "url": "https://www.share-talk.com/london-shares-set-to-slip-as-us-chip-curbs-weigh-on-sentiment/"
+  },
+  {
+   "title": "Reuters via Business Recorder: Oil prices up on Middle East attacks (21 Dec)",
+   "url": "https://www.brecorder.com/news/40454580/oil-prices-up-as-middle-east-attacks-stoke-supply-uncertainty"
+  },
+  {
+   "title": "FXStreet: GBP/USD price forecast, with Bank of England recap (21 Dec)",
+   "url": "https://www.fxstreet.com/news/gbp-usd-price-forecast-edges-higher-above-12750-as-oversold-conditions-temper-bearish-outlook-202612210547"
+  },
+  {
+   "title": "Live Trading News: Christmas week ahead, including UK GDP (21 Dec)",
+   "url": "https://www.livetradingnews.com/christmas-week-ahead-pce-gdp-and-the-santa-rally"
+  }
  ]
 }
