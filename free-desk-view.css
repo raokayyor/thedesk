@@ -40,3 +40,5 @@
  .fd-learning>a{display:block;padding:16px 0;border-bottom:1px solid #e2ddd5;color:#1f2a2e;font-weight:600;text-decoration:none}
  .fd-page a:focus-visible,.fd-page button:focus-visible{outline:2px solid #c4562a;outline-offset:3px}
 }
+
+.fd-bar-row{color:inherit;text-decoration:none}.fd-bar-row .fd-free-link{grid-column:2/-1;color:#c4562a;font-size:13px}.fd-hub-link{display:block;margin:16px 0;color:#1f2a2e;font-weight:600}.fd-bar-row:focus-visible{outline:2px solid #c4562a;outline-offset:3px}

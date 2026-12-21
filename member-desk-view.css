@@ -63,3 +63,5 @@ button.md-score-ring{border:0;padding:0;color:var(--md-ink);font:inherit;cursor:
 .md-applying-guides>a:last-child{grid-column:1/-1}@media(max-width:767px){.md-applying-guides>.md-card p{display:none}.md-applying-guides>.md-card{min-height:130px}}
 
 @media(min-width:1024px){.md-wide-tracker>.md-screener-card{display:flex;min-height:0;padding:16px 20px;margin-top:14px;gap:8px}.md-wide-tracker>.md-screener-card h3{margin:0;font-size:24px;line-height:1.1}.md-wide-tracker>.md-screener-card .md-text-link{padding-top:2px}.md-wide-tracker>.md-screener-card .md-practitioner-faces{gap:6px}.md-wide-tracker>.md-screener-card .md-practitioner-faces img{width:32px;height:32px}}.md-breakdown-human{color:var(--md-mute);font-size:14px;line-height:1.5;margin:16px 0!important}
+
+.md-hub-link{display:inline-block;margin-top:18px;color:#1f2a2e;font-size:14px;font-weight:600}

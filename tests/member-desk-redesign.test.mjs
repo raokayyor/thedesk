@@ -56,7 +56,7 @@ test('HireVue marks stay separate from general answers and commercial tests',()=
 });
 test('readiness uses upstream labels and colours with no duplicate inner header or removed task rows',()=>{
  const m=buildMemberDesk({now});
- for(const tab of ['applying','interview']){const h=memberDeskMarkup({memberDesk:m},{tab});assert.ok(h.includes(tab==='interview'?'Interview readiness':'Application readiness'));assert.ok(h.includes(m[tab].colour));assert.ok(!h.includes('md-title'));assert.ok(!h.includes('Record one practice answer'));assert.ok(!h.includes('10-minute numeracy drill'));assert.ok(tab!=='applying'||h.includes('Competency answers'));}
+ for(const tab of ['applying','interview']){const h=memberDeskMarkup({memberDesk:m},{tab});assert.ok(h.includes(tab==='interview'?'Interview ready':'Application ready'));assert.ok(h.includes(m[tab].colour));assert.ok(!h.includes('md-title'));assert.ok(!h.includes('Record one practice answer'));assert.ok(!h.includes('10-minute numeracy drill'));assert.ok(tab!=='applying'||h.includes('Competency answers'));}
 });
 
 test('next CV action uses the selected owned line and direct fixer link, with useful empty states',()=>{

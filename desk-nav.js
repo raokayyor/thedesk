@@ -11,6 +11,7 @@ if(!document.querySelector('script[data-testing-analytics]')){const tracker=docu
  function icon(id){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+paths[id]+'</svg>';}
  function boot(){
   document.body.classList.add('desk-shell');
+  if(['/interview-taster.html','/concept-interview.html'].includes(location.pathname))document.body.classList.add('desk-dark-tool');
   const fonts=document.createElement('link');fonts.rel='stylesheet';fonts.href='https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600&family=Figtree:wght@400;500;600;700&display=swap';document.head.append(fonts);
   root=document.createElement('nav');root.className='desk-nav desk-group-nav';root.setAttribute('aria-label','Your Desk');document.body.append(root);
   account=document.createElement('a');account.href='/desk-section.html?view=account';account.className='desk-account-avatar';
@@ -23,17 +24,17 @@ if(!document.querySelector('script[data-testing-analytics]')){const tracker=docu
   function syncVisibility(){
    const visible=id=>{const el=document.getElementById(id);return el&&!el.hidden&&getComputedStyle(el).display!=='none'};
    const path=location.pathname,live=path==='/group-exercise.html'&&(visible('room')||visible('assessmentLoading'))||path==='/case-study.html'&&(visible('s-write')||visible('s-present')||visible('s-qs'))||path==='/inbox-exercise.html'&&visible('s-work');
-   const hide=focused||!!live;if(document.body.classList.contains('desk-nav-away')!==hide)document.body.classList.toggle('desk-nav-away',hide);
+   const recording=path==='/interview-taster.html'&&!!document.querySelector('[data-screen=answer]:not([hidden])');
+   const hide=focused||!!live||recording;if(document.body.classList.contains('desk-nav-away')!==hide)document.body.classList.toggle('desk-nav-away',hide);
   }
   document.addEventListener('focusin',e=>{focused=e.target.matches('input,textarea,select,[contenteditable="true"]');syncVisibility();});document.addEventListener('focusout',()=>{focused=false;setTimeout(syncVisibility,0)});
   new MutationObserver(syncVisibility).observe(document.body,{attributes:true,attributeFilter:['class','hidden'],subtree:true});document.addEventListener('desk:render',syncVisibility);syncVisibility();
  }
  function draw(){
   if(data.ownerControls)import('/owner-profile-ui.js');
-  const C=window.DeskNavigationCore,p=new URLSearchParams(location.search),active=location.pathname==='/desk-section.html'?p.get('view'):C.groupFor(location.pathname);
-  root.innerHTML='<a class="desk-side-logo" href="/">The Desk</a><div class="desk-groups">'+C.groupsFor(data).map(g=>{const url=g.id==='desk'?'/my.html':g.id==='cv'?'/desk-section.html?view=cv':g.id==='assessment'?'/assessment-centre.html':'/desk-section.html?view='+g.id;return '<section class="desk-nav-group"><a class="desk-group-link" href="'+url+'"'+(active===g.id?' aria-current="page"':'')+'>'+icon(g.icon)+'<span>'+g.label+'</span>'+(g.id==='community'&&data.community?.unread>0?'<i class="desk-reply-dot" aria-label="New replies"></i>':'')+'</a></section>';}).join('')+'</div>';
+  const C=window.DeskNavigationCore,active=C.groupFor(location.pathname+location.search);
+  root.innerHTML='<a class="desk-side-logo" href="/">The Desk</a><div class="desk-groups">'+C.groupsFor(data).map(g=>{const url=g.url;return '<div class="desk-nav-group"><a class="desk-group-link" href="'+url+'"'+(active===g.id?' aria-current="page"':'')+'>'+icon(g.icon)+'<span>'+g.label+'</span>'+(g.id==='community'&&data.community?.unread>0?'<i class="desk-reply-dot" aria-label="New replies"></i>':'')+'</a></div>';}).join('')+'</div>';
   if(location.pathname==='/my.html'){
-   root.classList.add('desk-my-nav');const phone=document.createElement('div');phone.className='desk-groups desk-my-phone-groups';phone.innerHTML=[['Desk','/my.html','desk'],['Apply','/applications.html'+(data.member?'':'?trial=1&explore=1'),'apps'],['Interview',C.href('interview',data),'cam'],['Learn','/learn.html','sheet'],['More','/desk-section.html?view=more','more']].map(([label,href,key])=>'<section class="desk-nav-group"><a class="desk-group-link" href="'+href+'"'+(key==='desk'?' aria-current="page"':'')+'>'+icon(key)+'<span>'+label+'</span></a></section>').join('');root.append(phone);
    const header=document.querySelector('header .hin'),university=data.profile?.university||'';
    let label=document.getElementById('desk-university');
    if(header&&!label){label=document.createElement('span');label.id='desk-university';label.style.cssText='font:500 13px/1.3 Figtree,Arial,sans-serif;color:#5f6b76;margin-left:12px;margin-right:auto;max-width:40%;';header.querySelector('.logo')?.after(label);}

@@ -1,6 +1,6 @@
 (function(root){
  if(typeof document!=='undefined')import('/lib/tool-links.mjs');
- const groups=[
+ const sections=[
   {id:'desk',label:'Desk',icon:'desk',items:[]},
   {id:'practise',label:'Practise',icon:'prac',items:[['firms','Firm packs','Research the firm and its process','case'],['interview','Interview coach','Your CV, your firm, on camera','cam'],['tests','Numerical & commercial tests','Build your knowledge with fresh questions','calc'],['library','Learning hub','Concepts, skills, guides and practice','sheet'],['aptitude','Reasoning & judgement tests','Choose your firm and practise its formats','calc'],['assessment','Assessment centre hub','Prepare for the whole day','group'],['group','Group exercise','Discuss a case with three AI candidates','group'],['case','Case study','Read, recommend and present','case'],['inbox','Inbox exercise','Prioritise messages and explain your decisions','mail'],['crib','Crib sheet','Your one-page brief for the day','sheet']]},
   {id:'cv',label:'CV',icon:'sheet',items:[['lines','Your lines','Your priorities, progress and small polishes','sheet'],['cv','Your CV & assessment','Your evidence, rewrites and preparation plan','sheet']]},
@@ -9,6 +9,27 @@
  ];
  function href(key,d={}){if(key==='competency')return '/competency-answers.html';if(key==='lines')return '/your-lines.html';if(key==='library')return '/learn.html';if(key==='cv'&&!d.member)key='report';return root.DeskToolLinks?.toolHref(key,d)||'/my.html';}
 
- function groupFor(path){if(/your-lines|(?:^|\/)cv(?:-tailor|-builder)?\.html/.test(path))return 'cv';if(/library|learn/.test(path))return 'practise';if(/firm-interview-guides/.test(path))return 'practise';if(/group-exercise|case-study|inbox-exercise|ac-crib|assessment-centre/.test(path))return 'practise';if(/interview|tests|competency-answers/.test(path))return 'practise';if(/application|tracker/.test(path))return 'more';if(/report|fullcycle|result-|deep-assessment|assessment(?:-start)?\.html/.test(path))return 'cv';if(/community|trading|events|challenge/.test(path))return 'community';if(/report|fullcycle|result-|news|saved-answers|deep-assessment/.test(path))return 'more';return 'desk';}
- root.DeskNavigationCore={groups,groupsFor:data=>groups.map(g=>({...g,items:data?.member?g.items.filter(item=>!item.some(s=>/coming soon/i.test(s))):g.items})),href,groupFor,memberOnly:key=>['case','inbox','answers','story','tests','news'].includes(key)};
+
+ const groups=[
+ {id:'desk',label:'Desk',icon:'desk',url:'/my.html',items:[]},
+ {id:'apply',label:'Apply',icon:'apps',url:'/apply.html',items:[]},
+ {id:'interview',label:'Interview',icon:'cam',url:'/interview-hub.html',items:[]},
+ {id:'learn',label:'Learn',icon:'sheet',url:'/learn.html',items:[]},
+ {id:'more',label:'More',icon:'more',url:'/desk-section.html?view=more',items:[]}
+ ];
+ function groupFor(path){
+  const u=new URL(path,'https://desk.invalid'),file=u.pathname.split('/').pop()||'',view=u.searchParams.get('view');
+  if(file==='my.html')return 'desk';
+  if(file==='desk-section.html')return view==='cv'?'apply':'more';
+  if(/^(?:apply|application[^/]*|competenc[^/]*|cv[^/]*|format-check|deep-assessment|tests|test-hub|practice-tests|your-lines|assessment(?:-start)?|result-[^/]*|fullcycle)\.html$/.test(file))return 'apply';
+  if(/^(?:interview[^/]*|hirevue[^/]*|concept-interview|assessment-centre[^/]*|ac-start|ac-crib|crib-sheet|group-exercise|free-group-exercise|case-study|inbox-exercise|firm-interview-guides|firm-packs|one-to-one|booking[^/]*)\.html$/.test(file))return 'interview';
+  if(/^learn[^/]*\.html$/.test(file)||file==='library.html')return 'learn';
+  return 'more';
+ }
+ function sectionsFor(data){return sections.map(g=>({...g,items:data?.member?g.items.filter(item=>!item.some(s=>/coming soon/i.test(s))):g.items}));}
+ // Legacy section pages remain reachable from More; navigation has one shared set of five links.
+ const more=sections.find(g=>g.id==='more');more.items.push(['all-tools','All tools','Browse every practice tool','apps'],['community','Community','Questions, events and preparation together','comm']);
+ const oldHref=href;function sectionHref(key,d){if(key==='all-tools')return '/desk-section.html?view=practise';if(key==='community')return '/desk-section.html?view=community';return oldHref(key,d);}
+ root.DeskNavigationCore={groups,groupsFor:()=>groups,sectionsFor,href:sectionHref,groupFor,memberOnly:key=>['case','inbox','answers','story','tests','news'].includes(key)};
+
 })(globalThis);
