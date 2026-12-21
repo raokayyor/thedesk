@@ -1,3 +1,7 @@
+# Homepage Cydney attribution copy — publishing
+
+User changes selected homepage Cydney quote to The Desk showed me...and helped me improve them; retains J.P.Morgan outcome. Added approvedhomeQuoteprojection onlywhenall:true (homepagecarousel); otherpricing/1:1 originalquote unchanged. Julia/James/cards/order/peoplelogos untouched. Focusedapproveddata checks include exacthomepagewording + preserved1:1. Carries hero simplification/teamheading/12pxgap. Need finalSHAready/live375/1280 hero+gap+team+quotes verification.
+
 # Homepage hero/comparison gap trim — publishing
 
 User requested a smidge less whitespace at the hero/comparison divider on desktop. At1024+ only, hero bottompadding56to50 and same-answer toppadding64to58: totalgap12pxless, divider6pxup. Phone/tabletandotherbands unchanged. Carries simplifiedhero+teamframeworkheading; previousfull8/1346/107passed, finalremoteCIgated. Need finalSHAready/liveCSSgap+hero/headlinecheck.
