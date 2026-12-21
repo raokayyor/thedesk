@@ -214,9 +214,9 @@ footer{border-top:1px solid var(--line);padding:24px 0 44px;font-size:13px;color
 <script src="/public-about-links.js" defer></script><link rel="stylesheet" href="/next-live-session.css"><link rel="stylesheet" href="/homepage-phone.css?v=20261203-workshop-spacing"><script src="/live-sessions.js?v=20261201-new-sessions" defer></script><script src="/next-live-session.js" defer></script><link rel="stylesheet" href="/testimonials.css?v=20261221-scroll">
 <script src="/testing-analytics.js?v=20261118" data-testing-analytics defer></script><script defer src="/web-analytics.js"></script>
 <script type="module" src="/public-session.js?v=20261207-home-cv"></script><style>.hero-review-note .explore-first{font:inherit;color:inherit;text-decoration:underline;text-underline-offset:3px}@media(max-width:900px){.hero-review-note .explore-first{font-weight:700;color:var(--ink)}}</style><style>@media(max-width:900px){.hero-coach-pill,.hero-description{display:none!important}}</style><link rel="stylesheet" href="/brand-header.css?v=20261201-tagline" data-desk-brand-assets><script src="/brand-header.js?v=20261201-tagline" defer></script><link rel="stylesheet" href="/home-seminar-more.css?v=20261201-sessions"><link rel="stylesheet" href="/pricing-cards.css?v=20261203-plans"><link rel="stylesheet" href="/sample-tools.css?v=20261221-cv-ring"><script src="/home-tool-clicks.js?v=20261207-tools-v3" defer></script><style>.people-section .practitioner-heading h2{margin-bottom:0}.practitioner-subline{font:400 17px/1.45 Figtree,Arial,sans-serif;color:#5d676b;margin:6px 0 0}@media(min-width:1024px){.people-section>.practitioner-heading{grid-column:1;grid-row:2}.people-section .practitioner-heading h2{font-size:40px!important;margin:0!important}}</style><style>@media(max-width:699px){.top nav{gap:10px;font-size:12px;flex-wrap:wrap;justify-content:flex-end;max-width:220px}.home-tools-more{flex-wrap:wrap;gap:12px}}</style><link rel="stylesheet" href="/phone-conversion.css?v=20261211-next-step"><link rel="stylesheet" href="/membership-offer.css"><script type="module" src="/membership-offer.js"></script><style>.hero-yours{font:400 18px/1.4 Figtree,Arial,sans-serif;color:#6b747a;margin:14px 0 0}</style><style id="same-answer-styles">
-.same-answer{display:flex;flex-direction:column;gap:14px}
+.same-answer{display:flex;flex-direction:column;gap:18px}
 .same-answer h2{margin:0;font-family:'EB Garamond',Georgia,serif;font-weight:600;font-size:32px;line-height:1.08}
-.sa-green-line{color:#2f5a45}
+.sa-green-line{color:#237a47}
 .sa-q{align-self:flex-start;padding:10px 14px;border-radius:14px 14px 14px 4px;background:#1f2a2e;color:#fff;font-size:16px;font-weight:600}
 .sa-card{display:flex;flex-direction:column;gap:10px;padding:16px;border-radius:16px}
 .sa-generic{background:#fbfaf7;border:1px solid #e2ddd5}
@@ -236,23 +236,29 @@ mark.sa-green{background:#cfe5d8;color:#1f4a36;border-radius:4px;padding:0 3px;f
 .sa-who-row img{flex:none;width:48px;height:48px;border-radius:50%;object-fit:cover}
 .sa-who-row p{margin:0;font-size:16px;line-height:1.4}
 .sa-who-row span{color:#6b747a}
+/* Keep the supplied heading size clear of the site's general band heading rule. */
+section.band.same-answer h2{font-size:32px;line-height:1.08;max-width:none}
 @media(min-width:900px){
- .same-answer{display:grid;grid-template-columns:1fr 1fr;column-gap:20px;row-gap:16px;max-width:980px;margin:0 auto}
+ .same-answer{display:grid;grid-template-columns:1fr 1fr;column-gap:24px;row-gap:24px;max-width:none;margin:0}
+ section.band.same-answer h2{font-size:40px;line-height:1.1}
+ .same-answer .sa-q{justify-self:start;font-size:18px;padding:14px 18px}
+ .same-answer .sa-card{padding:24px;gap:14px}
+ .same-answer .sa-card p{font-size:19px;line-height:1.55}
+ .same-answer .sa-who-row{margin-top:8px;gap:14px}
  .same-answer h2,.sa-q,.sa-who-row{grid-column:1/-1}
  .sa-arrow{display:none}
  .sa-generic{grid-column:1}
  .sa-yours{grid-column:2}
 }
-/* Keep the supplied heading size clear of the site's general band heading rule. */
-section.band.same-answer h2{font-size:32px;line-height:1.08;max-width:none}
+
 </style><script type="module" src="/home-cv-example.mjs"></script><style id="home-trust-fixes">
 .hero{grid-template-columns:minmax(0,1fr)}.hero>div:first-child{max-width:680px}.hero h1{max-width:20ch}
 .hero .hero-cta{display:flex;align-items:center;justify-content:center;background:var(--ink);color:var(--card);height:56px;min-height:56px;border-radius:28px;text-decoration:none;font-weight:600;margin:20px 0 0;width:100%;max-width:480px}
-.hero-cta-note{display:block;font-size:12px;color:var(--mute);margin:8px 0 20px}.hero .chips a{display:inline-flex;align-items:center;min-height:38px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);font-size:13px;line-height:1.3;text-decoration:none}.hero .chips a:hover{border-color:var(--ink)}
+.hero-cta-note{display:block;font-size:12px;color:var(--mute);margin:8px 0 0}.hero .chips a{display:inline-flex;align-items:center;min-height:38px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);font-size:13px;line-height:1.3;text-decoration:none}.hero .chips a:hover{border-color:var(--ink)}
 .home-short-benefits{list-style:none;padding:0;margin:18px 0;display:grid;gap:12px}.home-short-benefits li{display:flex;gap:10px;font-size:15px;line-height:1.4}.home-short-benefits li>span{color:var(--good)}.home-offer-plus{font-size:13px;color:var(--mute)}
 @media(max-width:899px){.hero>div:first-child{max-width:none}.hero h1{max-width:16ch}.hero .hero-cta{max-width:none}.hero .chips a{font-size:12px;padding:8px 10px}}
 @media(max-width:767px){.hero>div:first-child>*{order:initial!important}.hero #cta{margin:20px 0 0;min-height:56px}.hero .firms{margin:0!important}}
-.home-membership-details{display:block;text-align:center;margin-top:14px;font-size:14px}#homepagePricing>.kicker{margin-bottom:18px}</style></head>
+.home-membership-details{display:block;text-align:center;margin-top:14px;font-size:14px}#homepagePricing>.kicker{margin-bottom:18px}.hero-audience{margin:6px 0 0;font-size:14px;line-height:1.4;color:#6b747a;text-align:center}@media(min-width:900px){.hero-audience{text-align:left}}</style></head>
 <body>
 <a id="returningResult" class="returning-result" hidden></a>
 <div class="wrap">
@@ -265,19 +271,16 @@ section.band.same-answer h2{font-size:32px;line-height:1.08;max-width:none}
 <p class="hero-yours">Don't submit a generic AI answer. Use our tools to make it yours.</p>
 <a class="btn hero-cta" id="cta" href="/assessment-start.html">Get my free score · 10 min</a>
 <small class="hero-cta-note">Free. No card. Built from your own CV.</small>
-      <p class="hero-description"><span class="desktop-copy">For students applying to banks, asset managers, hedge funds, insurance, accounting and finance.</span><span class="phone-copy">For students applying to banks, asset managers, hedge funds, insurance, accounting and finance.</span></p>
-
-
-      <div class="firms">
-        <div class="q" id="fq">What are you aiming for?</div>
-        <div class="chips" role="group" aria-labelledby="fq" id="chips"></div>
-      </div>
+<p class="hero-audience">For students applying to banks, markets, asset managers, the Big Four and insurers.</p>
 
 
 
 
-      <div class="for" id="for" aria-live="polite"></div>
-      <div class="small hero-review-note"><span class="desktop-copy">We score your CV, answers and tests, then show you what to fix first · no card</span><span class="phone-copy">Free</span></div>
+
+
+
+
+
     </div>
 
 
@@ -376,14 +379,7 @@ const allFirms=PRACTITIONERS.flatMap(p=>p.firms).filter(f=>{const mark=FIRM_LOGO
 document.getElementById('firm-history-logos').innerHTML=logos({firms:allFirms});
 document.getElementById('people').innerHTML = `<div class="people-proof-row"><div class="people-face-stack">${PRACTITIONERS.filter(p=>p.photo).map(p=>p.photo?`<img src="${esc(p.photo)}" alt="${esc(p.name)}" width="48" height="48">`:`<span title="${esc(p.name)}" aria-label="${esc(p.name)}">${esc(p.init)}</span>`).join('')}</div><div><a href="/about.html">Meet the team →</a></div></div>`;
 </script>
-<script type="module">
-import {TARGET_ROUTES} from '/lib/assessment-targets.mjs';
-(() => {
-  const chips = document.getElementById('chips');
-  chips.innerHTML = TARGET_ROUTES.map(r=>'<a href="/assessment-start.html?route='+encodeURIComponent(r.key)+'">'+r.label.replaceAll('&','&amp;')+'</a>').join('');
 
-})();
-</script>
 <script src="/home-summary.js?v=20261118-deadline-card" defer></script>
 <script type="module" src="/testimonials.js?v=20261221-scroll"></script>
 <aside id="phoneScoreBar" class="phone-score-bar" hidden aria-label="Start your free assessment"><span>Free assessment</span><a href="/assessment-start.html">Start →</a></aside>
