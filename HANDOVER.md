@@ -1,3 +1,7 @@
+# Free My Desk byline follow-up — publishing
+
+Userrequestedname/title/firms onfreeMyDesk. Bothconditionaldesknotesnowshow 'Kayyor Rao · MD · ex-UBS, Commerzbank' insteadofKAYYORkicker;desk:trueflaggets12pxnormaltrackingreadablebylinestyle. NumericaltestKAYYOR'SNOTE unchanged,fullCVresultnotetreatmentunchanged,membersstillnone,allconditionalrulespreserved. Focused8note/freeDesk tests pass. Priorhomepagefreeheading68dad6bc219636d5604f5080564dc908ed10358a deploydpl_8gztfzkM7QQ8emvYA8VvDkEn9o92 mayREADYbeforefinal. Finalreleasecarryallpriorhomepagehero/chipremoval/audience/fullwidthspacing/brightergreen andfivebenefits/Jamescarousel/Explorecopy. Full8/1346/96passedforlargerpreviousbatch,remoteCIgateslatest. NeedlatestSHAready/allaliases/liveverifybylineandhomeandfreePractise. Boldhumanlinepausedremainsoriginal. QAguest8329session23273stopafter;8318keep.
+
 # Free tool heading copy follow-up — publishing
 
 Userrequestedexact homeToolsTitle 'Find out before the recruiter does.' KickerFREE TO TRY unchanged, no othercopy/stylechangesinthisfollowup. Carriesprior9403921acd17192bf95629d1cdeb582466ceba29 spacing/green/simplifiedhero release (dpl_BaRwH5vfRTX9Tp5pPFYm66G7Ws93 maybeREADYbeforefinal),plusJamescarousel/5membershipticks/Exploreforfree. Full8/1346/96passedforpriorbatch;copyonlyfinalremoteCIgated. NeedfinalSHAready/allaliases/liveverifyheading+spacing+green+hero+quote andrefreshprimaryuserpage. Pausedhumanbylinewordingretainedexact. Temporaryguest8329stopwhenfinished;8318keep.
