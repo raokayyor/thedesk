@@ -327,13 +327,13 @@ function memberDesk(){
 }
 function render(){
   if(unmountFreeDesk){unmountFreeDesk();unmountFreeDesk=null;}
-  const freePhone=!D.member&&matchMedia('(max-width:767px)').matches&&!qp.has('showcase');document.body.classList.toggle('free-ready-desk',freePhone);
+  const freeReady=!D.member&&!qp.has('showcase');document.body.classList.toggle('free-ready-desk',freeReady);
   if(!D.member&&qp.get('showcase')==='1'){headerBits();dashboardSidebar();app.innerHTML='<p class="kicker">Example</p><a href="/my.html">← My Desk</a>'+ameliaShowcase(true);document.dispatchEvent(new CustomEvent('desk:render',{detail:D}));return;}
 
   if(unmountMemberDesk){unmountMemberDesk();unmountMemberDesk=null;}
   document.body.classList.toggle('member-desk-redesign',!!D.member);
   if(D.member&&memberDeskView){headerBits();dashboardSidebar();document.getElementById('dailyQuestion')?.remove();unmountMemberDesk=memberDeskView.mountMemberDesk(app,D,{firstName:ME?.firstName||''});if(ME?.firstNamePrompt)import('/account-first-name-ui.js').then(m=>m.firstNameForm(app,{prompt:true}));document.dispatchEvent(new CustomEvent('desk:render',{detail:D}));return;}
-  if(freePhone&&freeDeskView){headerBits();dashboardSidebar();document.body.classList.remove('dashboard-explore');document.getElementById('dailyQuestion')?.remove();unmountFreeDesk=freeDeskView.mountFreeDesk(app,D,{onRender:bind});document.dispatchEvent(new CustomEvent('desk:render',{detail:D}));return;}
+  if(freeReady&&freeDeskView){headerBits();dashboardSidebar();document.body.classList.remove('dashboard-explore');document.getElementById('dailyQuestion')?.remove();unmountFreeDesk=freeDeskView.mountFreeDesk(app,D,{onRender:bind});document.dispatchEvent(new CustomEvent('desk:render',{detail:D}));return;}
   headerBits();dashboardSidebar();document.body.classList.toggle('dashboard-explore',!!D.explore);if(D.explore)document.getElementById('dailyQuestion')?.remove();
   const name=ME?.firstName||'';
   const greeting=D.explore?'Explore The Desk':name?'Welcome, '+name:'Welcome back';
