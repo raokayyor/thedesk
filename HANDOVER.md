@@ -1,3 +1,15 @@
+# Latest full release LIVE — verified
+
+Production hostname www.thedeskfinance.co.uk resolves to READY deployment dpl_3T25tjepdhZTNzEtJurmYtYrgtZq at exact source24d6b29e9fbb5e2c298ffa8171065685f8055666, target production. After rollback, Vercel held automatic promotion; explicitly promoted this NEW production-built artifact (never a Preview artifact). list_promote_aliases showed all5 primary domains completed; get_deployment by production hostname confirmed intended SHA. Compiled free-interview-result returned200/self-contained/only approved excerpt.
+
+Live verification: member Application list and numbered parts loaded against owned current test profile; Competency six-item list loaded and membership recognized. No live CV, drafts or tracker were edited. New free interview initially failed due excluded insights dependency; previous working release restored while correcting. Corrected built .site graph and browser now pass. Refreshed live free tab81 at /interview-taster.html?view=question; actual question/one tip/Start answering now visible; no camera/microphone started. Left that live page open for Kayyor. User original local8318 tab retained.
+
+All8 framework checks,1346 numerical recalculations,67 site checks and published browser-graph audit pass. Original focused persistence/auth tests and fictional375px browser flows passed. Browser-visible source link bug fixed with public projection; do not publish data/practitioner-insights.mjs wholesale.
+
+Completed: member numbered application parts and competency editor; free single whyFirm/research tool; compact free interview question/result; first five Get ready tools reordered; Make it yours copy incl existing email templates (no emails sent). Remaining content limitation: pinned application engine still leaves unchecked firm-intro gaps for some firms; use Claude content update, do not invent checked facts. Two unrelated historical membership-ui snapshot assertions remain stale in exploratory non-release tests; required release suites pass.
+
+Current branch codex/member-desk-redesign-dec18. This note-only commit is later than deployed implementation. No pending source edits. All account/auth/storage infrastructure retained; user-approved copy-only email edits only.
+
 # Release packaging fix — publishing corrected batch
 
 Live check of54d6cafe caught free-interview-result importing data/practitioner-insights.mjs, intentionally excluded from public output. Source-tree tests/local fixture did not catch this. Rolled production back via Vercel request_rollback to working dpl_FVWMa4L71kFCTxdnkQiGhDEXUiRT / cb8d567; confirmed primary aliases and old functional free script. All new features remain committed on branch.
