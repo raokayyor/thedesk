@@ -78,6 +78,9 @@
     },
     "api/free-application.js": {
       "includeFiles": "{data/firm-interview-packs.json,samples/amelia-report.json}"
+    },
+    "api/free-desk.js": {
+      "includeFiles": "data/explore-verified-deadlines.json"
     }
   },
   "crons": [

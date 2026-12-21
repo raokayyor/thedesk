@@ -1,0 +1,22 @@
+import {readFile} from 'node:fs/promises';
+import {currentAccount} from '../lib/accounts.mjs';
+import {latestOwnedCheck,checkUrl} from '../lib/check-destination.mjs';
+import {owner,sql,apiFailure} from '../lib/report-store.mjs';
+import {latestCv} from '../lib/saved-cv.mjs';
+import {ownerItemScope} from '../server/owner-test-profiles.mjs';
+import {buildFreeDesk} from '../server/free-desk.mjs';
+const programmes=readFile(new URL('../data/explore-verified-deadlines.json',import.meta.url),'utf8').then(JSON.parse);
+export default async function handler(req,res){
+ res.setHeader('Cache-Control','private, no-store');res.setHeader('Vary','Cookie');
+ if(req.method!=='GET')return res.status(405).end();
+ try{
+  const account=await currentAccount(req),guest=owner(req,res),row=await latestOwnedCheck(req,res);
+  const p=account?'account:'+account.id:guest?'guest:'+guest:null;
+  let attempts=[];
+  if(p){try{attempts=await sql().query("SELECT kind,data,created_at AS \"createdAt\" FROM desk_value_items WHERE principal=$1 AND kind=ANY($2) AND coalesce(data->>'_ownerTestAssessmentId','')=$3 ORDER BY created_at DESC LIMIT 500",[p,['test','interview','desk-mark','hub-completion','concept-test','markets-quiz','firm-quiz'],await ownerItemScope(p)]);}catch(e){if(e.code!=='42P01')throw e;}}
+  if(row?.input?.quiz&&!row.input.quiz.skipped)attempts.push({kind:'test',data:row.input.quiz,createdAt:row.created_at});
+  const saved=row?await latestCv(row.owner_hash,row.id):null;
+  const cvText=saved?.source==='saved'?saved.text:row?.input?.scoredText||row?.input?.cvText||'';
+  return res.json(buildFreeDesk({cvText,route:row?.input?.profile?.targetSector||'',attempts,programmes:(await programmes).programmes,resultHref:row?checkUrl(row.id):''}));
+ }catch(e){return apiFailure(res,e);}
+}

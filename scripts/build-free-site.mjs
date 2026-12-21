@@ -20,7 +20,7 @@ const {membershipOfferMarkup,membershipFirmCount}=await import('../membership-of
 const offerPacks=JSON.parse(await fs.readFile(path.join(root,'data/firm-interview-packs.json'),'utf8')).firms;
 if(Object.keys(offerPacks).length!==membershipFirmCount)throw Error('Membership firm count differs from the available firm packs');
 const offerHomePath=path.join(out,'index.html'),offerHome=await fs.readFile(offerHomePath,'utf8');
-await fs.writeFile(offerHomePath,offerHome.replace(/<!--membership-offer-->[\s\S]*?<!--\/membership-offer-->/,'<!--membership-offer-->'+membershipOfferMarkup()+'<!--/membership-offer-->'));
+await fs.writeFile(offerHomePath,offerHome.replace(/<!--membership-offer-->[\s\S]*?<!--\/membership-offer-->/,'<!--membership-offer-->'+membershipOfferMarkup({home:true})+'<!--/membership-offer-->'));
 
 // Publish a consent-filtered teaching projection, never the private source profiles or calibration module.
 const {publicReferenceModule}=await import('./public-reference-module.mjs');
@@ -35,5 +35,5 @@ await (await import('esbuild')).build({entryPoints:['result-free.js','why-firm-s
 const {publicInterviewInsightPlugin}=await import('./public-interview-insight.mjs');
 await (await import('esbuild')).build({entryPoints:[path.join(root,'free-interview-result.mjs')],outfile:path.join(out,'free-interview-result.mjs'),bundle:true,platform:'browser',format:'esm',target:'es2022',plugins:[publicInterviewInsightPlugin()]});
 // Resolve the actual published files, where private source modules no longer exist.
-await (await import('esbuild')).build({entryPoints:['interview-taster.js','member-applications.js','competency-answers.js'].map(p=>path.join(out,p)),outdir:path.join(out,'.audit'),write:false,bundle:true,platform:'browser',format:'esm',target:'es2022',logLevel:'warning'});
+await (await import('esbuild')).build({entryPoints:['interview-taster.js','member-applications.js','competency-answers.js','free-desk-view.mjs'].map(p=>path.join(out,p)),outdir:path.join(out,'.audit'),write:false,bundle:true,platform:'browser',format:'esm',target:'es2022',logLevel:'warning'});
 console.log('Published tool module graphs verified.');

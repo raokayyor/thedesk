@@ -216,7 +216,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 44px;font-size:13px;color
 <script type="module" src="/public-session.js?v=20261207-home-cv"></script><style>.hero-review-note .explore-first{font:inherit;color:inherit;text-decoration:underline;text-underline-offset:3px}@media(max-width:900px){.hero-review-note .explore-first{font-weight:700;color:var(--ink)}}</style><style>@media(max-width:900px){.hero-coach-pill,.hero-description{display:none!important}}</style><link rel="stylesheet" href="/brand-header.css?v=20261201-tagline" data-desk-brand-assets><script src="/brand-header.js?v=20261201-tagline" defer></script><link rel="stylesheet" href="/home-seminar-more.css?v=20261201-sessions"><link rel="stylesheet" href="/pricing-cards.css?v=20261203-plans"><link rel="stylesheet" href="/sample-tools.css?v=20261221-cv-ring"><script src="/home-tool-clicks.js?v=20261207-tools-v3" defer></script><style>.people-section .practitioner-heading h2{margin-bottom:0}.practitioner-subline{font:400 17px/1.45 Figtree,Arial,sans-serif;color:#5d676b;margin:6px 0 0}@media(min-width:1024px){.people-section>.practitioner-heading{grid-column:1;grid-row:2}.people-section .practitioner-heading h2{font-size:40px!important;margin:0!important}}</style><style>@media(max-width:699px){.top nav{gap:10px;font-size:12px;flex-wrap:wrap;justify-content:flex-end;max-width:220px}.home-tools-more{flex-wrap:wrap;gap:12px}}</style><link rel="stylesheet" href="/phone-conversion.css?v=20261211-next-step"><link rel="stylesheet" href="/membership-offer.css"><script type="module" src="/membership-offer.js"></script><style>.hero-yours{font:400 18px/1.4 Figtree,Arial,sans-serif;color:#6b747a;margin:14px 0 0}</style><style id="same-answer-styles">
 .same-answer{display:flex;flex-direction:column;gap:14px}
 .phone-br{display:none}@media(max-width:899px){.phone-br{display:inline}}
-section.same-answer h2{font-family:'EB Garamond',Georgia,serif;font-weight:600;font-size:30px;line-height:1.1;margin:0}
+section.same-answer h2{font-family:'EB Garamond',Georgia,serif;font-weight:600;font-size:30px;line-height:1.1;margin:0;max-width:none}
 .sa-card{display:flex;flex-direction:column;gap:6px;padding:16px;border-radius:16px}
 .sa-generic{background:#ebe6dd}
 .sa-generic p{margin:0;font-size:15px;line-height:1.45;color:#6b747a}
@@ -236,7 +236,14 @@ section.same-answer h2{font-family:'EB Garamond',Georgia,serif;font-weight:600;f
  .same-answer h2{grid-column:1/-1}
  .sa-who,.sa-note{grid-column:1/-1}
 }
-</style><script type="module" src="/home-cv-example.mjs"></script></head>
+</style><script type="module" src="/home-cv-example.mjs"></script><style id="home-trust-fixes">
+.hero{grid-template-columns:minmax(0,1fr)}.hero>div:first-child{max-width:680px}.hero h1{max-width:20ch}
+.hero .hero-cta{display:flex;align-items:center;justify-content:center;background:var(--ink);color:var(--card);height:56px;min-height:56px;border-radius:28px;text-decoration:none;font-weight:600;margin:20px 0 0;width:100%;max-width:480px}
+.hero-cta-note{display:block;font-size:12px;color:var(--mute);margin:8px 0 20px}.hero .chips a{display:inline-flex;align-items:center;min-height:38px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);font-size:13px;line-height:1.3;text-decoration:none}.hero .chips a:hover{border-color:var(--ink)}
+.home-short-benefits{list-style:none;padding:0;margin:18px 0;display:grid;gap:12px}.home-short-benefits li{display:flex;gap:10px;font-size:15px;line-height:1.4}.home-short-benefits li>span{color:var(--good)}.home-offer-plus{font-size:13px;color:var(--mute)}
+@media(max-width:899px){.hero>div:first-child{max-width:none}.hero h1{max-width:16ch}.hero .hero-cta{max-width:none}.hero .chips a{font-size:12px;padding:8px 10px}}
+@media(max-width:767px){.hero>div:first-child>*{order:initial!important}.hero #cta{margin:20px 0 0;min-height:56px}.hero .firms{margin:0!important}}
+</style></head>
 <body>
 <a id="returningResult" class="returning-result" hidden></a>
 <div class="wrap">
@@ -247,22 +254,16 @@ section.same-answer h2{font-family:'EB Garamond',Georgia,serif;font-weight:600;f
       <div class="hero-coach-pill">Your finance application coach</div>
       <h1 id="h" style="margin-top:14px"><span class="desktop-copy">Find out why you’d be <span class="hero-rejected">rejected</span>. Then fix it.</span><span class="phone-copy">Find out why you’d be <span class="hero-rejected">rejected</span>. Then fix it.</span></h1>
 <p class="hero-yours">Don't submit a generic AI answer. Use our tools to make it yours.</p>
+<a class="btn hero-cta" id="cta" href="/assessment-start.html">Get my free score · 10 min</a>
+<small class="hero-cta-note">Free. No card. Built from your own CV.</small>
       <p class="hero-description"><span class="desktop-copy">For students applying to banks, asset managers, hedge funds, insurance, accounting and finance.</span><span class="phone-copy">For students applying to banks, asset managers, hedge funds, insurance, accounting and finance.</span></p>
 
 
-      <section class="mobile-proof" aria-label="One line from a student's CV, fixed.">
-        <h2 class="fix-title">One line from a student's CV, fixed.</h2>
-        <div class="fix-before"><span class="fix-symbol fix-cross" aria-hidden="true">✕</span><div><span class="fix-label">Their CV said</span><p data-proof-before>Barista, Caffè Nero (part-time)</p></div></div>
-        <div class="fix-pill">↓ Fixed with The Desk</div>
-        <div class="fix-after"><span class="fix-symbol fix-tick" aria-hidden="true">✓</span><div><span class="fix-label">Now it says</span><p data-proof-after>Opened the shop single-handed and trained four new starters, alongside a full-time degree.</p></div></div>
-        <div class="fix-footer"><button class="proof-toggle" type="button" aria-expanded="false" aria-controls="proof-steps">See how ↓</button></div>
-        <div id="proof-steps" hidden></div>
-      </section>
       <div class="firms">
         <div class="q" id="fq">What are you aiming for?</div>
         <div class="chips" role="group" aria-labelledby="fq" id="chips"></div>
       </div>
-      <a class="cta" id="cta" href="/assessment-start.html"><span class="desktop-copy">Check my CV free →</span><span class="phone-copy">Check my CV free · 10 min</span></a>
+
 
 
 
@@ -270,9 +271,7 @@ section.same-answer h2{font-family:'EB Garamond',Georgia,serif;font-weight:600;f
       <div class="small hero-review-note"><span class="desktop-copy">We score your CV, answers and tests, then show you what to fix first · no card</span><span class="phone-copy">Free</span></div>
     </div>
 
-    <div class="right">
-      <figure class="redpen" id="redpen" aria-live="polite"></figure>
-    </div>
+
   </section>
 
 
@@ -290,7 +289,7 @@ section.same-answer h2{font-family:'EB Garamond',Georgia,serif;font-weight:600;f
   </div>
   <div class="sa-who">
     <img src="/assets/kayyor-rao.jpg" alt="Kayyor Rao" width="52" height="52" onerror="this.onerror=null;this.src='/assets/people/kayyor-rao.jpg'">
-    <p>Your facts, shaped by people who’ve done the job.<br><span>Kayyor Rao · Founder, MD · Over 20 years in investment banking</span></p>
+    <p>Your facts, shaped by people who’ve done the job.<br><span>Kayyor Rao · ex-UBS, Commerzbank, Stifel</span></p>
   </div>
 </section>
 
@@ -316,7 +315,7 @@ section.same-answer h2{font-family:'EB Garamond',Georgia,serif;font-weight:600;f
 
   <section class="band people-section" aria-labelledby="c4">
   <section class="firm-history" aria-label="Our practitioners’ career experience"><div class="kicker">Our practitioners have worked at</div><div id="firm-history-logos"></div></section>
-    <div class="practitioner-heading"><h2 id="c4" style="margin-top:12px">Use our network.</h2><p class="practitioner-subline">Built by people who've done the job.</p></div>
+    <div class="practitioner-heading"><h2 id="c4" style="margin-top:12px">Where our team has worked.</h2></div>
 
     <div id="people"></div>
     <aside id="approvedProof" class="testimonial-slot" data-testimonial-slot="pricing" hidden aria-label="Student testimonials"></aside>
@@ -333,14 +332,14 @@ section.same-answer h2{font-family:'EB Garamond',Georgia,serif;font-weight:600;f
     <h2 id="c5" style="margin-top:12px">Your CV. Your firms. Our help.</h2><p>Your CV, your firms and your preparation, together in one membership.</p>
 
 
-<div class="membership-plan-grid" data-pricing-table><!--membership-offer--><section class="membership-offer"  aria-label="Member benefits"><h3>Member</h3><p class="offer-price"><span class="offer-desktop">£89 once · covers your whole application season</span><span class="offer-phone">£89 once · your whole application season</span></p><p class="offer-terms">No auto-renewal · or 3 payments with Klarna</p><ul class="offer-desktop offer-benefits"><li><strong>Your CV, rebuilt.</strong> Every weak line fixed using your own facts, in the format financial firms read easily. Download it as Word or PDF.</li><li><strong>Firm-specific application answers.</strong> Stop staring at blank 250-word boxes: drafts for each firm&#39;s actual questions, built from your real experience.</li><li><strong>Interviews, practised.</strong> Competency, video and technical questions, marked like a real interviewer, with the follow-ups they&#39;ll ask next.</li><li><strong>Know your firm cold.</strong> What financial firms ask, how they hire, and their latest results explained.</li><li><strong>Tests and assessment centres.</strong> Numerical and situational tests, plus group exercises, case studies and inbox.</li><li><strong>Learning hub.</strong> Finance concepts and commercial awareness explained simply, with videos, examples and practice questions.</li><li><strong>Your question, answered by someone who&#39;s done it.</strong> Ask our practitioner panel and get a written reply, usually within 48 hours. Plus live Q&amp;A with Kayyor every Monday.</li></ul><div class="offer-phone offer-accordion"><details><summary><span aria-hidden="true">✓</span><strong>Your CV, rebuilt (Word or PDF)</strong></summary><p>Your CV, rebuilt. Every weak line fixed using your own facts, in the format financial firms read easily. Download it as Word or PDF.</p></details><details><summary><span aria-hidden="true">✓</span><strong>Answers for each firm&#39;s questions</strong></summary><p>Firm-specific application answers. Stop staring at blank 250-word boxes: drafts for each firm&#39;s actual questions, built from your real experience.</p></details><details><summary><span aria-hidden="true">✓</span><strong>Interviews, marked, with follow-ups</strong></summary><p>Interviews, practised. Competency, video and technical questions, marked like a real interviewer, with the follow-ups they&#39;ll ask next.</p></details><details><summary><span aria-hidden="true">✓</span><strong>Firm guides: what they ask, how they hire</strong></summary><p>Know your firm cold. What financial firms ask, how they hire, and their latest results explained.</p></details><details><summary><span aria-hidden="true">✓</span><strong>Tests and assessment centres</strong></summary><p>Tests and assessment centres. Numerical and situational tests, plus group exercises, case studies and inbox.</p></details><details><summary><span aria-hidden="true">✓</span><strong>Learning hub: commercial awareness</strong></summary><p>Learning hub. Finance concepts and commercial awareness explained simply, with videos, examples and practice questions.</p></details><details><summary><span aria-hidden="true">✓</span><strong>Your question answered by a practitioner</strong></summary><p>Your question, answered by someone who&#39;s done it. Ask our practitioner panel and get a written reply, usually within 48 hours. Plus live Q&amp;A with Kayyor every Monday.</p></details></div><p class="offer-marking offer-desktop"><strong>How we mark:</strong> a framework written with practitioners who've done the job. Consistent scores, and nothing invented: every line comes from your own experience.</p><p class="offer-marking offer-phone"><em>Marked by a framework written with practitioners. Nothing invented.</em></p><p class="offer-yours">Every answer built from your CV, finished by you. Not a generic AI answer.</p><a class="offer-button" href="/signup.html?plan=member">Unlock · £89</a></section><!--/membership-offer--></div><p class="home-one-to-one"><a href="/one-to-one.html">Want 1:1 help?</a></p>
+<div class="membership-plan-grid" data-pricing-table><!--membership-offer--><section class="membership-offer" aria-label="Member benefits"><h3>Member</h3><p class="offer-price"><span class="offer-desktop">£89 once · covers your whole application season</span><span class="offer-phone">£89 once · your whole application season</span></p><p class="offer-terms">No auto-renewal · or 3 payments with Klarna</p><ul class="home-short-benefits"><li><span aria-hidden="true">✓</span><strong>Your CV, rebuilt (Word or PDF)</strong></li><li><span aria-hidden="true">✓</span><strong>Answers for each firm&#39;s questions</strong></li><li><span aria-hidden="true">✓</span><strong>Interviews, marked, with follow-ups</strong></li><li><span aria-hidden="true">✓</span><strong>Your question answered by a practitioner</strong></li></ul><p class="home-offer-plus">Plus tests, firm guides and the learning hub.</p><p class="offer-marking"><em>Marked by a framework written with practitioners. Nothing invented.</em></p><a class="offer-button" href="/signup.html?plan=member">Unlock · £89</a></section><!--/membership-offer--></div><p class="home-one-to-one"><a href="/one-to-one.html">Want 1:1 help?</a></p>
   </section>
 
 
 </div>
 
 <footer><div class="wrap">
-  <p style="margin:0 0 8px">The Desk is independent. Firm names and logos show where our practitioners previously worked, not endorsements. Scores are preparation guidance, not hiring predictions. Sample students are illustrative. · <a href="/site-privacy.html">Privacy</a> · <a href="/how-we-score.html">How we score</a></p>
+  <p style="margin:0 0 8px">The Desk is independent. Firm names and logos show where our practitioners previously worked, not endorsements. Scores are preparation guidance, not hiring predictions. Example CV lines are illustrative. Testimonials are from real students. · <a href="/site-privacy.html">Privacy</a> · <a href="/how-we-score.html">How we score</a></p>
 </div></footer>
 
 <script type="module">
@@ -358,54 +357,14 @@ const [lead, ...rest] = PRACTITIONERS;
 const seenFirmMarks=new Set();
 const allFirms=PRACTITIONERS.flatMap(p=>p.firms).filter(f=>{const mark=FIRM_LOGOS[f]||f;if(seenFirmMarks.has(mark))return false;seenFirmMarks.add(mark);return true;});
 document.getElementById('firm-history-logos').innerHTML=logos({firms:allFirms});
-document.getElementById('people').innerHTML = `<div class="people-proof-row"><div class="people-face-stack">${PRACTITIONERS.map(p=>p.photo?`<img src="${esc(p.photo)}" alt="${esc(p.name)}" width="48" height="48">`:`<span title="${esc(p.name)}" aria-label="${esc(p.name)}">${esc(p.init)}</span>`).join('')}</div><div><a href="/about.html">Meet the team →</a></div></div>`;
+document.getElementById('people').innerHTML = `<div class="people-proof-row"><div class="people-face-stack">${PRACTITIONERS.filter(p=>p.photo).map(p=>p.photo?`<img src="${esc(p.photo)}" alt="${esc(p.name)}" width="48" height="48">`:`<span title="${esc(p.name)}" aria-label="${esc(p.name)}">${esc(p.init)}</span>`).join('')}</div><div><a href="/about.html">Meet the team →</a></div></div>`;
 </script>
 <script type="module">
 import {TARGET_ROUTES} from '/lib/assessment-targets.mjs';
 (() => {
-  const MAP = { ib: 'ib', pe: 'ib', corporate: 'ib', markets: 'markets', am: 'am', insurance: 'big4', big4: 'big4', unsure: 'start', start: 'start' };
-  // The red-pen card: one weak CV line, what a practitioner thinks reading it, the question we ask, and the line rebuilt ONLY from the student's answer.
-  // Practitioner wording is a draft: Kayyor to rewrite in his own words before launch.
-  const LINES = {
-    start: { chip: 'Underselling', line: 'Barista, Caffè Nero (part-time), 2023–present.', read: 'Don’t dismiss a part-time job. Done properly, it shows you’re reliable and trusted. This line shows neither, so tell the reader what you were trusted with.', ask: 'How many hours a week, alongside what? And what were you trusted to do on your own?', ans: 'About 15 hours a week alongside my full-time Economics degree. I open the shop on weekday mornings by myself and I’ve trained 4 new starters.', after: 'Opened the shop single-handed and trained four new starters, alongside a full-time degree.', reads: 'Reliable. Trusted early. Handles a heavy load.', unlocks: ['Tell me about a time you worked under pressure.', 'How do you manage your time?', 'When were you trusted with real responsibility?'] },
-    ib: { chip: 'Stops the reader', line: 'Built a trading comparables table for 12 listed UK software companies and presented EV/EBITDA ranges to an associate.', read: 'You’ve told me you built a table. Now tell me what you found and why it mattered. That’s where I can see your judgement, not just your spreadsheet work.', ask: 'What range did you land on, and what did it say about the company?', ans: 'Peers were about 9–11x. Our target was at 7x, so it looked cheap.', after: 'Identified a target trading at 7x EV/EBITDA against a 9–11x peer range by building a comparables table across 12 listed UK software companies; presented the discount to an associate.', reads: 'Has a view. Understands valuation. Can explain it.', unlocks: ['Walk me through a comps table.', 'Why might a company trade at a discount to peers?', 'What would you have looked at next?'] },
-    markets: { chip: 'Title, no proof', line: 'Treasurer, University Investment Society (2024–25).', read: 'Treasurer tells me your title. Bringing in sponsors tells me what you contributed. Lead with what changed because you were there.', ask: 'What did you manage, and what changed while you were treasurer?', ans: 'A £4,200 budget. I brought in two sponsors, which paid for our trip to London.', after: 'Brought in two sponsors as treasurer of the Investment Society, funding its trip to London, while managing a £4,200 budget.', reads: 'Takes ownership. Persuades people. Delivers.', unlocks: ['Tell me about a time you persuaded someone.', 'How did you decide where the money went?', 'What would you do differently?'] },
-    am: { chip: 'Title, no proof', line: 'Treasurer, University Investment Society (2024–25).', read: 'Treasurer tells me your title. Bringing in sponsors tells me what you contributed. Lead with what changed because you were there.', ask: 'What did you manage, and what changed while you were treasurer?', ans: 'A £4,200 budget. I brought in two sponsors, which paid for our trip to London.', after: 'Brought in two sponsors as treasurer of the Investment Society, funding its trip to London, while managing a £4,200 budget.', reads: 'Takes ownership. Persuades people. Delivers.', unlocks: ['Tell me about a time you persuaded someone.', 'How did you decide where the money went?', 'What would you do differently?'] },
-    big4: { chip: 'Skipped', line: 'Highly motivated finance student with strong analytical and communication skills.', read: 'Show me the detail you caught. Finding a duplicate payment tells me far more about your attention to detail than calling yourself analytical.', ask: 'When did you last spot something everyone else missed?', ans: 'On my summer placement I found the same supplier invoices paid twice, about £6,000 in total.', after: 'Spotted around £6,000 of supplier invoices that had been paid twice during a summer finance placement.', reads: 'Detail-minded. Exactly what audit hires for.', unlocks: ['Tell me about a time you noticed a mistake.', 'What did you do once you’d found it?', 'Why audit?'] }
-  };
-  const PHOTO = '/assets/kayyor-rao.jpg';
-  const pen = document.getElementById('redpen');
-  function redpen(k) {
-    const l = LINES[MAP[k] || 'start'];
-    pen.classList.remove('play'); void pen.offsetWidth;
-    const explanation = `<div class="rp-step"><div class="rp-k">What I think when I read it</div><div class="rp-read"><img src="${PHOTO}" alt="Kayyor Rao" onerror="this.onerror=null;this.src='/assets/people/kayyor-rao.jpg'"><div><q>${esc(l.read)}</q><div class="rp-who">Kayyor Rao, MD · 20+ years in banking and markets</div></div></div></div>
-      <div class="rp-step"><div class="rp-k">We ask. They answer.</div><div class="rp-chat"><div class="ask">${esc(l.ask)}</div><div class="ans">${esc(l.ans)}</div></div></div>
-      <div class="rp-step"><div class="rp-reads"><b>How it reads now:</b> ${esc(l.reads)}</div><div class="rp-unlock"><b>It now answers ${l.unlocks.length} interview questions</b><ul>${l.unlocks.map(u=>`<li>${esc(u)}</li>`).join('')}</ul></div></div><div class="rp-note">We ask about your experience. You give the facts. We never make anything up.</div>`;
-    const before=l.line.replace(/,?\s*2023[–-]present\.?$/,'').replace(/\.$/,'');
-    const points='';
-    pen.innerHTML=`<h2 class="fix-title">One line from a student's CV, fixed.</h2><div class="fix-before"><span class="fix-symbol fix-cross" aria-hidden="true">✕</span><div><span class="fix-label">Their CV said</span><p>${esc(before)}</p></div></div><div class="fix-pill">↓ Fixed with The Desk</div><div class="fix-after"><span class="fix-symbol fix-tick" aria-hidden="true">✓</span><div><span class="fix-label">Now it says</span><p>${esc(l.after)}</p></div></div><details class="fix-explanation"><summary class="fix-footer"><span>See how ↓</span></summary>${explanation}</details>`;
-    const steps=document.getElementById('proof-steps');steps.innerHTML=explanation;
-    document.querySelector('[data-proof-before]').textContent=before;
-    document.querySelector('[data-proof-after]').textContent=l.after;
+  const chips = document.getElementById('chips');
+  chips.innerHTML = TARGET_ROUTES.map(r=>'<a href="/assessment-start.html?route='+encodeURIComponent(r.key)+'">'+r.label.replaceAll('&','&amp;')+'</a>').join('');
 
-    pen.classList.add('play');
-  }
-  const esc = s => String(s).replace(/[&<>"]/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[m]));
-  redpen('start');
-  const fold=document.querySelector('.proof-toggle');
-  fold.addEventListener('click',()=>{const open=fold.getAttribute('aria-expanded')!=='true';fold.setAttribute('aria-expanded',String(open));document.getElementById('proof-steps').hidden=!open;fold.textContent=open?'Hide steps ↑':'See how ↓';});
-  const ROUTES = TARGET_ROUTES.map(r=>[r.key,r.label,r.key==='unsure'?'':r.label.toLowerCase()]);
-  const chips = document.getElementById('chips'), cta = document.getElementById('cta');
-  chips.innerHTML = ROUTES.map(([k, l]) => `<button type="button" aria-pressed="false" data-k="${k}">${l.replace('&', '&amp;')}</button>`).join('');
-  matchMedia('(max-width:699px)').addEventListener('change',e=>{if(e.matches){cta.href=document.body.dataset.homeTarget||'/assessment-start.html';}});
-  chips.addEventListener('click', e => {
-    const b = e.target.closest('button'); if (!b) return;
-    chips.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
-    const r = ROUTES.find(x => x[0] === b.dataset.k);
-    const href = '/assessment-start.html' + (r[0] !== 'unsure' ? '?route=' + r[0] : '');
-    cta.href = document.body.dataset.homeTarget||href; redpen(r[0]);
-    document.getElementById('for').textContent = r[2] ? 'We’ll tailor your feedback to ' + r[2] + '.' : 'We’ll help you find your route as you go.';
-  });
 })();
 </script>
 <script src="/home-summary.js?v=20261118-deadline-card" defer></script>
