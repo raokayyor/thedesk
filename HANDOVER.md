@@ -1,3 +1,7 @@
+# Homepage desktop gap tightened again — publishing
+
+User requests another small reduction between hero and same-answer. At1024px+ only, hero padding-bottom50to44 and comparison padding-top58to52: another12px total. Phone/tablet unchanged. Carries green wording We know what stands out., already READY/allaliases/live375greenverified at0ce414e / dpl_HqvLZcFHhwTyXTrH8mbbXdz6mWEv. Required test/run-all.mjs: All 8 checks passed; verify final SHA/aliases/live computed gap values.
+
 # Homepage green heading wording — publishing
 
 Changed only the second line of sameTitle to “We know what stands out.” Green span, styling and every other section remain unchanged. Required test/run-all.mjs completed: All 8 checks passed. Diff verified to change only that span in index.html. Verify final deployment SHA, aliases and live heading before claiming live. Keep original QA server 8318/session45931.
