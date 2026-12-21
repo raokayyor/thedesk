@@ -1,3 +1,7 @@
+# One-section homepage replacement — publishing
+
+User exact replacement of section.band.decoder with Every AI answer / sounds the same, two example cards, Kayyor52x52photo/byline and illustrative note. Added provided CSS scoped in index head; heading selector section.same-answer h2 ensures30px overrides existing section.band h2 without affecting any other section. Automated before/after string comparison confirmed every byte outside old section and added style unchanged: hero, people section/photos, numerical graphic, pricing all retained. No ChatGPT text in new section.390px stacked,1280px side-by-side470pxcards,photo52square/50%radius/cover/loaded,heading30px,nooverflow. All8,1346,70site and graphaudit pass. Publishing next; current branch codex/member-desk-redesign-dec18.
+
 # LIVE numerical graphic verified
 
 Production dpl_8V53CZPVFxeRKYSWgn8LckAcjSsu READY at29a891c0a08aaff7f50f0f9b5fd6f0d53a532c05; primary aliases assigned. Live homepage tab90 refreshed: new accessible chart/calculator SVG present, old Read the figures copy absent. Local desktop170px preview fits; phonecalculatoricon fits/nooverflow. All required checks passed. This note-only commit follows implementation.
