@@ -1,3 +1,7 @@
+# Homepage byline correction
+
+Latest user correction: same-answer byline is Kayyor Rao · Over20years in investment banking (rendered with normal spacing). Adds to pending452be4fc release: workshop/note removals/fullwidth and mobiletools spacing. Copy-only change; no engine/CSS change. Prior complete release checks passed; verify final live byline with the whole batch.
+
 # Homepage cleanup + width/spacing — publishing
 
 Removed only hero Live workshop aside and homepage home-open-session loader. Removed Example lines are illustrative note from same-answer. User supersedes exact prior960px/30px desktop sizing: same-answer now aligns full1100px with tools,40px heading,22pxcardpadding/26pxexample/16pxgeneric,48pxverticalpadding. Phone retained stack; tools-more gets20pxpadding below Finance concepts tests and more,1.6lineheight,14pxrowgap,desktop unchanged. Cache-busted CSS. Browser1280fullwidth alignment and390nooverflow verified; workshop/note absent,20pxgap below phone line. Required All8/1346/70site/fullbuild passed. Publishing next.
