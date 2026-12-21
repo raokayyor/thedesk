@@ -1,3 +1,7 @@
+# LIVE homepage trust v2 verified
+
+Production dpl_5Xc6Hxq6oDhEeqyait5hQbQptPJM READY exact3d2589e444193b07a85da8c5c2abe4e3be5c98af, all5primaryaliases. Live375 CTA56px/bottom345,heading66px(two lines),exact society £12k line/three ticks/terms/detail link,nooverflow;1280heading44px(one line),barista absent,nooverflow. Founder/team comparison unchanged ignoring CRLF. Full8/1346/75site/buildgraph passed. QA8325/26 stopped,8318 retained,viewport reset,tabs closed. Full shared paywall renderer unchanged. Note-only commit follows release.
+
 # Homepage trust v2 — publishing
 
 Homepage green example exact society £12k line replaces last barista wording; founder line and people section byte-identical. Homepage-only offer now exact price/Once terms/three ticks/Unlock/detail link to membership-start; removed homepage sales heading/subcopy and 1:1 link. Shared full offer/paywall renderer unchanged. Existing56px firstscreenCTA/routes/footer/teamheading already comply.375 CTA bottom345/height56, two-line sameTitle66px/nooverflow;1280heading44px(one line)/nooverflow. Full release checks complete. Publish then verify exactSHA/aliases/live content.
