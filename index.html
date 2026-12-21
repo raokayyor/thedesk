@@ -217,6 +217,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 44px;font-size:13px;color
 .same-answer{display:flex;flex-direction:column;gap:14px}
 .phone-br{display:none}@media(max-width:899px){.phone-br{display:inline}}
 section.same-answer h2{font-family:'EB Garamond',Georgia,serif;font-weight:600;font-size:30px;line-height:1.1;margin:0;max-width:none}
+.sa-question{font:400 15px/1.4 Figtree,Arial,sans-serif;color:#6b747a;margin:0;grid-column:1/-1}
 .sa-card{display:flex;flex-direction:column;gap:6px;padding:16px;border-radius:16px}
 .sa-generic{background:#ebe6dd}
 .sa-generic p{margin:0;font-size:15px;line-height:1.45;color:#6b747a}
@@ -279,13 +280,14 @@ section.same-answer h2{font-family:'EB Garamond',Georgia,serif;font-weight:600;f
 
 <section class="band same-answer" aria-labelledby="sameTitle">
   <h2 id="sameTitle">Every AI answer<br class="phone-br"> sounds the same.</h2>
+  <p class="sa-question">“Tell me about a time you worked in a team.”</p>
   <div class="sa-card sa-generic">
     <span class="sa-label sa-bad">✗ The answer everyone pastes in</span>
     <p><s>“I thrive in collaborative environments. In a group project, we divided tasks, communicated effectively and delivered on time.”</s></p>
   </div>
   <div class="sa-card sa-yours">
     <span class="sa-label sa-good">✓ Your CV + our experience</span>
-    <p class="sa-line">“Ran the society's £12k budget and cut event costs by a fifth to fund two extra speaker nights.”</p>
+    <p class="sa-line">“Our society’s events were losing money. As treasurer, I split the venue and catering talks with two committee members. We cut costs by a fifth, enough to fund two extra speaker nights.”</p>
   </div>
   <div class="sa-who">
     <img src="/assets/kayyor-rao.jpg" alt="Kayyor Rao" width="52" height="52" onerror="this.onerror=null;this.src='/assets/people/kayyor-rao.jpg'">
