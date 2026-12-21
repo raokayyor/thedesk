@@ -1,3 +1,7 @@
+# Homepage interview benefit follow-up — publishing
+
+User requested exact home benefit Interviews, graded and marked. Changed home-only renderer/static index tick, full membership/paywalls untouched. Carries quote/photo removal from484e423; its full8/1346/107/publicgraph passed, copy-only final remote build reruns. Need final SHAready/allaliases/live card check.
+
 # Homepage membership quote removed — publishing
 
 User explicitly removed the Kayyor degree/generic-answer quote from homepage card. Removed entire mem-quote block (quote/photo/attribution/divider) from home-only shared renderer and static index, plus only its unused CSS. Every other card element, price, five benefits, links, full membership/paywalls, hero/audience/note, and all other people photos unchanged. Full build All8/1346/107/publicgraph passed; built index confirmed no quote and retained benefits/hero note; verify built index no mem-quote and finalSHAready/allaliases then live phone/desktop. OriginalQA8318/session45931kept; no newQAserverneeded.
