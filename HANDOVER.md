@@ -1,3 +1,7 @@
+# Homepage byline + conditional heading break — publishing
+
+Kayyor byline adds Founder, MD. sameTitle br has phone-br class: hidden>=900,inlinebelow900; retains40desktop/30phone,fullgridspan and whitespace separation. Previousrequiredfullchecks passed forbyline; sameCSS-onlybreak gets Vercel fullchecks. NewfreephoneMyDesk requested next: copyexactdesk-ready80716bb(fetched),partialreadinesslayout,sourceinsights,realdeadlines; notimplementedyet. Separatebatchwillpreservemembers.
+
 # LIVE visitor-only CV ring verified
 
 Production hostname READY dpl_BQMCraDpqMULHpruBcxYJHA4jKBC at exact689702c5c5ad303e0a4e96a297a6fc0ec3d2a87e, production/all5primaryaliases. Fresh productiondeployment-origin browser(no existingcookie):390ringflex46px/tile73.4px/nooverflow;1280desktopringvisible/nooverlapstruckline. Local signedinfree fixturebothringsnone; identitytest covers account200 even ifdeskhomesayssignedout,ownassessment/report,failures. Otherhomepagecopy/photos/tiles exactbytepreservation checked. Full8/1346/70site+eligibilitytest passed; eligibilityguardnowinreleaseCI(71). QA8323/8324stopped;8318retained;temporarybrowsertabsclosed/viewportreset. Noteonlycommit followsimplementation.
