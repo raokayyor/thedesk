@@ -1,3 +1,7 @@
+# LIVE numerical graphic verified
+
+Production dpl_8V53CZPVFxeRKYSWgn8LckAcjSsu READY at29a891c0a08aaff7f50f0f9b5fd6f0d53a532c05; primary aliases assigned. Live homepage tab90 refreshed: new accessible chart/calculator SVG present, old Read the figures copy absent. Local desktop170px preview fits; phonecalculatoricon fits/nooverflow. All required checks passed. This note-only commit follows implementation.
+
 # Numerical homepage illustration — publishing
 
 Replaced Read the figures / Work it out with accessible inline SVG: bars40->50 and calculator25%, arithmetic correct, colours match site. Phone123 placeholder replaced with calculator icon. Existing title/copy/chips/routes retained. Cache-busted sample-tools.css. Desktop screenshot:170px aligned preview/no overflow; phone28x32calculator/no page overflow. Required full build checks pass (All8,1346,70site,published graph audit). Publishing next.
