@@ -9,6 +9,7 @@ const cydney = {
 export const TESTIMONIALS = [
  {...cydney, slot: 'pricing'},
  {quote:'The maths practice helped me breeze through those early stages',name:'James',uni:'University of Bristol',slot:'pricing',homeOnly:true},
+ {quote:'I feel more prepared now and that my answers are what they are looking for.',name:'Julia',uni:'University of Leeds',slot:'pricing',homeOnly:true},
  {...cydney, slot: 'one-to-one'}
 ];
 

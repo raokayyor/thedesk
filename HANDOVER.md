@@ -1,3 +1,7 @@
+# Julia homepage testimonial follow-up — publishing
+
+User supplied third testimonial, Julia/University of Leeds. Added as homeOnly pricing quote after Cydney+James; spelling/capitalisation corrected: I feel more prepared now and that my answers are what they are looking for. No outcome/job/photo invented. Existing scrolling carousel already supports dynamic count/next; updated approval-data check for3cards and preserved defaultpricing/1:1 Cydneyonly. Carries homepage quote removal and Interviews, graded and marked tick from4404742 (deploymentmayfinishfirst). Full All8/1346/107/publicgraph pass; local390 Next twice reaches Julia3/3, correct quote/uni, nooverflow, card has no quote and revised interview tick. Need finalSHAready/allaliases/liveverification.
+
 # Homepage interview benefit follow-up — publishing
 
 User requested exact home benefit Interviews, graded and marked. Changed home-only renderer/static index tick, full membership/paywalls untouched. Carries quote/photo removal from484e423; its full8/1346/107/publicgraph passed, copy-only final remote build reruns. Need final SHAready/allaliases/live card check.
