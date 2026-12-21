@@ -1,0 +1,2 @@
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+export function kayyorNoteMarkup(note){if(!note?.text)return '';return '<aside class="kayyor-note" data-kayyor-note="'+esc(note.id)+'"><img src="/assets/kayyor-rao.jpg" alt="Kayyor Rao" width="40" height="40"><div><small>'+esc(note.kicker)+'</small><p>'+esc(note.text)+'</p></div></aside>';}
