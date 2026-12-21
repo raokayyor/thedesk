@@ -8,8 +8,9 @@ const cydney = {
 };
 export const TESTIMONIALS = [
  {...cydney, slot: 'pricing'},
+ {quote:'The maths practice helped me breeze through those early stages',name:'James',uni:'University of Bristol',slot:'pricing',homeOnly:true},
  {...cydney, slot: 'one-to-one'}
 ];
 
 // Append a new approved pricing quote to replace the current pricing card.
-export function testimonialsForSlot(slot,items=TESTIMONIALS){const matches=items.filter(t=>t.slot===slot&&t.quote&&t.name);return slot==='pricing'?matches.slice(-1):matches;}
+export function testimonialsForSlot(slot,items=TESTIMONIALS,{all=false}={}){const matches=items.filter(t=>t.slot===slot&&t.quote&&t.name&&(!t.homeOnly||all));return slot==='pricing'&&!all?matches.slice(-1):matches;}
