@@ -1,3 +1,7 @@
+# Free readiness headings follow-up — publishing
+
+User clarified free desk headings must say Application readiness / Interview readiness. Changed UI adapter only, phone+desktop; pinned lib/desk-ready remains exact, scoring unchanged, member headings unchanged. This copy follows desktoprendererfix1a3288f; deploy final combinedSHA. Full8/1346/107 alreadypassed desktopfix; focused free/hub tests rerun; remote releasegate reruns entirebuild. Carries homepage quote+audience+shortnote.
+
 # Free desktop My Desk renderer fix — publishing
 
 User spotted desktop returning old My Desk from shared navigation. Rootcause: current free/explore renderer was gated at max-width767 in my.html, desktop fell through to legacy member-home-grid/Amelia dashboard. Removed viewport gate for nonmembers outside explicitshowcase, made existing fd CSS shared allwidths with desktop720pxcolumn/180pxring/34pxheading and readablebars; current phone stays160/26, members use unchanged mountMemberDesk. Existing example stays on its separate showcase URL. Local1280empty/scored modernfd-page true/oldmember-home-grid false; Apply/Interview tabs switch. Resize390 keeps76/80/60 actualfills and73weightedscore, nooverflow. Full8/1346/107/publicgraph pass. Carries preceding homepage quote/hero/audience/No card. Just your CV. from77a354b which is already READY/all5aliases at dpl_EVFEpJYASVA2C13YVge3FhkNoxAV; need final combinedSHAready/live verification. Fixture8325/26session53889 stopafter; original8318session45931retain.
