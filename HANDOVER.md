@@ -1,3 +1,7 @@
+# Free application entry simplification — publishing
+
+Step1 now only progress/title, large orange Add your CV button and prominent fullwidth outlined Skip for now immediately below. Native file control hidden; button opens actual chooser. Selecting a file reveals filename, consent, optional paste alternative and Continue. No CV sent before consent/Continue. Skip remains available and opens programme choice with sample mode, clears pendingCV. Members unchanged.390browser verified chooser selects anonymised fixture, consent initiallyabsent/reveals unchecked afterselection, skipwithoutconsent->programme. Full required All8/1346/70site/buildaudit pass. Publishing next.
+
 # LIVE homepage cleanup + byline verified
 
 Production dpl_Ab7TB7PXvvMqesbaviioLvB3ZTKs READY at exact f68fc5ae1a938649ed945faa976f8214d57ea4a5; all5 primary aliases assigned. Live390phone: workshopfalse/notefalse, byline Kayyor Rao · Over20years in investment banking (normal rendered spacing), toolsfooter20pxbottompadding,nooverflow.1280desktop: same-answer andtools both1100wide,heading40px. All previous approved sections retained. Full checks All8/1346/70site passed for underlying cleanup; finaladditional byline copy included in Vercel checked build. Current note-onlycommit followsimplementation.
