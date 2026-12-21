@@ -1,3 +1,7 @@
+# Homepage green heading wording — publishing
+
+Changed only the second line of sameTitle to “We know what stands out.” Green span, styling and every other section remain unchanged. Required test/run-all.mjs completed: All 8 checks passed. Diff verified to change only that span in index.html. Verify final deployment SHA, aliases and live heading before claiming live. Keep original QA server 8318/session45931.
+
 # LIVE final homepage refinements verified
 
 Production dpl_8noPDdLoaW9mttoj9PCgWJkn9rYd READY exactecbede3f6611628aca33bb123e46fa08db02dcf5/all5primaryaliases. Live1280: logoTheDeskonly/noTagline, simplifiedexactsubline, teamheading The team behind the framework, hero bottom50 +comparison top58 (total12pxtrim), Cydney homepagequote The Desk showed me...and helped me improve them with sameJP Morganoutcome. Live375: H1/P/CTA/SMALLorder, exact17px80%-inksubline, No card. Just your CV. bottom354 firstscreen/nooverflow; phonegapunchanged. Signed-in memberfixture375/1280 BacktoMyDesk/notehidden displaynone. Julia3rdtestimonial verifiedlive1280+3903/3 inpriorb4922af andcarriedunchanged; membershipquote/photo removed, fivebenefitsincluding Interviews, graded and marked verifiedlive. FullAll8/1346/107/publicgraph passed forhero, copy-onlyfollowups focusedapprovedtestimonial4tests pass; finalVercelgatedbuild passed. Otherpagebranding/1:1 Cydneyquote/account/engines/photos/logosunchanged. AlltemporaryQAservers/tabsclosed viewportreset; original8318session45931kept. Useropenhomepage maystillbecachedoldcopy; finaltellrefresh.
