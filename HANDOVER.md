@@ -1,3 +1,7 @@
+# LIVE heading consistency + orange CV action verified
+
+Production hostname READY dpl_5343o61qouSSXMyVZWu3i1qTagnB at exact ed933c12ca9359686234a9a249f437ac366e4ba4, targetproduction/all5aliases. Live390bothsame-answer/toolsheadings EBGaramond600/30px/33line;1280both600/40px/44line. Live sample UsemyCV orange rgb19686 42,height50,font16; carries preceding6fc1d941change. All8/1346/70site checks passed. QA8322stopped,8318kept,temporarybrowsertabsclosed/viewportreset. This noteonlycommit followsliveimplementation.
+
 # Homepage heading consistency — publishing
 
 User noticed Now see how youd score lighter/different sizing. Toolsheading now EB Garamond600,40pxdesktop/30pxbelow900,1.1lineheight,exactly matches same-answer h2. Browser390computed both30/600/33lineheight;1280both40/600/44. Only sample-tools headingrules +cachequery changed. Larger orange UsemyCV preceding6fc1d941 is READYproduction; finalcombinedreleasewillverifyboth. All8/1346/70site/buildaudit pass.
