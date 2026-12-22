@@ -1,3 +1,7 @@
+# Free CV bar destination follow-up
+
+Free My Desk scored CV bar now opens /desk-section.html?view=cv (full locked/unlocked CV view), matching the Apply hub and member CV bar. The main See your N CV fixes button still opens the free result/first-fix flow, preserving the short versus full distinction. No-CV bar still starts assessment. Focused consistency/free/locked checks must pass. Carries e02d358 London5function config; deployment dpl_4jToRyVZ1TQKe2sVqPQqsT7VtCys pending London timing verification. Reuse passed All8 engine gate, final hosted build reruns entire gate.
+
 # Dashboard function geography — publishing
 
 737c3c56f1e2934ed7173793a136a70ed52322b5 / dpl_HCtsWyozQThrXpdUErRfDMX54o2L READY/all5primaryaliases. Live authenticated summary first1625ms/server1153, cached346–467ms/server239. CV verdict and free/member data-boundary checks pass; temporary session deleted. Do not claim cold under1 on737.

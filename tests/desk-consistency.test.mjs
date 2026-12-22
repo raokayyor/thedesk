@@ -15,7 +15,7 @@ test('one CV verdict and RAG evidence across free/member desk and Apply hub',()=
  const free=buildFreeDesk({cvText:cv,route:'markets',now}),member=buildMemberDesk({cvText:cv,route:'markets',now}),hub=preparationHubs({cv,route:'markets',now});
  for(const key of ['value','band','colour','line'])assert.equal(free.cvVerdict[key],hub.apply[0][key]);
  assert.deepEqual(member.cvVerdict,free.cvVerdict);assert.equal(free.applying.parts[0].value,hub.apply[0].value);
- assert.ok(freeDeskMarkup(free).includes(free.cvVerdict.line));assert.ok(hubMarkup(hub).includes(free.cvVerdict.line));
+ assert.ok(freeDeskMarkup(free).includes(free.cvVerdict.line));assert.ok(freeDeskMarkup(free).includes('class="fd-bar-row" href="/desk-section.html?view=cv"'));assert.ok(hubMarkup(hub).includes(free.cvVerdict.line));
  assert.equal(currentCvText({source:'upload',text:'raw'},{input:{scoredText:'reviewed',cvText:'raw'}}),'reviewed');assert.equal(currentCvText({source:'saved',text:'edited'},{input:{scoredText:'reviewed'}}),'edited');
 });
 test('pending or failed state never offers the wrong start button or displays a saved score',()=>{
