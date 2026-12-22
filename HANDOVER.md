@@ -1,3 +1,9 @@
+# Dashboard function geography — publishing
+
+737c3c56f1e2934ed7173793a136a70ed52322b5 / dpl_HCtsWyozQThrXpdUErRfDMX54o2L READY/all5primaryaliases. Live authenticated summary first1625ms/server1153, cached346–467ms/server239. CV verdict and free/member data-boundary checks pass; temporary session deleted. Do not claim cold under1 on737.
+
+Remaining cause confirmed: DATABASE_URL host encodes eu-west-2 (London), whereas deployed functions were iad1 (Virginia); each round trip about80ms in production vs10ms locally. Used Vercel Functions skill and current official region docs. Set per-function regions:[lhr1] ONLY for desk-home, free-desk, preparation-hubs, learning-hub, your-lines. All includeFiles/durations/other APIs/root default untouched. No database migration or copy. X-Desk-Region header provides actual runtime verification. Region scope test +auth/cache tests11pass; required test/run-all.mjs All8 checks passed again. Deploy exact next SHA, verify actual lhr1 header and cold/miss+warm HTTP timings before final. New engine behavior unchanged. Homepage/CV UI already live and visually verified. Only original8318/session45931 remains.
+
 # Cold desk read path — publishing after live profiling
 
 Live719c469310bc617f5691604ba9e35554f5b6abc5 / dpl_EGVSgQKcK1YP6PXLPnCTF8gocqyw READY/all5primaryaliases. Live owner API checks: same CV value/band/line on desk and hub; forced explore memberfalse/no member rows; free locked CV3lines/0rewrites, member3lines/3rewrites. Temporary session deleted. Live homepage375+1280 exact new founderquote17px bold700, attribution14px/#6b747a; plain Interviewquestion21px italic/transparent/defaultcursor/no-shadow; no horizontal overflow.

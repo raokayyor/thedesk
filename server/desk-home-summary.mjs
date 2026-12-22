@@ -43,6 +43,7 @@ export async function deskHomeSummary(req,res){
  },{fresh:req.query?.fresh==='1'});
  const total=performance.now()-start;
  res.setHeader('Server-Timing','auth;dur='+(authEnd-start).toFixed(1)+', access;dur='+(accessEnd-authEnd).toFixed(1)+', summary;dur='+(performance.now()-accessEnd).toFixed(1)+', total;dur='+total.toFixed(1));
+ res.setHeader('X-Desk-Region',process.env.VERCEL_REGION||'local');
  res.setHeader('X-Desk-Summary-Cache',cached.hit?'hit':'miss');
  return res.json(cached.value);
 }

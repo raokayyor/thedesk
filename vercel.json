@@ -62,7 +62,10 @@
       "includeFiles": "*.html"
     },
     "api/desk-home.js": {
-      "includeFiles": "samples/amelia-report-v3-preview.json"
+      "includeFiles": "samples/amelia-report-v3-preview.json",
+      "regions": [
+        "lhr1"
+      ]
     },
     "api/member-tools.js": {
       "includeFiles": "{data/firm-interview-packs.json,samples/amelia-report.json}"
@@ -80,7 +83,25 @@
       "includeFiles": "{data/firm-interview-packs.json,samples/amelia-report.json}"
     },
     "api/free-desk.js": {
-      "includeFiles": "data/explore-verified-deadlines.json"
+      "includeFiles": "data/explore-verified-deadlines.json",
+      "regions": [
+        "lhr1"
+      ]
+    },
+    "api/preparation-hubs.js": {
+      "regions": [
+        "lhr1"
+      ]
+    },
+    "api/learning-hub.js": {
+      "regions": [
+        "lhr1"
+      ]
+    },
+    "api/your-lines.js": {
+      "regions": [
+        "lhr1"
+      ]
     }
   },
   "crons": [
