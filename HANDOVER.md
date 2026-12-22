@@ -1,3 +1,11 @@
+# LIVE final desk/hubs, CV lock levels and homepage verified
+
+Production implementation b95f573bba8cad4bb59c89a70a9ca2a144fdcab0 / dpl_48Lm9jVvVQggXCH3binguVc9J1a8 READY with all5primaryaliases. Final live authenticated HTTP profile: uncached default /api/desk-home582ms (server265.6), cached153/175ms (server14.6/19.0); X-Desk-Region=lhr1. Initial London deployment e02 also measured first780ms then156–166ms. Under1s goal observed for first/miss and cached requests. Only five related APIs moved; remaining default iad1 untouched.
+
+Final live checks: desk and Apply hub CV value/band/label identical; forced explore memberfalse/no memberDesk/no member application rows; free full CV3lines/0rewrite fields, member3lines/3rewrites. Temporary ordinary owner sessions always deleted in finally, no tokens or CV content logged. Served free-desk-view.mjs confirms scored CV bar opens /desk-section.html?view=cv; primary free-fix CTA stays result URL. Served homepage exact approved founder quote and plain question-label markup confirmed. Live375+1280 typography verified: quote17px bold700; attribution14px/#6b747a; question21px italic/transparent/no shadow/default cursor/no horizontal overflow. Earlier local375 actual result compact245px, free8placeholders, paidreturn8drafts/0locks/nooffer. Stripe return verified via mocked payment verification only; no real charge.
+
+Required All8 passed again before London publish; complete cold-read gate All8+1346 numerical+130site tests+published graph passed, added region scope test/final route tests pass; final hosted build READY and All8 confirmed. Pinned engines unchanged. Code is pushed; this note-only follow-up does not require redeployment. QA tabs closed, viewport reset; only original8318/session45931 retained. No outstanding task blocker.
+
 # Free CV bar destination follow-up
 
 Free My Desk scored CV bar now opens /desk-section.html?view=cv (full locked/unlocked CV view), matching the Apply hub and member CV bar. The main See your N CV fixes button still opens the free result/first-fix flow, preserving the short versus full distinction. No-CV bar still starts assessment. Focused consistency/free/locked checks must pass. Carries e02d358 London5function config; deployment dpl_4jToRyVZ1TQKe2sVqPQqsT7VtCys pending London timing verification. Reuse passed All8 engine gate, final hosted build reruns entire gate.
