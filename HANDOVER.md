@@ -1,3 +1,7 @@
+# LIVE same-answer simplification verified
+
+Production dpl_B8E7JxeJwmq884d5QZyEtZwnFD8P READY at6496320431134ae4383934c2b6cfa50ab518180d/all5primaryaliases. Live desktop/375 exactgreen Yours shouldn't.; founder row contains only bold700 Twenty years on the desk. Now on your side. plus attribution beneath, computed14px/rgb107,116,122 (#6b747a). Existing photo kept; no other text row. Free-tools heading exactly Find out before the recruiter does. Phone no horizontal overflow. All8 required checks passed and final remote gated build passed. QA tab closed/viewportreset; original8318session45931retained.
+
 # Homepage same-answer copy simplified — publishing
 
 User specifies green second line exactly Yours shouldn't. Founder row now only bold Twenty years on the desk. Now on your side. plus attribution Kayyor Rao · ex-UBS, Commerzbank, Stifel underneath at14px/#6b747a, regular style. Removed Stop guessing line and previous italic markup. Existing photo, section, all othercopy/styles retained; free-tools heading explicitly remains Find out before the recruiter does. Required test/run-all.mjs passed All 8 checks passed; then verify final SHA/aliases/live phone+desktop. Keep original8318/session45931.
