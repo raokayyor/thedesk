@@ -1,5 +1,6 @@
-import {bandOf,BANDS,cvDial,practiceDial} from '../lib/desk-ready.mjs';
-import {overallScore,atsCheck} from '../lib/cv-fault-framework.mjs';
+import {cvVerdict} from './cv-verdict.mjs';
+import {bandOf,BANDS,practiceDial} from '../lib/desk-ready.mjs';
+import {atsCheck} from '../lib/cv-fault-framework.mjs';
 import {datedAttempts} from './member-desk.mjs';
 import {competencyAnswers} from './competency-answers.mjs';
 import {applicationSet} from '../lib/member-applications.mjs';
@@ -33,7 +34,8 @@ export function preparationHubs({cv='',route='',firm='',confirmedReasons={},atte
  // A missing test cannot count as a green preparation check.
  if(testStarted&&!both){tests.band='red';tests.colour=BANDS.red.colour;}
  const acHistory=attempts.flatMap(r=>{const d=r.data||{},at=r.createdAt||r.created_at;if(r.kind==='ac-inbox'&&Number.isFinite(d.score?.pct))return [{score:d.score.pct,at}];if(!['ac-group','ac-case'].includes(r.kind))return [];const scores=d.feedback?.behaviours||d.feedback?.scores||[];const valid=scores.filter(s=>Number.isFinite(s.score)&&s.score>=1&&s.score<=4);return valid.length?[{score:100*valid.reduce((n,s)=>n+s.score,0)/(4*valid.length),at}]:[];});
- const apply=[marked('cv','CV',cvHref,hasCv?cvDial(overallScore(cv,{route})):null),status('format','Format check','/format-check.html',formatScore,hasCv?`${formatChecks.filter(c=>c.status==='pass').length} of ${formatChecks.length} checks passed`:'Not started'),applications,competencies,tests];
+ const verdict=cvVerdict(cv,route);
+ const apply=[{key:'cv',label:'CV',href:cvHref,...verdict},status('format','Format check','/format-check.html',formatScore,hasCv?`${formatChecks.filter(c=>c.status==='pass').length} of ${formatChecks.length} checks passed`:'Not started'),applications,competencies,tests];
  const interview=[marked('hirevue','HireVue',member?'/interview.html?mode=member&format=hirevue':'/interview-taster.html',dials.hirevue),marked('general','General',member?'/interview.html?mode=member&format=competency':'/interview-questions.html',dials.general),marked('technical','Technical',member?'/interview.html?mode=member&format=technical':'/concept-interview.html?concept=ib-1.q1&trial=1',dials.technical),marked('assessment','Assessment centre','/assessment-centre.html',practiceDial(acHistory,now))];
- return {apply,interview,format};
+ return {apply,interview,format,member};
 }

@@ -1,5 +1,5 @@
-import {deskReady, cvDial, practiceDial} from '../lib/desk-ready.mjs';
-import {overallScore, runFramework} from '../lib/cv-fault-framework.mjs';
+import {cvVerdict} from './cv-verdict.mjs';
+import {deskReady, practiceDial} from '../lib/desk-ready.mjs';
 import {conceptQuestions, conceptsWithQuestions} from '../lib/concept-questions.mjs';
 import {PRACTITIONER_INSIGHTS} from '../data/practitioner-insights.mjs';
 
@@ -43,15 +43,16 @@ export function deskApplications(apps = [], now = new Date()) {
     interviews: active.filter(a => interviewStages.test(String(a.stage || '').trim())).map(project),
   };
 }
-export function buildMemberDesk({assessmentId = '', cvText = '', route, applications = [], attempts = [], now = new Date()} = {}) {
+export function buildMemberDesk({assessmentId = '', cvText = '', route, applications = [], attempts = [], now = new Date(), includeQuestion=true} = {}) {
   const history = datedAttempts(attempts);
-  const dials = {cv: cvText.trim() ? cvDial(overallScore(cvText, {route})) : null};
+  const verdict=cvVerdict(cvText,route);
+  const dials = {cv:verdict.value};
   for (const key of Object.keys(history)) dials[key] = practiceDial(history[key], now);
-  const stage = stageFor(applications), framework = cvText.trim() ? runFramework(cvText, {route}) : null;
-  const ids = conceptsWithQuestions(), all = ids.flatMap(id => conceptQuestions(id, {member:true}).items);
+  const stage = stageFor(applications);
+  const ids = includeQuestion?conceptsWithQuestions():[], all = ids.flatMap(id => conceptQuestions(id, {member:true}).items);
   const day = Math.floor(Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate()) / 86400000);
   const question = all.length ? all[day % all.length] : null;
-  return {assessmentId, stage, dials, applying: deskReady({stage:'applying', dials}), interview: deskReady({stage:'interview', dials}),
-    ...deskApplications(applications, now), lines: framework?.focus?.length || 0, insights: PRACTITIONER_INSIGHTS.length,
+  return {assessmentId, stage, dials, cvVerdict:verdict, applying: deskReady({stage:'applying', dials}), interview: deskReady({stage:'interview', dials}),
+    ...deskApplications(applications, now), lines:verdict.fixes, insights: PRACTITIONER_INSIGHTS.length,
     question: question ? {id:question.id, text:question.q, href:'/interview.html?concept=' + encodeURIComponent(question.id)} : null};
 }

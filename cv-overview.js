@@ -1,3 +1,4 @@
+import {fullLockedCvMarkup,bindLockedCvCheckout} from './locked-cv-ui.mjs';
 import {memberCvBreakdownMarkup} from './result-band-ui.js';
 import {safeCvText} from './cv-output-guard.mjs';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -5,6 +6,7 @@ const safe=s=>esc(safeCvText(s,'Open your CV assessment for the detail.'));
 let revision=0;
 
 export function cvOverviewMarkup(d,model){
+ if(model?.lockedView)return fullLockedCvMarkup(model,{returnTo:typeof location==='undefined'?'':location.pathname+location.search+'#lines'});
  const id=d.report?.assessmentId||d.cvTone?.assessmentId||'',suffix=id?'?id='+encodeURIComponent(id):'';
  const score=model?.progress?.score??d.cvTone?.score??d.readiness?.score;
  const p=model?.progress,hasCv=!!d.report||!!model;
@@ -33,6 +35,11 @@ export async function renderCvOverview(root,d){
  if(overviewCss&&!overviewCss.sheet)await new Promise(resolve=>{overviewCss.addEventListener('load',resolve,{once:true});overviewCss.addEventListener('error',resolve,{once:true});setTimeout(resolve,2000);});
  if(run!==revision||!root.isConnected)return;
  root.innerHTML=cvOverviewMarkup(d);
+ if(!d.member||new URLSearchParams(location.search).has('upgraded')){
+  if(!document.querySelector('link[href="/locked-cv.css"]')){const css=document.createElement('link');css.rel='stylesheet';css.href='/locked-cv.css';document.head.append(css);}
+  const id=d.report?.assessmentId;
+  if(id){try{const query=new URLSearchParams({view:'locked',id,...(new URLSearchParams(location.search).get('explore')==='1'?{explore:'1'}:{})});const response=await fetch('/api/your-lines?'+query,{credentials:'same-origin',cache:'no-store',signal:AbortSignal.timeout(20000)}),model=await response.json();if(!response.ok)throw Error(model.error||'Your lines could not load.');if(run!==revision||!root.isConnected)return;root.innerHTML=fullLockedCvMarkup(model,{returnTo:location.pathname+location.search+'#lines'});bindLockedCvCheckout(root,id);return;}catch(e){if(run!==revision||!root.isConnected)return;root.querySelector('#cvOverviewStatus').textContent=e.message;return;}}
+ }
  if(!d.signedIn){root.querySelector('#cvOverviewStatus').innerHTML='<a href="/signin.html?next=%2Fdesk-section.html%3Fview%3Dcv">Sign in to open your saved CV →</a>';return;}
  if(!d.member){root.querySelector('#cvOverviewStatus').textContent='Your free assessment is saved here. CV editing and Word/PDF downloads are included with membership.';return;}
  if(!d.report)return;

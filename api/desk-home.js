@@ -1,3 +1,4 @@
+import {deskHomeSummary} from '../server/desk-home-summary.mjs';
 import {buildMemberDesk} from '../server/member-desk.mjs';
 import {freeStepAccess} from '../server/next-step-access.mjs';
 import {toneForCv} from '../server/result-tone.mjs';
@@ -150,6 +151,7 @@ export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'private, no-store');
   res.setHeader('Vary','Cookie');
   try {
+    if(req.method==='GET'&&(!req.query?.view||req.query.view==='summary'))return await deskHomeSummary(req,res);
     if(req.method==='GET'&&req.query?.explore==='1')return res.json(await exploreDesk());
     if(req.method==='GET'&&!req.query?.view&&!await currentAccount(req)){
      const browser=owner(req,res);if(!browser)return res.json(await exploreDesk());

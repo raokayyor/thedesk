@@ -1,6 +1,6 @@
 (()=>{
  const $=id=>document.getElementById(id),esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));let selected=null;
- fetch('/api/desk-home',{cache:'no-store'}).then(async r=>{if(!r.ok)throw Error('Your membership could not load. Refresh to retry.');return r.json();}).then(d=>{
+ fetch('/api/desk-home?view=details',{cache:'no-store'}).then(async r=>{if(!r.ok)throw Error('Your membership could not load. Refresh to retry.');return r.json();}).then(d=>{
   if(!d.member){$('access').innerHTML='Log in with membership to request a practitioner call. <a href="/signin.html">Log in →</a>';return;}
   $('access').textContent='Choose a practitioner to get started.';const panel=d.practitioners?.panel||[];
   $('people').innerHTML=panel.map(p=>'<button type="button" class="person" data-person="'+esc(p.init)+'" aria-pressed="false">'+(p.init==='KR'?'<img class="portrait" src="/assets/kayyor-rao.jpg" alt="">':'<span class="portrait" aria-hidden="true">'+esc(p.init)+'</span>')+'<strong>'+esc(p.name)+'</strong><span>'+esc(p.role)+'</span><span>'+esc(p.firms)+'</span><span class="choose">Choose practitioner →</span></button>').join('');

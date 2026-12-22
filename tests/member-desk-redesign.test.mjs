@@ -45,7 +45,7 @@ test('tab previews keep both engine stages and learning has no score',()=>{
 });
 test('unsafe tracker text is escaped and interview tools remain accessible',()=>{
   const m=buildMemberDesk({now,applications:[{firm:'<script>bad</script>',stage:'Interview',deadline:'2026-12-19'}]});
-  const html=memberDeskMarkup({memberDesk:m},{tab:'interview',desktop:true});assert.ok(!html.includes('<script>'));assert.ok(html.includes('&lt;script&gt;'));assert.ok(html.includes('/interview-questions.html'));assert.ok(html.includes('Build my own'));assert.ok(!html.includes('QUESTION OF THE DAY'));
+  const html=memberDeskMarkup({memberDesk:m},{tab:'interview',desktop:true});assert.ok(!html.includes('<script>'));assert.ok(html.includes('&lt;script&gt;'));assert.ok(html.includes('/interview-questions.html'));assert.ok(html.includes('General'));assert.ok(!html.includes('QUESTION OF THE DAY'));
 });
 
 test('HireVue marks stay separate from general answers and commercial tests',()=>{

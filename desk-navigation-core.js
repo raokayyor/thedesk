@@ -29,7 +29,7 @@
  function sectionsFor(data){return sections.map(g=>({...g,items:data?.member?g.items.filter(item=>!item.some(s=>/coming soon/i.test(s))):g.items}));}
  // Legacy section pages remain reachable from More; navigation has one shared set of five links.
  const more=sections.find(g=>g.id==='more');more.items.push(['all-tools','All tools','Browse every practice tool','apps'],['community','Community','Questions, events and preparation together','comm']);
- const oldHref=href;function sectionHref(key,d){if(key==='all-tools')return '/desk-section.html?view=practise';if(key==='community')return '/desk-section.html?view=community';return oldHref(key,d);}
+ const oldHref=href;function sectionHref(key,d){if(!d?.member&&['cv','report'].includes(key))return '/desk-section.html?view=cv';if(key==='all-tools')return '/desk-section.html?view=practise';if(key==='community')return '/desk-section.html?view=community';return oldHref(key,d);}
  root.DeskNavigationCore={groups,groupsFor:()=>groups,sectionsFor,href:sectionHref,groupFor,memberOnly:key=>['case','inbox','answers','story','tests','news'].includes(key)};
 
 })(globalThis);

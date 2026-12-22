@@ -217,7 +217,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 44px;font-size:13px;color
 .same-answer{display:flex;flex-direction:column;gap:18px}
 .same-answer h2{margin:0;font-family:'EB Garamond',Georgia,serif;font-weight:600;font-size:32px;line-height:1.08}
 .sa-green-line{color:#237a47}
-.sa-q{align-self:flex-start;padding:10px 14px;border-radius:14px 14px 14px 4px;background:#1f2a2e;color:#fff;font-size:16px;font-weight:600}
+.sa-q{display:flex;flex-direction:column;gap:4px;padding:0;background:none;border:0;border-radius:0;color:#1f2a2e;box-shadow:none;cursor:default}.sa-q-label{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#6b747a}.sa-q p{margin:0;font-family:'EB Garamond',Georgia,serif;font-style:italic;font-size:21px;line-height:1.3;font-weight:500}
 .sa-card{display:flex;flex-direction:column;gap:10px;padding:16px;border-radius:16px}
 .sa-generic{background:#fbfaf7;border:1px solid #e2ddd5}
 .sa-yours{background:#e4efe8}
@@ -241,7 +241,7 @@ section.band.same-answer h2{font-size:32px;line-height:1.08;max-width:none}
 @media(min-width:900px){
  .same-answer{display:grid;grid-template-columns:1fr 1fr;column-gap:24px;row-gap:24px;max-width:none;margin:0}
  section.band.same-answer h2{font-size:40px;line-height:1.1}
- .same-answer .sa-q{justify-self:start;font-size:18px;padding:14px 18px}
+ .same-answer .sa-q{display:flex;flex-direction:column;gap:4px;padding:0;background:none;border:0;border-radius:0;color:#1f2a2e;box-shadow:none;cursor:default}.sa-q-label{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#6b747a}.sa-q p{margin:0;font-family:'EB Garamond',Georgia,serif;font-style:italic;font-size:21px;line-height:1.3;font-weight:500}
  .same-answer .sa-card{padding:24px;gap:14px}
  .same-answer .sa-card p{font-size:19px;line-height:1.55}
  .same-answer .sa-who-row{margin-top:8px;gap:14px}
@@ -259,7 +259,9 @@ section.band.same-answer h2{font-size:32px;line-height:1.08;max-width:none}
 @media(max-width:899px){.hero>div:first-child{max-width:none}.hero h1{max-width:16ch}.hero .hero-cta{max-width:none}.hero .chips a{font-size:12px;padding:8px 10px}}
 @media(max-width:767px){.hero>div:first-child>*{order:initial!important}.hero #cta{margin:20px 0 0;min-height:56px}.hero .firms{margin:0!important}}
 .home-membership-details{display:block;text-align:center;margin-top:14px;font-size:14px}#homepagePricing>.kicker{margin-bottom:18px}@media(min-width:1024px){.hero{padding-bottom:44px}section.band.same-answer{padding-top:52px}}
-</style></head>
+</style>
+<style>.sa-who-row p>b{font-size:17px;font-weight:700}.sa-who-row p>span{font-size:14px;color:#6b747a}</style>
+</head>
 <body>
 <a id="returningResult" class="returning-result" hidden></a>
 <div class="wrap">
@@ -268,7 +270,7 @@ section.band.same-answer h2{font-size:32px;line-height:1.08;max-width:none}
   <section class="hero" aria-labelledby="h">
     <div>
       <h1 id="h" style="margin-top:14px"><span class="desktop-copy">Find out why you’d be <span class="hero-rejected">rejected</span>. Then fix it.</span><span class="phone-copy">Find out why you’d be <span class="hero-rejected">rejected</span>. Then fix it.</span></h1>
-<p class="hero-subline">For investment banking, markets, asset management, accounting &amp; insurance.</p>
+<p class="hero-subline">For students applying to investment banking, markets, asset management, accounting &amp; insurance.</p>
 <a class="btn hero-cta" id="cta" href="/assessment-start.html">Get my free score · 10 min</a>
 <small class="hero-cta-note">No card. Just your CV.</small>
 
@@ -291,7 +293,7 @@ section.band.same-answer h2{font-size:32px;line-height:1.08;max-width:none}
 
 <section class="band same-answer" aria-labelledby="sameTitle">
   <h2 id="sameTitle">Every AI answer sounds the same.<br><span class="sa-green-line">Yours shouldn't.</span></h2>
-  <div class="sa-q">“Tell me about a time you worked in a team.”</div>
+  <div class="sa-q"><span class="sa-q-label">Interview question</span><p>“Tell me about a time you worked in a team.”</p></div>
 
   <div class="sa-card sa-generic">
     <span class="sa-label sa-bad">✗ The AI answer</span>
@@ -309,7 +311,7 @@ section.band.same-answer h2{font-size:32px;line-height:1.08;max-width:none}
 
   <div class="sa-who-row">
     <img src="/assets/kayyor-rao.jpg" alt="Kayyor Rao" width="48" height="48" onerror="this.onerror=null;this.src='/assets/people/kayyor-rao.jpg'">
-    <p><b>Twenty years on the desk. Now on your side.</b><br><span>Kayyor Rao · ex-UBS, Commerzbank, Stifel</span></p>
+    <p><b>“You're better than your application makes you look. We can help you show it.”</b><br><span>Kayyor Rao · ex-UBS, Commerzbank, Stifel</span></p>
   </div>
 </section>
 

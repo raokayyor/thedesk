@@ -1,3 +1,4 @@
+import {currentCvText} from '../server/cv-verdict.mjs';
 import {initResultEvents} from '../lib/result-events.mjs';
 import {readFile} from 'node:fs/promises';
 import {currentAccount,entitlement} from '../lib/accounts.mjs';
@@ -17,10 +18,10 @@ export default async function handler(req,res){
   if(p){try{attempts=await sql().query("SELECT kind,data,created_at AS \"createdAt\" FROM desk_value_items WHERE principal=$1 AND kind=ANY($2) AND coalesce(data->>'_ownerTestAssessmentId','')=$3 ORDER BY created_at DESC LIMIT 500",[p,['test','interview','desk-mark','hub-completion','concept-test','markets-quiz','firm-quiz'],await ownerItemScope(p)]);}catch(e){if(e.code!=='42P01')throw e;}}
   if(row?.input?.quiz&&!row.input.quiz.skipped)attempts.push({kind:'test',data:row.input.quiz,createdAt:row.created_at});
   const saved=row?await latestCv(row.owner_hash,row.id):null;
-  const cvText=saved?.source==='saved'?saved.text:row?.input?.scoredText||row?.input?.cvText||'';
+  const cvText=currentCvText(saved,row);
   let fixesOpened=!!row?.input?.freeLineFix?.confirmed;
   if(row&&!fixesOpened){await initResultEvents();fixesOpened=!!(await sql().query("SELECT 1 FROM desk_result_events WHERE assessment_id=$1 AND (event IN ('cv_fixes_opened','live_fix_used') OR (event='journey_card_viewed' AND detail->>'block'='1')) LIMIT 1",[row.id])).length;}
-  const member=!!account&&(await entitlement(account.id)).active;
+  const member=req.query?.explore!=='1'&&!!account&&(await entitlement(account.id)).active;
   return res.json(buildFreeDesk({cvText,fixesOpened,member,route:row?.input?.profile?.targetSector||'',attempts,programmes:(await programmes).programmes,resultHref:row?checkUrl(row.id):''}));
  }catch(e){return apiFailure(res,e);}
 }

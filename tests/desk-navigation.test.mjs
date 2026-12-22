@@ -8,7 +8,7 @@ test('five groups retain free previews and route members to owned tools',()=>{
  assert.equal(C.href('report',d),d.report.url);assert.equal(C.href('interview',d),'/interview.html?mode=member');
  assert.equal(C.href('group',{}),'/group-exercise.html?trial=1');assert.equal(C.href('group',d),'/group-exercise.html');
  assert.equal(C.href('library',{}),'/learn.html');assert.equal(C.sectionsFor({}).find(g=>g.id==='practise').items.find(x=>x[0]==='library')[1],'Learning hub');assert.equal(C.href('tracker',{}),'/tracker.html');
- assert.equal(C.href('report',{report:{url:'https://evil.example'}}),'/fullcycle.html?sample=amelia');
+ assert.equal(C.href('report',{report:{url:'https://evil.example'}}),'/desk-section.html?view=cv');
 });
 test('tools and preview routes select the corresponding group',()=>{for(const p of ['/interview.html','/interview-preview.html'])assert.equal(C.groupFor(p),'interview');assert.equal(C.groupFor('/group-exercise.html'),'interview');assert.equal(C.href('assessment',{member:true}),'/assessment-centre.html');assert.equal(C.groupFor('/application-help.html'),'apply');assert.equal(C.groupFor('/fullcycle.html'),'apply');assert.equal(C.groupFor('/my.html'),'desk');});
 

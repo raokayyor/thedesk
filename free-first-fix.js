@@ -20,7 +20,6 @@ function confirmedEvidence(root,entry,line){
 }
 export async function mountFirstFix(root,entry,id){
  const host=root.querySelector('.free-first-fix');if(!host)return;
- const groups=root.querySelector('.lines-groups');if(groups){const details=document.createElement('details');details.className='first-fix-roles';details.innerHTML='<summary>'+esc(entry.lineCount)+' lines across your CV</summary>';groups.before(details);details.append(groups);}
  let state,answers={},preview;
  const status=message=>{let p=host.querySelector('[role=status]');if(p)p.textContent=message;};
  const done=confirmed=>{

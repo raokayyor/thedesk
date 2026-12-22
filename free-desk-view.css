@@ -42,3 +42,5 @@
 .fd-bar-row{color:inherit;text-decoration:none}.fd-bar-row .fd-free-link{grid-column:2/-1;color:#c4562a;font-size:13px}.fd-hub-link{display:block;margin:16px 0;color:#1f2a2e;font-weight:600}.fd-bar-row:focus-visible{outline:2px solid #c4562a;outline-offset:3px}
 
 @media(min-width:768px){body.free-ready-desk #app{padding-top:32px;padding-bottom:48px}.fd-page .md-tabs{margin-bottom:28px}.fd-ring{width:180px;height:180px}body.free-ready-desk .fd-readiness h1,body.free-ready-desk .fd-learning h1{font-size:34px}.fd-bars{padding:4px 20px}.fd-bar-row{grid-template-columns:110px minmax(80px,1fr) auto;min-height:72px;padding:16px 0}.fd-bar-row>strong{font-size:15px}.fd-bar-status{font-size:12px;max-width:150px}.fd-page .fd-hint{font-size:13px;margin-bottom:20px}.fd-status{font-size:14px}.fd-page .md-tabs button{font-size:15px}}
+
+.fd-page[aria-busy="true"] .fd-track{background:#e2ddd5}.fd-page[aria-busy="true"] .fd-bar-row{pointer-events:none}.md-bar-label em{overflow-wrap:anywhere}

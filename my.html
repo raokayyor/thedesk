@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en">
-<head><script src="/desk-read-cache.js?v=20261211-retry"></script>
+<head><script src="/desk-mode.js"></script><script src="/desk-read-cache.js?v=20261211-retry"></script>
 <link rel="canonical" href="https://www.thedeskfinance.co.uk/my.html">
 <meta property="og:url" content="https://www.thedeskfinance.co.uk/my.html">
 <meta charset="utf-8">
@@ -89,12 +89,14 @@ async function syncTracker(){
 }
 async function load(){
  const request=++deskLoadVersion;try{
+  if(!D){document.body.classList.add('free-ready-desk');const {freeDeskMarkup}=await import('/free-desk-view.mjs');app.innerHTML=freeDeskMarkup(null,{loading:true});}
   window.cvBandUi=await import('/result-band-ui.js');await import('/lib/tool-links.mjs');await import('/phone-desk.js');const [amaModule,peopleModule]=await Promise.all([import('/data/recurring-ama.mjs'),import('/lib/practitioners.mjs')]);AMA=amaModule.RECURRING_AMA;AMA_HOST=peopleModule.PEOPLE[AMA.practitionerKey||'rao'];
 
   const read=url=>fetch(url,{credentials:'same-origin',cache:'no-store',signal:AbortSignal.timeout(15000)}).then(r=>r.ok?r.json():null).catch(()=>null);
-  let [d,me]=await Promise.all([read('/api/desk-home'+(qp.get('explore')==='1'?'?explore=1':'')),read('/api/value-account?view=me')]);if(request!==deskLoadVersion)return;
+  let d=await read('/api/desk-home?view=summary'+(qp.get('explore')==='1'?'&explore=1':'')),me=d?{signedIn:d.signedIn,firstName:d.profile?.firstName||'',firstNamePrompt:d.firstNamePrompt,items:[]}:null;if(request!==deskLoadVersion)return;
   d=(await import('/lib/dashboard-display.mjs')).dashboardIdentity(d,me);
   if(!d){deskLoadFailure();return;}
+  if(qp.get('explore')==='1')d={...d,member:false,explore:true,memberDesk:undefined,deferred:null};
 
   if(d.redirect&&qp.get('explore')!=='1'){location.replace(d.redirect);return;}
   D=d;D.hasOwnAssessment=(await import('/lib/dashboard-display.mjs')).hasOwnAssessment(D);ME=me||ME||{items:[]};
@@ -106,6 +108,8 @@ async function load(){
   try{if(d.interviewUrl)localStorage.setItem('desk-interview-url',d.interviewUrl);if(d.report?.url){localStorage.setItem('desk-report-url',d.report.url);document.querySelectorAll('.desk-nav a').forEach(a=>{if(a.textContent==='Report')a.href='/report.html'})}}catch(e){}
   if(D.member)memberDeskView=await import('/member-desk-view.mjs');else freeDeskView=await import('/free-desk-view.mjs');
   render();
+  requestAnimationFrame(()=>read('/api/value-account?view=me').then(value=>{if(value&&request===deskLoadVersion)ME=value;}));
+  if(d.deferred)requestAnimationFrame(()=>read(d.deferred).then(details=>{if(details&&request===deskLoadVersion){D={...details,memberDesk:D.memberDesk,freeDesk:D.freeDesk};document.dispatchEvent(new CustomEvent('desk:detailsready',{detail:D}));}}));
  }catch{if(request===deskLoadVersion)deskLoadFailure();}
 }
 function headerBits(){

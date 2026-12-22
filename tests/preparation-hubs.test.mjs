@@ -1,3 +1,4 @@
+import {currentCvText} from '../server/cv-verdict.mjs';
 import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';
 import vm from 'node:vm';import {createHash} from 'node:crypto';
 import {preparationHubs} from '../server/preparation-hubs.mjs';
@@ -49,7 +50,7 @@ test('desk tabs and whole bar links lead to the same hubs on both tiers',()=>{
 test('hub API scopes records to the owner and current CV without returning private text',async()=>{
  const queries=[],id='a'.repeat(48),hash=t=>createHash('sha256').update(t).digest('hex'),old={firm:'Barclays',route:'markets',theme:'whyFirm',parts:[{text:'A private saved answer.'}]};
  const records=[{kind:'application-parts',data:{...old,assessmentId:id,cvHash:'old-cv'}}];
- const context=vm.createContext({currentAccount:async()=>({id:'member1'}),entitlement:async()=>({active:true}),owner:()=>null,latestOwnedCheck:async()=>({id,owner_hash:'owner',input:{cvText:cv,profile:{targetFirms:['Barclays'],targetSector:'markets'}}}),latestCv:async()=>({text:cv}),ownerItemScope:async()=>'',hash,preparationHubs,sql:()=>({query:async(q,params)=>{queries.push({q,params});return records;}}),apiFailure:res=>res.status(500).json({error:'Failed'})});
+ const context=vm.createContext({currentCvText,currentAccount:async()=>({id:'member1'}),entitlement:async()=>({active:true}),owner:()=>null,latestOwnedCheck:async()=>({id,owner_hash:'owner',input:{cvText:cv,profile:{targetFirms:['Barclays'],targetSector:'markets'}}}),latestCv:async()=>({text:cv}),ownerItemScope:async()=>'',hash,preparationHubs,sql:()=>({query:async(q,params)=>{queries.push({q,params});return records;}}),apiFailure:res=>res.status(500).json({error:'Failed'})});
  const source=fs.readFileSync('api/preparation-hubs.js','utf8').replace(/^import .*;\r?\n/gm,'').replace('export default async function handler','async function handler');vm.runInContext(source,context);
  const res={statusCode:200,headers:{},setHeader(k,v){this.headers[k]=v;},status(n){this.statusCode=n;return this;},json(v){this.body=v;return this;},end(){return this;}};
  await context.handler({method:'GET'},res);assert.equal(res.statusCode,200);assert.equal(queries[0].params[0],'account:member1');assert.equal(queries[0].params[2],'');assert.ok(queries[0].q.includes('principal=$1'));assert.equal(res.headers['Cache-Control'],'private, no-store');assert.ok(!JSON.stringify(res.body).includes('A private saved answer.'));assert.ok(!JSON.stringify(res.body).includes(cv.slice(0,80)));
