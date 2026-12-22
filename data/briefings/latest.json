@@ -1,108 +1,130 @@
 {
- "date": "2026-12-21",
- "generatedAt": "2026-12-21T08:31:33Z",
- "headline": "Imperial's suitors raise bid to £38.50, but shares trade at 3,567p",
+ "date": "2026-12-22",
+ "generatedAt": "2026-12-22T08:24:03Z",
+ "headline": "Imperial rejects £38.50 bid as UK growth is revised down",
  "summary3": [
-  "Bank Rate is **4%**; final third-quarter GDP, due tomorrow, is forecast at **0.7%**.",
-  "**FTSE 100** slipped **0.11%** early; the **S&P 500** gained **1.5%** on Friday.",
-  "**Altria** and **Japan Tobacco** raise possible **Imperial Brands** offer to **£38.50** a share."
+  "Q3 GDP revised down to **0.6%**; Bank Rate stays **4%** until **4 February**.",
+  "**FTSE 100** futures point up **0.6%**; **S&P 500** posted a fourth straight gain.",
+  "**Imperial Brands** rejects **£38.50** bid; shares fall **4.7%** before Thursday's deadline."
  ],
  "roundup": [
   {
    "tag": "UK rates",
-   "text": "Bank Rate stands at **4%** after last week's **5-4** vote to hold, with a February rise still possible. Final third-quarter GDP is due tomorrow, forecast at **0.7%** growth against **0.5%** in the second quarter.",
+   "text": "Third-quarter GDP growth was revised down to **0.6%** from **0.7%**, missing forecasts, and real disposable income per head didn't grow at all. Bank Rate is **4%** after a **5-4** vote, with the next decision on **4 February**.",
    "sources": [
-    "https://www.fxstreet.com/news/gbp-usd-price-forecast-edges-higher-above-12750-as-oversold-conditions-temper-bearish-outlook-202612210547",
-    "https://www.livetradingnews.com/christmas-week-ahead-pce-gdp-and-the-santa-rally"
+    "https://uk.investing.com/news/economy-news/uk-q3-gdp-growth-revised-down-to-06-misses-forecast-as-living-standards-stall-5048196",
+    "https://aktiencheck.de/en/artikel/britisches-bip"
    ]
   },
   {
    "tag": "UK prices",
-   "text": "Oil is the inflation risk to watch: Brent rose **0.6%** to **$90.53** in early trading, after a **6%** gain last week. Attacks on Saudi facilities and tankers are worrying buyers about supply.",
+   "text": "November inflation was **3.6%**, and households saved less: the saving ratio fell to **7.9%** from **8.1%**. Business investment rose **2.4%**, far stronger than first thought.",
    "sources": [
-    "https://www.brecorder.com/news/40454580/oil-prices-up-as-middle-east-attacks-stoke-supply-uncertainty"
+    "https://aktiencheck.de/en/artikel/britisches-bip",
+    "https://uk.investing.com/news/economy-news/uk-q3-gdp-growth-revised-down-to-06-misses-forecast-as-living-standards-stall-5048196"
    ]
   },
   {
    "tag": "FTSE",
-   "text": "The **FTSE 100** was down **0.11%** at 08:13, after closing Friday at **10,684.84**. **Anglo American** fell nearly **2%** after a Chilean court ordered a **10-day** halt at its Los Bronces copper mine.",
+   "text": "The **FTSE 100** closed Monday up **0.6%** at **10,753.45**, and futures pointed to a similar gain at today's open. **Lion Finance** jumped **8.6%** on a **€580m** deal for Latvian lender Citadele; **Anglo American** fell **3.4%** after a Chilean mine suspension.",
    "sources": [
-    "https://ng.investing.com/news/stock-market-news/ftse-100-today-stocks-dip-as-investors-weigh-us-chip-export-curbs-2870675",
-    "https://www.share-talk.com/london-shares-set-to-slip-as-us-chip-curbs-weigh-on-sentiment/"
+    "https://www.aol.co.uk/articles/ftse-100-ends-higher-wall-172833000.html",
+    "https://www.share-talk.com/ftse-100-set-to-rise-as-wall-street-gains-despite-us-china-ai-chip-trade-tensions/"
    ]
   },
   {
    "tag": "US overnight",
-   "text": "On Friday the **S&P 500** rose **1.5%** and the **Dow** **1.2%**. Asia followed this morning, with South Korea's Kospi up **2.7%**, though London is weighing US plans for tighter AI chip export controls.",
+   "text": "The **S&P 500** rose **0.66%** to **7,349.16**, its fourth straight gain, with the **Nasdaq** up **0.52%** and the **Dow** up **0.45%**. The US 10-year yield closed at **5.02%**, back above 5%.",
    "sources": [
-    "https://www.share-talk.com/london-shares-set-to-slip-as-us-chip-curbs-weigh-on-sentiment/",
-    "https://ng.investing.com/news/stock-market-news/ftse-100-today-stocks-dip-as-investors-weigh-us-chip-export-curbs-2870675"
+    "https://eurasiabusinessnews.com/2026/12/22/stock-market-today-december-21-2026-dow-sp-500-and-nasdaq-extend-rally-to-four-straight-gains/"
    ]
   },
   {
    "tag": "Deal",
-   "text": "**Altria** and **Japan Tobacco** made a fourth possible offer for **Imperial Brands**: **£38.50** a share in cash, or up to **£39.77** with dividends. It isn't a firm bid, and they have until **5pm on 24 December** to make one or walk away.",
+   "text": "**Imperial Brands** unanimously rejected the **£38.50** cash proposal from **Altria** and **Japan Tobacco**, saying it still undervalues the group; the shares closed down **4.7%** at **3,412p**. The bidders must make a firm offer or walk away by **5pm on 24 December**.",
    "sources": [
-    "https://6ix.com/news/statement-re-possible-offer-98",
-    "https://www.cityam.com/imperial-brands-suitors-sweeten-offer-for-ftse-tobacco-giant/"
+    "https://6ix.com/news/statement-re-possible-offer-100",
+    "https://www.aol.co.uk/articles/ftse-100-ends-higher-wall-172833000.html"
    ]
   }
  ],
- "macro": "The economy is growing, but the Bank is split on whether inflation is beaten. Dearer oil makes that harder, because it feeds into fuel and transport costs. If tomorrow's GDP holds up, I'd expect talk of a February rise to continue.",
+ "macro": "The economy grew a bit less than thought and incomes stalled, which weakens the case for a February rise. Strong business investment and sticky inflation keep it alive. With US borrowing costs above 5%, I'd expect the Bank to wait for January's data.",
  "takeaway": {
-  "everyday": "Drivers and hauliers could feel dearer oil at the pump, and tracker-mortgage borrowers still face a possible February rate rise. Imperial's staff and suppliers face months of uncertainty, because a deal would split the company between two owners.",
-  "nuance": "The bidders found a cheap way to look generous. Cash rises just 50p; the rest of the sweetener is a 43.35p dividend, paid only if the deal hasn't completed by 30 June 2027. That's effectively compensation for waiting, funded by Imperial itself. Yet the shares sit at 3,567p, below the cash price. My read: investors doubt a deal more than they fear missing a fifth bid.",
+  "everyday": "Flat real incomes mean households feel little of the growth, and anyone remortgaging still faces high borrowing costs. Imperial's staff and retail customers face more uncertainty until the bidders decide by Christmas Eve.",
+  "nuance": "Imperial's best point: the 'sweetener' is shareholders' own money, dividends they'd get anyway, with the 43.35p payment only if completion slips past 30 June 2027. Delay costs shareholders, not bidders. Yet the shares fell 4.7% on the rejection, so the market fears the board is overplaying its hand. My read: Christmas Eve is a game of chicken; I'd expect a higher figure or a request for more time.",
   "divisions": [
    {
     "division": "M&A",
-    "why": "Deutsche Bank and Perella Weinberg advise Altria and Citi advises Japan Tobacco; most of an adviser's fee typically depends on the deal completing."
+    "why": "Goldman Sachs, Morgan Stanley and Barclays defend Imperial; Deutsche Bank, Perella Weinberg and Citi advise the bidders. Success fees depend on how this ends."
    },
    {
     "division": "DCM",
-    "why": "An all-cash bid worth about £29.1bn would likely need large loans and bonds, which earn arrangement and underwriting fees; the release gives no financing details."
+    "why": "A cash bid worth about £29.1bn would likely need big loans and bonds, earning arrangement and underwriting fees, and US 10-year yields at 5.02% make that dearer."
    },
    {
     "division": "Sales & Trading",
-    "why": "Merger-arbitrage funds trade the gap between 3,567p and £38.50, while oil and chip headlines drive client flows that earn commissions and spreads."
+    "why": "Merger-arbitrage funds trade the gap between 3,412p and £38.50; that flow earns banks commissions and spreads."
+   },
+   {
+    "division": "FIG M&A",
+    "why": "Lion Finance's €580m purchase of Citadele is a bank buying a bank, the bread and butter of FIG advisers' fees."
    }
   ]
  },
  "deal": {
-  "name": "Altria and Japan Tobacco / Imperial Brands (possible offer, no firm bid yet)",
+  "name": "Altria and Japan Tobacco / Imperial Brands (possible offer rejected, no firm bid yet)",
   "status": "announced",
-  "value": "About £29.1bn: £38.50 a share in cash, or up to £39.77 including dividends. Announced by the bidders under Rule 2.4; not agreed by Imperial's board",
+  "value": "About £29.1bn: £38.50 a share in cash, plus dividends. Possible offer under Rule 2.4, unanimously rejected by Imperial's board on 21 December; firm offer or walk-away due by 5pm on 24 December",
   "advisers": [
+   "Goldman Sachs International (Imperial Brands)",
+   "Morgan Stanley & Co. International plc (Imperial Brands)",
+   "Barclays Bank PLC, acting through its Investment Bank (Imperial Brands)",
    "Deutsche Bank Securities Inc. (Altria)",
    "Perella Weinberg Partners LP (Altria)",
    "Citigroup Global Markets Limited (Japan Tobacco)"
   ],
-  "source": "https://6ix.com/news/statement-re-possible-offer-98"
+  "source": "https://6ix.com/news/statement-re-possible-offer-100"
  },
- "pitch": "I've been following the bid battle for Imperial Brands. This morning Altria and Japan Tobacco made their fourth proposal, at £38.50 a share in cash, which values Imperial at about £29.1 billion. That's a 27.1% premium to the price just before the offer period began. What interests me is that the shares traded around 3,567p early on, below the offer. That tells me investors aren't sure a deal will happen: it's only a possible offer, the board rejected the last one, and the bidders have until 5pm on Christmas Eve to commit or walk away. The macro link is interest rates. The Bank of England is holding at 4%, but a February rise is possible, and higher rates make a big cash bid more expensive to finance. So I'm watching whether Imperial's board agrees to talk, and whether the bidders ask for more time.",
+ "pitch": "I've been following the bid battle for Imperial Brands. On Monday its board unanimously rejected a fourth proposal from Altria and Japan Tobacco, at £38.50 a share in cash, which values Imperial at about £29.1 billion. The board argues that much of the extra money is dividends shareholders would receive anyway. What interests me is the market's reaction: the shares fell 4.7% to 3,412p, further below the offer, so investors worry the board is pushing too hard. The bidders must make a firm offer or walk away by 5pm on 24 December. The macro link is the cost of money. UK growth has just been revised down to 0.6%, but the Bank of England is holding at 4% and US ten-year yields are above 5%, which makes a big cash bid dearer to finance. So I'm watching whether the bidders raise again or ask for more time.",
  "followUp": {
-  "q": "Why would Imperial's shares trade below a £38.50 cash offer?",
-  "a": "Because it isn't a firm offer yet: the board could refuse, the bidders could walk away on 24 December, and shareholders would wait months for their cash. The gap is the market's price for that risk and delay, which merger-arbitrage funds try to earn."
+  "q": "Why does Imperial say the dividends aren't extra value?",
+  "a": "Shareholders would receive those dividends whether or not a deal happens, so counting them in the headline price flatters the offer. The 43.35p interim is paid only if completion slips past 30 June 2027, so it compensates for delay rather than adding value."
  },
  "firmMentions": [
   {
+   "firm": "Goldman Sachs",
+   "line": "Goldman Sachs International is joint lead financial adviser to Imperial Brands as it rejects the fourth Altria and Japan Tobacco proposal.",
+   "source": "https://6ix.com/news/statement-re-possible-offer-100"
+  },
+  {
+   "firm": "Morgan Stanley",
+   "line": "Morgan Stanley is joint lead financial adviser and corporate broker to Imperial Brands in its defence against the £38.50 proposal.",
+   "source": "https://6ix.com/news/statement-re-possible-offer-100"
+  },
+  {
+   "firm": "Barclays",
+   "line": "Barclays is financial adviser and corporate broker to Imperial Brands on the rejected £38.50-a-share proposal.",
+   "source": "https://6ix.com/news/statement-re-possible-offer-100"
+  },
+  {
    "firm": "Deutsche Bank",
-   "line": "Deutsche Bank is financial adviser to Altria on its fourth possible offer for Imperial Brands.",
+   "line": "Deutsche Bank is financial adviser to Altria on the £38.50-a-share proposal that Imperial's board rejected.",
    "source": "https://6ix.com/news/statement-re-possible-offer-98"
   },
   {
    "firm": "Perella Weinberg",
-   "line": "Perella Weinberg is also advising Altria on the £38.50-a-share Imperial Brands proposal.",
+   "line": "Perella Weinberg advises Altria on the £38.50-a-share proposal for Imperial Brands, which Imperial's board rejected.",
    "source": "https://6ix.com/news/statement-re-possible-offer-98"
   },
   {
    "firm": "Citi",
-   "line": "Citi is acting exclusively as financial adviser to Japan Tobacco, Altria's partner in the Imperial Brands proposal.",
+   "line": "Citi is financial adviser to Japan Tobacco, Altria's partner in the rejected Imperial Brands proposal.",
    "source": "https://6ix.com/news/statement-re-possible-offer-98"
   },
   {
-   "firm": "Goldman Sachs",
-   "line": "Goldman Sachs said on Friday that high oil shipping costs would probably last until the Middle East conflict is resolved.",
-   "source": "https://www.brecorder.com/news/40454580/oil-prices-up-as-middle-east-attacks-stoke-supply-uncertainty"
+   "firm": "Jefferies",
+   "line": "A Jefferies analyst said the bidders' latest release was designed to intensify negotiations with Imperial's board.",
+   "source": "https://www.investing.com/news/stock-market-news/altria-japan-tobacco-submit-fourth-sweetened-bid-for-uks-imperial-brands-5097561"
   }
  ],
  "concepts": [
@@ -117,8 +139,8 @@
     "arbitrage",
     "offer price vs share price"
    ],
-   "line": "Imperial traded at 3,567p against a £38.50 cash proposal. The gap is what investors would earn if the deal completes, and their payment for the risk it doesn't.",
-   "source": "https://mlq.ai/news/altria-and-japan-tobacco-raise-imperial-brands-offer-to-3850-a-share/"
+   "line": "Imperial closed at 3,412p against a £38.50 cash proposal. The spread widened after the rejection, showing investors put lower odds on a deal completing.",
+   "source": "https://www.aol.co.uk/articles/ftse-100-ends-higher-wall-172833000.html"
   },
   {
    "topic": "Takeover premium",
@@ -128,41 +150,41 @@
     "bid premium",
     "acquisition premium",
     "offer premium",
-    "undisturbed price",
-    "vwap"
+    "undisturbed price"
    ],
-   "line": "£38.50 is a 27.1% premium to Imperial's £30.30 undisturbed close, but 42.0% over its three-month average price. The reference date changes the story.",
-   "source": "https://6ix.com/news/statement-re-possible-offer-98"
+   "line": "£38.50 is a 27.1% premium to Imperial's £30.30 undisturbed close on 25 November. The board says the premium still undervalues the business.",
+   "source": "https://6ix.com/news/statement-re-possible-offer-100"
   },
   {
-   "topic": "Equity value and diluted shares",
+   "topic": "GDP and real incomes",
    "keys": [
-    "equity value",
-    "enterprise value vs equity value",
-    "equity value vs enterprise value",
-    "fully diluted shares",
-    "diluted share count",
-    "market capitalisation",
-    "market cap",
-    "treasury stock method"
-   ],
-   "line": "£38.50 times 755,153,279 fully diluted shares gives about £29.1bn of equity value. Enterprise value would also add net debt.",
-   "source": "https://6ix.com/news/statement-re-possible-offer-98"
-  },
-  {
-   "topic": "Interest rates and growth",
-   "keys": [
-    "interest rates",
-    "bank rate",
-    "monetary policy",
-    "bank of england",
     "gdp",
     "gdp growth",
+    "economic growth",
+    "real income",
+    "disposable income",
+    "savings ratio",
+    "saving ratio",
+    "recession"
+   ],
+   "line": "Q3 GDP grew 0.6%, or 1.8% year on year, but real disposable income per head didn't grow and the saving ratio fell to 7.9%.",
+   "source": "https://uk.investing.com/news/economy-news/uk-q3-gdp-growth-revised-down-to-06-misses-forecast-as-living-standards-stall-5048196"
+  },
+  {
+   "topic": "Bond yields and interest rates",
+   "keys": [
+    "bond yields",
+    "yield",
+    "gilt yields",
+    "treasury yields",
+    "interest rates",
+    "bank rate",
+    "cost of capital",
     "inflation vs interest rates",
     "inflation vs rates"
    ],
-   "line": "Bank Rate is 4% after a 5-4 vote. Growth forecast at 0.7% gives the Bank less reason to cut and more room to raise.",
-   "source": "https://www.livetradingnews.com/christmas-week-ahead-pce-gdp-and-the-santa-rally"
+   "line": "US 10-year yields closed at 5.02% while Bank Rate sits at 4%. Higher long-term yields raise the cost of financing deals like Imperial's.",
+   "source": "https://eurasiabusinessnews.com/2026/12/22/stock-market-today-december-21-2026-dow-sp-500-and-nasdaq-extend-rally-to-four-straight-gains/"
   }
  ],
  "sectors": [
@@ -178,7 +200,21 @@
     "wholesale",
     "vape"
    ],
-   "line": "Imperial Brands could be split between two overseas owners, with Japan Tobacco set to take its US business."
+   "line": "Imperial Brands' board rejected a £38.50 bid; a deal would split the group between US and Japanese owners."
+  },
+  {
+   "sector": "banking",
+   "keys": [
+    "banking",
+    "bank",
+    "finance",
+    "financial services",
+    "lending",
+    "fintech",
+    "bank branch",
+    "customer service"
+   ],
+   "line": "Lion Finance rose 8.6% after agreeing a €580m deal for Latvian lender Citadele, showing appetite for bank consolidation."
   },
   {
    "sector": "mining",
@@ -191,96 +227,84 @@
     "resources",
     "environmental"
    ],
-   "line": "Anglo American fell nearly 2% after a court ordered a 10-day halt at a Chilean copper mine over river discharges."
+   "line": "Anglo American fell 3.4% after a Chilean environmental court suspended its Los Bronces copper mine for ten days."
   },
   {
-   "sector": "energy",
+   "sector": "construction",
    "keys": [
-    "energy",
-    "oil",
-    "gas",
-    "utilities",
-    "petrol",
-    "fuel",
-    "shipping"
+    "construction",
+    "building",
+    "housebuilding",
+    "property",
+    "site",
+    "civil engineering",
+    "surveying",
+    "trades"
    ],
-   "line": "Brent at $90.53 helps oil producers' revenues but raises costs for heavy fuel users."
+   "line": "Construction output fell 1.3% in the third quarter, the weakest part of the revised GDP figures."
   },
   {
-   "sector": "logistics and distribution",
+   "sector": "defence and aerospace",
    "keys": [
-    "logistics",
-    "distribution",
-    "warehouse",
-    "delivery",
-    "driver",
-    "supply chain",
-    "transport"
+    "defence",
+    "defense",
+    "aerospace",
+    "engineering",
+    "manufacturing",
+    "military",
+    "army",
+    "cadets"
    ],
-   "line": "Logista, Imperial's Spanish distributor, fell 6.6% early: Altria plans to sell part of Imperial's stake if the deal goes ahead."
-  },
-  {
-   "sector": "technology",
-   "keys": [
-    "tech",
-    "technology",
-    "software",
-    "semiconductor",
-    "ai",
-    "computer science",
-    "data",
-    "engineering"
-   ],
-   "line": "US senators backed tighter AI chip export controls, yet Asian markets rose, with Taiwan's index up nearly 3%."
+   "line": "BAE Systems rose 5.3% and Babcock 3.9% on Monday as investors bought defence stocks."
   }
  ],
  "routeAngles": {
-  "ib": "Be ready to explain the difference between a possible offer and a firm one, and why the 24 December deadline puts pressure on both sides. Then say what you'd advise Imperial's board: engage, or hold out for more?",
-  "markets": "Imperial at 3,567p against £38.50 is a live merger-arbitrage trade. Work out the upside if the deal completes and the downside if it collapses towards the £30.30 undisturbed price.",
-  "am": "If you held Imperial, would you sell now, wait for a higher bid or back the board? One shareholder, Framtiden, wants around £52 a share or no deal, so weigh that against the premium on offer.",
-  "big4": "The proposal depends on due diligence, and Japan Tobacco would take the US business. Think about how a transaction services team would separate those accounts, and what tax costs a split could trigger.",
-  "consulting": "The bidders themselves call cost synergies modest because their operations barely overlap. Structure a case on where the value comes from if it isn't cost savings."
+  "ib": "Imperial's defence team is Goldman Sachs, Morgan Stanley and Barclays. Be ready to explain what a board should do before a put-up-or-shut-up deadline, and why it might want the bidder to ask for an extension.",
+  "markets": "Imperial at 3,412p against £38.50 is a live arbitrage trade that widened on the rejection. Explain why, and link it to US 10-year yields at 5.02%.",
+  "am": "If you held Imperial, would you back a board rejecting a 27.1% premium? A shareholder, Framtiden, says the price should reflect Imperial's free cash flow, not past share prices.",
+  "big4": "GDP revisions came partly from new VAT data and late survey returns. Think about how audit and advisory teams handle restated numbers, and how a split of Imperial between two buyers would be carved out.",
+  "consulting": "Business investment rose 2.4% while real incomes stalled. Structure a case for a retailer facing flat customer incomes: where would you look for growth?"
  },
  "sources": [
+  {
+   "title": "Imperial Brands Rule 2.4 statement rejecting fourth proposal, RNS via 6ix (21 Dec)",
+   "url": "https://6ix.com/news/statement-re-possible-offer-100"
+  },
   {
    "title": "Altria and Japan Tobacco Rule 2.4 announcement, RNS via 6ix (21 Dec)",
    "url": "https://6ix.com/news/statement-re-possible-offer-98"
   },
   {
-   "title": "MLQ: Altria and Japan Tobacco raise Imperial offer, with early share prices (21 Dec)",
-   "url": "https://mlq.ai/news/altria-and-japan-tobacco-raise-imperial-brands-offer-to-3850-a-share/"
+   "title": "Reuters via Investing.com: Altria and Japan Tobacco submit fourth Imperial bid (21 Dec)",
+   "url": "https://www.investing.com/news/stock-market-news/altria-japan-tobacco-submit-fourth-sweetened-bid-for-uks-imperial-brands-5097561"
   },
   {
-   "title": "StockAnalysis: fourth offer for Imperial Brands (21 Dec)",
-   "url": "https://stockanalysis.com/news/altria-japan-tobacco-fourth-imperial-brands-bid/"
+   "title": "Guardian via AOL: Imperial Brands rejects fresh £29bn bid (21 Dec)",
+   "url": "https://www.aol.com/articles/tobacco-firm-imperial-brands-receives-091613000.html"
   },
   {
-   "title": "City AM: Imperial Brands suitors sweeten offer (21 Dec)",
-   "url": "https://www.cityam.com/imperial-brands-suitors-sweeten-offer-for-ftse-tobacco-giant/"
+   "title": "Investing.com: UK Q3 GDP revised down to 0.6% (22 Dec)",
+   "url": "https://uk.investing.com/news/economy-news/uk-q3-gdp-growth-revised-down-to-06-misses-forecast-as-living-standards-stall-5048196"
   },
   {
-   "title": "Reuters via Investing.com: Imperial bid raised for fourth time (21 Dec)",
-   "url": "https://ng.investing.com/news/stock-market-news/altria-japan-tobacco-raise-imperial-brands-bid-for-fourth-time-to-2987-billion-2870651"
+   "title": "AktienCheck: UK GDP final figures (22 Dec)",
+   "url": "https://aktiencheck.de/en/artikel/britisches-bip"
   },
   {
-   "title": "Investing.com: FTSE 100 today (21 Dec)",
-   "url": "https://ng.investing.com/news/stock-market-news/ftse-100-today-stocks-dip-as-investors-weigh-us-chip-export-curbs-2870675"
+   "title": "City AM: Final ONS public finance update of 2026 (22 Dec)",
+   "url": "https://www.cityam.com/final-ons-public-finance-update-of-2026-growth-down-tax-receipts-up/"
   },
   {
-   "title": "Share Talk: London shares set to slip as US chip curbs weigh (21 Dec)",
-   "url": "https://www.share-talk.com/london-shares-set-to-slip-as-us-chip-curbs-weigh-on-sentiment/"
+   "title": "Evening Standard via AOL: FTSE 100 ends higher as Wall Street extends rally (21 Dec)",
+   "url": "https://www.aol.co.uk/articles/ftse-100-ends-higher-wall-172833000.html"
   },
   {
-   "title": "Reuters via Business Recorder: Oil prices up on Middle East attacks (21 Dec)",
-   "url": "https://www.brecorder.com/news/40454580/oil-prices-up-as-middle-east-attacks-stoke-supply-uncertainty"
+   "title": "Share Talk: FTSE 100 set to rise as Wall Street gains (22 Dec)",
+   "url": "https://www.share-talk.com/ftse-100-set-to-rise-as-wall-street-gains-despite-us-china-ai-chip-trade-tensions/"
   },
   {
-   "title": "FXStreet: GBP/USD price forecast, with Bank of England recap (21 Dec)",
-   "url": "https://www.fxstreet.com/news/gbp-usd-price-forecast-edges-higher-above-12750-as-oversold-conditions-temper-bearish-outlook-202612210547"
-  },
-  {
-   "title": "Live Trading News: Christmas week ahead, including UK GDP (21 Dec)",
-   "url": "https://www.livetradingnews.com/christmas-week-ahead-pce-gdp-and-the-santa-rally"
+   "title": "Eurasia Business News: US stocks extend rally to four straight gains (21 Dec)",
+   "url": "https://eurasiabusinessnews.com/2026/12/22/stock-market-today-december-21-2026-dow-sp-500-and-nasdaq-extend-rally-to-four-straight-gains/"
   }
  ]
 }
