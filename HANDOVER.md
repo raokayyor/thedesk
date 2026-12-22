@@ -1,3 +1,7 @@
+# Homepage same-answer copy simplified — publishing
+
+User specifies green second line exactly Yours shouldn't. Founder row now only bold Twenty years on the desk. Now on your side. plus attribution Kayyor Rao · ex-UBS, Commerzbank, Stifel underneath at14px/#6b747a, regular style. Removed Stop guessing line and previous italic markup. Existing photo, section, all othercopy/styles retained; free-tools heading explicitly remains Find out before the recruiter does. Required test/run-all.mjs passed All 8 checks passed; then verify final SHA/aliases/live phone+desktop. Keep original8318/session45931.
+
 # LIVE sector subline and Kayyor quote verified
 
 Production dpl_9GSbHvzy8rqCJMQhhTW1EP2pam4j READY at46a08f4135d8786b2b50755d912db2b7748128ad/all5primaryaliases. Live1280 exact sector line For investment banking, markets, asset management, accounting & insurance. Exact three-line founder quote under existing photo; opening bold700, attribution italic confirmed. Live375 no horizontal overflow, quote wrapper320px, free note bottom354 fits firstscreen. Existing style/photo/sections unchanged. All8 required checks passed before publish; production gated build passed. QA tab closed/viewport reset; original8318session45931retained.
