@@ -1,5 +1,5 @@
 import {performance} from 'node:perf_hooks';
-import {currentAccount,entitlement} from '../lib/accounts.mjs';
+import {currentAccount,entitlement,latestAssessment} from '../lib/accounts.mjs';
 import {latestOwnedCheck,checkUrl} from '../lib/check-destination.mjs';
 import {sql,owner,hash} from '../lib/report-store.mjs';
 import {latestCv} from '../lib/saved-cv.mjs';
@@ -13,10 +13,10 @@ import {readFile} from 'node:fs/promises';
 const programmes=readFile(new URL('../data/explore-verified-deadlines.json',import.meta.url),'utf8').then(JSON.parse);
 const optional=p=>p.catch(e=>{if(e.code==='42P01')return [];throw e;});
 export async function deskHomeSummary(req,res){
- const start=performance.now(),account=await currentAccount(req),guest=owner(req,res),forced=req.query?.explore==='1';
+ const start=performance.now(),account=await currentAccount(req,{readOnly:true}),guest=owner(req,res),forced=req.query?.explore==='1';
  const authEnd=performance.now();
- const access=account&&!forced?await entitlement(account.id):{active:false},member=!!access.active;
- const accessEnd=performance.now(),p=account?'account:'+account.id:guest?'guest:'+guest:null;
+ const accessPromise=account&&!forced?entitlement(account.id,{summaryOnly:true}):Promise.resolve({active:false});
+ const p=account?'account:'+account.id:guest?'guest:'+guest:null;
  const scope=account?.ownerTestProfile?.assessmentId||'';
  // A fresh owned-data watermark also invalidates caches in other serverless instances.
  const revision=p?await optional(sql().query(`SELECT
@@ -24,14 +24,15 @@ export async function deskHomeSummary(req,res){
  (SELECT coalesce(max(created_at)::text,'')||':'||count(*) FROM desk_value_items WHERE principal=$1 AND coalesce(data->>'_ownerTestAssessmentId','')=$3) AS practice,
  (SELECT coalesce(max(d.created_at)::text,'')||':'||count(*) FROM desk_assessments d WHERE ($4::text IS NOT NULL AND EXISTS(SELECT 1 FROM desk_account_assessments a WHERE a.assessment_id=d.id AND a.account_id=$4)) OR ($4::text IS NULL AND d.owner_hash=$2)) AS assessments,
  (SELECT updated_at::text FROM desk_account_profiles WHERE account_id=$4) AS profile`,[p,guest,scope,account?.id||null])):[];
+ const access=await accessPromise,member=!!access.active,accessEnd=performance.now();
  const key=JSON.stringify([p,scope,member,forced,revision]);
  const cached=await cachedDeskSummary(key,async()=>{
   // No claim/migration writes or historical reports on the first-paint path.
   const [row,records,profiles,base]=await Promise.all([
-   latestOwnedCheck(req,res),p?optional(sql().query(`SELECT kind,data,created_at AS "createdAt" FROM desk_value_items WHERE principal=$1 AND kind=ANY($2) AND coalesce(data->>'_ownerTestAssessmentId','')=$3 ORDER BY created_at DESC LIMIT 1000`,[p,['test','interview','desk-mark','hub-completion','concept-test','markets-quiz','firm-quiz',...(member?['application','shortlist']:[])],scope])):[],
+   account?latestAssessment(account.id,{readOnly:true}):latestOwnedCheck(req,res),p?optional(sql().query(`SELECT kind,data,created_at AS "createdAt" FROM desk_value_items WHERE principal=$1 AND kind=ANY($2) AND coalesce(data->>'_ownerTestAssessmentId','')=$3 ORDER BY created_at DESC LIMIT 1000`,[p,['test','interview','desk-mark','hub-completion','concept-test','markets-quiz','firm-quiz',...(member?['application','shortlist']:[])],scope])):[],
    account?optional(sql().query('SELECT data FROM desk_account_profiles WHERE account_id=$1',[account.id])):[],exploreDesk()
   ]);
-  const [saved,events]=await Promise.all([row?latestCv(row.owner_hash,row.id):null,!member&&row&&!row.input?.freeLineFix?.confirmed?initResultEvents().then(()=>optional(sql().query("SELECT 1 FROM desk_result_events WHERE assessment_id=$1 AND (event IN ('cv_fixes_opened','live_fix_used') OR (event='journey_card_viewed' AND detail->>'block'='1')) LIMIT 1",[row.id]))):[]]);
+  const [saved,events]=await Promise.all([row?latestCv(row.owner_hash,row.id,{readOnly:true}):null,!member&&row&&!row.input?.freeLineFix?.confirmed?initResultEvents().then(()=>optional(sql().query("SELECT 1 FROM desk_result_events WHERE assessment_id=$1 AND (event IN ('cv_fixes_opened','live_fix_used') OR (event='journey_card_viewed' AND detail->>'block'='1')) LIMIT 1",[row.id]))):[]]);
   const cvText=currentCvText(saved,row),route=row?.input?.profile?.targetSector||'',profile={...(profiles[0]?.data||{}),...(row?.input?.profile||{}),firstName:account?.first_name||''};
   const attempts=records.filter(r=>!['application','shortlist'].includes(r.kind));if(row?.input?.quiz&&!row.input.quiz.skipped)attempts.push({kind:'test',data:row.input.quiz,createdAt:row.created_at});
   const progs=(await programmes).programmes;
