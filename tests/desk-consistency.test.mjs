@@ -19,7 +19,7 @@ test('one CV verdict and RAG evidence across free/member desk and Apply hub',()=
  assert.equal(currentCvText({source:'upload',text:'raw'},{input:{scoredText:'reviewed',cvText:'raw'}}),'reviewed');assert.equal(currentCvText({source:'saved',text:'edited'},{input:{scoredText:'reviewed'}}),'edited');
 });
 test('pending or failed state never offers the wrong start button or displays a saved score',()=>{
- const data=buildFreeDesk({cvText:cv,route:'markets',now});for(const state of [{loading:true},{error:true}]){const html=freeDeskMarkup(data,state);assert.ok(!html.includes('class="fd-primary"'));assert.ok(!html.includes('See your '+data.fixCount+' CV'));assert.ok(html.includes('--fd-value:0'));assert.ok(!html.includes('Next:'));assert.ok(!html.includes('KAYYOR'));}
+ const data=buildFreeDesk({cvText:cv,route:'markets',now});for(const state of [{loading:true},{error:true}]){const html=freeDeskMarkup(data,state);assert.ok(!html.includes('class="fd-primary"'));assert.ok(!html.includes('See your '+data.fixCount+' CV'));assert.ok(html.includes('--fd-value:0'));assert.ok(!html.includes('Next:'));assert.ok(html.includes('aria-disabled="true"'));assert.ok(!html.includes('KAYYOR'));}
 });
 test('Next suggests only an unstarted free test, treating zero as started',()=>{
  const make=(numerical,commercial)=>buildFreeDesk({cvText:cv,now,attempts:[{kind:'test',createdAt:now.toISOString(),data:{numerical:numerical===null?undefined:{correct:numerical,total:5},commercial:commercial===null?undefined:{correct:commercial,total:5}}}]});
