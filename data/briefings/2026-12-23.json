@@ -1,0 +1,288 @@
+{
+ "date": "2026-12-23",
+ "generatedAt": "2026-12-23T08:24:40Z",
+ "headline": "Reckitt slumps on China warning as oil lifts the FTSE",
+ "summary3": [
+  "Bank Rate holds at **4%**; Q3 growth revised down to **0.6%**.",
+  "**FTSE 100** up **0.5%** at **10,802.32**; **Reckitt** fell **7.7%** on China.",
+  "**Shell** sells its **Silicon Ranch** stake to **Apollo** funds for **$1.46bn**."
+ ],
+ "roundup": [
+  {
+   "tag": "UK rates",
+   "text": "Bank Rate is **4%** after a **5-4** vote, and third-quarter GDP growth was revised down to **0.6%** from **0.7%**. November borrowing was **£8.68bn**, below the **£10.9bn** consensus.",
+   "sources": [
+    "https://www.vantagemarkets.com/market-news/ftse-100-climbs-defence-oil-shares-december-22-2026/",
+    "https://www.lse.co.uk/news/london-market-close-oil-majors-climb-as-ftse-100-extends-winning-run-26wwvs9xx2t1wk4.html"
+   ]
+  },
+  {
+   "tag": "UK prices",
+   "text": "**Brent** rose to **$93.43** a barrel from **$89.85** after a tanker was struck off Iraq, lifting **Shell** **2.4%**. Dearer crude feeds into fuel and energy bills, which keeps the Bank wary.",
+   "sources": [
+    "https://www.lse.co.uk/news/london-market-close-oil-majors-climb-as-ftse-100-extends-winning-run-26wwvs9xx2t1wk4.html",
+    "https://www.aol.co.uk/articles/oil-majors-climb-ftse-100-172853000.html"
+   ]
+  },
+  {
+   "tag": "FTSE",
+   "text": "The **FTSE 100** rose **48.87** points (**0.5%**) to **10,802.32**, a fourth straight gain, while the **FTSE 250** slipped **0.1%**. **Reckitt** fell **7.7%** after cutting sales guidance again on China, and **Anglo American** lost **6.1%** over a mine spill in Chile.",
+   "sources": [
+    "https://www.aol.co.uk/articles/oil-majors-climb-ftse-100-172853000.html",
+    "https://www.lse.co.uk/news/london-market-close-oil-majors-climb-as-ftse-100-extends-winning-run-26wwvs9xx2t1wk4.html"
+   ]
+  },
+  {
+   "tag": "US overnight",
+   "text": "The **S&P 500** fell **0.42%** to **7,318.07** and the **Nasdaq** **1.08%**, ending a four-day run, as a chip export bill and an **Nvidia** credit downgrade hit chipmakers. The **Dow** was nearly flat, down **0.04%**.",
+   "sources": [
+    "https://eurasiabusinessnews.com/2026/12/23/stock-market-today-december-22-2026-chip-export-curbs-and-nvidia-downgrade-end-wall-streets-winning-streak/",
+    "https://ceoeconomy.com/article/nyse-market-close-2026-12-22"
+   ]
+  },
+  {
+   "tag": "Deal",
+   "text": "**Shell** agreed to sell its **Silicon Ranch** stake to funds managed by **Apollo** for **$1.46bn**, about **$1.28bn** net, completing in the first half of **2027**. **Imperial Brands**' suitors face a **5pm** deadline on **24 December** to bid firmly at **£38.50** or walk away.",
+   "sources": [
+    "https://www.prnewswire.com/news-releases/shell-signs-agreement-to-sell-shareholding-in-solar-developer-silicon-ranch-corporation-302973349.html",
+    "https://www.ad-hoc-news.de/boerse/news/unternehmensnachrichten/imperial-brands-puts-13-billion-of-returns-behind-its-defence-as-christmas-eve-deadline-looms/70696671"
+   ]
+  }
+ ],
+ "macro": "Weaker growth and lower-than-expected borrowing would normally argue for patience at the Bank. But oil jumping on Middle East tension pushes the other way, because it feeds straight into inflation. With a split committee, I'd expect the Bank to stay wary of cutting.",
+ "takeaway": {
+  "everyday": "Dearer oil risks higher fuel and heating bills into the new year, just as growth slows. Reckitt's warning is a reminder that UK-listed brands earn much of their money abroad, so overseas shocks hit the pension funds that own them.",
+  "nuance": "Reckitt held its margin guidance and said earnings were in line, yet the shares fell 7.7% on a cut to sales growth guidance to 3%-3.5% from 3.5%-4.5%. That is the price of a second warning in two months: investors stop paying for growth they can't trust. J.P. Morgan called the reaction \"harsh\" (Evening Standard). My read: it's a credibility discount, and those take quarters to win back.",
+  "divisions": [
+   {
+    "division": "M&A",
+    "why": "Shell's $1.46bn sale to Apollo funds is portfolio pruning; sell-side and buy-side advisers earn success fees, though none were named in the announcement."
+   },
+   {
+    "division": "ECM",
+    "why": "The AIM All-Share fell 2.7% in a day; shaky small caps mean fewer listings and placings, so fewer ECM underwriting fees."
+   },
+   {
+    "division": "DCM",
+    "why": "US 10-year yields at 5.02% keep borrowing dear; DCM teams still earn fees as companies refinance debt that must be rolled over."
+   },
+   {
+    "division": "Sales & Trading",
+    "why": "Reckitt's 7.7% drop, an oil spike and a 4.57% fall in the chip index drive client trading; desks earn on volume and volatility."
+   }
+  ]
+ },
+ "deal": {
+  "name": "Apollo funds / Shell's stake in Silicon Ranch",
+  "status": "announced",
+  "value": "$1.46bn, subject to closing adjustments (about $1.28bn net to Shell); completion expected in the first half of 2027",
+  "advisers": [],
+  "source": "https://www.prnewswire.com/news-releases/shell-signs-agreement-to-sell-shareholding-in-solar-developer-silicon-ranch-corporation-302973349.html"
+ },
+ "pitch": "A story I've been following is Shell selling its stake in the US solar developer Silicon Ranch to funds managed by Apollo for $1.46 billion, or about $1.28 billion net to Shell. Shell calls it active portfolio management. What interests me is who sits on each side. A listed oil major is recycling capital just as Brent has jumped to $93.43 on Middle East tension, while private capital is happy to own long-dated solar assets. The macro link is the cost of money. The Bank of England is holding at 4% after a 5-4 vote, and US ten-year yields are at 5.02%, so assets with steady cash flows have to clear a high bar. Apollo is betting Silicon Ranch does. I'll be watching whether more oil majors sell renewables stakes to private funds next year, because that would create steady work for M&A advisers.",
+ "followUp": {
+  "q": "Why might Shell sell the stake now rather than hold it?",
+  "a": "Selling a minority stake turns a non-controlling investment into about $1.28bn of cash that Shell can redeploy or return to shareholders. With Brent above $93, I'd expect management to favour its core business, where it controls the returns."
+ },
+ "firmMentions": [
+  {
+   "firm": "J.P. Morgan",
+   "line": "J.P. Morgan analyst Celine Pannuti said the share reaction to Reckitt's second sales guidance cut seemed harsh.",
+   "source": "https://www.aol.co.uk/articles/oil-majors-climb-ftse-100-172853000.html"
+  }
+ ],
+ "concepts": [
+  {
+   "topic": "Guidance and profit warnings",
+   "keys": [
+    "guidance",
+    "profit warning",
+    "earnings guidance",
+    "trading update",
+    "like-for-like sales",
+    "organic growth",
+    "sales growth",
+    "revenue growth"
+   ],
+   "line": "Reckitt cut 2026 like-for-like sales growth guidance to 3%-3.5% from 3.5%-4.5% but kept its 24.9%-25.6% margin range; the shares still fell sharply.",
+   "source": "https://www.sharecast.com/news/news-and-announcements/reckitt-cuts-sales-outlook-again-as-china-trading-weakens-shares-slump--24493157.html"
+  },
+  {
+   "topic": "Bond yields and interest rates",
+   "keys": [
+    "bond yields",
+    "yield",
+    "treasury yields",
+    "gilt yields",
+    "interest rates",
+    "cost of capital",
+    "discount rate",
+    "inflation vs rates",
+    "inflation vs interest rates"
+   ],
+   "line": "US 10-year yields held at 5.02% and the 30-year rose to 5.41%. High long-term yields raise the hurdle for long-dated assets like solar farms.",
+   "source": "https://www.aol.co.uk/articles/oil-majors-climb-ftse-100-172853000.html"
+  },
+  {
+   "topic": "Oil prices and inflation",
+   "keys": [
+    "oil price",
+    "commodities",
+    "brent",
+    "inflation",
+    "cpi",
+    "energy prices",
+    "inflation vs rates"
+   ],
+   "line": "Brent rose to $93.43 from $89.85 in a day. Dearer oil feeds into inflation, which makes central banks slower to cut rates.",
+   "source": "https://www.lse.co.uk/news/london-market-close-oil-majors-climb-as-ftse-100-extends-winning-run-26wwvs9xx2t1wk4.html"
+  },
+  {
+   "topic": "Divestments and net proceeds",
+   "keys": [
+    "divestment",
+    "disposal",
+    "asset sale",
+    "net proceeds",
+    "portfolio management",
+    "capital allocation",
+    "minority stake",
+    "private equity"
+   ],
+   "line": "Shell's Silicon Ranch sale is priced at $1.46bn, but Shell expects about $1.28bn net: headline price and cash received are rarely the same.",
+   "source": "https://www.prnewswire.com/news-releases/shell-signs-agreement-to-sell-shareholding-in-solar-developer-silicon-ranch-corporation-302973349.html"
+  }
+ ],
+ "sectors": [
+  {
+   "sector": "energy",
+   "keys": [
+    "energy",
+    "oil",
+    "gas",
+    "petrol",
+    "utilities",
+    "renewables",
+    "solar",
+    "power"
+   ],
+   "line": "Brent's jump to $93.43 lifted Shell 2.4%, and Shell agreed to sell its Silicon Ranch solar stake for $1.46bn."
+  },
+  {
+   "sector": "consumer goods",
+   "keys": [
+    "consumer goods",
+    "fmcg",
+    "brand",
+    "marketing",
+    "health",
+    "pharmacy",
+    "e-commerce",
+    "retail"
+   ],
+   "line": "Reckitt cut sales guidance again as curbs on Chinese social e-commerce hit; China sales are expected to fall by a mid-teens percentage this quarter."
+  },
+  {
+   "sector": "mining",
+   "keys": [
+    "mining",
+    "metals",
+    "commodities",
+    "copper",
+    "geology",
+    "resources",
+    "environmental"
+   ],
+   "line": "Anglo American fell 6.1% after a court suspended its Los Bronces copper mine in Chile for 10 days over a pollution spill."
+  },
+  {
+   "sector": "tech",
+   "keys": [
+    "tech",
+    "technology",
+    "software",
+    "semiconductors",
+    "computing",
+    "it",
+    "coding",
+    "data"
+   ],
+   "line": "A US chip export bill and Nvidia's credit downgrade sent the chip index down 4.57% and the Nasdaq 1.08% lower."
+  },
+  {
+   "sector": "property",
+   "keys": [
+    "property",
+    "real estate",
+    "logistics",
+    "warehouse",
+    "data centre",
+    "construction",
+    "surveying",
+    "estate agent"
+   ],
+   "line": "Tritax Big Box signed a 25-year pre-let at a 107 MW data centre in north east London, expected to bring £38m initial income."
+  }
+ ],
+ "routeAngles": {
+  "ib": "Shell's $1.46bn sale of its Silicon Ranch stake to Apollo funds is a classic divestment. Be ready to explain why a seller takes private capital for a minority stake, and what each side's adviser does.",
+  "markets": "Brent jumped to $93.43 and the chip index fell 4.57% on the same day. Explain why the FTSE 100 rose while the Nasdaq fell 1.08%.",
+  "am": "Reckitt fell 7.7% on its second guidance cut in two months. Would you buy the dip because margins were held, or wait for China to stabilise?",
+  "big4": "Reckitt blames social e-commerce curbs and false advertising by Chinese rivals. Think about how a due diligence team would test how much revenue depends on one channel.",
+  "consulting": "Reckitt expects China to return to growth across 2027 after a mid-teens fall this quarter. Structure a case: how does a consumer brand rebuild reach when a key sales channel restricts it?"
+ },
+ "sources": [
+  {
+   "title": "Evening Standard via AOL: Oil majors climb as FTSE 100 extends winning run (22 Dec)",
+   "url": "https://www.aol.co.uk/articles/oil-majors-climb-ftse-100-172853000.html"
+  },
+  {
+   "title": "Alliance News via LSE.co.uk: London market close (22 Dec)",
+   "url": "https://www.lse.co.uk/news/london-market-close-oil-majors-climb-as-ftse-100-extends-winning-run-26wwvs9xx2t1wk4.html"
+  },
+  {
+   "title": "Ad-hoc News: FTSE 100 closes 0.45% higher as energy stocks lead gains (22 Dec)",
+   "url": "https://www.ad-hoc-news.de/boerse/news/marktberichte/ftse-100-closes-0-45-prozent-higher-as-energy-stocks-lead-gains/70695607"
+  },
+  {
+   "title": "Vantage Markets: FTSE 100 climbs as defence and oil shares lead gains (22 Dec)",
+   "url": "https://www.vantagemarkets.com/market-news/ftse-100-climbs-defence-oil-shares-december-22-2026/"
+  },
+  {
+   "title": "Sunday Guardian Live: FTSE 100 extends rally (22 Dec)",
+   "url": "https://sundayguardianlive.com/business/ftse-100-index-today-news-uk-stock-market-extends-rally-as-index-climbs-046-to-1080299-whats-driving-the-gains-heres-market-drivers-stock-movers-more-339585/"
+  },
+  {
+   "title": "Finimize: FTSE 100 rose as banks and oil beat AI jitters (22 Dec)",
+   "url": "https://finimize.com/content/ftse-100-rose-as-banks-and-oil-beat-ai-jitters"
+  },
+  {
+   "title": "Eurasia Business News: Chip export curbs and Nvidia downgrade end Wall Street's winning streak (22 Dec)",
+   "url": "https://eurasiabusinessnews.com/2026/12/23/stock-market-today-december-22-2026-chip-export-curbs-and-nvidia-downgrade-end-wall-streets-winning-streak/"
+  },
+  {
+   "title": "CEO Economy: NYSE market close (22 Dec)",
+   "url": "https://ceoeconomy.com/article/nyse-market-close-2026-12-22"
+  },
+  {
+   "title": "Shell press release: agreement to sell shareholding in Silicon Ranch (22 Dec)",
+   "url": "https://www.prnewswire.com/news-releases/shell-signs-agreement-to-sell-shareholding-in-solar-developer-silicon-ranch-corporation-302973349.html"
+  },
+  {
+   "title": "Nashville Business Journal: Shell cashes out of Silicon Ranch (22 Dec)",
+   "url": "https://www.bizjournals.com/nashville/news/2026/12/22/silicon-ranch-apollo-shell.html"
+  },
+  {
+   "title": "Sharecast: Reckitt cuts sales outlook again as China trading weakens (22 Dec)",
+   "url": "https://www.sharecast.com/news/news-and-announcements/reckitt-cuts-sales-outlook-again-as-china-trading-weakens-shares-slump--24493157.html"
+  },
+  {
+   "title": "City AM: Reckitt shares crater after guidance slashed (22 Dec)",
+   "url": "https://www.cityam.com/reckitt-shares-crater-after-guidance-slashed/"
+  },
+  {
+   "title": "Ad-hoc News: Imperial Brands' defence as Christmas Eve deadline looms (23 Dec)",
+   "url": "https://www.ad-hoc-news.de/boerse/news/unternehmensnachrichten/imperial-brands-puts-13-billion-of-returns-behind-its-defence-as-christmas-eve-deadline-looms/70696671"
+  }
+ ]
+}
