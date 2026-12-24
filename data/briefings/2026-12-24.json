@@ -1,0 +1,282 @@
+{
+ "date": "2026-12-24",
+ "generatedAt": "2026-12-24T08:24:23Z",
+ "headline": "Imperial Brands board warms to £40 Altria and JT bid",
+ "summary3": [
+  "US PCE inflation hits **3.8%**; **Barclays** expects two Fed rate rises.",
+  "**FTSE 100** rose **0.97%** to **10,907.42**; half-day session closes **12:30 GMT**.",
+  "**Imperial Brands** board minded to back **£40**-a-share **Altria**/**Japan Tobacco** bid."
+ ],
+ "roundup": [
+  {
+   "tag": "US overnight",
+   "text": "US **PCE** inflation rose to **3.8%** in November against **3.7%** expected, with core at **3.4%**. **Barclays** expects two Fed hikes and the US 10-year yield touched **5.04%**.",
+   "sources": [
+    "https://uk.finance.yahoo.com/news/festive-run-continues-altria-ups-171849856.html",
+    "https://vistapglobal.com/dow-closes-above-50000-as-year-end-rally-builds-hot-pce-inflation-fails-to-derail-stocks-ant-eprx-hack-nvda-modd-mp-ser-spcx-tsla/"
+   ]
+  },
+  {
+   "tag": "US overnight",
+   "text": "The **S&P 500** rose **0.82%** to **7,378.44**, the **Nasdaq** **1.14%** and the **Dow** **0.65%** to **50,106.46**, its first close above 50,000. A US-China trade truce extension to **10 July 2027** lifted chip stocks.",
+   "sources": [
+    "https://abcnews.com/Business/wireStory/major-us-stock-indexes-fared-wednesday-12232026-139154854",
+    "https://vistapglobal.com/dow-closes-above-50000-as-year-end-rally-builds-hot-pce-inflation-fails-to-derail-stocks-ant-eprx-hack-nvda-modd-mp-ser-spcx-tsla/",
+    "https://www.share-talk.com/ftse-100-set-to-rise-as-us-china-trade-truce-extension-fuels-christmas-eve-rally/"
+   ]
+  },
+  {
+   "tag": "UK prices",
+   "text": "**Brent** fell to **$90.47** from **$93.43** after Trump said there were no immediate plans for further action against Iran. **BP** slipped **0.4%** and **Ithaca Energy** **0.9%**.",
+   "sources": [
+    "https://uk.finance.yahoo.com/news/festive-run-continues-altria-ups-171849856.html",
+    "https://www.themarketreporter.co.uk/a/811cce1d/ftse-100-live-asian-markets-chip-stocks-lead-christmas-eve-rally-as-us-a"
+   ]
+  },
+  {
+   "tag": "FTSE",
+   "text": "The **FTSE 100** gained **105.10** points (**0.97%**) to **10,907.42**, a fifth straight rise, and the **FTSE 250** **0.56%**. Spread betters see a **47**-point higher open before the **12:30 GMT** close.",
+   "sources": [
+    "https://www.ad-hoc-news.de/boerse/news/marktberichte/ftse-100-closes-0-97-prozent-higher-at-10-907-42-as-imperial-rises/70697805",
+    "https://uk.finance.yahoo.com/news/festive-run-continues-altria-ups-171849856.html",
+    "https://www.themarketreporter.co.uk/a/811cce1d/ftse-100-live-asian-markets-chip-stocks-lead-christmas-eve-rally-as-us-a"
+   ]
+  },
+  {
+   "tag": "Deal",
+   "text": "**Imperial Brands**' board is minded to recommend a **£40** cash proposal from **Altria** and **Japan Tobacco**, worth about **£30.2bn**, if a firm offer comes. The bid deadline moves to **15 January 2027**; shares closed at **3,657p**.",
+   "sources": [
+    "https://www.finanznachrichten.de/nachrichten-2026-12/70464209-imperial-brands-issues-statement-on-best-and-final-proposal-announces-pusu-extension-020.htm",
+    "https://uk.finance.yahoo.com/news/imperial-brands-poised-back-30-071800963.html",
+    "https://6ix.com/news/altria-announces-best-and-final-offer-for-imperial-brands-plc"
+   ]
+  }
+ ],
+ "macro": "American inflation came in hotter than expected and banks now talk of Fed rate rises, which keeps global borrowing costs high. Cheaper oil helps on the other side. For UK borrowers, I'd expect that mix to mean rate relief arrives slowly, not quickly.",
+ "takeaway": {
+  "everyday": "A FTSE 100 company worth about £30.2bn could pass to US and Japanese owners, so shareholders would be cashed out and control would move abroad. Lower oil, if it lasts, eases fuel costs for households and hauliers after a jumpy week.",
+  "nuance": "The board rejected four bids, then softened at £40 once the bidders called it 'best and final'. Under the Takeover Code that label binds them, so haggling stops paying. Yet the shares closed at 3,657p, 9.4% below the cash price. That gap is the market pricing no firm offer yet, deliverability checks and a long wait for completion. I'd expect arbitrage funds to keep buying it.",
+  "divisions": [
+   {
+    "division": "M&A",
+    "why": "Deutsche Bank and Perella Weinberg advise Altria and Citi advises Japan Tobacco; on a £30.2bn deal, success fees land only if a firm offer completes."
+   },
+   {
+    "division": "DCM",
+    "why": "An all-cash £30.2bn bid likely needs bridge loans and then bonds; with US 10-year yields near 5.04%, I'd expect the financing to be costly but lucrative for banks."
+   },
+   {
+    "division": "Sales & Trading",
+    "why": "Imperial's 9.4% gap to the offer draws merger-arbitrage funds; desks earn commissions and financing on their positions."
+   }
+  ]
+ },
+ "deal": {
+  "name": "Altria and Japan Tobacco / Imperial Brands",
+  "status": "announced",
+  "value": "£40 cash per share, about £30.2bn; a 'best and final' possible offer under Rule 2.4, not yet a firm Rule 2.7 offer. Deadline extended to 15 January 2027",
+  "advisers": [
+   "Deutsche Bank Securities Inc. (Altria)",
+   "Perella Weinberg Partners LP (exclusive financial adviser to Altria)",
+   "Citigroup Global Markets Limited (financial adviser to Japan Tobacco)"
+  ],
+  "source": "https://6ix.com/news/altria-announces-best-and-final-offer-for-imperial-brands-plc"
+ },
+ "pitch": "I've been following the bid for Imperial Brands. Altria and Japan Tobacco have offered £40 a share in cash, about £30.2 billion, and called it best and final. After rejecting four proposals, the board now says it would be minded to recommend it if a firm offer is made, and the deadline has moved to 15 January. What interests me is the gap. Imperial closed at 3,657p, about 9.4% below the offer, so the market still doubts it completes, or at least doubts it completes soon. The macro link is the cost of money. US inflation came in at 3.8% and Barclays expects two Fed rate rises, so waiting a year for your £40 has a real cost, which widens that spread. I'll be watching whether a firm offer lands in January, and whether the spread narrows once it does.",
+ "followUp": {
+  "q": "Why would Imperial trade below £40 if the board backs the offer?",
+  "a": "There is no firm offer yet, the bid still has preconditions and completion could be many months away, so investors want paying for that risk and for waiting. The 9.4% gap is that payment, and it should narrow if a firm Rule 2.7 offer is announced."
+ },
+ "firmMentions": [
+  {
+   "firm": "Deutsche Bank",
+   "line": "Deutsche Bank Securities is acting for Altria on its £40-a-share best and final proposal for Imperial Brands.",
+   "source": "https://6ix.com/news/altria-announces-best-and-final-offer-for-imperial-brands-plc"
+  },
+  {
+   "firm": "Perella Weinberg",
+   "line": "Perella Weinberg Partners is exclusive financial adviser to Altria on the Imperial Brands bid.",
+   "source": "https://6ix.com/news/altria-announces-best-and-final-offer-for-imperial-brands-plc"
+  },
+  {
+   "firm": "Citi",
+   "line": "Citigroup Global Markets is financial adviser to Japan Tobacco on the £40-a-share Imperial Brands proposal.",
+   "source": "https://6ix.com/news/altria-announces-best-and-final-offer-for-imperial-brands-plc"
+  },
+  {
+   "firm": "Barclays",
+   "line": "Barclays expects the Fed to raise rates twice, in January and March, after hotter US inflation data.",
+   "source": "https://uk.finance.yahoo.com/news/festive-run-continues-altria-ups-171849856.html"
+  },
+  {
+   "firm": "Jefferies",
+   "line": "Jefferies expected Imperial's board to seek a deadline extension and said the offer is likely to be accepted eventually.",
+   "source": "https://uk.finance.yahoo.com/news/festive-run-continues-altria-ups-171849856.html"
+  }
+ ],
+ "concepts": [
+  {
+   "topic": "Merger arbitrage spread",
+   "keys": [
+    "merger arbitrage",
+    "merger arb",
+    "arbitrage spread",
+    "deal spread",
+    "risk arbitrage",
+    "takeover",
+    "m&a"
+   ],
+   "line": "Imperial closed at 3,657p against a £40 cash offer: a 9.4% spread paying investors for completion risk and the wait.",
+   "source": "https://uk.finance.yahoo.com/news/imperial-brands-poised-back-30-071800963.html"
+  },
+  {
+   "topic": "Takeover premium",
+   "keys": [
+    "takeover premium",
+    "control premium",
+    "acquisition premium",
+    "premium",
+    "vwap",
+    "valuation",
+    "m&a"
+   ],
+   "line": "The £40 offer is a 47.5% premium to the £27.12 three-month VWAP and 32% to the £30.30 close before the bid became public.",
+   "source": "https://6ix.com/news/altria-announces-best-and-final-offer-for-imperial-brands-plc"
+  },
+  {
+   "topic": "Inflation vs interest rates",
+   "keys": [
+    "inflation vs rates",
+    "inflation vs interest rates",
+    "interest rates",
+    "inflation",
+    "pce",
+    "cpi",
+    "bond yields",
+    "treasury yields",
+    "central banks",
+    "fed"
+   ],
+   "line": "US PCE inflation of 3.8% beat 3.7% forecasts; Barclays now expects two Fed hikes and the 10-year yield touched 5.04%.",
+   "source": "https://uk.finance.yahoo.com/news/festive-run-continues-altria-ups-171849856.html"
+  }
+ ],
+ "sectors": [
+  {
+   "sector": "consumer goods",
+   "keys": [
+    "consumer goods",
+    "fmcg",
+    "tobacco",
+    "brand",
+    "marketing",
+    "retail",
+    "sales",
+    "supply chain"
+   ],
+   "line": "Imperial's board is minded to back a £40 bid; British American Tobacco rose 1.8% on hopes of further industry deals."
+  },
+  {
+   "sector": "energy",
+   "keys": [
+    "energy",
+    "oil",
+    "gas",
+    "petrol",
+    "utilities",
+    "power",
+    "commodities"
+   ],
+   "line": "Brent fell to $90.47 from $93.43, pulling BP down 0.4% and Ithaca Energy 0.9%."
+  },
+  {
+   "sector": "luxury retail",
+   "keys": [
+    "retail",
+    "luxury",
+    "fashion",
+    "shop",
+    "store",
+    "sales assistant",
+    "customers",
+    "clothing"
+   ],
+   "line": "Burberry fell 0.6% on fears of slowing luxury sales and is down 14% in a month."
+  },
+  {
+   "sector": "mining",
+   "keys": [
+    "mining",
+    "metals",
+    "copper",
+    "commodities",
+    "resources",
+    "geology"
+   ],
+   "line": "Anglo American rose 80p to 3,157p, recovering after two days of falls over problems in Chile."
+  },
+  {
+   "sector": "tech",
+   "keys": [
+    "tech",
+    "technology",
+    "semiconductors",
+    "software",
+    "computing",
+    "it",
+    "coding",
+    "data"
+   ],
+   "line": "The US-China trade truce extension to 10 July 2027 helped chip stocks rebound and the Nasdaq rise 1.14%."
+  }
+ ],
+ "routeAngles": {
+  "ib": "Imperial's board flipped from rejection to minded to recommend at £40. Explain what 'best and final' means under the Takeover Code and why it ends the haggling.",
+  "markets": "Imperial trades 9.4% below a £40 cash offer. Price the spread: what probability of completion and timeline does 3,657p imply?",
+  "am": "Would you sell Imperial at 3,657p now or hold for £40? Weigh the 9.4% upside against deal risk and returns from cash with yields near 5%.",
+  "big4": "Before a firm offer, Altria and Japan Tobacco still need due diligence. Think about what a financial due diligence team would test in a tobacco business.",
+  "consulting": "Altria and Japan Tobacco are buying a rival together. Structure a case: why team up on a bid, and how would you split the assets afterwards?"
+ },
+ "sources": [
+  {
+   "title": "Alliance News via Yahoo Finance: Festive run continues as Altria ups Imperial bid (23 Dec)",
+   "url": "https://uk.finance.yahoo.com/news/festive-run-continues-altria-ups-171849856.html"
+  },
+  {
+   "title": "Ad-hoc News: FTSE 100 closes 0.97% higher at 10,907.42 as Imperial rises (23 Dec)",
+   "url": "https://www.ad-hoc-news.de/boerse/news/marktberichte/ftse-100-closes-0-97-prozent-higher-at-10-907-42-as-imperial-rises/70697805"
+  },
+  {
+   "title": "Proactive via Yahoo Finance: Imperial Brands poised to back £30.2bn Altria and Japan Tobacco takeover (24 Dec)",
+   "url": "https://uk.finance.yahoo.com/news/imperial-brands-poised-back-30-071800963.html"
+  },
+  {
+   "title": "dpa-AFX via Finanznachrichten: Imperial Brands statement on best and final proposal; PUSU extension (24 Dec)",
+   "url": "https://www.finanznachrichten.de/nachrichten-2026-12/70464209-imperial-brands-issues-statement-on-best-and-final-proposal-announces-pusu-extension-020.htm"
+  },
+  {
+   "title": "Altria / Japan Tobacco: Best and Final Offer for Imperial Brands plc (23 Dec)",
+   "url": "https://6ix.com/news/altria-announces-best-and-final-offer-for-imperial-brands-plc"
+  },
+  {
+   "title": "The Market Reporter: FTSE 100 LIVE, Christmas Eve (24 Dec)",
+   "url": "https://www.themarketreporter.co.uk/a/811cce1d/ftse-100-live-asian-markets-chip-stocks-lead-christmas-eve-rally-as-us-a"
+  },
+  {
+   "title": "Share Talk: FTSE 100 set to rise as US-China trade truce extension fuels Christmas Eve rally (24 Dec)",
+   "url": "https://www.share-talk.com/ftse-100-set-to-rise-as-us-china-trade-truce-extension-fuels-christmas-eve-rally/"
+  },
+  {
+   "title": "AP via ABC News: How major US stock indexes fared Wednesday 12/23/2026",
+   "url": "https://abcnews.com/Business/wireStory/major-us-stock-indexes-fared-wednesday-12232026-139154854"
+  },
+  {
+   "title": "Vista Partners: Dow closes above 50,000 as year-end rally builds (23 Dec)",
+   "url": "https://vistapglobal.com/dow-closes-above-50000-as-year-end-rally-builds-hot-pce-inflation-fails-to-derail-stocks-ant-eprx-hack-nvda-modd-mp-ser-spcx-tsla/"
+  },
+  {
+   "title": "HDFC Sky: Nasdaq jumps 1.14% as US-China trade truce extension lifts US markets (24 Dec)",
+   "url": "https://hdfcsky.com/news/nasdaq-jumps-1-14percent-as-nvidia-rebounds-4-28percent-and-us-china-trade-truce-extension-lifts-closing-us-markets-dec-24-2026"
+  }
+ ]
+}
