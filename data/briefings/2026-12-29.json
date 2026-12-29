@@ -1,0 +1,269 @@
+{
+ "date": "2026-12-29",
+ "generatedAt": "2026-12-29T08:25:25Z",
+ "headline": "London reopens after Christmas as Cuba strike unsettles Wall Street",
+ "summary3": [
+  "US 10-year yield holds at **5.04%**; RAC says war added **£13bn** to fuel bills.",
+  "**S&P 500** fell **0.16%** after Cuba strike; **FTSE 100** seen **32** points higher.",
+  "**Imperial Brands** at **3,835p**, below **Altria**/**Japan Tobacco**'s **4,000p** cash proposal."
+ ],
+ "roundup": [
+  {
+   "tag": "UK prices",
+   "text": "The **RAC Foundation** estimates the Iran war has added more than **£13bn** to UK fuel bills since **28 February**, including nearly **£2.2bn** of extra VAT. Pump prices have eased to **148.3p** for petrol and **181.7p** for diesel, from **175.3p** and a record **200p** in October.",
+   "sources": [
+    "https://www.irishnews.com/news/uk/war-in-iran-has-added-more-than-13bn-to-petrol-and-diesel-bills-in-the-uk-IPRH6L54YNITFKVDTGUFY5CGXQ/",
+    "https://britbrief.co.uk/business/consumers/uk-drivers-grim-rac-december-29-petrol-and-diesel-update.html"
+   ]
+  },
+  {
+   "tag": "US overnight",
+   "text": "The **S&P 500** fell **0.16%** to **7,418.97**, the **Dow** **0.11%** to **50,481.92** and the **Nasdaq** **0.38%** to **25,090.63** after US strikes on Cuba. Cruise lines, airlines and chip stocks such as **Nvidia** led the declines.",
+   "sources": [
+    "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-214251417.html",
+    "https://eurasiabusinessnews.com/2026/12/29/stock-market-today-december-28-2026-cuba-strike-and-chip-bill-send-dow-and-nasdaq-lower/",
+    "https://finance.yahoo.com/markets/stocks/articles/stock-market-today-futures-fall-135250883.html"
+   ]
+  },
+  {
+   "tag": "US overnight",
+   "text": "The US 10-year Treasury yield sits at **5.04%** after the Fed raised rates to **4.00%-4.25%** on **9 December**. Minutes of that meeting are due on Wednesday.",
+   "sources": [
+    "https://eurasiabusinessnews.com/2026/12/29/stock-market-today-december-28-2026-cuba-strike-and-chip-bill-send-dow-and-nasdaq-lower/",
+    "https://vistapglobal.com/wall-street-slips-as-u-s-strike-on-cuba-and-chip-stock-weakness-cap-a-quiet-monday-daily-market-summary-for-december-28-2026-amc-ant-crox-dis-dltr-eprx-gm-hstxf-modd-mrna-nvda-ser/"
+   ]
+  },
+  {
+   "tag": "FTSE",
+   "text": "Futures point to the **FTSE 100** opening about **32** points higher at **10,970.10** as London returns from the Boxing Day holiday. **Brent** has slipped to **$88.54** from **$89.97** and Asian markets rose overnight.",
+   "sources": [
+    "https://www.share-talk.com/ftse-100-set-to-rise-as-london-reopens-after-christmas-amid-cuba-tensions-and-higher-asian-markets/"
+   ]
+  },
+  {
+   "tag": "Deal",
+   "text": "**Imperial Brands** closed at **3,835p** on Christmas Eve, up **5%**, after its board said it was minded to back **Altria** and **Japan Tobacco**'s **4,000p** cash proposal. The bid values the company at about **£30.2bn**.",
+   "sources": [
+    "https://www.bbntimes.com/global-economy/ftse-100-closed-for-boxing-day-bank-holiday-at-10-946-32-what-the-cuba-strike-and-chip-curbs-mean-for-tuesday-s-reopening",
+    "https://finance.yahoo.com/markets/stocks/articles/uk-stock-market-today-ftse-070646288.html"
+   ]
+  }
+ ],
+ "macro": "Fuel costs are easing at the pump, which should take some heat out of UK inflation, but US borrowing costs remain stubbornly high. I'd expect that mix to keep global rates elevated, so cheaper petrol is unlikely to bring quick relief for borrowers.",
+ "takeaway": {
+  "everyday": "Drivers and hauliers have paid more than £13bn extra for fuel since the Iran war began, though pump prices are now falling. Separately, a £30.2bn FTSE 100 company held by many UK pension funds may pass to US and Japanese owners for cash.",
+  "nuance": "Imperial trades 165p below a cash price its own board is minded to accept. That gap is the market's fee for waiting: there is no firm offer yet, there are regulatory checks, and completion is a long way off. With US 10-year yields at 5.04%, waiting has a real cost, so arbitrage funds want paying. I'd expect the gap to narrow if a firm offer lands.",
+  "divisions": [
+   {
+    "division": "M&A",
+    "why": "Deutsche Bank and Perella Weinberg advise Altria and Citi advises Japan Tobacco; their success fees depend on a firm offer and completion."
+   },
+   {
+    "division": "DCM",
+    "why": "A £30.2bn cash bid likely needs bridge loans refinanced with bonds; with US 10-year yields at 5.04%, I'd expect that debt to be costly for issuers and lucrative for banks."
+   },
+   {
+    "division": "Sales & Trading",
+    "why": "The Cuba strike moved oil, gold and travel stocks, and Imperial's gap to 4,000p draws merger-arbitrage funds; desks earn on the flow and financing."
+   }
+  ]
+ },
+ "deal": {
+  "name": "Altria and Japan Tobacco / Imperial Brands",
+  "status": "announced",
+  "value": "4,000p cash per share, about £30.2bn; a 'best and final' possible offer that the board is minded to recommend, not yet a firm Rule 2.7 offer. Put-up-or-shut-up deadline 5pm on 15 January 2027",
+  "advisers": [
+   "Deutsche Bank Securities Inc. (acting for Altria)",
+   "Perella Weinberg Partners LP (exclusive financial adviser to Altria)",
+   "Citigroup Global Markets Limited (exclusive financial adviser to JT)"
+  ],
+  "source": "https://investor.altria.com/press-releases/news-details/2026/Altria-Update-Regarding-Best-and-Final-Proposal-for-Imperial-Brands-plc/default.aspx"
+ },
+ "pitch": "I've been following Imperial Brands, where Altria and Japan Tobacco have proposed 4,000p a share in cash, valuing the company at about £30.2 billion. The board says it is minded to recommend it, yet the shares closed at 3,835p on Christmas Eve. That 165p gap is what interests me. There is still no firm offer, there are regulatory checks to clear, and completion is some way off, so investors want paying for the risk and the wait. The macro link is the price of money. The US 10-year yield is at 5.04% after the Fed raised rates to between 4.00% and 4.25% this month, so cash parked in an arbitrage trade has a high opportunity cost. That keeps spreads wide. I'll be watching whether a firm offer arrives in January, because I'd expect the gap to close quickly if it does.",
+ "followUp": {
+  "q": "Why does a high US Treasury yield affect a takeover spread in London?",
+  "a": "An arbitrageur who buys Imperial at 3,835p ties up cash until completion, when it could earn around 5.04% a year in US Treasuries instead. The higher that risk-free return and the longer the wait, the wider the spread must be to compensate."
+ },
+ "firmMentions": [
+  {
+   "firm": "Goldman Sachs",
+   "line": "Goldman Sachs shares fell 0.94% to $811.50 on Monday amid year-end volatility, with no company announcement behind the move.",
+   "source": "https://news.jkn.co.kr/editions/english/post/1205049"
+  },
+  {
+   "firm": "Bank of America",
+   "line": "Bank of America started coverage of SS&C Technologies with a buy rating and a $100 price target.",
+   "source": "https://vistapglobal.com/wall-street-slips-as-u-s-strike-on-cuba-and-chip-stock-weakness-cap-a-quiet-monday-daily-market-summary-for-december-28-2026-amc-ant-crox-dis-dltr-eprx-gm-hstxf-modd-mrna-nvda-ser/"
+  }
+ ],
+ "concepts": [
+  {
+   "topic": "Merger arbitrage spread",
+   "keys": [
+    "merger arbitrage",
+    "merger arb",
+    "arbitrage spread",
+    "deal spread",
+    "risk arbitrage",
+    "takeover",
+    "m&a"
+   ],
+   "line": "Imperial closed at 3,835p against a 4,000p cash proposal: a 165p gap paying investors for completion risk and time.",
+   "source": "https://www.bbntimes.com/global-economy/ftse-100-closed-for-boxing-day-bank-holiday-at-10-946-32-what-the-cuba-strike-and-chip-curbs-mean-for-tuesday-s-reopening"
+  },
+  {
+   "topic": "Bond yields and the yield curve",
+   "keys": [
+    "bond yields",
+    "treasury yields",
+    "yield curve",
+    "2s10s",
+    "gilts",
+    "interest rates",
+    "fixed income",
+    "fed"
+   ],
+   "line": "The US 10-year yield is 5.04% and the 2-year 4.85%, a 19bp 2s10s spread after the Fed raised rates to 4.00%-4.25%.",
+   "source": "https://eurasiabusinessnews.com/2026/12/29/stock-market-today-december-28-2026-cuba-strike-and-chip-bill-send-dow-and-nasdaq-lower/"
+  },
+  {
+   "topic": "Inflation vs interest rates",
+   "keys": [
+    "inflation vs rates",
+    "inflation vs interest rates",
+    "inflation",
+    "cpi",
+    "interest rates",
+    "oil prices",
+    "energy prices",
+    "central banks"
+   ],
+   "line": "Diesel has fallen to 181.7p a litre from a record 200p in October, easing one inflation pressure; Brent is at $88.54.",
+   "source": "https://britbrief.co.uk/business/consumers/uk-drivers-grim-rac-december-29-petrol-and-diesel-update.html"
+  }
+ ],
+ "sectors": [
+  {
+   "sector": "energy",
+   "keys": [
+    "energy",
+    "oil",
+    "gas",
+    "petrol",
+    "fuel",
+    "utilities",
+    "commodities"
+   ],
+   "line": "Brent slipped to $88.54 from $89.97; the war has added more than £13bn to UK fuel bills since 28 February."
+  },
+  {
+   "sector": "transport and logistics",
+   "keys": [
+    "transport",
+    "logistics",
+    "haulage",
+    "delivery",
+    "driver",
+    "courier",
+    "supply chain",
+    "warehouse"
+   ],
+   "line": "Diesel at 181.7p a litre is down from a record 200p in October, easing costs for hauliers and delivery firms."
+  },
+  {
+   "sector": "travel and tourism",
+   "keys": [
+    "travel",
+    "tourism",
+    "airline",
+    "cruise",
+    "hotel",
+    "hospitality",
+    "holiday",
+    "cabin crew"
+   ],
+   "line": "Cruise operators and airlines fell on Wall Street after US strikes on Cuba."
+  },
+  {
+   "sector": "tech",
+   "keys": [
+    "tech",
+    "technology",
+    "semiconductors",
+    "chips",
+    "software",
+    "computing",
+    "it",
+    "coding",
+    "data"
+   ],
+   "line": "Chip stocks including Nvidia slipped as Trump let an export-control bill become law, and the Nasdaq fell 0.38%."
+  },
+  {
+   "sector": "consumer goods",
+   "keys": [
+    "consumer goods",
+    "fmcg",
+    "tobacco",
+    "brand",
+    "marketing",
+    "retail",
+    "sales"
+   ],
+   "line": "Imperial Brands' board is minded to back a £30.2bn cash proposal from Altria and Japan Tobacco."
+  }
+ ],
+ "routeAngles": {
+  "ib": "Imperial's board is minded to recommend 4,000p, but there is no Rule 2.7 offer yet. Explain what has to happen between a possible offer and a firm offer.",
+  "markets": "A Cuba strike, a chip-export law and 5.04% US 10-year yields all hit on one quiet holiday Monday. Which would you trade, and in what asset?",
+  "am": "Imperial sits at 3,835p against 4,000p cash. Would you hold for the remaining 165p or sell and earn 5.04% in Treasuries?",
+  "big4": "Before a firm offer, Altria and Japan Tobacco need due diligence and regulatory clearances. What would a transaction services team test in a tobacco business?",
+  "consulting": "UK fuel bills rose by more than £13bn since February. Structure a case for a haulier: how would you cut its exposure to diesel prices?"
+ },
+ "sources": [
+  {
+   "title": "Share Talk: FTSE 100 set to rise as London reopens after Christmas amid Cuba tensions (29 Dec)",
+   "url": "https://www.share-talk.com/ftse-100-set-to-rise-as-london-reopens-after-christmas-amid-cuba-tensions-and-higher-asian-markets/"
+  },
+  {
+   "title": "BBN Times: FTSE 100 closed for Boxing Day bank holiday at 10,946.32 (28 Dec)",
+   "url": "https://www.bbntimes.com/global-economy/ftse-100-closed-for-boxing-day-bank-holiday-at-10-946-32-what-the-cuba-strike-and-chip-curbs-mean-for-tuesday-s-reopening"
+  },
+  {
+   "title": "AP via Yahoo Finance: How major US stock indexes fared Monday 12/28/2026",
+   "url": "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-214251417.html"
+  },
+  {
+   "title": "Investopedia via Yahoo Finance: Major indexes fall after US launches strikes against Cuba (28 Dec)",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/stock-market-today-futures-fall-135250883.html"
+  },
+  {
+   "title": "Eurasia Business News: Cuba strike and chip bill send Dow and Nasdaq lower (28 Dec)",
+   "url": "https://eurasiabusinessnews.com/2026/12/29/stock-market-today-december-28-2026-cuba-strike-and-chip-bill-send-dow-and-nasdaq-lower/"
+  },
+  {
+   "title": "Vista Partners: Wall Street slips as US strike on Cuba and chip weakness cap a quiet Monday (28 Dec)",
+   "url": "https://vistapglobal.com/wall-street-slips-as-u-s-strike-on-cuba-and-chip-stock-weakness-cap-a-quiet-monday-daily-market-summary-for-december-28-2026-amc-ant-crox-dis-dltr-eprx-gm-hstxf-modd-mrna-nvda-ser/"
+  },
+  {
+   "title": "PA via The Irish News: War in Iran has added more than £13bn to UK petrol and diesel bills (29 Dec)",
+   "url": "https://www.irishnews.com/news/uk/war-in-iran-has-added-more-than-13bn-to-petrol-and-diesel-bills-in-the-uk-IPRH6L54YNITFKVDTGUFY5CGXQ/"
+  },
+  {
+   "title": "Brit Brief: RAC December 29 petrol and diesel update (29 Dec)",
+   "url": "https://britbrief.co.uk/business/consumers/uk-drivers-grim-rac-december-29-petrol-and-diesel-update.html"
+  },
+  {
+   "title": "Simply Wall St via Yahoo Finance: UK stock market today, FTSE 100 futures steady (29 Dec)",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/uk-stock-market-today-ftse-070646288.html"
+  },
+  {
+   "title": "JKN: Goldman Sachs shares decline on December 28",
+   "url": "https://news.jkn.co.kr/editions/english/post/1205049"
+  },
+  {
+   "title": "Altria: Update regarding best and final proposal for Imperial Brands plc (24 Dec announcement)",
+   "url": "https://investor.altria.com/press-releases/news-details/2026/Altria-Update-Regarding-Best-and-Final-Proposal-for-Imperial-Brands-plc/default.aspx"
+  }
+ ]
+}
