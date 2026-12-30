@@ -1,0 +1,277 @@
+{
+ "date": "2026-12-30",
+ "generatedAt": "2026-12-30T08:29:03Z",
+ "headline": "House prices slip into annual decline as Patria sells £180m of funds",
+ "summary3": [
+  "Nationwide: house prices **-0.4%** in December, **-0.1%** on the year; weakest since January 2024.",
+  "**FTSE 100** rose **0.1%** to **10,945.47**, a seventh straight gain; **Nasdaq** fell **0.6%**.",
+  "**Patria Private Equity Trust** sells **21** fund interests for **£180m** at **13%** discount."
+ ],
+ "roundup": [
+  {
+   "tag": "UK prices",
+   "text": "**Nationwide** says house prices fell **0.4%** in December and **0.1%** on the year, to an average of **£270,693**, the weakest annual reading since January 2024. It expects a modest **1%** rise in 2027.",
+   "sources": [
+    "https://www.nationwide.co.uk/media/hpi/reports/annual-house-price-growth-grinds-to-a-halt-in-2026",
+    "https://uk.news.yahoo.com/lacklustre-end-2026-uk-housing-073130659.html"
+   ]
+  },
+  {
+   "tag": "UK rates",
+   "text": "Nationwide says mortgage rates remain elevated and expects Bank Rate to rise a little further, with approvals down from about **65,000** in April to **54,500** in October. In the US, the 10-year Treasury yield rose to **5.06%**, briefly touching **5.10%**, ahead of today's Fed minutes.",
+   "sources": [
+    "https://www.nationwide.co.uk/media/hpi/reports/annual-house-price-growth-grinds-to-a-halt-in-2026",
+    "https://www.post-gazette.com/business/economy/stock-markets-today-december-29-2026-V27NEM334B3E5T2WCBUPFT24R4/"
+   ]
+  },
+  {
+   "tag": "FTSE",
+   "text": "The **FTSE 100** rose **7.47** points to **10,945.47** on Tuesday, a seventh straight gain, and the **FTSE 250** added **0.6%** to **24,906.46**. **BP** and **Shell** led as oil producers rose, while **IAG** fell on Cuba-related flight bans.",
+   "sources": [
+    "https://uk.finance.yahoo.com/news/ftse-100-edges-higher-extend-173115501.html"
+   ]
+  },
+  {
+   "tag": "US overnight",
+   "text": "The **S&P 500** fell **0.3%** to **7,393.40**, the **Nasdaq** **0.6%** to **24,936.33** and the **Dow** **0.1%** to **50,455.94** as big tech slipped. In Asia this morning the **Hang Seng** rose **1.23%** and **Brent** eased **0.92%** to **$86.38**.",
+   "sources": [
+    "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-213323473.html",
+    "https://www.post-gazette.com/business/economy/stock-markets-today-december-29-2026-V27NEM334B3E5T2WCBUPFT24R4/",
+    "https://www.themarketreporter.co.uk/a/689a4860/ftse-100-live-hong-kong-leads-regional-rally-as-south-korea-bucks-the-tr"
+   ]
+  },
+  {
+   "tag": "Deal",
+   "text": "**Patria Private Equity Trust** has agreed to sell **21** mature fund interests for about **£180m**, a **13%** discount to their 31 March valuation. The proceeds cut net gearing from **13.3%** to **2.0%** and support share buybacks.",
+   "sources": [
+    "https://www.investegate.co.uk/announcement/rns/patria-private-equity-trust--ppet/portfolio-disposal/8502577",
+    "https://hedgeco.net/news/12/2026/patria-private-equity-trust-agrees-to-180-million-pound-secondary-sale-of-21-mature-fund-interests-at-13-percent-discount.html"
+   ]
+  }
+ ],
+ "macro": "Falling house prices show tighter money biting at home, while US borrowing costs keep rising. I'd expect the Bank of England to tread carefully: more hikes would hit a soft housing market, but the energy shock keeps inflation risk alive.",
+ "takeaway": {
+  "everyday": "House prices are flat to falling and mortgage approvals are down, which helps buyers on price but not on monthly repayments while mortgage rates stay elevated. Savers who hold listed private equity trusts should note that fund stakes are changing hands below their book values.",
+  "nuance": "Patria is selling £180m of fund stakes 13% below their March valuation. That looks like a loss, but listed private equity trusts often trade below stated NAV, so a cash sale at a known discount tests the marks. The secondary buyer earns the discount; Patria cuts gearing to 2.0%. If its own shares trade at a wider discount than 13%, buybacks are the cheaper way to own the portfolio.",
+  "divisions": [
+   {
+    "division": "M&A",
+    "why": "Secondary sales of fund stakes like Patria's £180m deal pay advisory fees; I'd expect more as trusts and funds chase liquidity."
+   },
+   {
+    "division": "DCM",
+    "why": "US 10-year yields at 5.06% raise funding costs for issuers; banks still earn underwriting fees as borrowers refinance."
+   },
+   {
+    "division": "ECM",
+    "why": "HSBC's buyback, about US$677.4m since 28 October with Goldman Sachs International as counterparty, earns equity execution commission."
+   },
+   {
+    "division": "Sales & Trading",
+    "why": "Oil moves lifted BP and Shell, and today's Fed minutes give rates desks volatility to trade for clients."
+   }
+  ]
+ },
+ "deal": {
+  "name": "Patria Private Equity Trust / secondary buyer (not named in sources read)",
+  "status": "announced",
+  "value": "about £180m for 21 fund interests (about £140m cash at completion, balance deferred 12 months)",
+  "advisers": [],
+  "source": "https://www.investegate.co.uk/announcement/rns/patria-private-equity-trust--ppet/portfolio-disposal/8502577"
+ },
+ "pitch": "A story I've been following is Patria Private Equity Trust, which this week agreed to sell 21 mature fund interests for about £180 million, at a 13% discount to their March valuation. On the surface that is selling at a loss, so the question is why a board would do it. Listed private equity trusts often trade below their stated net asset value because investors doubt the marks. A cash sale tests those valuations, and it cuts net gearing from 13.3% to 2.0%. The macro link is the cost of money. Nationwide reported today that UK house prices fell 0.1% over the year with mortgage rates still elevated, and the US 10-year yield has risen to 5.06%. When debt is that expensive, deleveraging and buying back shares can beat holding illiquid assets. I'd expect more trusts to follow.",
+ "followUp": {
+  "q": "Why would a trust sell assets below their stated valuation?",
+  "a": "Cash at a known 13% discount can be worth more than illiquid holdings the market already doubts, especially when debt is expensive. Patria uses the proceeds to cut net gearing to 2.0% and support buybacks."
+ },
+ "firmMentions": [
+  {
+   "firm": "HSBC",
+   "line": "HSBC bought 1,400,000 shares in London on 29 December; its buyback has reached about US$677.4m since 28 October.",
+   "source": "https://www.sec.gov/Archives/edgar/data/1089113/000165495426010875/a0027j.htm"
+  },
+  {
+   "firm": "Goldman Sachs",
+   "line": "Goldman Sachs International sold the shares HSBC bought for cancellation under its buyback on 29 December.",
+   "source": "https://www.sec.gov/Archives/edgar/data/1089113/000165495426010875/a0027j.htm"
+  }
+ ],
+ "concepts": [
+  {
+   "topic": "Discount to NAV",
+   "keys": [
+    "nav",
+    "net asset value",
+    "discount to nav",
+    "premium to nav",
+    "investment trust",
+    "private equity",
+    "secondaries",
+    "valuation"
+   ],
+   "line": "Patria sold 21 fund interests for about £180m, 13% below their 31 March valuation: a real-world price check on private equity marks.",
+   "source": "https://hedgeco.net/news/12/2026/patria-private-equity-trust-agrees-to-180-million-pound-secondary-sale-of-21-mature-fund-interests-at-13-percent-discount.html"
+  },
+  {
+   "topic": "Bond yields",
+   "keys": [
+    "bond yields",
+    "treasury yields",
+    "yield curve",
+    "gilts",
+    "interest rates",
+    "fixed income",
+    "fed",
+    "fomc"
+   ],
+   "line": "The US 10-year yield rose to 5.06% from 5.04%, briefly 5.10%, before today's Fed minutes; higher yields raise borrowing costs everywhere.",
+   "source": "https://www.post-gazette.com/business/economy/stock-markets-today-december-29-2026-V27NEM334B3E5T2WCBUPFT24R4/"
+  },
+  {
+   "topic": "Interest rates and house prices",
+   "keys": [
+    "inflation vs rates",
+    "inflation vs interest rates",
+    "interest rates",
+    "bank rate",
+    "monetary policy",
+    "house prices",
+    "mortgages",
+    "housing market"
+   ],
+   "line": "House prices fell 0.1% on the year as mortgage rates stayed elevated; Nationwide expects Bank Rate to rise a little further.",
+   "source": "https://www.nationwide.co.uk/media/hpi/reports/annual-house-price-growth-grinds-to-a-halt-in-2026"
+  },
+  {
+   "topic": "Share buybacks",
+   "keys": [
+    "share buyback",
+    "buyback",
+    "share repurchase",
+    "capital return",
+    "shareholder returns",
+    "eps",
+    "earnings per share"
+   ],
+   "line": "HSBC bought 1,400,000 London shares at a £12.2235 average on 29 December; its buyback totals about US$677.4m.",
+   "source": "https://www.sec.gov/Archives/edgar/data/1089113/000165495426010875/a0027j.htm"
+  }
+ ],
+ "sectors": [
+  {
+   "sector": "property and housebuilding",
+   "keys": [
+    "property",
+    "housebuilding",
+    "estate agent",
+    "lettings",
+    "real estate",
+    "construction",
+    "mortgage",
+    "surveyor"
+   ],
+   "line": "Prices fell 0.1% on the year and flats 1.2%, yet Barratt Redrow rose 4.50p on Tuesday."
+  },
+  {
+   "sector": "energy",
+   "keys": [
+    "energy",
+    "oil",
+    "gas",
+    "petrol",
+    "fuel",
+    "utilities",
+    "commodities"
+   ],
+   "line": "BP rose 14.80p to 576.50p as oil producers led the FTSE; Brent is easing to $86.38 this morning."
+  },
+  {
+   "sector": "travel and tourism",
+   "keys": [
+    "travel",
+    "tourism",
+    "airline",
+    "cruise",
+    "hotel",
+    "hospitality",
+    "holiday",
+    "cabin crew"
+   ],
+   "line": "IAG fell 7.40p to 457.30p on Cuba-related flight bans; Norwegian Cruise Line fell 1.6% in New York."
+  },
+  {
+   "sector": "tech",
+   "keys": [
+    "tech",
+    "technology",
+    "semiconductors",
+    "chips",
+    "software",
+    "computing",
+    "it",
+    "coding",
+    "data"
+   ],
+   "line": "Micron dropped 4.5% and Nvidia 1.2%; in Seoul, SK Hynix fell 3.37% on chip-export and AI spending worries."
+  },
+  {
+   "sector": "financial services",
+   "keys": [
+    "private equity",
+    "asset management",
+    "investment",
+    "fund",
+    "banking",
+    "finance",
+    "wealth management",
+    "bank"
+   ],
+   "line": "Patria's £180m secondary sale and HSBC's US$677.4m buyback show capital being recycled to shareholders."
+  }
+ ],
+ "routeAngles": {
+  "ib": "Patria sold fund stakes at a 13% discount rather than sell the whole trust. Why might a secondary sale suit the board better than a takeover?",
+  "markets": "US 10-year yields touched 5.10% intraday before the Fed minutes. How would you position if the minutes read hawkish?",
+  "am": "Patria cut net gearing from 13.3% to 2.0%. As a shareholder, would you rather it bought back shares or made new fund commitments?",
+  "big4": "Patria's sale priced stakes 13% below their 31 March valuation. How would a valuations team test the marks on unlisted fund interests?",
+  "consulting": "Mortgage approvals fell from about 65,000 in April to 54,500 in October. Structure a growth plan for an estate agency facing that slowdown."
+ },
+ "sources": [
+  {
+   "title": "Nationwide: Annual house price growth grinds to a halt in 2026 (30 Dec)",
+   "url": "https://www.nationwide.co.uk/media/hpi/reports/annual-house-price-growth-grinds-to-a-halt-in-2026"
+  },
+  {
+   "title": "PA via Yahoo News UK: 'Lacklustre' end to 2026 for UK housing market (30 Dec)",
+   "url": "https://uk.news.yahoo.com/lacklustre-end-2026-uk-housing-073130659.html"
+  },
+  {
+   "title": "Alliance News via Yahoo Finance UK: FTSE 100 edges higher to extend winning streak (29 Dec)",
+   "url": "https://uk.finance.yahoo.com/news/ftse-100-edges-higher-extend-173115501.html"
+  },
+  {
+   "title": "AP via Pittsburgh Post-Gazette: Stocks close lower on Wall Street as big tech pulls back (29 Dec)",
+   "url": "https://www.post-gazette.com/business/economy/stock-markets-today-december-29-2026-V27NEM334B3E5T2WCBUPFT24R4/"
+  },
+  {
+   "title": "AP via Yahoo Finance: How major US stock indexes fared Tuesday 12/29/2026",
+   "url": "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-213323473.html"
+  },
+  {
+   "title": "The Market Reporter: FTSE 100 LIVE, Hong Kong leads regional rally (30 Dec)",
+   "url": "https://www.themarketreporter.co.uk/a/689a4860/ftse-100-live-hong-kong-leads-regional-rally-as-south-korea-bucks-the-tr"
+  },
+  {
+   "title": "Patria Private Equity Trust RNS: Portfolio Disposal (29 Dec), via Investegate",
+   "url": "https://www.investegate.co.uk/announcement/rns/patria-private-equity-trust--ppet/portfolio-disposal/8502577"
+  },
+  {
+   "title": "HedgeCo: Patria Private Equity Trust agrees £180m secondary sale at 13% discount (29 Dec)",
+   "url": "https://hedgeco.net/news/12/2026/patria-private-equity-trust-agrees-to-180-million-pound-secondary-sale-of-21-mature-fund-interests-at-13-percent-discount.html"
+  },
+  {
+   "title": "HSBC Holdings Form 6-K: Transaction in own shares (29 Dec)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1089113/000165495426010875/a0027j.htm"
+  }
+ ]
+}

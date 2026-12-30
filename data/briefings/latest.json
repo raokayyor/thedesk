@@ -1,148 +1,177 @@
 {
- "date": "2026-12-29",
- "generatedAt": "2026-12-29T08:25:25Z",
- "headline": "London reopens after Christmas as Cuba strike unsettles Wall Street",
+ "date": "2026-12-30",
+ "generatedAt": "2026-12-30T08:29:03Z",
+ "headline": "House prices slip into annual decline as Patria sells £180m of funds",
  "summary3": [
-  "US 10-year yield holds at **5.04%**; RAC says war added **£13bn** to fuel bills.",
-  "**S&P 500** fell **0.16%** after Cuba strike; **FTSE 100** seen **32** points higher.",
-  "**Imperial Brands** at **3,835p**, below **Altria**/**Japan Tobacco**'s **4,000p** cash proposal."
+  "Nationwide: house prices **-0.4%** in December, **-0.1%** on the year; weakest since January 2024.",
+  "**FTSE 100** rose **0.1%** to **10,945.47**, a seventh straight gain; **Nasdaq** fell **0.6%**.",
+  "**Patria Private Equity Trust** sells **21** fund interests for **£180m** at **13%** discount."
  ],
  "roundup": [
   {
    "tag": "UK prices",
-   "text": "The **RAC Foundation** estimates the Iran war has added more than **£13bn** to UK fuel bills since **28 February**, including nearly **£2.2bn** of extra VAT. Pump prices have eased to **148.3p** for petrol and **181.7p** for diesel, from **175.3p** and a record **200p** in October.",
+   "text": "**Nationwide** says house prices fell **0.4%** in December and **0.1%** on the year, to an average of **£270,693**, the weakest annual reading since January 2024. It expects a modest **1%** rise in 2027.",
    "sources": [
-    "https://www.irishnews.com/news/uk/war-in-iran-has-added-more-than-13bn-to-petrol-and-diesel-bills-in-the-uk-IPRH6L54YNITFKVDTGUFY5CGXQ/",
-    "https://britbrief.co.uk/business/consumers/uk-drivers-grim-rac-december-29-petrol-and-diesel-update.html"
+    "https://www.nationwide.co.uk/media/hpi/reports/annual-house-price-growth-grinds-to-a-halt-in-2026",
+    "https://uk.news.yahoo.com/lacklustre-end-2026-uk-housing-073130659.html"
    ]
   },
   {
-   "tag": "US overnight",
-   "text": "The **S&P 500** fell **0.16%** to **7,418.97**, the **Dow** **0.11%** to **50,481.92** and the **Nasdaq** **0.38%** to **25,090.63** after US strikes on Cuba. Cruise lines, airlines and chip stocks such as **Nvidia** led the declines.",
+   "tag": "UK rates",
+   "text": "Nationwide says mortgage rates remain elevated and expects Bank Rate to rise a little further, with approvals down from about **65,000** in April to **54,500** in October. In the US, the 10-year Treasury yield rose to **5.06%**, briefly touching **5.10%**, ahead of today's Fed minutes.",
    "sources": [
-    "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-214251417.html",
-    "https://eurasiabusinessnews.com/2026/12/29/stock-market-today-december-28-2026-cuba-strike-and-chip-bill-send-dow-and-nasdaq-lower/",
-    "https://finance.yahoo.com/markets/stocks/articles/stock-market-today-futures-fall-135250883.html"
-   ]
-  },
-  {
-   "tag": "US overnight",
-   "text": "The US 10-year Treasury yield sits at **5.04%** after the Fed raised rates to **4.00%-4.25%** on **9 December**. Minutes of that meeting are due on Wednesday.",
-   "sources": [
-    "https://eurasiabusinessnews.com/2026/12/29/stock-market-today-december-28-2026-cuba-strike-and-chip-bill-send-dow-and-nasdaq-lower/",
-    "https://vistapglobal.com/wall-street-slips-as-u-s-strike-on-cuba-and-chip-stock-weakness-cap-a-quiet-monday-daily-market-summary-for-december-28-2026-amc-ant-crox-dis-dltr-eprx-gm-hstxf-modd-mrna-nvda-ser/"
+    "https://www.nationwide.co.uk/media/hpi/reports/annual-house-price-growth-grinds-to-a-halt-in-2026",
+    "https://www.post-gazette.com/business/economy/stock-markets-today-december-29-2026-V27NEM334B3E5T2WCBUPFT24R4/"
    ]
   },
   {
    "tag": "FTSE",
-   "text": "Futures point to the **FTSE 100** opening about **32** points higher at **10,970.10** as London returns from the Boxing Day holiday. **Brent** has slipped to **$88.54** from **$89.97** and Asian markets rose overnight.",
+   "text": "The **FTSE 100** rose **7.47** points to **10,945.47** on Tuesday, a seventh straight gain, and the **FTSE 250** added **0.6%** to **24,906.46**. **BP** and **Shell** led as oil producers rose, while **IAG** fell on Cuba-related flight bans.",
    "sources": [
-    "https://www.share-talk.com/ftse-100-set-to-rise-as-london-reopens-after-christmas-amid-cuba-tensions-and-higher-asian-markets/"
+    "https://uk.finance.yahoo.com/news/ftse-100-edges-higher-extend-173115501.html"
+   ]
+  },
+  {
+   "tag": "US overnight",
+   "text": "The **S&P 500** fell **0.3%** to **7,393.40**, the **Nasdaq** **0.6%** to **24,936.33** and the **Dow** **0.1%** to **50,455.94** as big tech slipped. In Asia this morning the **Hang Seng** rose **1.23%** and **Brent** eased **0.92%** to **$86.38**.",
+   "sources": [
+    "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-213323473.html",
+    "https://www.post-gazette.com/business/economy/stock-markets-today-december-29-2026-V27NEM334B3E5T2WCBUPFT24R4/",
+    "https://www.themarketreporter.co.uk/a/689a4860/ftse-100-live-hong-kong-leads-regional-rally-as-south-korea-bucks-the-tr"
    ]
   },
   {
    "tag": "Deal",
-   "text": "**Imperial Brands** closed at **3,835p** on Christmas Eve, up **5%**, after its board said it was minded to back **Altria** and **Japan Tobacco**'s **4,000p** cash proposal. The bid values the company at about **£30.2bn**.",
+   "text": "**Patria Private Equity Trust** has agreed to sell **21** mature fund interests for about **£180m**, a **13%** discount to their 31 March valuation. The proceeds cut net gearing from **13.3%** to **2.0%** and support share buybacks.",
    "sources": [
-    "https://www.bbntimes.com/global-economy/ftse-100-closed-for-boxing-day-bank-holiday-at-10-946-32-what-the-cuba-strike-and-chip-curbs-mean-for-tuesday-s-reopening",
-    "https://finance.yahoo.com/markets/stocks/articles/uk-stock-market-today-ftse-070646288.html"
+    "https://www.investegate.co.uk/announcement/rns/patria-private-equity-trust--ppet/portfolio-disposal/8502577",
+    "https://hedgeco.net/news/12/2026/patria-private-equity-trust-agrees-to-180-million-pound-secondary-sale-of-21-mature-fund-interests-at-13-percent-discount.html"
    ]
   }
  ],
- "macro": "Fuel costs are easing at the pump, which should take some heat out of UK inflation, but US borrowing costs remain stubbornly high. I'd expect that mix to keep global rates elevated, so cheaper petrol is unlikely to bring quick relief for borrowers.",
+ "macro": "Falling house prices show tighter money biting at home, while US borrowing costs keep rising. I'd expect the Bank of England to tread carefully: more hikes would hit a soft housing market, but the energy shock keeps inflation risk alive.",
  "takeaway": {
-  "everyday": "Drivers and hauliers have paid more than £13bn extra for fuel since the Iran war began, though pump prices are now falling. Separately, a £30.2bn FTSE 100 company held by many UK pension funds may pass to US and Japanese owners for cash.",
-  "nuance": "Imperial trades 165p below a cash price its own board is minded to accept. That gap is the market's fee for waiting: there is no firm offer yet, there are regulatory checks, and completion is a long way off. With US 10-year yields at 5.04%, waiting has a real cost, so arbitrage funds want paying. I'd expect the gap to narrow if a firm offer lands.",
+  "everyday": "House prices are flat to falling and mortgage approvals are down, which helps buyers on price but not on monthly repayments while mortgage rates stay elevated. Savers who hold listed private equity trusts should note that fund stakes are changing hands below their book values.",
+  "nuance": "Patria is selling £180m of fund stakes 13% below their March valuation. That looks like a loss, but listed private equity trusts often trade below stated NAV, so a cash sale at a known discount tests the marks. The secondary buyer earns the discount; Patria cuts gearing to 2.0%. If its own shares trade at a wider discount than 13%, buybacks are the cheaper way to own the portfolio.",
   "divisions": [
    {
     "division": "M&A",
-    "why": "Deutsche Bank and Perella Weinberg advise Altria and Citi advises Japan Tobacco; their success fees depend on a firm offer and completion."
+    "why": "Secondary sales of fund stakes like Patria's £180m deal pay advisory fees; I'd expect more as trusts and funds chase liquidity."
    },
    {
     "division": "DCM",
-    "why": "A £30.2bn cash bid likely needs bridge loans refinanced with bonds; with US 10-year yields at 5.04%, I'd expect that debt to be costly for issuers and lucrative for banks."
+    "why": "US 10-year yields at 5.06% raise funding costs for issuers; banks still earn underwriting fees as borrowers refinance."
+   },
+   {
+    "division": "ECM",
+    "why": "HSBC's buyback, about US$677.4m since 28 October with Goldman Sachs International as counterparty, earns equity execution commission."
    },
    {
     "division": "Sales & Trading",
-    "why": "The Cuba strike moved oil, gold and travel stocks, and Imperial's gap to 4,000p draws merger-arbitrage funds; desks earn on the flow and financing."
+    "why": "Oil moves lifted BP and Shell, and today's Fed minutes give rates desks volatility to trade for clients."
    }
   ]
  },
  "deal": {
-  "name": "Altria and Japan Tobacco / Imperial Brands",
+  "name": "Patria Private Equity Trust / secondary buyer (not named in sources read)",
   "status": "announced",
-  "value": "4,000p cash per share, about £30.2bn; a 'best and final' possible offer that the board is minded to recommend, not yet a firm Rule 2.7 offer. Put-up-or-shut-up deadline 5pm on 15 January 2027",
-  "advisers": [
-   "Deutsche Bank Securities Inc. (acting for Altria)",
-   "Perella Weinberg Partners LP (exclusive financial adviser to Altria)",
-   "Citigroup Global Markets Limited (exclusive financial adviser to JT)"
-  ],
-  "source": "https://investor.altria.com/press-releases/news-details/2026/Altria-Update-Regarding-Best-and-Final-Proposal-for-Imperial-Brands-plc/default.aspx"
+  "value": "about £180m for 21 fund interests (about £140m cash at completion, balance deferred 12 months)",
+  "advisers": [],
+  "source": "https://www.investegate.co.uk/announcement/rns/patria-private-equity-trust--ppet/portfolio-disposal/8502577"
  },
- "pitch": "I've been following Imperial Brands, where Altria and Japan Tobacco have proposed 4,000p a share in cash, valuing the company at about £30.2 billion. The board says it is minded to recommend it, yet the shares closed at 3,835p on Christmas Eve. That 165p gap is what interests me. There is still no firm offer, there are regulatory checks to clear, and completion is some way off, so investors want paying for the risk and the wait. The macro link is the price of money. The US 10-year yield is at 5.04% after the Fed raised rates to between 4.00% and 4.25% this month, so cash parked in an arbitrage trade has a high opportunity cost. That keeps spreads wide. I'll be watching whether a firm offer arrives in January, because I'd expect the gap to close quickly if it does.",
+ "pitch": "A story I've been following is Patria Private Equity Trust, which this week agreed to sell 21 mature fund interests for about £180 million, at a 13% discount to their March valuation. On the surface that is selling at a loss, so the question is why a board would do it. Listed private equity trusts often trade below their stated net asset value because investors doubt the marks. A cash sale tests those valuations, and it cuts net gearing from 13.3% to 2.0%. The macro link is the cost of money. Nationwide reported today that UK house prices fell 0.1% over the year with mortgage rates still elevated, and the US 10-year yield has risen to 5.06%. When debt is that expensive, deleveraging and buying back shares can beat holding illiquid assets. I'd expect more trusts to follow.",
  "followUp": {
-  "q": "Why does a high US Treasury yield affect a takeover spread in London?",
-  "a": "An arbitrageur who buys Imperial at 3,835p ties up cash until completion, when it could earn around 5.04% a year in US Treasuries instead. The higher that risk-free return and the longer the wait, the wider the spread must be to compensate."
+  "q": "Why would a trust sell assets below their stated valuation?",
+  "a": "Cash at a known 13% discount can be worth more than illiquid holdings the market already doubts, especially when debt is expensive. Patria uses the proceeds to cut net gearing to 2.0% and support buybacks."
  },
  "firmMentions": [
   {
-   "firm": "Goldman Sachs",
-   "line": "Goldman Sachs shares fell 0.94% to $811.50 on Monday amid year-end volatility, with no company announcement behind the move.",
-   "source": "https://news.jkn.co.kr/editions/english/post/1205049"
+   "firm": "HSBC",
+   "line": "HSBC bought 1,400,000 shares in London on 29 December; its buyback has reached about US$677.4m since 28 October.",
+   "source": "https://www.sec.gov/Archives/edgar/data/1089113/000165495426010875/a0027j.htm"
   },
   {
-   "firm": "Bank of America",
-   "line": "Bank of America started coverage of SS&C Technologies with a buy rating and a $100 price target.",
-   "source": "https://vistapglobal.com/wall-street-slips-as-u-s-strike-on-cuba-and-chip-stock-weakness-cap-a-quiet-monday-daily-market-summary-for-december-28-2026-amc-ant-crox-dis-dltr-eprx-gm-hstxf-modd-mrna-nvda-ser/"
+   "firm": "Goldman Sachs",
+   "line": "Goldman Sachs International sold the shares HSBC bought for cancellation under its buyback on 29 December.",
+   "source": "https://www.sec.gov/Archives/edgar/data/1089113/000165495426010875/a0027j.htm"
   }
  ],
  "concepts": [
   {
-   "topic": "Merger arbitrage spread",
+   "topic": "Discount to NAV",
    "keys": [
-    "merger arbitrage",
-    "merger arb",
-    "arbitrage spread",
-    "deal spread",
-    "risk arbitrage",
-    "takeover",
-    "m&a"
+    "nav",
+    "net asset value",
+    "discount to nav",
+    "premium to nav",
+    "investment trust",
+    "private equity",
+    "secondaries",
+    "valuation"
    ],
-   "line": "Imperial closed at 3,835p against a 4,000p cash proposal: a 165p gap paying investors for completion risk and time.",
-   "source": "https://www.bbntimes.com/global-economy/ftse-100-closed-for-boxing-day-bank-holiday-at-10-946-32-what-the-cuba-strike-and-chip-curbs-mean-for-tuesday-s-reopening"
+   "line": "Patria sold 21 fund interests for about £180m, 13% below their 31 March valuation: a real-world price check on private equity marks.",
+   "source": "https://hedgeco.net/news/12/2026/patria-private-equity-trust-agrees-to-180-million-pound-secondary-sale-of-21-mature-fund-interests-at-13-percent-discount.html"
   },
   {
-   "topic": "Bond yields and the yield curve",
+   "topic": "Bond yields",
    "keys": [
     "bond yields",
     "treasury yields",
     "yield curve",
-    "2s10s",
     "gilts",
     "interest rates",
     "fixed income",
-    "fed"
+    "fed",
+    "fomc"
    ],
-   "line": "The US 10-year yield is 5.04% and the 2-year 4.85%, a 19bp 2s10s spread after the Fed raised rates to 4.00%-4.25%.",
-   "source": "https://eurasiabusinessnews.com/2026/12/29/stock-market-today-december-28-2026-cuba-strike-and-chip-bill-send-dow-and-nasdaq-lower/"
+   "line": "The US 10-year yield rose to 5.06% from 5.04%, briefly 5.10%, before today's Fed minutes; higher yields raise borrowing costs everywhere.",
+   "source": "https://www.post-gazette.com/business/economy/stock-markets-today-december-29-2026-V27NEM334B3E5T2WCBUPFT24R4/"
   },
   {
-   "topic": "Inflation vs interest rates",
+   "topic": "Interest rates and house prices",
    "keys": [
     "inflation vs rates",
     "inflation vs interest rates",
-    "inflation",
-    "cpi",
     "interest rates",
-    "oil prices",
-    "energy prices",
-    "central banks"
+    "bank rate",
+    "monetary policy",
+    "house prices",
+    "mortgages",
+    "housing market"
    ],
-   "line": "Diesel has fallen to 181.7p a litre from a record 200p in October, easing one inflation pressure; Brent is at $88.54.",
-   "source": "https://britbrief.co.uk/business/consumers/uk-drivers-grim-rac-december-29-petrol-and-diesel-update.html"
+   "line": "House prices fell 0.1% on the year as mortgage rates stayed elevated; Nationwide expects Bank Rate to rise a little further.",
+   "source": "https://www.nationwide.co.uk/media/hpi/reports/annual-house-price-growth-grinds-to-a-halt-in-2026"
+  },
+  {
+   "topic": "Share buybacks",
+   "keys": [
+    "share buyback",
+    "buyback",
+    "share repurchase",
+    "capital return",
+    "shareholder returns",
+    "eps",
+    "earnings per share"
+   ],
+   "line": "HSBC bought 1,400,000 London shares at a £12.2235 average on 29 December; its buyback totals about US$677.4m.",
+   "source": "https://www.sec.gov/Archives/edgar/data/1089113/000165495426010875/a0027j.htm"
   }
  ],
  "sectors": [
+  {
+   "sector": "property and housebuilding",
+   "keys": [
+    "property",
+    "housebuilding",
+    "estate agent",
+    "lettings",
+    "real estate",
+    "construction",
+    "mortgage",
+    "surveyor"
+   ],
+   "line": "Prices fell 0.1% on the year and flats 1.2%, yet Barratt Redrow rose 4.50p on Tuesday."
+  },
   {
    "sector": "energy",
    "keys": [
@@ -154,21 +183,7 @@
     "utilities",
     "commodities"
    ],
-   "line": "Brent slipped to $88.54 from $89.97; the war has added more than £13bn to UK fuel bills since 28 February."
-  },
-  {
-   "sector": "transport and logistics",
-   "keys": [
-    "transport",
-    "logistics",
-    "haulage",
-    "delivery",
-    "driver",
-    "courier",
-    "supply chain",
-    "warehouse"
-   ],
-   "line": "Diesel at 181.7p a litre is down from a record 200p in October, easing costs for hauliers and delivery firms."
+   "line": "BP rose 14.80p to 576.50p as oil producers led the FTSE; Brent is easing to $86.38 this morning."
   },
   {
    "sector": "travel and tourism",
@@ -182,7 +197,7 @@
     "holiday",
     "cabin crew"
    ],
-   "line": "Cruise operators and airlines fell on Wall Street after US strikes on Cuba."
+   "line": "IAG fell 7.40p to 457.30p on Cuba-related flight bans; Norwegian Cruise Line fell 1.6% in New York."
   },
   {
    "sector": "tech",
@@ -197,73 +212,66 @@
     "coding",
     "data"
    ],
-   "line": "Chip stocks including Nvidia slipped as Trump let an export-control bill become law, and the Nasdaq fell 0.38%."
+   "line": "Micron dropped 4.5% and Nvidia 1.2%; in Seoul, SK Hynix fell 3.37% on chip-export and AI spending worries."
   },
   {
-   "sector": "consumer goods",
+   "sector": "financial services",
    "keys": [
-    "consumer goods",
-    "fmcg",
-    "tobacco",
-    "brand",
-    "marketing",
-    "retail",
-    "sales"
+    "private equity",
+    "asset management",
+    "investment",
+    "fund",
+    "banking",
+    "finance",
+    "wealth management",
+    "bank"
    ],
-   "line": "Imperial Brands' board is minded to back a £30.2bn cash proposal from Altria and Japan Tobacco."
+   "line": "Patria's £180m secondary sale and HSBC's US$677.4m buyback show capital being recycled to shareholders."
   }
  ],
  "routeAngles": {
-  "ib": "Imperial's board is minded to recommend 4,000p, but there is no Rule 2.7 offer yet. Explain what has to happen between a possible offer and a firm offer.",
-  "markets": "A Cuba strike, a chip-export law and 5.04% US 10-year yields all hit on one quiet holiday Monday. Which would you trade, and in what asset?",
-  "am": "Imperial sits at 3,835p against 4,000p cash. Would you hold for the remaining 165p or sell and earn 5.04% in Treasuries?",
-  "big4": "Before a firm offer, Altria and Japan Tobacco need due diligence and regulatory clearances. What would a transaction services team test in a tobacco business?",
-  "consulting": "UK fuel bills rose by more than £13bn since February. Structure a case for a haulier: how would you cut its exposure to diesel prices?"
+  "ib": "Patria sold fund stakes at a 13% discount rather than sell the whole trust. Why might a secondary sale suit the board better than a takeover?",
+  "markets": "US 10-year yields touched 5.10% intraday before the Fed minutes. How would you position if the minutes read hawkish?",
+  "am": "Patria cut net gearing from 13.3% to 2.0%. As a shareholder, would you rather it bought back shares or made new fund commitments?",
+  "big4": "Patria's sale priced stakes 13% below their 31 March valuation. How would a valuations team test the marks on unlisted fund interests?",
+  "consulting": "Mortgage approvals fell from about 65,000 in April to 54,500 in October. Structure a growth plan for an estate agency facing that slowdown."
  },
  "sources": [
   {
-   "title": "Share Talk: FTSE 100 set to rise as London reopens after Christmas amid Cuba tensions (29 Dec)",
-   "url": "https://www.share-talk.com/ftse-100-set-to-rise-as-london-reopens-after-christmas-amid-cuba-tensions-and-higher-asian-markets/"
+   "title": "Nationwide: Annual house price growth grinds to a halt in 2026 (30 Dec)",
+   "url": "https://www.nationwide.co.uk/media/hpi/reports/annual-house-price-growth-grinds-to-a-halt-in-2026"
   },
   {
-   "title": "BBN Times: FTSE 100 closed for Boxing Day bank holiday at 10,946.32 (28 Dec)",
-   "url": "https://www.bbntimes.com/global-economy/ftse-100-closed-for-boxing-day-bank-holiday-at-10-946-32-what-the-cuba-strike-and-chip-curbs-mean-for-tuesday-s-reopening"
+   "title": "PA via Yahoo News UK: 'Lacklustre' end to 2026 for UK housing market (30 Dec)",
+   "url": "https://uk.news.yahoo.com/lacklustre-end-2026-uk-housing-073130659.html"
   },
   {
-   "title": "AP via Yahoo Finance: How major US stock indexes fared Monday 12/28/2026",
-   "url": "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-214251417.html"
+   "title": "Alliance News via Yahoo Finance UK: FTSE 100 edges higher to extend winning streak (29 Dec)",
+   "url": "https://uk.finance.yahoo.com/news/ftse-100-edges-higher-extend-173115501.html"
   },
   {
-   "title": "Investopedia via Yahoo Finance: Major indexes fall after US launches strikes against Cuba (28 Dec)",
-   "url": "https://finance.yahoo.com/markets/stocks/articles/stock-market-today-futures-fall-135250883.html"
+   "title": "AP via Pittsburgh Post-Gazette: Stocks close lower on Wall Street as big tech pulls back (29 Dec)",
+   "url": "https://www.post-gazette.com/business/economy/stock-markets-today-december-29-2026-V27NEM334B3E5T2WCBUPFT24R4/"
   },
   {
-   "title": "Eurasia Business News: Cuba strike and chip bill send Dow and Nasdaq lower (28 Dec)",
-   "url": "https://eurasiabusinessnews.com/2026/12/29/stock-market-today-december-28-2026-cuba-strike-and-chip-bill-send-dow-and-nasdaq-lower/"
+   "title": "AP via Yahoo Finance: How major US stock indexes fared Tuesday 12/29/2026",
+   "url": "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-213323473.html"
   },
   {
-   "title": "Vista Partners: Wall Street slips as US strike on Cuba and chip weakness cap a quiet Monday (28 Dec)",
-   "url": "https://vistapglobal.com/wall-street-slips-as-u-s-strike-on-cuba-and-chip-stock-weakness-cap-a-quiet-monday-daily-market-summary-for-december-28-2026-amc-ant-crox-dis-dltr-eprx-gm-hstxf-modd-mrna-nvda-ser/"
+   "title": "The Market Reporter: FTSE 100 LIVE, Hong Kong leads regional rally (30 Dec)",
+   "url": "https://www.themarketreporter.co.uk/a/689a4860/ftse-100-live-hong-kong-leads-regional-rally-as-south-korea-bucks-the-tr"
   },
   {
-   "title": "PA via The Irish News: War in Iran has added more than £13bn to UK petrol and diesel bills (29 Dec)",
-   "url": "https://www.irishnews.com/news/uk/war-in-iran-has-added-more-than-13bn-to-petrol-and-diesel-bills-in-the-uk-IPRH6L54YNITFKVDTGUFY5CGXQ/"
+   "title": "Patria Private Equity Trust RNS: Portfolio Disposal (29 Dec), via Investegate",
+   "url": "https://www.investegate.co.uk/announcement/rns/patria-private-equity-trust--ppet/portfolio-disposal/8502577"
   },
   {
-   "title": "Brit Brief: RAC December 29 petrol and diesel update (29 Dec)",
-   "url": "https://britbrief.co.uk/business/consumers/uk-drivers-grim-rac-december-29-petrol-and-diesel-update.html"
+   "title": "HedgeCo: Patria Private Equity Trust agrees £180m secondary sale at 13% discount (29 Dec)",
+   "url": "https://hedgeco.net/news/12/2026/patria-private-equity-trust-agrees-to-180-million-pound-secondary-sale-of-21-mature-fund-interests-at-13-percent-discount.html"
   },
   {
-   "title": "Simply Wall St via Yahoo Finance: UK stock market today, FTSE 100 futures steady (29 Dec)",
-   "url": "https://finance.yahoo.com/markets/stocks/articles/uk-stock-market-today-ftse-070646288.html"
-  },
-  {
-   "title": "JKN: Goldman Sachs shares decline on December 28",
-   "url": "https://news.jkn.co.kr/editions/english/post/1205049"
-  },
-  {
-   "title": "Altria: Update regarding best and final proposal for Imperial Brands plc (24 Dec announcement)",
-   "url": "https://investor.altria.com/press-releases/news-details/2026/Altria-Update-Regarding-Best-and-Final-Proposal-for-Imperial-Brands-plc/default.aspx"
+   "title": "HSBC Holdings Form 6-K: Transaction in own shares (29 Dec)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1089113/000165495426010875/a0027j.htm"
   }
  ]
 }
