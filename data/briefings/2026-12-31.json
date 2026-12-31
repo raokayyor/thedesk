@@ -1,0 +1,261 @@
+{
+ "date": "2026-12-31",
+ "generatedAt": "2026-12-31T08:32:06Z",
+ "headline": "Reckitt settles baby formula claims and pauses buyback as Fed eyes hikes",
+ "summary3": [
+  "Fed minutes: almost all officials expect more hikes; Bank Rate stays at **4%**.",
+  "**FTSE 100** up **3.16** points to **10,948.63**; **S&P 500** fell **0.84%** overnight.",
+  "**Reckitt** settles **15,000**-plus US formula claims for up to **$425m**, pauses buyback."
+ ],
+ "roundup": [
+  {
+   "tag": "UK rates",
+   "text": "Bank Rate sits at **4%** after December's **5-4** hold, with the next decision due on **4 February**. Sterling eased to **$1.2716** from **$1.2761** as the Fed sounded hawkish.",
+   "sources": [
+    "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/december-2026?type=content",
+    "https://www.marketscreener.com/news/ftse-100-muted-as-consumer-gains-offset-broader-market-caution-in-thin-trading-ce7959d8d08bfe27",
+    "https://www.share-talk.com/ftse-100-closes-at-10948-as-reckitt-gains-rs-group-slumps-7-7/"
+   ]
+  },
+  {
+   "tag": "FTSE",
+   "text": "The **FTSE 100** added **3.16** points to **10,948.63** on Wednesday, an eighth straight gain, while the **FTSE 250** fell **0.5%** to **24,778.56**. **RS Group** dropped **7.7%** on a cyber incident that could cut revenue by up to **£100m**; London closes at **12:30** today.",
+   "sources": [
+    "https://www.share-talk.com/ftse-100-closes-at-10948-as-reckitt-gains-rs-group-slumps-7-7/"
+   ]
+  },
+  {
+   "tag": "US overnight",
+   "text": "The **S&P 500** fell **0.84%** to **7,331.44**, the **Nasdaq** **0.83%** to **24,729.82** and the **Dow** **493** points to **49,962.51** after Fed minutes showed almost all officials expect further hikes. The 10-year Treasury yield held near **5.06%**.",
+   "sources": [
+    "https://eurasiabusinessnews.com/2026/12/31/stock-market-today-december-30-2026-wall-street-falls-for-a-third-day-after-hawkish-fed-minutes/",
+    "https://thecompanychronicle.com/story/stocks-close-sp500-down-0-8-percent-fed-minutes-hike-vix-december-30-2026"
+   ]
+  },
+  {
+   "tag": "UK prices",
+   "text": "**Brent** crude settled **2.62%** lower at **$87.03** after US stockpiles rose by **5 million** barrels. It is still on track for a rise of about **43%** this year, which keeps energy-driven inflation risk alive.",
+   "sources": [
+    "https://eurasiabusinessnews.com/2026/12/31/stock-market-today-december-30-2026-wall-street-falls-for-a-third-day-after-hawkish-fed-minutes/",
+    "https://hdfcsky.com/news/global-markets-today-december-31-2026-asia-wall-street-decline-as-ai-jitters-persist-oil-rises-indian-equities-may-open-subdued"
+   ]
+  },
+  {
+   "tag": "Deal",
+   "text": "**Reckitt** will pay up to **$425m** from existing cash to settle more than **15,000** US claims over Mead Johnson's preterm formula, admitting no liability. It has suspended the remaining **£350m** of its **£500m** buyback; shares rose **1.5%** to **5,166p**.",
+   "sources": [
+    "https://www.ibtimes.co.uk/reckitt-425m-settlement-preterm-formula-nec-claims-1841832",
+    "https://finance.biggo.com/news/ec51af85-b557-4b58-9383-a9edba758ee5",
+    "https://www.share-talk.com/ftse-100-closes-at-10948-as-reckitt-gains-rs-group-slumps-7-7/"
+   ]
+  }
+ ],
+ "macro": "The Fed is still leaning towards hikes and US long-term borrowing costs stay high, so money remains expensive into 2027. With Bank Rate at 4% and a split committee, I'd expect little relief for UK borrowers soon, even as oil cools.",
+ "takeaway": {
+  "everyday": "Mortgages and business loans are likely to stay costly into 2027 while central banks lean towards hikes; cheaper oil helps only at the margin. Pension savers in FTSE funds should note Reckitt's paused buyback: legal bills can come before shareholder returns.",
+  "nuance": "Reckitt is paying to buy certainty. A capped $425m bill replaces an open-ended jury lottery, and the $495m verdict against Abbott shows how big the tail could get. The cost is shareholder cash: £350m of buyback is paused. Yet the shares rose, which suggests investors valued removing the unknown more than the buyback itself. I'd expect the buyback to restart once the final claim count is known.",
+  "divisions": [
+   {
+    "division": "Sales & Trading",
+    "why": "Fed minutes and 85% odds of a January hike give rates and FX desks client flow to trade into year-end."
+   },
+   {
+    "division": "DCM",
+    "why": "With the US 10-year near 5.06%, January issuers will likely pay up; underwriting fees still flow as borrowers refinance."
+   },
+   {
+    "division": "ECM",
+    "why": "Reckitt's suspended £350m buyback means less execution commission for the broker running it until it restarts."
+   }
+  ]
+ },
+ "deal": {
+  "name": "Reckitt (Mead Johnson) / US NEC claimants: litigation settlement",
+  "status": "announced",
+  "value": "up to $425m (about £319m), funded from existing cash",
+  "advisers": [],
+  "source": "https://www.ibtimes.co.uk/reckitt-425m-settlement-preterm-formula-nec-claims-1841832"
+ },
+ "pitch": "A story I've been following is Reckitt's settlement this week of more than 15,000 US claims over Mead Johnson's preterm baby formula, for up to 425 million dollars. Reckitt admits no liability, but it chose to pay to remove an open-ended legal risk. The interesting part is the trade-off. It is funding the settlement from existing cash and has suspended the remaining 350 million pounds of its buyback, yet the shares still rose 1.5%. That tells me investors valued certainty more than the buyback. The macro link is the cost of money. Fed minutes showed almost all officials expect further hikes, and the US 10-year yield is near 5.06%. When cash is expensive, every pound a board spends on lawyers is a pound not returned to shareholders, so I'd expect more companies to clear legal overhangs before restarting buybacks.",
+ "followUp": {
+  "q": "Why would shares rise when a company agrees to pay up to $425m and pauses its buyback?",
+  "a": "The market had likely priced in a worse, uncapped outcome, so a known bill paid from cash lowers risk. Removing that uncertainty can be worth more to investors than the paused £350m of buybacks."
+ },
+ "firmMentions": [
+  {
+   "firm": "Investec",
+   "line": "Investec rose 1.24% to 573.5p on Wednesday, among the FTSE 100's top risers in thin year-end trading.",
+   "source": "https://uk.finance.yahoo.com/news/ftse-approaches-record-high-consumer-090000599.html"
+  },
+  {
+   "firm": "HSBC",
+   "line": "HSBC gained 0.87% on Wednesday as banks and consumer stocks helped push the FTSE 100 to an eighth straight gain.",
+   "source": "https://uk.finance.yahoo.com/news/ftse-approaches-record-high-consumer-090000599.html"
+  }
+ ],
+ "concepts": [
+  {
+   "topic": "Share buybacks",
+   "keys": [
+    "share buyback",
+    "buyback",
+    "share repurchase",
+    "capital return",
+    "capital allocation",
+    "shareholder returns",
+    "eps",
+    "earnings per share"
+   ],
+   "line": "Reckitt completed £150m of a £500m buyback, then suspended the remaining £350m to fund a settlement of up to $425m from cash.",
+   "source": "https://www.ibtimes.co.uk/reckitt-425m-settlement-preterm-formula-nec-claims-1841832"
+  },
+  {
+   "topic": "Contingent liabilities and litigation risk",
+   "keys": [
+    "contingent liabilities",
+    "contingent liability",
+    "provisions",
+    "provision",
+    "litigation risk",
+    "ias 37",
+    "legal risk",
+    "risk management"
+   ],
+   "line": "Reckitt capped exposure on more than 15,000 claims at up to $425m, paid 2027-2028; about 2,600 claims remain outstanding.",
+   "source": "https://www.ibtimes.co.uk/reckitt-425m-settlement-preterm-formula-nec-claims-1841832"
+  },
+  {
+   "topic": "Inflation vs rates",
+   "keys": [
+    "inflation vs rates",
+    "inflation vs interest rates",
+    "interest rates",
+    "monetary policy",
+    "fed",
+    "fomc",
+    "central banks",
+    "bank rate"
+   ],
+   "line": "Fed minutes: almost all officials saw inflation risks tilted up; core PCE is 3.4% with the target range now 4.00%-4.25%.",
+   "source": "https://eurasiabusinessnews.com/2026/12/31/stock-market-today-december-30-2026-wall-street-falls-for-a-third-day-after-hawkish-fed-minutes/"
+  },
+  {
+   "topic": "Bond yields",
+   "keys": [
+    "bond yields",
+    "treasury yields",
+    "yield curve",
+    "gilts",
+    "fixed income",
+    "bonds",
+    "bond prices"
+   ],
+   "line": "The US 10-year yield held near 5.06% while the 30-year rose to 5.47%, a steeper curve as hike odds rose.",
+   "source": "https://eurasiabusinessnews.com/2026/12/31/stock-market-today-december-30-2026-wall-street-falls-for-a-third-day-after-hawkish-fed-minutes/"
+  }
+ ],
+ "sectors": [
+  {
+   "sector": "consumer goods",
+   "keys": [
+    "consumer goods",
+    "fmcg",
+    "healthcare",
+    "pharmacy",
+    "baby",
+    "nutrition",
+    "marketing",
+    "brand"
+   ],
+   "line": "Reckitt settles over 15,000 formula claims for up to $425m, pausing buybacks; shares rose 1.5% to 5,166p."
+  },
+  {
+   "sector": "tech",
+   "keys": [
+    "tech",
+    "technology",
+    "cyber",
+    "cybersecurity",
+    "it",
+    "semiconductors",
+    "chips",
+    "software",
+    "coding",
+    "data"
+   ],
+   "line": "RS Group fell 7.7% on a cyber incident; Nvidia dropped 2.5% while cybersecurity stocks like CrowdStrike rose 3.4%."
+  },
+  {
+   "sector": "energy",
+   "keys": [
+    "energy",
+    "oil",
+    "gas",
+    "petrol",
+    "fuel",
+    "utilities",
+    "commodities"
+   ],
+   "line": "Brent settled 2.62% lower at $87.03 as US crude stocks rose 5 million barrels, but is up about 43% this year."
+  },
+  {
+   "sector": "financial services",
+   "keys": [
+    "banking",
+    "bank",
+    "finance",
+    "investment",
+    "asset management",
+    "wealth management",
+    "fund",
+    "insurance"
+   ],
+   "line": "Investec and HSBC rose on Wednesday, while Fed hike signals keep borrowing costs high for lenders' customers."
+  }
+ ],
+ "routeAngles": {
+  "ib": "Reckitt settled rather than fight 15,000-plus claims. How would a litigation overhang affect its valuation if it ever sold a division?",
+  "markets": "Fed minutes lifted January hike odds to 85% while the 10-year barely moved. What does that tell you about where the market had already priced rates?",
+  "am": "Reckitt paused £350m of buybacks to pay claimants. As a shareholder, would you rather it kept the buyback and borrowed at today's rates?",
+  "big4": "Reckitt's settlement is capped at up to $425m with payments in 2027-2028. How would an auditor test whether the provision is adequate?",
+  "consulting": "RS Group says a cyber incident could cut revenue by up to £100m. Structure a recovery plan for a distributor whose e-commerce sites went down."
+ },
+ "sources": [
+  {
+   "title": "Share Talk: FTSE 100 closes at 10,948 as Reckitt gains, RS Group slumps 7.7% (30 Dec)",
+   "url": "https://www.share-talk.com/ftse-100-closes-at-10948-as-reckitt-gains-rs-group-slumps-7-7/"
+  },
+  {
+   "title": "Proactive via Yahoo Finance UK: FTSE approaches record high as consumer goods and banking stocks drive Santa rally (30 Dec)",
+   "url": "https://uk.finance.yahoo.com/news/ftse-approaches-record-high-consumer-090000599.html"
+  },
+  {
+   "title": "Reuters via MarketScreener: FTSE 100 muted as consumer gains offset broader market caution (30 Dec)",
+   "url": "https://www.marketscreener.com/news/ftse-100-muted-as-consumer-gains-offset-broader-market-caution-in-thin-trading-ce7959d8d08bfe27"
+  },
+  {
+   "title": "Eurasia Business News: Wall Street falls for a third day after hawkish Fed minutes (30 Dec)",
+   "url": "https://eurasiabusinessnews.com/2026/12/31/stock-market-today-december-30-2026-wall-street-falls-for-a-third-day-after-hawkish-fed-minutes/"
+  },
+  {
+   "title": "The Company Chronicle: Stocks close lower on Fed hike signals (30 Dec)",
+   "url": "https://thecompanychronicle.com/story/stocks-close-sp500-down-0-8-percent-fed-minutes-hike-vix-december-30-2026"
+  },
+  {
+   "title": "HDFC Sky: Global markets today, 31 December 2026",
+   "url": "https://hdfcsky.com/news/global-markets-today-december-31-2026-asia-wall-street-decline-as-ai-jitters-persist-oil-rises-indian-equities-may-open-subdued"
+  },
+  {
+   "title": "IBTimes UK: Reckitt to pay up to $425m to settle preterm formula NEC claims (30 Dec)",
+   "url": "https://www.ibtimes.co.uk/reckitt-425m-settlement-preterm-formula-nec-claims-1841832"
+  },
+  {
+   "title": "BigGo Finance: Reckitt cuts NEC legal risk with $425m settlement, halts buyback (30 Dec)",
+   "url": "https://finance.biggo.com/news/ec51af85-b557-4b58-9383-a9edba758ee5"
+  },
+  {
+   "title": "Bank of England: December 2026 Monetary Policy Summary and Minutes (17 Dec; next decision date)",
+   "url": "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/december-2026?type=content"
+  }
+ ]
+}
